@@ -1,0 +1,221 @@
+{
+  "verified_at": "2026-12-18T14:59:25.148972+09:00",
+  "url": "http://127.0.0.1:5280/#/view/24?model=lcluc&tab=input",
+  "browser": "ChatGPT in-app Chromium",
+  "province_pair_checks": {
+    "banten": [
+      {
+        "years": [
+          2020,
+          2025
+        ],
+        "map_canvases": 2,
+        "no_data_overlay": false
+      },
+      {
+        "years": [
+          2021,
+          2022
+        ],
+        "map_canvases": 2,
+        "no_data_overlay": false
+      },
+      {
+        "years": [
+          2023,
+          2024
+        ],
+        "map_canvases": 2,
+        "no_data_overlay": false
+      }
+    ],
+    "west_java": [
+      {
+        "years": [
+          2020,
+          2025
+        ],
+        "map_canvases": 2,
+        "no_data_overlay": false
+      },
+      {
+        "years": [
+          2021,
+          2022
+        ],
+        "map_canvases": 2,
+        "no_data_overlay": false
+      },
+      {
+        "years": [
+          2023,
+          2024
+        ],
+        "map_canvases": 2,
+        "no_data_overlay": false
+      }
+    ],
+    "east_java": [
+      {
+        "years": [
+          2020,
+          2025
+        ],
+        "map_canvases": 2,
+        "no_data_overlay": false
+      },
+      {
+        "years": [
+          2021,
+          2022
+        ],
+        "map_canvases": 2,
+        "no_data_overlay": false
+      },
+      {
+        "years": [
+          2023,
+          2024
+        ],
+        "map_canvases": 2,
+        "no_data_overlay": false
+      }
+    ],
+    "south_sulawesi": [
+      {
+        "years": [
+          2020,
+          2025
+        ],
+        "map_canvases": 2,
+        "no_data_overlay": false
+      },
+      {
+        "years": [
+          2021,
+          2022
+        ],
+        "map_canvases": 2,
+        "no_data_overlay": false
+      },
+      {
+        "years": [
+          2023,
+          2024
+        ],
+        "map_canvases": 2,
+        "no_data_overlay": false
+      }
+    ],
+    "gorontalo": [
+      {
+        "years": [
+          2020,
+          2025
+        ],
+        "map_canvases": 2,
+        "no_data_overlay": false
+      },
+      {
+        "years": [
+          2021,
+          2022
+        ],
+        "map_canvases": 2,
+        "no_data_overlay": false
+      },
+      {
+        "years": [
+          2023,
+          2024
+        ],
+        "map_canvases": 2,
+        "no_data_overlay": false
+      }
+    ],
+    "southeast_sulawesi": [
+      {
+        "years": [
+          2020,
+          2025
+        ],
+        "map_canvases": 2,
+        "no_data_overlay": false
+      },
+      {
+        "years": [
+          2021,
+          2022
+        ],
+        "map_canvases": 2,
+        "no_data_overlay": false
+      },
+      {
+        "years": [
+          2023,
+          2024
+        ],
+        "map_canvases": 2,
+        "no_data_overlay": false
+      }
+    ]
+  },
+  "browser_annual_raster_http_status": {
+    "banten": {
+      "2020": 200,
+      "2021": 200,
+      "2022": 200,
+      "2023": 200,
+      "2024": 200,
+      "2025": 200
+    },
+    "west_java": {
+      "2020": 200,
+      "2021": 200,
+      "2022": 200,
+      "2023": 200,
+      "2024": 200,
+      "2025": 200
+    },
+    "east_java": {
+      "2020": 200,
+      "2021": 200,
+      "2022": 200,
+      "2023": 200,
+      "2024": 200,
+      "2025": 200
+    },
+    "south_sulawesi": {
+      "2020": 200,
+      "2021": 200,
+      "2022": 200,
+      "2023": 200,
+      "2024": 200,
+      "2025": 200
+    },
+    "gorontalo": {
+      "2020": 200,
+      "2021": 200,
+      "2022": 200,
+      "2023": 200,
+      "2024": 200,
+      "2025": 200
+    },
+    "southeast_sulawesi": {
+      "2020": 200,
+      "2021": 200,
+      "2022": 200,
+      "2023": 200,
+      "2024": 200,
+      "2025": 200
+    }
+  },
+  "visual_swipe_rendering_reviewed": [
+    "banten",
+    "west_java",
+    "east_java",
+    "south_sulawesi",
+    "gorontalo",
+    "southeast_sulawesi"
+  ]
+}

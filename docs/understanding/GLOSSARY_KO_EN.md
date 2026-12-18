@@ -1,6 +1,6 @@
 # v4.2 기후·RAG 용어집
 
-- updated_at: 2026-11-26 KST
+- updated_at: 2026-12-18 KST
 - status: `IMPLEMENTED_UNVERIFIED` 문서; 코드 계약과 용어를 대조했다.
 
 | 한글 | 영문/약어 | 프로젝트 적용 의미 |
@@ -87,6 +87,8 @@
 | 공통 유효 지지집합 | Common valid support | 두 시점 모두 NoData·구름·mask가 아닌 픽셀의 교집합. 변화율과 전이면적의 분모 |
 | 전이행렬 | Transition matrix | 행은 이전 클래스, 열은 이후 클래스인 면적/픽셀 표. 대각선은 유지, 비대각선은 변화 |
 | 변화 집중지역 | Change hotspot | 인접 변화 픽셀을 연결하고 최소 면적으로 거른 공간 객체. 독립 정확도나 원인 판정은 아님 |
+| 표시 미리보기 | Display preview | 원본 분류 래스터를 브라우저 표시용 PNG로 재투영·축소한 자산. 이번 6개 주 PNG 격자는 약 147~508m이며 원본 10m 통계 래스터와 구분 |
+| 두 패널 Swipe | Dual-pane swipe | 같은 viewport의 기준·비교 연도 지도를 왼쪽·오른쪽 pane에 놓고 구분선으로 비교하는 UI. 색 차이는 제품 간 시각 비교이며 독립 정확도나 변화 원인 판정이 아님 |
 | 보정되지 않은 불확실성 | Uncalibrated uncertainty | 최대확률·entropy가 실제 오류확률과 일치하도록 calibration되지 않은 상태. 확률을 독립 정확도로 해석하지 않음 |
 | 연차 입고 번들 | Annual intake bundle | 지역·연도·revision별 원본 경로, byte, SHA, 출처, 분류사전과 두 센서 필수 밴드·QA를 고정한 `lcluc-annual-input/1` manifest 묶음 |
 | 연차 run ID | Annual run ID | `bundle.json` 원본 byte의 SHA-256으로 만든 반복 가능한 식별자. 과학 승인이나 모델 release ID는 아님 |

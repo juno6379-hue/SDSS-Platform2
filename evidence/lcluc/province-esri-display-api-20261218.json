@@ -1,0 +1,411 @@
+{
+  "verified_at": "2026-12-18T14:57:21.130131+09:00",
+  "url": "http://127.0.0.1:5280",
+  "province_year_maps": {
+    "banten": {
+      "2020": {
+        "sha256": "fa54eadbde66013221df947ba68a3c906d25cea7e0b769a65b5742b95e032c48",
+        "dimensions": [
+          1273,
+          922
+        ],
+        "source_tiles": [
+          "48M"
+        ]
+      },
+      "2021": {
+        "sha256": "0502e434fb9775f98b302789f8db4b9bdc1dfd2dcd2adee8546c6969ff67688a",
+        "dimensions": [
+          1273,
+          922
+        ],
+        "source_tiles": [
+          "48M"
+        ]
+      },
+      "2022": {
+        "sha256": "2cf558fd5e3fb3668a4ae0e29c5d170bcdb6d50842d2399529b507396d7cca22",
+        "dimensions": [
+          1273,
+          922
+        ],
+        "source_tiles": [
+          "48M"
+        ]
+      },
+      "2023": {
+        "sha256": "a352b4ff8924133ad8f822eb075486901d5da51c9fd08486b2d2f8489639903f",
+        "dimensions": [
+          1273,
+          922
+        ],
+        "source_tiles": [
+          "48M"
+        ]
+      },
+      "2024": {
+        "sha256": "f80d130de6655549b1aef971d66de655c85b8a9757359c3365d8226fd1544160",
+        "dimensions": [
+          1273,
+          922
+        ],
+        "source_tiles": [
+          "48M"
+        ]
+      },
+      "2025": {
+        "sha256": "7d6430e51f89eb878390aad76e52bc4a6b13c614d3f7d891c86495ecfb1988c5",
+        "dimensions": [
+          1273,
+          922
+        ],
+        "source_tiles": [
+          "48M"
+        ]
+      }
+    },
+    "west_java": {
+      "2020": {
+        "sha256": "f509fda8ac991e591984e34dba4c7cf8441e0d616e792f42f3b1969d55da5c7e",
+        "dimensions": [
+          1278,
+          1047
+        ],
+        "source_tiles": [
+          "48M",
+          "49M"
+        ]
+      },
+      "2021": {
+        "sha256": "6ddee57cc2eb582becce78029cbd38bc5cb98d019dc741842bed9e68d5e25c5b",
+        "dimensions": [
+          1278,
+          1047
+        ],
+        "source_tiles": [
+          "48M",
+          "49M"
+        ]
+      },
+      "2022": {
+        "sha256": "5946f2594c29ade3e0b9ec9febe0008112ec4b4d58103fe5ec138471e172c57f",
+        "dimensions": [
+          1278,
+          1047
+        ],
+        "source_tiles": [
+          "48M",
+          "49M"
+        ]
+      },
+      "2023": {
+        "sha256": "3cc623a0db6eb26b26fa62c349d96e6007aaa24bf5a0fc23e96c599b924c6a38",
+        "dimensions": [
+          1278,
+          1047
+        ],
+        "source_tiles": [
+          "48M",
+          "49M"
+        ]
+      },
+      "2024": {
+        "sha256": "9cdafaad8453cadf923fd964b121be2583798bb7dd641324d8384bd149298e7e",
+        "dimensions": [
+          1278,
+          1047
+        ],
+        "source_tiles": [
+          "48M",
+          "49M"
+        ]
+      },
+      "2025": {
+        "sha256": "13e6ebe8069681a4fcffe6608322ed714c331fb96adcc18e98440a0b4b620f41",
+        "dimensions": [
+          1278,
+          1047
+        ],
+        "source_tiles": [
+          "48M",
+          "49M"
+        ]
+      }
+    },
+    "east_java": {
+      "2020": {
+        "sha256": "6e3e07f0b47162a5f902c987d10a690eeb2a43ecec6e999e41119f6229871533",
+        "dimensions": [
+          1280,
+          896
+        ],
+        "source_tiles": [
+          "49L",
+          "49M",
+          "50L",
+          "50M"
+        ]
+      },
+      "2021": {
+        "sha256": "f803e523a7ec8c52540933757794e186861cd0ebb72d106dcbeb38dc0e25bd85",
+        "dimensions": [
+          1280,
+          896
+        ],
+        "source_tiles": [
+          "49L",
+          "49M",
+          "50L",
+          "50M"
+        ]
+      },
+      "2022": {
+        "sha256": "b424ee0e4210a0361e054b0e215afc774182be3ffdda5865f9a7a2303e9f0936",
+        "dimensions": [
+          1280,
+          896
+        ],
+        "source_tiles": [
+          "49L",
+          "49M",
+          "50L",
+          "50M"
+        ]
+      },
+      "2023": {
+        "sha256": "928c6fae0a6fefbc1a4a2dda9d4b4b9b5c7b165d48d6e3e57da464f5ac642440",
+        "dimensions": [
+          1280,
+          896
+        ],
+        "source_tiles": [
+          "49L",
+          "49M",
+          "50L",
+          "50M"
+        ]
+      },
+      "2024": {
+        "sha256": "41544eda4a4d196a79a093a9f9ac745f5298a4faa2133c0163d82fd547299720",
+        "dimensions": [
+          1280,
+          896
+        ],
+        "source_tiles": [
+          "49L",
+          "49M",
+          "50L",
+          "50M"
+        ]
+      },
+      "2025": {
+        "sha256": "3297c811291e7824e1cb5645a91a80980746c70d89712d3a2e4ee22b5b969701",
+        "dimensions": [
+          1280,
+          896
+        ],
+        "source_tiles": [
+          "49L",
+          "49M",
+          "50L",
+          "50M"
+        ]
+      }
+    },
+    "south_sulawesi": {
+      "2020": {
+        "sha256": "6a65ce05449356a5cd50ab5172e04d083442f7127b3ca3f65e4b7882f032e914",
+        "dimensions": [
+          1137,
+          1280
+        ],
+        "source_tiles": [
+          "50M",
+          "51M"
+        ]
+      },
+      "2021": {
+        "sha256": "e55e4e528afa06544547cfd2863769d1b6c955bcdb50c581e220c8331ac6aa54",
+        "dimensions": [
+          1137,
+          1280
+        ],
+        "source_tiles": [
+          "50M",
+          "51M"
+        ]
+      },
+      "2022": {
+        "sha256": "57d96970b828e8f8e43f82b7960441d002d7d91e85571f921c730b0189a76a5b",
+        "dimensions": [
+          1137,
+          1280
+        ],
+        "source_tiles": [
+          "50M",
+          "51M"
+        ]
+      },
+      "2023": {
+        "sha256": "032dfc1c22f3526f3ef31f81dcb4393f9b4f4b37aa1c943ac734eea6719b8584",
+        "dimensions": [
+          1137,
+          1280
+        ],
+        "source_tiles": [
+          "50M",
+          "51M"
+        ]
+      },
+      "2024": {
+        "sha256": "5fc52c562c19c41106c3d015fa76e5b8e48723b7c36d36a9642aea1f7467d212",
+        "dimensions": [
+          1137,
+          1280
+        ],
+        "source_tiles": [
+          "50M",
+          "51M"
+        ]
+      },
+      "2025": {
+        "sha256": "22cb0e63710a6eeacb5ce330b1a6bffcd9708cdd4ef8b24e18b22db1620c0652",
+        "dimensions": [
+          1137,
+          1280
+        ],
+        "source_tiles": [
+          "50M",
+          "51M"
+        ]
+      }
+    },
+    "gorontalo": {
+      "2020": {
+        "sha256": "8649b801a2908d433418ee33f3ae38791d7fd2b1984c89ac92634593426fb9e8",
+        "dimensions": [
+          1280,
+          395
+        ],
+        "source_tiles": [
+          "51N"
+        ]
+      },
+      "2021": {
+        "sha256": "d835455e16e36eb7eb03d532708bc06ba2ce14276256314caea58533cc87dd2d",
+        "dimensions": [
+          1280,
+          395
+        ],
+        "source_tiles": [
+          "51N"
+        ]
+      },
+      "2022": {
+        "sha256": "2cd509b9d539621cc2f7fd5b8260857fee2b55916ed6242807ce36fb981bb230",
+        "dimensions": [
+          1280,
+          395
+        ],
+        "source_tiles": [
+          "51N"
+        ]
+      },
+      "2023": {
+        "sha256": "2f9008a709f716b5bce373ba9cf1c6c9f526d1ee578e24b87a8591f5f3adddf2",
+        "dimensions": [
+          1280,
+          395
+        ],
+        "source_tiles": [
+          "51N"
+        ]
+      },
+      "2024": {
+        "sha256": "85a213a2a87178685b8f12d5cc28cf24a9e840c293482652d9317638dfd1881a",
+        "dimensions": [
+          1280,
+          395
+        ],
+        "source_tiles": [
+          "51N"
+        ]
+      },
+      "2025": {
+        "sha256": "794447168392dbd779bf0cfab4cd8588255d84a0cf9b6861979f94d97aed23dc",
+        "dimensions": [
+          1280,
+          395
+        ],
+        "source_tiles": [
+          "51N"
+        ]
+      }
+    },
+    "southeast_sulawesi": {
+      "2020": {
+        "sha256": "ea10a858b481a8d7cdbdfdb21849f278d4635454d513ac5288aa58b72d125db9",
+        "dimensions": [
+          1278,
+          1176
+        ],
+        "source_tiles": [
+          "51M"
+        ]
+      },
+      "2021": {
+        "sha256": "ad8aa7d292b9dc979e922d0dd782b167b78149cc6117ee7f8f8e5ce651f46488",
+        "dimensions": [
+          1278,
+          1176
+        ],
+        "source_tiles": [
+          "51M"
+        ]
+      },
+      "2022": {
+        "sha256": "8277bd6038c7bba83abaad5fb64b6ca55f33bcb01bde6dac7233bd2b8f6347e7",
+        "dimensions": [
+          1278,
+          1176
+        ],
+        "source_tiles": [
+          "51M"
+        ]
+      },
+      "2023": {
+        "sha256": "9dedb9e9aeb4f1620cf4d69b91bd7a7ced87d5ee46a25d67db4569def03ed223",
+        "dimensions": [
+          1278,
+          1176
+        ],
+        "source_tiles": [
+          "51M"
+        ]
+      },
+      "2024": {
+        "sha256": "398a0025e7c208e8090f54d883a5eb93fba4ec8c8fb4805c382c7ba7f8ea3c5f",
+        "dimensions": [
+          1278,
+          1176
+        ],
+        "source_tiles": [
+          "51M"
+        ]
+      },
+      "2025": {
+        "sha256": "afc99d8b61246d5ceef20f6742e9274e66c4a10407512b51c38e3285fd11d565",
+        "dimensions": [
+          1278,
+          1176
+        ],
+        "source_tiles": [
+          "51M"
+        ]
+      }
+    }
+  },
+  "banten_legacy_index": "200",
+  "unknown_province": 404,
+  "out_of_range_year": 422
+}

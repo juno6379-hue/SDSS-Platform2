@@ -12,6 +12,10 @@ export type ProvinceLandCover = {
 export function readBantenLandCover(signal: AbortSignal) {
   return read<ProvinceLandCover>('/api/lcluc/banten-province-display', signal);
 }
+export function readProvinceLandCover(region: string, signal: AbortSignal) {
+  return region === 'banten' ? readBantenLandCover(signal)
+    : read<ProvinceLandCover>(`/api/lcluc/province-display/${encodeURIComponent(region)}`, signal);
+}
 export type LandCoverClass = { code: number; name: string; color: string };
 export type ExplorerCase = {
   id: string;

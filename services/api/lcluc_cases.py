@@ -1,6 +1,7 @@
 """Local LCLUC case catalog. Years, data lineage and assets are exact pins."""
 
 import json
+import re
 from hashlib import sha256
 from io import BytesIO
 from threading import Lock
@@ -9,6 +10,7 @@ from typing import Annotated, Literal
 from fastapi import HTTPException, Path, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 
+from services.datahub.connectors.onemap.boundary import PROVINCES
 from services.results.registry import ResultRegistry
 
 from .evidence import EvidenceBlocked
@@ -369,6 +371,60 @@ def mount_lcluc_cases(app, store, result_registry=None):
             raise HTTPException(404, detail="BANTEN_OPTICAL_YEAR_NOT_READY")
         data = pinned_bytes(store, {**pin, "path": (DIRECTORY / f"{sensor}-{year}.png").as_posix()})
         return Response(data, media_type="image/png")
+
+    def province_display_index(region):
+        from services.lcluc.province_esri_preview import OUTPUT, SCHEMA, SNAPSHOT_SHA256
+
+        if region not in PROVINCES:
+            raise HTTPException(404, detail="LCLUC_PROVINCE_NOT_SUPPORTED")
+        directory = OUTPUT / region
+        try:
+            with store.safe_path((directory / "index.json").as_posix()).open("rb") as stream:
+                raw = stream.read(64 * 1024 + 1)
+            if len(raw) > 64 * 1024:
+                raise ValueError("Province manifest exceeds the size limit")
+            body = json.loads(raw)
+            if (body["schema_version"], body["region"], body["boundary_sha256"]) != (
+                SCHEMA,
+                region,
+                SNAPSHOT_SHA256,
+            ):
+                raise ValueError("Province preview identity mismatch")
+        except (OSError, TypeError, KeyError, ValueError) as error:
+            raise HTTPException(409, detail="LCLUC_PROVINCE_PREVIEWS_UNAVAILABLE") from error
+        return directory, body
+
+    @app.get("/api/lcluc/province-display/{region}")
+    def province_display(request: Request, region: str):
+        check_local(request)
+        _, body = province_display_index(region)
+        return {
+            "region": region,
+            "bounds": body["bounds"],
+            "data_resolution_m": body["data_resolution_m"],
+            "preview_resolution_map_m": body["preview_resolution_map_m"],
+            "colors": ESRI_PALETTE,
+            "years": {
+                year: f"/api/lcluc/province-display/{region}/{year}" for year in body["years"]
+            },
+        }
+
+    @app.get("/api/lcluc/province-display/{region}/{year}")
+    def province_display_png(
+        request: Request, region: str, year: Annotated[int, Path(ge=2020, le=2025)]
+    ):
+        from services.lcluc.province_esri_preview import MAX_PREVIEW_BYTES
+
+        check_local(request)
+        directory, body = province_display_index(region)
+        pin = body["years"].get(str(year))
+        if not pin:
+            raise HTTPException(404, detail="LCLUC_PROVINCE_YEAR_NOT_READY")
+        digest = pin["sha256"]
+        if not re.fullmatch(r"[a-f0-9]{64}", digest) or not 0 < pin["bytes"] <= MAX_PREVIEW_BYTES:
+            raise HTTPException(409, detail="LCLUC_PROVINCE_PREVIEW_PIN_INVALID")
+        path = (directory / f"esri-{year}-{digest}.png").as_posix()
+        return Response(pinned_bytes(store, {**pin, "path": path}), media_type="image/png")
 
     @app.get("/api/lcluc/banten-province-display/{year}")
     def banten_province_png(request: Request, year: Annotated[int, Path(ge=2020, le=2025)]):

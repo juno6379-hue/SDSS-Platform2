@@ -1,5 +1,10 @@
 # SDSS-Platform2 지속 개발 원장
 
+## 2026-12-18 LCLUC 6개 주 연차 지도
+
+- `VERIFIED_REAL` 기존 스와이프 화면에서 등록 분석 결과와 연차 지도 조회를 분리했다. 로컬 Esri / Impact Observatory v003 원본 COG 42개와 고정 One Map 경계의 해시를 대조하고 6개 주의 2020~2025년 지도 36장을 생성했다. [생성·API·운영 인계](docs/lcluc/INDONESIA_EXPLORER.md#6개-주-연차-스와이프)
+- `VERIFIED_REAL` Docker 스테이징 5280에 API와 UI를 적용하고 각 주의 2020→2025, 2021→2022, 2023→2024 선택을 실제 화면에서 확인했다. 비교 18건에서 양쪽 지도 표시를 확인했고 브라우저의 연차 PNG 36개 요청과 API의 원본 기반 PNG 해시를 대조했다. [브라우저 검증](evidence/lcluc/province-esri-display-browser-20261218.json) · [API 무결성 검증](evidence/lcluc/province-esri-display-api-20261218.json)
+
 ## 2026-11-28 2025 서자바 Landsat 재수신과 스테이징 확인
 
 - `VERIFIED_REAL` 20:31 KST에 2025 기존 3장면 1,507,487,085바이트 재수신을 검증했다. `QA_RADSAT` 3개를 포함한 원본 해시 24쌍과 기존 공유 원장 해시가 일치했다. 30m 모자이크와 RF 재학습 및 시험·검증의 분류도·신뢰도 해시가 재현됐다. 동년 Esri 약한 참조 일치도는 50.34%와 27.83%다. [재수신·평가 기록](docs/data/WESTJAVA_NATIVE_COLLECTION_RUN.md#2026-11-28-2025-landsat-재수신-검증)
