@@ -1,5 +1,24 @@
 # SDSS-Platform2 지속 개발 원장
 
+## 2026-12-22 반텐 기준 레이어 선택 창·범례 공통화
+
+- `VERIFIED_REAL` 스테이징 5280에서 반텐과 서자바가 같은 센서 선택 창을 사용한다. 브라우저에서 Sentinel-2 영상 5개와 중첩 4개, Landsat 영상 7개와 중첩 1개의 순서·이름·중첩 색상, Esri 참조 8개 이름·색상을 대조했다. 두 주의 Sentinel-2 2021→2024 컬러 적외선과 토지피복·변화·품질 중첩, Landsat 2022→2025 NDMI와 NDVI 변화 중첩을 조작했다. 서자바 관측 품질 카드에 기존 100m 감사 값도 표시된다.
+- `VERIFIED_REAL` 서자바 연차 PNG 84개, 변화 PNG 30개의 SHA-256을 5280에서 대조했다. 주별 위성영상 API와 기존 서자바 API를 함께 제공한다. 위성영상 미발행 동자바의 연차 Esri 화면 표시를 확인했다. `TESTED_SYNTHETIC` 동자바 가상 발행본으로 공통 레이어 조회·썸네일·경계 불일치 차단을 시험했다. 프런트 빌드와 API 회귀시험 5건이 통과했다. [검증 기록](evidence/lcluc/province-optical-standard-20261222.json) · [API와 발행 절차](docs/lcluc/INDONESIA_EXPLORER.md#주별-위성영상-레이어와-반텐-공통-범례)
+
+## 2026-12-22 LCLUC 스테이징 재가동
+
+- `VERIFIED_REAL` Docker 엔진 기동 후 기존 5280 API·웹 컨테이너와 스테이징 PostgreSQL을 재시작했다. 스테이징 볼륨에 빠진 기존 반텐 지도·분석 산출물과 고정 One Map 경계 파일을 작업 디렉터리에서 복사했다. API 상태, 경계·반텐 통계·서자바 위성영상 인덱스와 두 주의 2020·2025 Esri PNG 요청이 모두 HTTP 200이었다. 브라우저에서 두 주의 2020→2025 스와이프 지도와 행정경계 표시를 확인했다.
+
+## 2026-12-18 서자바 Sentinel-2·Landsat 연차 지도
+
+- `VERIFIED_REAL` 서자바 승인 원본 Sentinel-2 64장면 및 Landsat 18장면에서 2020~2025년 색상 조합·분광지수·QA 마스크 PNG 84개를 발행했다. 스테이징 5280에서 파일 크기·해시 및 이미지 응답을 확인했다. 표시 격자 216m와 기존 100m 유효 피복 감사 값을 구분한다. [API 검증](evidence/lcluc/westjava-optical-api-20261218.json)
+- `VERIFIED_REAL` 기존 서자바 지도 범례에서 센서, 영상 조합과 연도를 바꾸고, 장면 날짜·QA·PNG 링크 및 Esri 카드 복귀를 확인했다. 선택 영상 PNG 14경로의 브라우저 응답은 모두 HTTP 200이었다. [화면 검증](evidence/lcluc/westjava-optical-browser-20261218.json) · [운영·사용법](docs/lcluc/INDONESIA_EXPLORER.md#주별-위성영상-레이어와-반텐-공통-범례)
+
+## 2026-12-18 서자바주 연차 토지피복 통계와 보고서
+
+- `VERIFIED_REAL` Esri 원본 12개와 One Map 경계를 고정해 EPSG:6933 10m 격자의 370,530,354픽셀을 집계했다. 6개년 클래스별 면적, 연도쌍 15개의 전환행렬·변화지도·핫스팟을 발행했다. 2020→2025 공통 유효 3,673,842.06ha와 변화 405,157.56ha(11.03%)를 대조했다. 2020 기존 집계와 클래스별 최대 차이는 3.82ha였다. 독립 정확도는 미측정이고 사업통계용 경계 승인은 대기 중이다. [API·무결성 검증](evidence/lcluc/westjava-esri-statistics-api-20261218.json)
+- `VERIFIED_REAL` Docker 스테이징 5280에서 서자바주와 반텐주의 연차 범례 9개 이름·색상을 대조했다. 서자바주의 연도 전환, 지표·주요 전이·출처, 6년 면적 차트·표, 전환행렬, 변화 탐지, 20개 핫스팟, HTML·JSON·CSV 보고서 링크를 확인했다. [브라우저 검증](evidence/lcluc/westjava-esri-statistics-browser-20261218.json) · [운영·사용법](docs/lcluc/INDONESIA_EXPLORER.md#서자바주-전체-토지피복-통계)
+
 ## 2026-12-18 LCLUC 6개 주 연차 지도
 
 - `VERIFIED_REAL` 기존 스와이프 화면에서 등록 분석 결과와 연차 지도 조회를 분리했다. 로컬 Esri / Impact Observatory v003 원본 COG 42개와 고정 One Map 경계의 해시를 대조하고 6개 주의 2020~2025년 지도 36장을 생성했다. [생성·API·운영 인계](docs/lcluc/INDONESIA_EXPLORER.md#6개-주-연차-스와이프)

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ha, SENTINEL_API } from './lclucExplorerData';
 import type { MapBounds } from './lclucExplorerData';
+import LclucOpticalLayerTree from './LclucOpticalLayerTree';
 
 const API = '/api/lcluc/banten-landsat';
 export const landsatLayers = {
@@ -58,29 +59,34 @@ const mappings: Record<LandsatLayer, string> = {
 };
 const ratio = (value: number) => ha.format(value) + '%';
 
-export function LandsatLayerControls({ explorer, end, pairReady }: { explorer: LandsatExplorer; end: number; pairReady: boolean }) {
+type PublishedLandsatControls = {
+  layer: LandsatLayer;
+  setLayer: (layer: LandsatLayer) => void;
+  available: (layer: LandsatLayer) => boolean;
+  thumbnail: (layer: LandsatLayer) => string | undefined;
+  change: boolean;
+  setChange: (value: boolean) => void;
+  canChange: boolean;
+  error: boolean;
+};
+
+export function LandsatLayerControls({ explorer, publication, end, pairReady }: {
+  explorer: LandsatExplorer; publication?: PublishedLandsatControls; end: number; pairReady: boolean;
+}) {
+  const model = publication ?? explorer;
+  const canChange = publication?.canChange ?? pairReady;
   return <div className="mw-sentinel-controls">
-    <details className="mw-sentinel-layer-tree" open>
-      <summary>Landsat 레이어</summary>
-      <fieldset><legend>영상 조합</legend>
-        {Object.entries(landsatLayers).map(([id, name]) => <label className="mw-sentinel-layer-row" key={id} title={mappings[id as LandsatLayer]}>
-          <input type="radio" name="landsat-spectral" value={id} checked={explorer.layer === id}
-            disabled={!pairReady} onChange={() => explorer.setLayer(id as LandsatLayer)}/>
-          {pairReady ? <img alt="" src={landsatAsset(end, id as LandsatLayer) + '?thumbnail=1'}/>
-            : <i className="mw-sentinel-layer-chip"/>}<span>{name}</span>
-        </label>)}
-      </fieldset>
-      <fieldset><legend>지도 중첩</legend>
-        <label className="mw-sentinel-layer-row" title="공통 유효 픽셀에서 NDVI 변화량 ±0.20">
-          <i className="mw-sentinel-layer-chip" style={{ backgroundColor: '#db5d37' }}/><span>NDVI 변화</span>
-          <input type="checkbox" role="switch" checked={explorer.change && pairReady} disabled={!pairReady}
-            onChange={event => explorer.setChange(event.target.checked)}/>
-        </label>
-      </fieldset>
-    </details>
-    <small>{mappings[explorer.layer]}</small>
-    {explorer.change && pairReady && <small>증가 녹색 · 감소 주황 · ΔNDVI ±0.20</small>}
-    {!pairReady && <small role="status">{explorer.error ? 'Landsat 발행 목록 조회 실패' : '해당 연도의 분광 영상 준비 중'}</small>}
+    <LclucOpticalLayerTree title="Landsat 레이어" group="landsat-spectral" layers={landsatLayers}
+      selected={model.layer} select={model.setLayer}
+      available={publication?.available ?? (() => pairReady)}
+      thumbnail={publication?.thumbnail ?? (id => pairReady ? landsatAsset(end, id) + '?thumbnail=1' : undefined)}
+      description={id => mappings[id]} overlays={[{
+        key: 'ndvi-change', label: 'NDVI 변화', color: '#db5d37', title: '공통 유효 픽셀에서 NDVI 변화량 ±0.20',
+        checked: model.change, available: canChange, toggle: model.setChange,
+      }]}/>
+    <small>{mappings[model.layer]}</small>
+    {model.change && canChange && <small>증가 녹색 · 감소 주황 · ΔNDVI ±0.20</small>}
+    {!pairReady && <small role="status">{model.error ? 'Landsat 발행 목록 조회 실패' : '해당 연도의 분광 영상 준비 중'}</small>}
   </div>;
 }
 

@@ -1,0 +1,191 @@
+{
+  "verified_at": "2026-12-18T16:20:49.149803+09:00",
+  "http_base": "http://127.0.0.1:5280",
+  "display_resolution_map_m": 216,
+  "sensors": {
+    "sentinel-2": {
+      "2020": {
+        "batch_sha256": "4d24e1d50cb4e35e13e05622d2a5766f0e25bc77bb914f5a6b9a7fa80afe2c28",
+        "scene_count": 11,
+        "display_clear_pct": 81.31833047139935,
+        "coverage_audit_valid_pct": 88.46370894503478,
+        "png_sha256": {
+          "natural": "f2c8b76ac4baa290753e1e47179236fdbb894f5131c6baca1abd85cea42320a6",
+          "cir": "eeb45233d4fcd05459628b583ec9e7d6c734f799126d9d2445d9467d79d67b83",
+          "ndvi": "3b89b007db92ee3d1f987fbbd6ef032b8f316c5a4d16f52ab3a6f5eac4141c82",
+          "ndwi": "16f83ee72287faa6ee402633e671daa0f602f79f4f5cbb960475cd39cbf5cd90",
+          "nbr": "01a16d281e539fef3dd6bc2e09a7a88da473c3b6ba6fcb475c94bb805d8e66a9",
+          "quality": "6f69c549e6bc81426ae932d53c41fd862c2b9e7c257a9bf8c34d2994fa7f5e81"
+        }
+      },
+      "2021": {
+        "batch_sha256": "1b84aaa5fb06da77ca1f3d3d2d40b91c4d4d0bc3735687b5400e160dd0a3544c",
+        "scene_count": 11,
+        "display_clear_pct": 81.56092714333789,
+        "coverage_audit_valid_pct": 88.22901854016415,
+        "png_sha256": {
+          "natural": "202acebc9bd879694884422f78270b53d2b1bb3a25f8163d0c669d1d2553a07d",
+          "cir": "969e7fb1c72a95bd3e793a46593d55c82fc45c036ead3f900cda9c3347d0a1fd",
+          "ndvi": "9e22489a3b670d8bf118b6e0db1edefb6108dff9ab821ad91e0b763ce0944559",
+          "ndwi": "6b329b3ec973392f375df82b9dc871bba5258bddc411ddc2d6384094e3aa49c2",
+          "nbr": "6ba2b22db30f42bc0654bf4b4435bb4b4704862bf9f0cab946fcbab01f66a4ee",
+          "quality": "bfaf4b86069b480eb5ff8a5019c26721dac909ffaf2df00bf18e5b4c4e925da3"
+        }
+      },
+      "2022": {
+        "batch_sha256": "e03cefb9806ccc46b069d0aeeed5de160a553746b06121f5b1bf73fba56ab06f",
+        "scene_count": 11,
+        "display_clear_pct": 81.740779045959,
+        "coverage_audit_valid_pct": 87.85290935406972,
+        "png_sha256": {
+          "natural": "5491b37cd1117a576fdbc01896a48006b1911dcf5de32c99136ea6ebfcda8984",
+          "cir": "8268339be57003973a54f361b82a56939c93a550924bbdf307036e9c32f50591",
+          "ndvi": "871c08c4f153ee0d0790f0091b2414d00291d8d81ea936adff067c0172a7f94c",
+          "ndwi": "4fa170f037c1c07e3def9a3ddbb6d109eb2dc4c1d47e88c4814c17a765606956",
+          "nbr": "ca769c1f0a8cae995540897ed2b8d3da6267d1f40a3a7e2b3c8f81fb1b42e6ae",
+          "quality": "96636b5b3dfb58e2d8089eb5a4bd12f65f3f30c05f31683743e8abb8febfa167"
+        }
+      },
+      "2023": {
+        "batch_sha256": "6347c1700ffad82e07a4bb30920de30cc841bbc08e605c743105d0590a92fd69",
+        "scene_count": 11,
+        "display_clear_pct": 85.53887155566349,
+        "coverage_audit_valid_pct": 96.22943523977905,
+        "png_sha256": {
+          "natural": "53761c02e735790bd6dbf403fa66e914070443ce16a139915e1ccd3d20f8078f",
+          "cir": "b2d16f4b5cb2795af965d79114386f34d14a413abd5c5c91845733384b4c987f",
+          "ndvi": "aace579aed768d1ac12ec8675cd5a860cd826eb9f07bcabba84dbd6ba8a0603c",
+          "ndwi": "e023e5053fd95fae8cb6f4fe0a25adc966f8aa5c00f3efbff2913ea300dcb706",
+          "nbr": "50ddc671dd61ec8d0eace3fd27768ba4cb8c28d109cac4b5beefef98e30e3bb9",
+          "quality": "4e2b1eba24f8139726d2e2ce60d6d8ede4f38d6f2ff44e220605e0f3651485cb"
+        }
+      },
+      "2024": {
+        "batch_sha256": "71eb5c62a74cb188bdcf83035b5a46a1ed01e6625b4e803e1825bb298e94043a",
+        "scene_count": 10,
+        "display_clear_pct": 84.86384138516783,
+        "coverage_audit_valid_pct": 94.78928466656069,
+        "png_sha256": {
+          "natural": "1a522b4f0c1085f84f7a2c6e28fac82d852d52713d37bf16317506341fc9bc53",
+          "cir": "c8671ace185c442af8af931c21fe4afa3665a007ac0a7ff6d5436c40954d92d9",
+          "ndvi": "670a0e1423995a8fa06ccc7de7e87957f970dd7e222684e170f0b9e05d35fa72",
+          "ndwi": "c96e45593596b399c3c0b8c86c97ad4646142de3f138af1376547ea701073cb7",
+          "nbr": "72189f8554e7bf1c4ab25f522881e2805ff0d501699780f04a43a9216f203172",
+          "quality": "d1cbeb52eb74540c544740d19506ae3d5e424e0289e0042f3dda29f07c459013"
+        }
+      },
+      "2025": {
+        "batch_sha256": "f866c106129614b90b4f0949e84fbe8636b748baefc7c25191e43a79eaf0c368",
+        "scene_count": 10,
+        "display_clear_pct": 84.5517200572469,
+        "coverage_audit_valid_pct": 93.32867694903553,
+        "png_sha256": {
+          "natural": "9e654ed179353903127dbaae34daa463b0b88e3724a08b9a41d823496faa8fe6",
+          "cir": "7a60f4f4a863e7274096fe7c2f8ddf99bdd2f0e86f0d8c659902f841eea3318c",
+          "ndvi": "dd6cee80dfc135f173488af216221dcd9bf54f9c0e15619829102c50bbd5ebb7",
+          "ndwi": "7bbd6f1698ec78a22fde352d1c9fbe35e3b9678d8a6384f013b846ac39fc7945",
+          "nbr": "ec92781fea70d384d7bf3056b6c054ced5ba949916f84286d2b2df508a95b5fc",
+          "quality": "8484ae1fa091a94d0ee31030a7f2aa3bf766f7600a3d48ffcf45b9459b889d54"
+        }
+      }
+    },
+    "landsat": {
+      "2020": {
+        "batch_sha256": "1ca3923ffff60b6ac0f9054500a8b4db8d96a6236a93aca59a0a7f3d34ba5117",
+        "scene_count": 4,
+        "display_clear_pct": 85.5611835463245,
+        "coverage_audit_valid_pct": 91.10751146936002,
+        "png_sha256": {
+          "natural": "baa8e489f0fff910edb792785d0687d1330e01c0ba5ba47585974c0580769af0",
+          "agriculture": "12189f695c75ce1c39249479bdd8c19e781999d174e07060eb7f28daa8c8cca6",
+          "urban": "514d43682db86a520e612ac367a303bd872524875af92f866308ee5e1c1e7289",
+          "swir": "9ece0fbdcfc7bcaad1c1a93d719e1dd08fedb1f7d0cc137ccaa66e0a1a01c9db",
+          "ndvi": "47b56f63c4e3c471d2f528590ea3e69cd3206cb5eade140457abe6277f26ae57",
+          "ndmi": "44e0432d60ab04f2a763ee6ad38149cffdb740b356c1f42405a0d050c444bd04",
+          "mndwi": "2fdb3234ee02dc35471d202d99d086cb0ef50bb2c0564e40be79cdeb46caf75d",
+          "quality": "3266d84642ec7c7bcccd801d3ba9831d936c852716b283400f57a3751c98cf6c"
+        }
+      },
+      "2021": {
+        "batch_sha256": "75b22b27f24af59646ffc58deeb1387897f03771cc904a455b0f52481442a9e9",
+        "scene_count": 4,
+        "display_clear_pct": 60.42050089802681,
+        "coverage_audit_valid_pct": 84.30872259707495,
+        "png_sha256": {
+          "natural": "623b3fd6c889372432a16082638a14063c6b08d7b2baed7e5e5498b53e2f9fd2",
+          "agriculture": "590db744695eee600be9a95712dd9e1c15e86c3882df086fb6bc8cf181087f59",
+          "urban": "2816f75f36ffd9476cf31212524ae5d16d7dd0acde1267df03013065bde27e79",
+          "swir": "b89eb5851b4d3613f3f9a98b64a7f944e13676326245199ba1146a48e4a9b75c",
+          "ndvi": "b90218b2a5ab563b565e25ad5ea89bfd1069c40e476d240d22b9ec98f44d0471",
+          "ndmi": "0428577aedc88fa627eb60a9462e92a688ba483335b941b057d0b58fb90553b7",
+          "mndwi": "64c6245f6ac2f06b51a6ee3e11ac012bd07f03c68de67ad15dd5848820bb3428",
+          "quality": "9396155eca2376a67cd6528f8680b9213d7d59d91e616bf1aa457dfb7d748ddd"
+        }
+      },
+      "2022": {
+        "batch_sha256": "d945977aec724ddab4e51575899509e6c7859ddcae1255a458a544594f13bb52",
+        "scene_count": 2,
+        "display_clear_pct": 29.575098339174307,
+        "coverage_audit_valid_pct": 80.20385355383507,
+        "png_sha256": {
+          "natural": "74218f3db42c13bab7ed46b61b76b7f5dd383703ceb066e543ea5b23e4d24bce",
+          "agriculture": "1dae7ab47d5161a5cc48f7a6550e72e079875577d536a40fc9cb346eb03122f3",
+          "urban": "36a9f757796752a9911de79ebcbf822fb5d912b310bce3c2aaa7e59de6cedccf",
+          "swir": "511869aa93057ad01cec8ced743dcaea2c1d97029b16a18aa9e9e826620f1fcf",
+          "ndvi": "759e253b6c1512a03bfb43ce9ceafa6edbf4a6efbec2b5d66e6606a80d0d58c3",
+          "ndmi": "f3a01809291053c1cd1346b61df2cdceab93596fcb7f72e869ee11dfc86a7941",
+          "mndwi": "542f4d5eaf99367afd8cbbe7e99e5f8787671e25a09bbf59cb498c6f69ed5dc0",
+          "quality": "c43666691321e1e95a32761c82b0081c8d6c6c9016e50270db3aab034333a365"
+        }
+      },
+      "2023": {
+        "batch_sha256": "36f9e6b52678ec22f70e520e83e324405a2c0b76a0136bf558c1479110aa4833",
+        "scene_count": 2,
+        "display_clear_pct": 39.317055852706346,
+        "coverage_audit_valid_pct": 88.97508357607076,
+        "png_sha256": {
+          "natural": "de4c7aadd059770f373a853b1d716bb8deda67e87346e4d5411096b6cdfdebc4",
+          "agriculture": "77c8e72d59d66daac757b1f9128918bd07feda64e1c4926917639f46b954f6cb",
+          "urban": "1741c6d73d80af79ada73ee1c47130644a273753d3a2493bae121229464a9980",
+          "swir": "f6bfdd1f6ffc1b766bbb67243651188718f4f452898c90c503d09f46a822a6d0",
+          "ndvi": "28c499e1cec2c7cc5c740b4b3e6dc4a3668ad0bb45877b406841044e072aa030",
+          "ndmi": "164f2df19437487c5e7e91f6bfd96509d3514f7d3c0244722e66beb832c6ff72",
+          "mndwi": "26a22e4bcd10e77dcf674240fed96b5c585834255ca09421e639c0f971a176fb",
+          "quality": "17e3c8ddb11914e2e65b1c8ec10420c8cbb61850f0dcbba6b5afe68e34911503"
+        }
+      },
+      "2024": {
+        "batch_sha256": "cc030fd1ec92ca8bd68d687b09fecec2b7bf230fbf926b0679206205ec7c44fc",
+        "scene_count": 3,
+        "display_clear_pct": 77.81793662161945,
+        "coverage_audit_valid_pct": 89.89392781758706,
+        "png_sha256": {
+          "natural": "c17e93adc990dd38d362652264534fcea0da5c247cdbe9597982e4ca37c496d6",
+          "agriculture": "55e03ff03351813848ac6de9cd99fe5f409be4fddd398cb91c41fa8ae37b8986",
+          "urban": "a49c00a53a3b55a6845dd9483c8a894bc37e44d99b24212614259a58ae6cc3c1",
+          "swir": "703d852c220d489b777790884022775b94d5e12ab28ac55a6483bde84d709c6f",
+          "ndvi": "51963eacbc9697537dd9ad1f7dc1a50114eef22eea7f7bc6d89555be880cf082",
+          "ndmi": "f0e54b438baf08fceeefad75a894b17d50af00ffb9f107faa9bb9016a2ea77ae",
+          "mndwi": "1b504e6ba16dbcda836e50d8eb1f1f21b9ae696b0cc6478e2c345c014bd60073",
+          "quality": "98853f7f1d1c58c0860576487d3dc06f69c730fa26cac2e0880eec8ad35acf09"
+        }
+      },
+      "2025": {
+        "batch_sha256": "8d2edefd95fbaff572488c99a86ae0ac1bb8327984823dedcf0182fa2c3aefd9",
+        "scene_count": 3,
+        "display_clear_pct": 79.22359203326336,
+        "coverage_audit_valid_pct": 98.62548501379239,
+        "png_sha256": {
+          "natural": "41f12069d55dd8ffae61a787339b41d4453cbd622e1f2ce5919bf64653b7e0b7",
+          "agriculture": "22cf55aab4e4ea858f8a6de75368e0a9817fd1720da80caef8c455cf137c8044",
+          "urban": "a7e1a234c76c4cc2ed808c9b9cfc88c8ea8f32efd88466ee529e1e670c7ed4c4",
+          "swir": "ad246466dda0d139a1129b9ec6a3deffe7299430560bb6505cb758908a3eb758",
+          "ndvi": "29cfed6f128828f3d8a76beec350731c16199ffed330e19ec028e94e2568d57e",
+          "ndmi": "e6db02c585d53d2370e8305777e4e47933b8aa68921121a76eae2fe0a1f48ae5",
+          "mndwi": "05261431044a94e0e41f11e36156d281cbc6e9412a4a3b9d1bb88072020a3335",
+          "quality": "dfffb4db0e691a68fa04a2cc3b69467ce8f6f654b1ab38fc7f6b105e30ad4246"
+        }
+      }
+    }
+  }
+}

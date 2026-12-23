@@ -1,0 +1,110 @@
+{
+  "verified_at": "2026-12-18T16:22:34.838584+09:00",
+  "workspace": "http://127.0.0.1:5280/#/view/24?model=lcluc&tab=input",
+  "browser": "ChatGPT in-app Chromium",
+  "browser_image_responses": [
+    {
+      "sensor": "landsat",
+      "year": 2021,
+      "layer": "mndwi",
+      "status": 200
+    },
+    {
+      "sensor": "landsat",
+      "year": 2021,
+      "layer": "natural",
+      "status": 200
+    },
+    {
+      "sensor": "landsat",
+      "year": 2021,
+      "layer": "swir",
+      "status": 200
+    },
+    {
+      "sensor": "landsat",
+      "year": 2024,
+      "layer": "mndwi",
+      "status": 200
+    },
+    {
+      "sensor": "landsat",
+      "year": 2024,
+      "layer": "natural",
+      "status": 200
+    },
+    {
+      "sensor": "landsat",
+      "year": 2024,
+      "layer": "swir",
+      "status": 200
+    },
+    {
+      "sensor": "sentinel-2",
+      "year": 2020,
+      "layer": "cir",
+      "status": 200
+    },
+    {
+      "sensor": "sentinel-2",
+      "year": 2020,
+      "layer": "natural",
+      "status": 200
+    },
+    {
+      "sensor": "sentinel-2",
+      "year": 2020,
+      "layer": "ndvi",
+      "status": 200
+    },
+    {
+      "sensor": "sentinel-2",
+      "year": 2020,
+      "layer": "quality",
+      "status": 200
+    },
+    {
+      "sensor": "sentinel-2",
+      "year": 2025,
+      "layer": "cir",
+      "status": 200
+    },
+    {
+      "sensor": "sentinel-2",
+      "year": 2025,
+      "layer": "natural",
+      "status": 200
+    },
+    {
+      "sensor": "sentinel-2",
+      "year": 2025,
+      "layer": "ndvi",
+      "status": 200
+    },
+    {
+      "sensor": "sentinel-2",
+      "year": 2025,
+      "layer": "quality",
+      "status": 200
+    }
+  ],
+  "sentinel_2_scene_metadata_opened": {
+    "year": 2020,
+    "scene_count": 11,
+    "preview_valid_pct": 81.32
+  },
+  "sentinel_2_audit_quality_pct_for_2025": 93.33,
+  "preview_png_links_follow_both_selected_years": true,
+  "west_java_esri_statistics_screen_restored_on_land_cover_selection": true,
+  "west_java_esri_statistics_hidden_in_optical_view": true,
+  "map_canvases": 2,
+  "final_selection": {
+    "region": "west_java",
+    "sensor": "sentinel-2",
+    "layer": "natural",
+    "years": [
+      2020,
+      2025
+    ]
+  }
+}

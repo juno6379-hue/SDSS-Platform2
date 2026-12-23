@@ -48,6 +48,39 @@ UI는 지역 변경 시 선택한 주의 인덱스를 다시 조회한다. 조�
 
 2026-12-18 Docker 스테이징 5280에서 각 주의 2020→2025, 2021→2022, 2023→2024 비교를 실제 UI로 조작했다. 총 18쌍에서 두 지도 패널을 확인하고 연차 PNG 36건의 브라우저 HTTP 응답과 PNG 해시 검증 결과를 기록했다. 프런트 빌드와 기존 LCLUC Workspace API 회귀시험 4건도 통과했다. [브라우저 검증](../../evidence/lcluc/province-esri-display-browser-20261218.json) · [API 무결성 검증](../../evidence/lcluc/province-esri-display-api-20261218.json)
 
+### 서자바주 전체 토지피복 통계
+
+**West Java → 주 전체 참조 → 연차 토지피복도**에서 반텐과 같은 지도 범례 및 분석 카드를 사용한다. 수목·시가화·농경지의 비교 연도 면적과 순변화, 공통 유효 면적과 전이율, 주요 전이 5개, 2020~2025년 클래스별 시계열을 조회한다. **전환 행렬**, **변화 탐지**, **핫스팟 분석**, **리포트 생성**에서 해당 연도쌍 결과와 HTML·JSON·CSV를 확인한다.
+
+Esri v003 48M·49M 원본 COG 12개와 영수증, 고정 One Map 경계 해시를 대조한다. 주 경계 내 EPSG:6933 10m 격자의 셀 중심으로 면적을 계산한다. 중복 타일은 코드 0인 픽셀만 두 번째 타일로 채우며, 연도별 유효 면적은 구름과 NoData를 제외한다. 전환행렬은 두 연도가 모두 유효한 픽셀을 사용한다. 1km 격자의 변화 픽셀 합계는 전환행렬 비대각합과 일치한다. 지도 범례는 반텐과 같은 Esri 분류코드·색상·투명도 조작부를 사용한다.
+
+출처 표에서 연도별 두 COG의 원본 링크와 SHA-256을 확인한다. Sentinel-2와 Landsat 수집·QA 수치는 기존 100m 피복 감사에서 조회한다. Esri 지표는 해당 제품의 연차 분류 비교다. 독립 정확도는 미측정 상태이며, 기관 사업통계용 경계 승인은 대기 상태다.
+
+프로젝트 루트에서 `python -m services.lcluc.westjava_esri_statistics`를 실행하면 `data/curated/explorer/west-java-province/`에 통계 JSON과 15개 변화 PNG를 발행한다. 배포 시 해당 디렉터리, `province-esri-preview/west_java/index.json`과 `evidence/westjava/annual-coverage-20261129.json`을 마운트한다. `/api/lcluc/west-java-province/` 아래 `comparison`, `analysis`, `collection`, `change-preview/{start}/{end}`, `reports` 경로를 사용한다. 분석 실행은 발행된 10m 결과의 입력 핀을 확인해 조회한다. 요청마다 원본을 다시 처리하지 않는다.
+
+연도 범위 또는 순서 오류는 HTTP 422, 통계 미발행이나 지도와 통계의 경계·원본 핀 불일치는 HTTP 409로 표시한다. 2026-12-18 스테이징에서 연도쌍 15개의 전환행렬 합계와 변화 PNG SHA-256, 반텐 기존 행렬을 대조했다. 브라우저에서는 2020→2025와 2021→2024의 수치 전환, 두 주의 동일 범례, 분석 탭, 보고서 생성과 세 파일 형식을 확인했다. [API 검증](../../evidence/lcluc/westjava-esri-statistics-api-20261218.json) · [브라우저 검증](../../evidence/lcluc/westjava-esri-statistics-browser-20261218.json)
+
+### 주별 위성영상 레이어와 반텐 공통 범례
+
+**Banten 또는 West Java → 주 전체 참조 → 지도 분석**에서 범례의 **지도 자료**로 Sentinel-2 L2A 또는 Landsat C2 L2를 고른다. 두 주가 같은 **영상 조합**과 **지도 중첩** 선택 창을 사용하며 항목 이름·순서·색상은 반텐을 기준으로 한다. T1·T2를 바꾸면 두 패널에 각 연도의 같은 조합이 표시된다.
+
+- Sentinel-2는 자연색·컬러 적외선·NDVI·NDWI·NBR을 제공한다. 중첩은 Esri 토지피복 참조, 선택 연도쌍의 Esri 분류 변화, 구름·그림자 마스크, 행정 경계 순서다. 변화는 분홍색이며 품질 마스크는 연한 노랑 구름, 보라 그림자, 회색 관측 공백 및 기타 품질 제외 영역을 표시한다.
+- Landsat은 Natural Color·Agriculture·Urban·SWIR·NDVI·NDMI·MNDWI를 제공한다. **NDVI 변화** 중첩은 공통 유효 관측의 ΔNDVI ±0.20을 기준으로 증가 녹색, 감소 주황을 표시한다.
+- 서자바 **자료 및 사용처**에서 장면별 취득일과 두 연도의 표시 PNG를 확인한다. 지역 자료에 해당 연도나 조합이 빠져 있으면 공통 선택 창에서 해당 항목을 비활성화하고, 양쪽에 자연색이 있으면 자연색을 표시한다. 위성영상 발행 목록이 없는 주의 연차 토지피복도는 계속 조회할 수 있다.
+
+연차 화면 영상은 승인된 장면의 QA 적격 픽셀을 장면 영수증 순서대로 골라 합성한다. Sentinel-2는 원본 10m·20m 밴드, 제품 XML 반사도 보정과 SCL을 사용한다. Landsat은 원본 30m 밴드의 반사도 보정과 QA_PIXEL·QA_RADSAT를 사용한다. 광역 표시 격자는 약 216m이고 반사도는 사용할 수 있는 원본 피라미드에서 읽는다. QA 분류는 원본 픽셀의 값을 사용한다. 옆 카드의 100m 동일면적 유효 피복률은 기존 보관 관측도 포함한 별도 감사 값이다. 지수 PNG는 화면 비교용이며 정밀 지수값은 분석 입력에서 계산한다. Esri 연차 분류 지표는 연차 토지피복도 또는 분석 탭에서 조회한다.
+
+프로젝트 루트에서 `python -m services.lcluc.westjava_optical_display`로 고정 장면·경계에 대한 서자바 미리보기를 발행한다. 다른 주의 발행기는 `sdss-province-optical-display/1` 계약을 따라 `data/curated/explorer/<주 ID의 하이픈 표기>-province/optical/index.json`에 연도별 조합, 선택 연도쌍 변화 파일, 장면 근거와 각 파일의 SHA-256·바이트 수를 기록한다. 같은 주의 연차 Esri 인덱스와 One Map 해시 및 지도 범위가 일치해야 한다. 등록된 주에 발행본이 들어오면 기존 화면이 목록을 다시 읽어 같은 범례에 표시한다.
+
+- `GET /api/lcluc/province-optical/{region}`에서 연도별 조합과 선택 가능한 변화 연도쌍을 조회한다.
+- `GET /api/lcluc/province-optical/{region}/{sensor}/{year}/{layer}`에서 해시 검증된 PNG를 조회한다. `?thumbnail=1`은 선택 창에 사용하는 썸네일을 반환한다.
+- `GET /api/lcluc/province-optical/{region}/{sensor}/change/{start}-{end}`에서 해당 연도쌍의 PNG를 조회한다. 기존 `/api/lcluc/west-java-province/optical` 경로와 서자바 기존 발행 계약도 지원한다.
+- 발행 목록 또는 레이어가 없으면 HTTP 404, 경계·표시 범위·파일 검증이 실패하면 HTTP 409, 허용 기간 밖의 연도는 HTTP 422를 반환한다.
+
+2026-12-22 스테이징 5280에서 두 주의 항목 순서·이름·중첩 색상과 Esri 참조 범례를 대조했다. Sentinel-2는 2021→2024 컬러 적외선과 토지피복·변화·품질 중첩, Landsat은 2022→2025 NDMI와 NDVI 변화를 실제 조작했다. 서자바 PNG 114개의 SHA-256과 동자바 미발행 시 연차 Esri 표시를 확인했다. [검증 기록](../../evidence/lcluc/province-optical-standard-20261222.json)
+
+2026-12-18 스테이징 5280에서 Sentinel-2 36개와 Landsat 48개 PNG의 SHA-256을 확인했다. 실제 브라우저에서 Sentinel-2 2020→2025 비교와 Landsat 2021→2024 비교를 열고 조합·QA·출처·PNG 링크를 확인했다. 연차 토지피복도로 돌아가 Esri 카드가 표시되는 것도 확인했다. [API 검증](../../evidence/lcluc/westjava-optical-api-20261218.json) · [브라우저 검증](../../evidence/lcluc/westjava-optical-browser-20261218.json)
+
 One Map / BIG의 2026-10-27 취득 스냅샷을 사용한다. 반텐 8개, 서자바 27개, 동자바 40개, 고론탈로 6개, 남술라웨시 25개, 남동술라웨시 23개로 6개 주와 군·시 129개를 표시한다. 지도 축척에 따라 주·군·시 이름을 표시하고 겹치는 이름은 지도 엔진의 충돌 처리로 일부 숨긴다. 6개 주 통합 화면은 지도를 그리기 위해 단순화한 경계를 사용한다. 주별 조회는 고정한 원본 경계와 해시를 반환한다. 행정경계는 지도 참조용이며 사업 통계 승인 상태는 대기다. 팔루 전후 비교는 위치 등록이 없는 발행 JPEG로 표시한다.
 
 지도 범례의 **자료 및 사용처**와 **위성영상 수집현황 및 출처** 표에서 영상 장면과 용도를 확인한다. Esri 2020·2025 연차 GeoTIFF는 변화 면적과 전환행렬을 계산하는 데 사용한다. Sentinel-2 L2A와 Landsat 8 C2 L2의 PNG는 반텐 고정 시험 구역의 구름·결측 QA를 적용한 관측 미리보기다. 해당 ZIP에는 각 센서의 6밴드와 Sentinel-2 SCL 또는 Landsat QA_PIXEL, STAC, 취득 증거가 있다. 두 센서는 화면에서 원영상 관측을 비교한다.

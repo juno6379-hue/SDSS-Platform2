@@ -1,5 +1,29 @@
 # 이해자료 변경 이력
 
+## 2026-12-22 — 반텐 기준 LCLUC 광학 레이어 공통화
+
+- 반텐·서자바의 Sentinel-2 영상 5개·중첩 4개와 Landsat 영상 7개·중첩 1개의 DOM 이름·순서·중첩 색상, Sentinel Esri 클래스 범례 8개 일치를 `VERIFIED_REAL`로 기록
+- 두 지역에서 S2 2021→2024 컬러 적외선+토지피복·변화·QA, Landsat 2022→2025 NDMI+NDVI 변화의 실제 클릭을 반영
+- 공통 `/api/lcluc/province-optical/{region}`과 서자바 구 API 호환, 연차 PNG 84개·변화 PNG 30개의 bytes·SHA-256 일치를 설명
+- 동자바 합성 manifest 공통 계약과 프런트 build·pytest 5건은 `TESTED_SYNTHETIC`, 실제 동자바 광학 발행은 `BLOCKED`로 구분
+- 216m Web Mercator 화면 합성, 100m 피복 감사, Esri 변화 통계, 독립 과학 정확도를 서로 다른 결과로 유지
+
+## 2026-12-18 — 서자바 Sentinel-2·Landsat 연차 영상 표시
+
+- 승인 배치 Sentinel-2 64장면·Landsat 18장면과 연차 batch·자산 SHA를 고정하고 Sentinel-2 36개·Landsat 48개, 총 84개 PNG를 `VERIFIED_REAL`로 기록
+- 원본 SCL·`QA_PIXEL`·`QA_RADSAT` 판정, 216m Web Mercator 반사도 피라미드와 `nearest`, 연차 청명 첫 픽셀 합성을 설명
+- 216m `display_clear_pct`와 기존 `EPSG:6933` 100m `coverage_audit_valid_pct`를 구분하고, 2022 Landsat 29.58% 대 80.20%를 실제 예시로 반영
+- Compose 5280에서 Sentinel-2 2020→2025 4종, Landsat 2021→2024 3종, 선택한 14개 경로 HTTP 200·두 pane·장면 목록·다운로드·Esri 복귀를 확인
+- 광학 영상 표시, Esri 10m 연차 변화 분석, 독립 과학 정확도를 별도 Gate로 유지
+
+## 2026-12-18 — 서자바 전역 Esri 연차 토지피복 분석
+
+- Esri v003 48M/49M 원본·영수증 12개와 One Map 경계·지도/통계 원본 pin을 고정하고 `EPSG:6933` 10m 370,530,354셀을 집계한 범위를 `VERIFIED_REAL`로 기록
+- 2020~2025 여섯 연도와 가능한 15개 연도쌍의 전환행렬·변화지도·1km 상위 20개 집중구역을 생성한 구조를 설명
+- 2020→2025 공통 유효 3,673,842.06ha, 변화 405,157.56ha·11.03%, 최대 전이 농경지→수목 76,772.82ha·18.95%, 2위 농경지→시가화 61,843.52ha·15.26%와 2021→2024 변화 348,328.85ha를 반영
+- Compose 5280 실제 화면의 지도·9개 범례·연도 전환·6년 표·전환행렬·변화탐지·집중구역·보고서 링크 확인을 `VERIFIED_REAL`로 기록
+- 2020 별도 집계 구현과 클래스별 최대 3.82ha 차이는 재현성 근거로 구분하고, 독립 과학 정확도와 기관 사업 경계 승인은 `BLOCKED`로 유지
+
 ## 2026-12-18 — 6개 주 Esri 연차 토지피복 Swipe 표시
 
 - 반텐·서자바·동자바·남술라웨시·고론탈로·남동술라웨시의 Esri v003 원본 COG·영수증 42개, 7타일·6연도·3,537,430,071B와 One Map 경계·taxonomy SHA 일치를 `VERIFIED_REAL`로 기록

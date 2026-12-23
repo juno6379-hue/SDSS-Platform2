@@ -1,0 +1,123 @@
+{
+  "verified_at": "2026-12-18T16:02:53.086945+09:00",
+  "workspace": "http://127.0.0.1:5280/#/view/24?model=lcluc&tab=input",
+  "browser": "ChatGPT in-app Chromium",
+  "statistics": [
+    {
+      "years": [
+        2020,
+        2025
+      ],
+      "common_valid_area_ha": 3673842.06,
+      "changed_area_ha": 405157.56,
+      "change_rate_pct_display": 11.03,
+      "top_flow": {
+        "from": "Crops",
+        "to": "Trees",
+        "area_ha": 76772.82,
+        "share_of_change_pct": 18.95
+      },
+      "second_flow": {
+        "from": "Crops",
+        "to": "Built area",
+        "area_ha": 61843.52,
+        "share_of_change_pct": 15.26
+      }
+    },
+    {
+      "years": [
+        2021,
+        2024
+      ],
+      "common_valid_area_ha": 3681645.04,
+      "changed_area_ha": 348328.85
+    }
+  ],
+  "sources": {
+    "esri_links_by_year": [
+      "48M",
+      "49M"
+    ],
+    "esri_year_count": 6,
+    "sentinel2_scenes": 64,
+    "landsat_scenes": 18
+  },
+  "banten_west_java_legend_match": [
+    [
+      "Water",
+      "#419bdf"
+    ],
+    [
+      "Trees",
+      "#397d49"
+    ],
+    [
+      "Flooded vegetation",
+      "#7a87c6"
+    ],
+    [
+      "Crops",
+      "#e49635"
+    ],
+    [
+      "Built area",
+      "#c4281b"
+    ],
+    [
+      "Bare ground",
+      "#a59b8f"
+    ],
+    [
+      "Snow/ice",
+      "#a8ebff"
+    ],
+    [
+      "Clouds",
+      "#616161"
+    ],
+    [
+      "Rangeland",
+      "#e3e2c3"
+    ]
+  ],
+  "trees_filter_toggle_verified": true,
+  "annual_table_rows": 6,
+  "transition_matrix_tab": true,
+  "hotspot_table_data_rows": 20,
+  "report_from_browser": "0f37b54bf96fecf71ffbe6eb03d0596de06ef25eddaa68d2c930df07cdb44ebd",
+  "browser_requests": [
+    {
+      "method": "GET",
+      "path": "/api/lcluc/west-java-province/comparison?from_year=2020&to_year=2025",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lcluc/west-java-province/comparison?from_year=2021&to_year=2024",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lcluc/west-java-province/collection",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lcluc/west-java-province/change-preview/2021/2024",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/lcluc/west-java-province/reports",
+      "status": 201
+    }
+  ],
+  "final_build_verified_at": "2026-12-18T16:06:57.615740+09:00",
+  "final_build": {
+    "footer": "Esri / Impact Observatory v003 · 서자바주 전체 · 2020→2025 · 독립 정확도 미측정",
+    "summary_hotspot_data_rows": 5,
+    "swipe_canvases": 2,
+    "legend_entries": 9,
+    "analysis_click_http_status": 200
+  }
+}

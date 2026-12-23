@@ -83,6 +83,11 @@ def case_summary(row):
 
 def mount_lcluc_cases(app, store, result_registry=None):
     mount_explorer_imagery(app, store, pinned_bytes)
+    from .lcluc_province_optical import mount_province_optical
+    from .lcluc_westjava_statistics import mount_westjava_statistics
+
+    mount_province_optical(app, store, pinned_bytes)
+    mount_westjava_statistics(app, store, pinned_bytes)
     mount_lcluc_boundaries(app, store)
 
     def repository():
@@ -203,10 +208,9 @@ def mount_lcluc_cases(app, store, result_registry=None):
             published = comparison(store.root, pair.from_year, pair.to_year)
             if published:
                 verified, verified_pins = published
-                if (
-                    [pin["sha256"] for pin in pins] == [pin["sha256"] for pin in verified_pins]
-                    and result["transition_matrix_ha"] != verified["transition_matrix_ha"]
-                ):
+                if [pin["sha256"] for pin in pins] == [
+                    pin["sha256"] for pin in verified_pins
+                ] and result["transition_matrix_ha"] != verified["transition_matrix_ha"]:
                     return {
                         **verified,
                         "recalculation": {

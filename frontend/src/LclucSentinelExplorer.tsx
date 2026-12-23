@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { FeatureCollection, Point, Polygon } from 'geojson';
 import { ha, SENTINEL_API as API } from './lclucExplorerData';
 import type { MapBounds } from './lclucExplorerData';
+import LclucOpticalLayerTree from './LclucOpticalLayerTree';
 
 export const spectralLayers = {
   natural: '자연색 영상 (B04/B03/B02)',
@@ -158,38 +159,45 @@ export function sentinelMarkers(bounds?: MapBounds, corner?: Coordinate, positio
   return { type: 'FeatureCollection', features };
 }
 
-export function SentinelLayerControls({ explorer, start, end, showBoundary, toggleBoundary, mapInteractive }: {
+type PublishedSentinelControls = {
+  spectral: SpectralLayer;
+  setSpectral: (layer: SpectralLayer) => void;
+  available: (layer: SpectralLayer) => boolean;
+  thumbnail: (layer: SpectralLayer) => string | undefined;
+  cover: boolean;
+  setCover: (value: boolean) => void;
+  canClip: boolean;
+  change: boolean;
+  setChange: (value: boolean) => void;
+  canChange: boolean;
+  quality: boolean;
+  setQuality: (value: boolean) => void;
+  qualityReady: boolean;
+  spectralYearCount: number;
+};
+
+export function SentinelLayerControls({ explorer, publication, start, end, showBoundary, toggleBoundary, mapInteractive }: {
   explorer: SentinelExplorer; start: number; end: number; showBoundary: boolean; toggleBoundary: () => void;
+  publication?: PublishedSentinelControls;
   mapInteractive: boolean;
 }) {
-  const { spectral, setSpectral, catalog, bothSpectral, canChange } = explorer;
+  const model = publication ?? explorer;
+  const { spectral, setSpectral, catalog, bothSpectral } = explorer;
+  const selected = publication ? publication.spectral : bothSpectral ? spectral : 'natural';
   const overlays = [
-    { label: '토지피복 참조 · Esri 10m', key: 'cover', checked: explorer.cover, change: explorer.setCover, color: '#24844f', available: explorer.canClip },
-    { label: `${start}→${end} 변화탐지`, key: 'change', checked: explorer.change, change: explorer.setChange, color: '#f22080', available: canChange },
-    { label: '구름·그림자 마스크', key: 'quality', checked: explorer.quality, change: explorer.setQuality, color: '#9a79bb', available: bothSpectral },
-    { label: '행정 경계', key: 'boundary', checked: showBoundary, change: toggleBoundary, color: '#4e7ea1', available: mapInteractive },
+    { label: '토지피복 참조 · Esri 10m', key: 'cover', checked: model.cover, toggle: model.setCover, color: '#24844f', available: model.canClip },
+    { label: `${start}→${end} 변화탐지`, key: 'change', checked: model.change, toggle: model.setChange, color: '#f22080', available: model.canChange },
+    { label: '구름·그림자 마스크', key: 'quality', checked: model.quality, toggle: model.setQuality, color: '#9a79bb', available: publication?.qualityReady ?? bothSpectral },
+    { label: '행정 경계', key: 'boundary', checked: showBoundary, toggle: toggleBoundary, color: '#4e7ea1', available: mapInteractive },
   ];
   return <div className="mw-sentinel-controls">
-    <details className="mw-sentinel-layer-tree" open>
-      <summary>Sentinel-2 레이어</summary>
-      <fieldset><legend>영상 조합</legend>
-        {Object.entries(spectralLayers).map(([id, name]) => <label key={id} className="mw-sentinel-layer-row" title={name}>
-          <input type="radio" name="sentinel-spectral" value={id} checked={(bothSpectral ? spectral : 'natural') === id}
-            disabled={id !== 'natural' && !bothSpectral} onChange={() => setSpectral(id as SpectralLayer)}/>
-          {bothSpectral ? <img alt="" src={`${sentinelYearAsset(end, id)}?thumbnail=1`}/>
-            : <i className="mw-sentinel-layer-chip"/>}<span>{name}</span>
-        </label>)}
-      </fieldset>
-      <fieldset><legend>지도 중첩</legend>
-        {overlays.map(row => <label key={row.key} className="mw-sentinel-layer-row">
-          <i className="mw-sentinel-layer-chip" style={{ backgroundColor: row.color }}/><span>{row.label}</span>
-          <input type="checkbox" role="switch" checked={row.checked && row.available} disabled={!row.available}
-            onChange={event => row.change(event.target.checked)}/>
-        </label>)}
-      </fieldset>
-    </details>
-    {['ndvi', 'ndwi', 'nbr'].includes(spectral) && <div className="mw-sentinel-index-legend"><i/><span>−1</span><span>0</span><span>+1</span></div>}
-    {!bothSpectral && <small role="status">파생 영상 {catalog?.spectral_years.length ?? 0}/6년 준비</small>}
+    <LclucOpticalLayerTree title="Sentinel-2 레이어" group="sentinel-spectral" layers={spectralLayers}
+      selected={selected} select={publication?.setSpectral ?? setSpectral}
+      available={publication?.available ?? (id => id === 'natural' || bothSpectral)}
+      thumbnail={publication?.thumbnail ?? (id => bothSpectral ? `${sentinelYearAsset(end, id)}?thumbnail=1` : undefined)}
+      description={id => spectralLayers[id]} overlays={overlays}/>
+    {['ndvi', 'ndwi', 'nbr'].includes(publication ? selected : spectral) && <div className="mw-sentinel-index-legend"><i/><span>−1</span><span>0</span><span>+1</span></div>}
+    {!(publication?.available('natural') ?? bothSpectral) && <small role="status">파생 영상 {publication?.spectralYearCount ?? catalog?.spectral_years.length ?? 0}/6년 준비</small>}
   </div>;
 }
 

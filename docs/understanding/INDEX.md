@@ -1,6 +1,6 @@
 # SDSS-Platform2 v4.2 이해자료 색인
 
-- updated_at: 2026-12-18 KST
+- updated_at: 2026-12-22 KST
 - source_commit: `UNCOMMITTED_BOOTSTRAP`
 - status: 전체 플랫폼 `IMPLEMENTED_UNVERIFIED`; 아래 항목별 상태를 별도로 확인한다.
 
@@ -30,6 +30,8 @@
 22. [발표 FAQ](presentations/FAQ.md)
 23. [변경 이력](CHANGELOG.md)
 24. [6개 주 Esri 연차 토지피복 Swipe](V42_LCLUC_SIX_PROVINCE_ESRI_SWIPE.md) — 42개 원본·36개 표시 PNG, 공통 API, 실제 18개 연도쌍 검증
+25. [서자바 전역 Esri 연차 토지피복 분석](V42_WEST_JAVA_ESRI_ANNUAL_STATISTICS.md) — 6개 연도·15개 전환행렬·1km 집중구역, 실제 API·5280 브라우저 검증
+26. [반텐 기준 공통 Sentinel-2·Landsat 연차 영상 표시](V42_WEST_JAVA_OPTICAL_DISPLAY.md) — 두 지역 공통 레이어 트리, 승인 배치 82장면·84개 연차 PNG·30개 변화 PNG 검증
 
 ## 현재 상태 요약
 

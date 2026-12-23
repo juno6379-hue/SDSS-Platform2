@@ -189,3 +189,22 @@
 6. 같은 viewport의 왼쪽 기준·오른쪽 비교 두 pane으로 Swipe한다.
 7. 실제 18개 연도쌍과 36개 PNG HTTP 200 증거를 제시한다.
 8. 다른 5개 주 통계·전이와 독립 정확도·기관 승인은 후속 Gate로 설명한다.
+
+## 반텐 기준 공통 Sentinel-2·Landsat 연차 영상 표시 — 1분
+
+“반텐의 Sentinel-2·Landsat 레이어 구조를 공통 계약으로 만들고 서자바에 같은 이름·순서·중첩 색상을 적용했습니다. 두 지역에서 Sentinel-2 5영상·4중첩과 Landsat 7영상·1중첩을 실제 클릭했고, 서자바 승인 원본 82장면에서 만든 연차 PNG 84개와 변화 PNG 30개의 해시를 확인했습니다. 화면 영상은 216m, 피복 감사는 100m이며 Esri 변화 통계와 독립 정확도도 별도 결과입니다. 동자바 계약은 합성 시험을 통과했지만 실제 영상은 아직 발행되지 않아 연차 토지피복을 유지합니다.”
+
+## 반텐 기준 공통 Sentinel-2·Landsat 연차 영상 표시 — 5분
+
+1. 승인된 Sentinel-2 64장면·Landsat 18장면의 batch와 자산 SHA를 고정한다.
+2. Sentinel-2 SCL과 Landsat `QA_PIXEL`·`QA_RADSAT`를 원본 픽셀에서 판정한다.
+3. 반사도 overview를 216m Web Mercator 격자에 `nearest`로 연결한다.
+4. 아직 비어 있는 위치에 연차 첫 청명 픽셀만 채운다.
+5. Sentinel-2 6종×6년과 Landsat 8종×6년, 총 84개 PNG의 SHA를 검증한다.
+6. 공통 API `/api/lcluc/province-optical/{region}`과 서자바 호환 경로를 설명한다.
+7. 반텐·서자바의 S2 5영상·4중첩, Landsat 7영상·1중첩의 DOM 순서와 색상을 확인한다.
+8. 두 지역에서 S2 2021→2024 컬러 적외선+3중첩, Landsat 2022→2025 NDMI+NDVI 변화를 클릭한다.
+9. 2022 Landsat의 216m 표시 29.58%와 100m 감사 80.20%를 격자·합성 규칙이 다른 예로 설명한다.
+10. 동자바 계약 시험과 실제 미발행을 구분하고 Esri 분석·독립 정확도를 별도 Gate로 유지한다.
+
+추가 상세 근거: [반텐 기준 공통 Sentinel-2·Landsat 연차 영상 표시](../V42_WEST_JAVA_OPTICAL_DISPLAY.md)

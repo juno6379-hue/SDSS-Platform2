@@ -1,0 +1,58 @@
+{
+  "verified_at_kst": "2026-12-22T17:37:37+09:00",
+  "status": "VERIFIED_REAL",
+  "url": "http://127.0.0.1:5280/#/view/24?model=lcluc&tab=input",
+  "runtime": {
+    "api": "sdss-platform2-api:province-optical-standard",
+    "web": "sdss-platform2-web:province-optical-standard",
+    "frontend_bundle": "index-BTgoK1V7.js"
+  },
+  "browser": {
+    "compared_regions": ["banten", "west_java"],
+    "sentinel_2": {
+      "years": [2021, 2024],
+      "ordered_radio_labels": ["자연색 영상 (B04/B03/B02)", "컬러 적외선 (B08/B04/B03)", "NDVI 식생지수", "NDWI 수체지수", "NBR 산불피해지수"],
+      "ordered_switch_labels_and_colors": [
+        ["토지피복 참조 · Esri 10m", "#24844f"],
+        ["2021→2024 변화탐지", "#f22080"],
+        ["구름·그림자 마스크", "#9a79bb"],
+        ["행정 경계", "#4e7ea1"]
+      ],
+      "selected_layer": "infrared",
+      "changed_switches": ["cover", "change", "quality"],
+      "esri_reference_rows_compared": 8,
+      "esri_reference_names_and_colors_match": true,
+      "annual_image_and_change_http_status": 200
+    },
+    "landsat": {
+      "years": [2022, 2025],
+      "ordered_radio_labels": ["Natural Color", "Agriculture", "Urban", "SWIR", "NDVI", "NDMI", "MNDWI"],
+      "ordered_switch_labels_and_colors": [["NDVI 변화", "#db5d37"]],
+      "selected_layer": "ndmi",
+      "changed_switches": ["ndvi-change"],
+      "annual_image_and_change_http_status": 200
+    },
+    "west_java": {
+      "map_canvas_count": 2,
+      "annual_metadata_and_both_download_links_visible": true,
+      "coverage_audit_restored": true
+    },
+    "east_java_without_optical_publication": "Annual Esri layer and classification legend visible"
+  },
+  "api": {
+    "annual_images_sha256_verified": 84,
+    "change_images_sha256_verified": 30,
+    "thumbnail_http_status": 200,
+    "west_java_legacy_http_status": 200,
+    "east_java_unpublished_optical_http_status": 404,
+    "east_java_annual_png_http_status": 200,
+    "unsupported_layer_http_status": 404,
+    "year_outside_window_http_status": 422
+  },
+  "checks": {
+    "frontend_build": "passed",
+    "ruff": "passed",
+    "pytest_passed": 5,
+    "other_province_registration_test": "TESTED_SYNTHETIC"
+  }
+}

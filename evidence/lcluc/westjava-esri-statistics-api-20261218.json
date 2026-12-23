@@ -1,0 +1,403 @@
+{
+  "verified_at": "2026-12-18T16:02:14.721741+09:00",
+  "port": 5280,
+  "source_sha256": "075b4beb039d476ceecf65c3225742dd1fedb2253b31ec6eb41c0bf26c8e5af6",
+  "class_area_2020_previous_audit_max_abs_difference_ha": 3.82,
+  "annual_area": [
+    {
+      "year": 2020,
+      "areas_ha": {
+        "1": 80857.5,
+        "2": 1739552.2,
+        "4": 20303.36,
+        "5": 1106312.79,
+        "7": 622527.03,
+        "8": 916.27,
+        "9": 0.0,
+        "11": 107423.81
+      },
+      "thematic_valid_pct": 99.26023388626348,
+      "sources": [
+        {
+          "tile": "48M",
+          "uri": "https://lulctimeseries.blob.core.windows.net/lulctimeseriesv003/lc2020/48M_20200101-20210101.tif",
+          "sha256": "fe37bab86252e8520097146d3b04476cc92153f88cce9b724c50455302fa6d6d",
+          "bytes": 139102310
+        },
+        {
+          "tile": "49M",
+          "uri": "https://lulctimeseries.blob.core.windows.net/lulctimeseriesv003/lc2020/49M_20200101-20210101.tif",
+          "sha256": "6c7c18b3352e295aafb36aa7abeec59bd90cba4649187dc02924dbef8dab6d62",
+          "bytes": 128686077
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "areas_ha": {
+        "1": 76267.93,
+        "2": 1767540.17,
+        "4": 20775.29,
+        "5": 1071105.03,
+        "7": 641457.02,
+        "8": 680.03,
+        "9": 0.64,
+        "11": 113177.37
+      },
+      "thematic_valid_pct": 99.61406508682417,
+      "sources": [
+        {
+          "tile": "48M",
+          "uri": "https://lulctimeseries.blob.core.windows.net/lulctimeseriesv003/lc2021/48M_20210101-20220101.tif",
+          "sha256": "436ccfbec48e7530d68ea58c1f813ad6df6258a7323f5d6d480ef06153637564",
+          "bytes": 137540759
+        },
+        {
+          "tile": "49M",
+          "uri": "https://lulctimeseries.blob.core.windows.net/lulctimeseriesv003/lc2021/49M_20210101-20220101.tif",
+          "sha256": "fc2c54b9fe8a408e7f43dd4383887a101e03d5a861b7b164fa0049e58272ce4f",
+          "bytes": 127261747
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "areas_ha": {
+        "1": 77820.91,
+        "2": 1777962.2,
+        "4": 34842.13,
+        "5": 1072020.6,
+        "7": 643268.4,
+        "8": 722.94,
+        "9": 0.85,
+        "11": 85013.38
+      },
+      "thematic_valid_pct": 99.63155164340463,
+      "sources": [
+        {
+          "tile": "48M",
+          "uri": "https://lulctimeseries.blob.core.windows.net/lulctimeseriesv003/lc2022/48M_20220101-20230101.tif",
+          "sha256": "60583194822b8d1736d14369bdc2823064d69c9f6e3ac7958832d41048174c5f",
+          "bytes": 139474410
+        },
+        {
+          "tile": "49M",
+          "uri": "https://lulctimeseries.blob.core.windows.net/lulctimeseriesv003/lc2022/49M_20220101-20230101.tif",
+          "sha256": "04b9168df98930d428fa40456fa7d97a02a7bf0c1e8ccef75fedda106a05b678",
+          "bytes": 128398447
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "areas_ha": {
+        "1": 73965.29,
+        "2": 1637501.23,
+        "4": 21773.19,
+        "5": 1023946.36,
+        "7": 719502.7,
+        "8": 1433.71,
+        "9": 1.64,
+        "11": 224434.69
+      },
+      "thematic_valid_pct": 99.92592428743369,
+      "sources": [
+        {
+          "tile": "48M",
+          "uri": "https://lulctimeseries.blob.core.windows.net/lulctimeseriesv003/lc2023/48M_20230101-20240101.tif",
+          "sha256": "7d33e3c8e792356155673c9aba4cbd7ca3bdf0a2eedbc19a2c23d0cacde64bd2",
+          "bytes": 120936446
+        },
+        {
+          "tile": "49M",
+          "uri": "https://lulctimeseries.blob.core.windows.net/lulctimeseriesv003/lc2023/49M_20230101-20240101.tif",
+          "sha256": "5dee479174c81d909e0aeb8b1e2d6209b07d3ef13d876190c6a0de8313124f4d",
+          "bytes": 103655246
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "areas_ha": {
+        "1": 81061.27,
+        "2": 1726368.07,
+        "4": 24932.46,
+        "5": 1026195.04,
+        "7": 717202.89,
+        "8": 739.08,
+        "9": 0.59,
+        "11": 117219.61
+      },
+      "thematic_valid_pct": 99.6873527397974,
+      "sources": [
+        {
+          "tile": "48M",
+          "uri": "https://lulctimeseries.blob.core.windows.net/lulctimeseriesv003/lc2024/48M_20240101-20241231.tif",
+          "sha256": "234554863f5077404aa95d44dd2a1598e0b2515ce918f0248a6dec1c7e7c2579",
+          "bytes": 121643198
+        },
+        {
+          "tile": "49M",
+          "uri": "https://lulctimeseries.blob.core.windows.net/lulctimeseriesv003/lc2024/49M_20240101-20241231.tif",
+          "sha256": "9d05c3db118e071372cc780dad172cd2e6c63efd02789700f4b76a79a0fe5287",
+          "bytes": 105839638
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "areas_ha": {
+        "1": 80972.16,
+        "2": 1763949.66,
+        "4": 32071.49,
+        "5": 1028312.44,
+        "7": 705581.87,
+        "8": 858.84,
+        "9": 0.71,
+        "11": 85869.26
+      },
+      "thematic_valid_pct": 99.79253764456772,
+      "sources": [
+        {
+          "tile": "48M",
+          "uri": "https://lulctimeseries.blob.core.windows.net/lulctimeseriesv003/lc2025/48M_20250101-20251231.tif",
+          "sha256": "72e7c053f7c7b9fcfd84dc4151e97e372869dd7984b2f872999a5893ecc5ee28",
+          "bytes": 123008438
+        },
+        {
+          "tile": "49M",
+          "uri": "https://lulctimeseries.blob.core.windows.net/lulctimeseriesv003/lc2025/49M_20250101-20251231.tif",
+          "sha256": "63ea4cd19fd179fdf8326741d4084d34f21670176631aba35ee7e0b31f010c96",
+          "bytes": 104961259
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "years": [
+        2020,
+        2021
+      ],
+      "common_valid_ha": 3670082.16,
+      "changed_area_ha": 282463.63,
+      "change_rate_pct": 7.696384377400423,
+      "png_sha256": "614693460d7d36bb046634f81151211323d40a2cccc7ec7abd222260b0bdda12"
+    },
+    {
+      "years": [
+        2020,
+        2022
+      ],
+      "common_valid_ha": 3668098.4,
+      "changed_area_ha": 350818.49,
+      "change_rate_pct": 9.564042502240397,
+      "png_sha256": "99576c7bcabce2e0075fce266275dbcdab61826feef8c515f3a2998dccdac67d"
+    },
+    {
+      "years": [
+        2020,
+        2023
+      ],
+      "common_valid_ha": 3676127.35,
+      "changed_area_ha": 456133.09,
+      "change_rate_pct": 12.407978466796044,
+      "png_sha256": "ca466e87ca85510fd9c5b8ad1bcdce18247b5dfbfe8159b6985cf9cf16997494"
+    },
+    {
+      "years": [
+        2020,
+        2024
+      ],
+      "common_valid_ha": 3669434.81,
+      "changed_area_ha": 387109.15,
+      "change_rate_pct": 10.549557903169289,
+      "png_sha256": "4f970bce0b8a8896d3b71b1fabab9ea1832aacf1aae04b187302aebe6166a38d"
+    },
+    {
+      "years": [
+        2020,
+        2025
+      ],
+      "common_valid_ha": 3673842.06,
+      "changed_area_ha": 405157.56,
+      "change_rate_pct": 11.0281703291295,
+      "png_sha256": "6b7b8bf6dd1ca72a46f8c675649096a897ebd9ce1938cde5c481e5bf8d003e50"
+    },
+    {
+      "years": [
+        2021,
+        2022
+      ],
+      "common_valid_ha": 3680334.07,
+      "changed_area_ha": 291726.24,
+      "change_rate_pct": 7.926623900204799,
+      "png_sha256": "2299c698854502fe6c62d6a6168421e953744a17d9d0125ccab460f3e2b4ae1b"
+    },
+    {
+      "years": [
+        2021,
+        2023
+      ],
+      "common_valid_ha": 3688940.23,
+      "changed_area_ha": 421860.84,
+      "change_rate_pct": 11.435827465277203,
+      "png_sha256": "54ab2edaa12edf14e72c1444828020c96b83f58ed53b5c0c274f96f5f8695cf4"
+    },
+    {
+      "years": [
+        2021,
+        2024
+      ],
+      "common_valid_ha": 3681645.04,
+      "changed_area_ha": 348328.85,
+      "change_rate_pct": 9.461228505613892,
+      "png_sha256": "7a87dbe2548b4e2fc2b45c477553b1dce681a9972259b31c4d3d71f74c5ffc8a"
+    },
+    {
+      "years": [
+        2021,
+        2025
+      ],
+      "common_valid_ha": 3686217.64,
+      "changed_area_ha": 367333.63,
+      "change_rate_pct": 9.965055400255748,
+      "png_sha256": "c2add198e32b9ca8fa6830bd3565a14fc7007f68cee45441d9c37e3a74ed3c43"
+    },
+    {
+      "years": [
+        2022,
+        2023
+      ],
+      "common_valid_ha": 3689634.13,
+      "changed_area_ha": 426470.51,
+      "change_rate_pct": 11.558612452449317,
+      "png_sha256": "b8c38dcdfb1d591628ff4848b337d305d2547b4b6c677dcdca0ae30b3f0b4399"
+    },
+    {
+      "years": [
+        2022,
+        2024
+      ],
+      "common_valid_ha": 3682117.62,
+      "changed_area_ha": 344012.67,
+      "change_rate_pct": 9.342794160931774,
+      "png_sha256": "69c026a585a1f5eb4fa8d1aa1e1f34c189e0e53140d94300633d66428f844559"
+    },
+    {
+      "years": [
+        2022,
+        2025
+      ],
+      "common_valid_ha": 3686242.02,
+      "changed_area_ha": 327820.43,
+      "change_rate_pct": 8.893079407737856,
+      "png_sha256": "b85e956c3c7a0c74bc696d148b02454aa5ad00f195bce492f8d853dd4c116147"
+    },
+    {
+      "years": [
+        2023,
+        2024
+      ],
+      "common_valid_ha": 3692050.08,
+      "changed_area_ha": 337585.11,
+      "change_rate_pct": 9.143568009240004,
+      "png_sha256": "a1e7829562f7e5dd0de5e81d0c0e7492d65e9d0f2eb20e98b2ecdb9c7a797929"
+    },
+    {
+      "years": [
+        2023,
+        2025
+      ],
+      "common_valid_ha": 3695557.37,
+      "changed_area_ha": 407630.81,
+      "change_rate_pct": 11.030293111103834,
+      "png_sha256": "70c5513663e09ea984b5fc243e57b752e7988ab91d2957a3843c584416b509a3"
+    },
+    {
+      "years": [
+        2024,
+        2025
+      ],
+      "common_valid_ha": 3687974.12,
+      "changed_area_ha": 263725.69,
+      "change_rate_pct": 7.150963684094399,
+      "png_sha256": "cc4e0eb8c2387c698d19f6517b0a9e6a6d06712c1c89e20810a853493c3dc9d6"
+    }
+  ],
+  "report": {
+    "id": "25180ba921e71cab40462105047cc29d40cc2378fec552a87fc7be3599c697c7",
+    "assets": {
+      "html": "/api/lcluc/west-java-province/reports/25180ba921e71cab40462105047cc29d40cc2378fec552a87fc7be3599c697c7/html",
+      "json": "/api/lcluc/west-java-province/reports/25180ba921e71cab40462105047cc29d40cc2378fec552a87fc7be3599c697c7/json",
+      "csv": "/api/lcluc/west-java-province/reports/25180ba921e71cab40462105047cc29d40cc2378fec552a87fc7be3599c697c7/csv"
+    }
+  },
+  "optical_qa": {
+    "sentinel-2": [
+      {
+        "year": 2020,
+        "six_band_present_pct": 99.99997301168297,
+        "eligible_pct": 88.46370894503478
+      },
+      {
+        "year": 2021,
+        "six_band_present_pct": 100.0,
+        "eligible_pct": 88.22901854016415
+      },
+      {
+        "year": 2022,
+        "six_band_present_pct": 99.99948722197648,
+        "eligible_pct": 87.85290935406972
+      },
+      {
+        "year": 2023,
+        "six_band_present_pct": 99.99997301168297,
+        "eligible_pct": 96.22943523977905
+      },
+      {
+        "year": 2024,
+        "six_band_present_pct": 99.99986505841485,
+        "eligible_pct": 94.78928466656069
+      },
+      {
+        "year": 2025,
+        "six_band_present_pct": 99.99962216356163,
+        "eligible_pct": 93.32867694903553
+      }
+    ],
+    "landsat": [
+      {
+        "year": 2020,
+        "six_band_present_pct": 99.99265917776854,
+        "eligible_pct": 91.10751146936002
+      },
+      {
+        "year": 2021,
+        "six_band_present_pct": 99.98923166150605,
+        "eligible_pct": 84.30872259707495
+      },
+      {
+        "year": 2022,
+        "six_band_present_pct": 99.99398160530288,
+        "eligible_pct": 80.20385355383507
+      },
+      {
+        "year": 2023,
+        "six_band_present_pct": 99.98351013829623,
+        "eligible_pct": 88.97508357607076
+      },
+      {
+        "year": 2024,
+        "six_band_present_pct": 99.99195748152582,
+        "eligible_pct": 89.89392781758706
+      },
+      {
+        "year": 2025,
+        "six_band_present_pct": 99.99643754215238,
+        "eligible_pct": 98.62548501379239
+      }
+    ]
+  },
+  "banten_regression": "passed"
+}

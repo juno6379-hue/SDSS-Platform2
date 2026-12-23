@@ -9,6 +9,29 @@ export type ProvinceLandCover = {
   years: Record<number, string>;
   optical?: Partial<Record<'sentinel-2' | 'landsat', Record<number, { preview: string; display_clear_pct: number; scene_count: number }>>>;
 };
+type ProvinceOpticalYear = {
+  scene_count: number;
+  display_clear_pct: number;
+  coverage_audit_valid_pct: number;
+  batch_sha256: string;
+  layers: Record<string, string>;
+  scenes: { id: string; date: string; receipt_sha256: string }[];
+};
+export type ProvinceOpticalSensor = 'sentinel-2' | 'landsat';
+export type ProvinceOpticalDisplay = {
+  region: string;
+  preview_resolution_map_m: number;
+  sensors: Partial<Record<ProvinceOpticalSensor, Record<number, ProvinceOpticalYear>>>;
+  changes: Partial<Record<ProvinceOpticalSensor, Record<string, string>>>;
+};
+export async function readProvinceOptical(region: string, signal: AbortSignal) {
+  const response = await fetch(`/api/lcluc/province-optical/${encodeURIComponent(region)}`, { signal });
+  if (response.status === 404) return undefined;
+  if (!response.ok) throw new Error('연차 위성영상 발행 목록 조회 실패');
+  const data = await response.json() as ProvinceOpticalDisplay;
+  if (data.region !== region) throw new Error('연차 위성영상 지역 불일치');
+  return data;
+}
 export function readBantenLandCover(signal: AbortSignal) {
   return read<ProvinceLandCover>('/api/lcluc/banten-province-display', signal);
 }
