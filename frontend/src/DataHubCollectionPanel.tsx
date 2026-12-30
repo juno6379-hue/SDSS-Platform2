@@ -1,0 +1,134 @@
+import {useEffect, useState} from 'react';
+import {ReferencePanel} from './DashboardReference';
+import {firstGroupProvinces} from './provinces';
+
+const base = '/api/v1/datahub/collection';
+type Source = {id: string; name: string; protocol: string; endpoint: string | null; blocker: string | null};
+type Candidate = {id: string | number; acquired?: string; missing_assets?: string[]};
+type Plan = {plan_id: string; status: string; selected: Candidate[]; additional_candidates_possible: boolean; source: Source};
+type Receipt = {status: string; stage: string; stages?: string[]; blockers: string[]; dataset_id?: string; transferred_bytes?: number; qc?: {status: string; inside_aoi_features?: number}; model?: {status: string}};
+
+const statuses: Record<string, string> = {
+  SEARCH: '검색', ACQUIRE: '원천 수집', NORMALIZE: '표준화', QC: '품질검증',
+  REGISTER: '데이터셋 등록', MODEL_HANDOFF: '분석 입력 연계',
+  PLAN_READY: '수집계획 생성', BLOCKED: '차단', STAGING_VALIDATED: '스테이징 품질검증 완료',
+  REGISTERED_PRIVATE: '기관 비공개 등록', RUNNING: '처리 중',
+  PASS: '통과', PASS_NATIVE_FILES: '원본 파일 검사 통과',
+  REFERENCE_GEOMETRY: '분석 참조경계 등록',
+  MOSAIC_INPUT_VALIDATED_COVERAGE_PENDING: '합성 입력 확인 · 유효 피복률 검사 대기',
+  WORKER_AUTHORIZATION_REQUIRED: '수집 담당자의 실행 승인 대기',
+  INSTITUTIONAL_REGISTRATION_NOT_REQUESTED: '기관 Data Lake 등록 대기',
+  NO_CANDIDATES: '이번 검색 범위에서 후보 미확인',
+};
+
+async function getJson<T>(relative: string, init?: RequestInit): Promise<T> {
+  const reply = await fetch(base + relative, init);
+  const body = await reply.json();
+  if (!reply.ok) throw new Error(typeof body.detail === 'string' ? body.detail : 'COLLECTION_API_FAILED');
+  return body as T;
+}
+
+export default function DataHubCollectionPanel() {
+  const [sources, setSources] = useState<Source[]>([]);
+  const [source, setSource] = useState('big-admin-district');
+  const [region, setRegion] = useState('banten');
+  const [start, setStart] = useState('2025-07-01');
+  const [end, setEnd] = useState('2025-09-30');
+  const [plan, setPlan] = useState<Plan>();
+  const [receipt, setReceipt] = useState<Receipt>();
+  const [lookup, setLookup] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const current = sources.find(row => row.id === source);
+  const dated = current?.protocol === 'STAC';
+  const label = (value: string) => statuses[value] ?? value;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    getJson<{sources: Source[]}>('/sources', {signal: controller.signal})
+      .then(data => setSources(data.sources))
+      .catch(reason => { if (!controller.signal.aborted) setError(reason.message); });
+    return () => controller.abort();
+  }, []);
+
+  async function refresh(id: string) {
+    setReceipt(await getJson<Receipt>('/plans/' + id + '/status'));
+  }
+
+  async function loadStatus(id: string) {
+    setError('');
+    setBusy(true);
+    setReceipt(undefined);
+    try { await refresh(id); }
+    catch (reason) { setError(reason instanceof Error ? reason.message : 'COLLECTION_API_FAILED'); }
+    finally { setBusy(false); }
+  }
+
+  async function search() {
+    setBusy(true);
+    setPlan(undefined);
+    setReceipt(undefined);
+    setError('');
+    try {
+      const reply = await getJson<Plan>('/plans', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({source, region, start, end, limit: dated ? 1 : 8}),
+      });
+      setPlan(reply);
+      setLookup(reply.plan_id);
+      await refresh(reply.plan_id);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'COLLECTION_API_FAILED');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <ReferencePanel title="자료 검색 및 수집계획" icon="search">
+    <div className="dc-help">
+      <form className="dc-filter-three" onSubmit={event => { event.preventDefault(); void search(); }}>
+        <label>제품·기관
+          <select value={source} disabled={busy} onChange={event => setSource(event.target.value)}>
+            {sources.map(row => <option key={row.id} value={row.id}>{row.name} · {row.protocol}</option>)}
+          </select>
+        </label>
+        <label>One Map 지역
+          <select value={region} disabled={busy} onChange={event => setRegion(event.target.value)}>
+            {firstGroupProvinces.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}
+          </select>
+        </label>
+        {dated && <label>관측기간
+          <span className="dc-time-filter">
+            <input aria-label="검색 시작 날짜" type="date" required value={start} onChange={event => setStart(event.target.value)} disabled={busy}/>
+            <input aria-label="검색 종료 날짜" type="date" required value={end} min={start} onChange={event => setEnd(event.target.value)} disabled={busy}/>
+          </span>
+        </label>}
+        <button disabled={!current || busy}>{busy ? '확인 중…' : '후보 검색 및 계획 생성'}</button>
+      </form>
+      {current?.endpoint && <p><a href={current.endpoint} target="_blank" rel="noreferrer">공급기관 서비스</a></p>}
+      {current?.blocker && <p>현재 실행 조건 · {current.blocker}</p>}
+      {error && <p className="dc-error" role="alert">자료 확인 실패 · {label(error)}</p>}
+      {plan && <div aria-live="polite">
+        <p><strong>{plan.source.name}</strong> · {label(receipt?.status ?? plan.status)} · 후보 {plan.selected.length}건
+          {plan.additional_candidates_possible ? ' · 추가 후보 확인 필요' : ''}</p>
+        <ul>{plan.selected.map(row => <li key={row.id}>
+          {row.id} {row.acquired?.slice(0, 10)} {row.missing_assets?.length ? ' · 미확인 ' + row.missing_assets.join(', ') : ''}
+        </li>)}</ul>
+        <p>계획 ID <code style={{overflowWrap: 'anywhere'}}>{plan.plan_id}</code></p>
+      </div>}
+      <form className="dc-filter-three" onSubmit={event => { event.preventDefault(); setPlan(undefined); void loadStatus(lookup.trim()); }}>
+        <label>기존 수집계획 ID<input value={lookup} onChange={event => setLookup(event.target.value)} disabled={busy} spellCheck={false}/></label>
+        <button disabled={busy || !/^[a-f0-9]{64}$/.test(lookup.trim())}>수집·품질 상태 조회</button>
+      </form>
+      {receipt && <div aria-live="polite">
+        <p><strong>{label(receipt.status)}</strong> · 현재 단계 {label(receipt.stage)}</p>
+        {receipt.stages && <p>{receipt.stages.map(label).join(' → ')}</p>}
+        {receipt.qc && <p>품질검사 · {label(receipt.qc.status)} {receipt.qc.inside_aoi_features === undefined ? '' : ' · 경계 내 객체 ' + receipt.qc.inside_aoi_features + '건'}</p>}
+        {receipt.transferred_bytes !== undefined && <p>확보 원본 · {receipt.transferred_bytes.toLocaleString()} B</p>}
+        {receipt.dataset_id && <p>등록 ID · <code style={{overflowWrap: 'anywhere'}}>{receipt.dataset_id}</code></p>}
+        {receipt.model && <p>분석 입력 상태 · {label(receipt.model.status)}</p>}
+        {receipt.blockers.map(reason => <p key={reason}>{label(reason)}</p>)}
+      </div>}
+    </div>
+  </ReferencePanel>;
+}

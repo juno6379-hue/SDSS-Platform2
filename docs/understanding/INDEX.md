@@ -1,5 +1,8 @@
 # SDSS-Platform2 v4.2 이해자료 색인
 
+[반텐 DataHub 수집·등록](V42_BANTEN_DATAHUB_COLLECTION.md) · BIG 경계 실증, 승인 워커, 위성 제품별 검증 범위.
+
+
 - updated_at: 2026-12-22 KST
 - source_commit: `UNCOMMITTED_BOOTSTRAP`
 - status: 전체 플랫폼 `IMPLEMENTED_UNVERIFIED`; 아래 항목별 상태를 별도로 확인한다.

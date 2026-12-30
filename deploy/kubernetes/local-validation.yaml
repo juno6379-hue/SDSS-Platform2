@@ -8,6 +8,16 @@ spec:
     requests:
       storage: 10Gi
 ---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sdss-datahub-collection
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 10Gi
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -35,6 +45,8 @@ spec:
         - name: evidence-api
           image: sdss-platform2-api:local
           imagePullPolicy: IfNotPresent
+          env:
+            - {name: SDSS_DATAHUB_WORKSPACE, value: /srv/sdss/data/datahub-collection}
           envFrom:
             - secretRef: {name: sdss-api-local, optional: true}
           readinessProbe:
@@ -52,6 +64,7 @@ spec:
             - {name: evidence, mountPath: /srv/sdss/evidence, readOnly: true}
             - {name: raw, mountPath: /srv/sdss/data/raw, readOnly: true}
             - {name: curated, mountPath: /srv/sdss/data/curated}
+            - {name: datahub-collection, mountPath: /srv/sdss/data/datahub-collection}
             - {name: api-tmp, mountPath: /tmp}
         - name: react-web
           image: sdss-platform2-web:local
@@ -76,6 +89,8 @@ spec:
           persistentVolumeClaim: {claimName: sdss-raw, readOnly: true}
         - name: curated
           persistentVolumeClaim: {claimName: sdss-curated}
+        - name: datahub-collection
+          persistentVolumeClaim: {claimName: sdss-datahub-collection}
         - name: api-tmp
           emptyDir: {sizeLimit: 1Gi}
         - name: web-tmp

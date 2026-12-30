@@ -23,6 +23,7 @@ from services.rag.retrieval import SearchQuery
 from services.rag.routing import route_question
 
 from .collection_progress import snapshot as collection_snapshot
+from .datahub_collection import mount_collection
 from .evidence import LOCK_PATH, ROOT, EvidenceBlocked, EvidenceStore
 from .geollm_storage import DataLakeGeoLLMStorage, StorageBlocked, select_geollm_storage
 from .jobs_api import mount_jobs
@@ -103,6 +104,7 @@ def create_app(store=None, curated_index=None, *, result_registry=None, geollm_l
     mount_postprocess(app, store)
     mount_lcluc_annual(app, store)
     mount_operation_lineage(app)
+    mount_collection(app, store)
 
     @app.get("/api/institution-sources")
     def institution_sources(request: Request):

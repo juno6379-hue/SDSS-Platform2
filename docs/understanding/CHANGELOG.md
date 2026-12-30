@@ -1,5 +1,10 @@
 # 이해자료 변경 이력
 
+## 2026-12-30 반텐 DataHub 수집·등록
+
+- BIG 반텐 군·시 8건으로 원본 보존, 2D 좌표 표준화, One Map 절단, 기관 비공개 등록을 검증했다. [설명과 검증](V42_BANTEN_DATAHUB_COLLECTION.md)
+
+
 ## 2026-12-22 — 반텐 기준 LCLUC 광학 레이어 공통화
 
 - 반텐·서자바의 Sentinel-2 영상 5개·중첩 4개와 Landsat 영상 7개·중첩 1개의 DOM 이름·순서·중첩 색상, Sentinel Esri 클래스 범례 8개 일치를 `VERIFIED_REAL`로 기록

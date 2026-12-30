@@ -1,5 +1,8 @@
 # v4.2 기후·RAG 용어집
 
+- 수집계획 ID (Collection plan ID) · 공식 경계와 공급원, 날짜 범위, 후보 선택을 고정한 SHA-256 식별자다.
+
+
 - updated_at: 2026-12-18 KST
 - status: `IMPLEMENTED_UNVERIFIED` 문서; 코드 계약과 용어를 대조했다.
 

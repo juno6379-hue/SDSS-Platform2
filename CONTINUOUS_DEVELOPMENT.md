@@ -1,5 +1,12 @@
 # SDSS-Platform2 지속 개발 원장
 
+## 2026-12-30 반텐 DataHub 수집 v2
+
+- 원본 프롬프트를 기준으로 STAC·ArcGIS REST·WFS·OGC API 검색, 승인 워커, 공유 Data Lake 등록, 기존 Data Catalog 상태 조회를 연결했다.
+- VERIFIED_REAL · 반텐 BIG 군·시 8건 원본·표준화·QC와 Staging PostGIS 및 SeaweedFS 읽기·해시 대조를 완료했다. Sentinel-1·2 및 Landsat SR·ST는 검색 응답을 실증했다.
+- 남은 조건 · Kemendagri 코드, DEMNAS 수직 기준, SAR·Sentinel-3의 원본·품질, 새 광학 원본의 합성과 학습, 기관 운영 승인. [구현·운영·검수 기록](docs/data/BANTEN_DATAHUB_COLLECTION_V2.md).
+
+
 ## 2026-12-22 반텐 기준 레이어 선택 창·범례 공통화
 
 - `VERIFIED_REAL` 스테이징 5280에서 반텐과 서자바가 같은 센서 선택 창을 사용한다. 브라우저에서 Sentinel-2 영상 5개와 중첩 4개, Landsat 영상 7개와 중첩 1개의 순서·이름·중첩 색상, Esri 참조 8개 이름·색상을 대조했다. 두 주의 Sentinel-2 2021→2024 컬러 적외선과 토지피복·변화·품질 중첩, Landsat 2022→2025 NDMI와 NDVI 변화 중첩을 조작했다. 서자바 관측 품질 카드에 기존 100m 감사 값도 표시된다.

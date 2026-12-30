@@ -9,9 +9,11 @@ services:
         required: false
     environment:
       SDSS_JOBS_CONFIG: ${SDSS_JOBS_CONFIG_CONTAINER:-}
+      SDSS_DATAHUB_WORKSPACE: /srv/sdss/data/datahub-collection
     ports:
       - "127.0.0.1:${SDSS_WEB_PORT:-5180}:8080"
     volumes:
+      - datahub-collection:/srv/sdss/data/datahub-collection
       - ../evidence:/srv/sdss/evidence:ro
       - type: bind
         source: ${SDSS_RAW_DIR:-../data/raw}
@@ -59,3 +61,6 @@ services:
     tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
+
+volumes:
+  datahub-collection:

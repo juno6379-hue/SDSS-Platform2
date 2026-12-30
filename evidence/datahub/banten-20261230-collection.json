@@ -1,0 +1,356 @@
+{
+  "browser": {
+    "origin": "http://127.0.0.1:5292",
+    "page": "#/catalog",
+    "retrieved_registered_private": true,
+    "searched_banten_candidates": 8
+  },
+  "checked_at": "2026-12-30T11:14:21.144888+00:00",
+  "existing_west_java_optical": {
+    "landsat": {
+      "evidence_path": "data/staging/datahub-collection/held-mosaic-9d9adn68/landsat/result/mosaic.json",
+      "qa": {
+        "clear_fraction": 0.833578792341679,
+        "clear_pixels": 566,
+        "development_thresholds": {
+          "clear_fraction": 0.8,
+          "physical_fraction": 0.95
+        },
+        "missing_area_m2": 0,
+        "physical_fraction": 1.0,
+        "province_clear_fraction_upper_bound": 1.3747864640036697e-05,
+        "six_band_pixels": 679,
+        "total_pixels": 679
+      },
+      "status": "VERIFIED_REAL"
+    },
+    "sentinel-2": {
+      "evidence_path": "data/staging/datahub-collection/held-mosaic-9d9adn68/sentinel-2/result/mosaic.json",
+      "qa": {
+        "clear_fraction": 0.9709672157886152,
+        "clear_pixels": 5953,
+        "development_thresholds": {
+          "clear_fraction": 0.8,
+          "physical_fraction": 0.95
+        },
+        "missing_area_m2": 0,
+        "physical_fraction": 1.0,
+        "province_clear_fraction_upper_bound": 1.606616376170759e-05,
+        "six_band_pixels": 6131,
+        "total_pixels": 6131
+      },
+      "status": "VERIFIED_REAL"
+    }
+  },
+  "kemendagri": {
+    "checked_at": "2026-12-30T11:14:57.376819+00:00",
+    "dated_code_export": "UNAVAILABLE",
+    "raw_asset": {
+      "bytes": 304467,
+      "path": "data/raw/institutions/kemendagri/Permendagri-58-2021.pdf",
+      "sha256": "9c322ab3ecefe7049c552da2e892dec3ba91c913cd3afac773df36d4ac4326c8"
+    },
+    "source": "https://ditjenbinaadwil.kemendagri.go.id/download/file/PMDN_Nomor_58_tahun_20211.pdf",
+    "status": "OFFICIAL_REFERENCE_DOCUMENT_ONLY"
+  },
+  "model_training_started": false,
+  "region": "banten",
+  "runs": {
+    "big_admin_district": {
+      "blockers": [],
+      "checked_at": "2026-12-30T11:02:23.198970+00:00",
+      "dataset_id": "datahub-1543f34e6d4ea8cdac7253fdd2ffd6fb259781731483da6de1f7136eb7e19de8",
+      "plan_id": "1543f34e6d4ea8cdac7253fdd2ffd6fb259781731483da6de1f7136eb7e19de8",
+      "qc": {
+        "bbox_candidates": 8,
+        "complete_source": true,
+        "covered_aoi_fraction": 0.9998417844004757,
+        "crs": "OGC:CRS84",
+        "geometry_repairs": [],
+        "inside_aoi_features": 8,
+        "official_admin_code_crosswalk_verified": false,
+        "status": "PASS",
+        "z_removed_in_standard_copy": 8
+      },
+      "raw_assets": {
+        "vector": {
+          "bytes": 22396624,
+          "path": "raw.geojson",
+          "sha256": "667253880b94fbe655764621e3541dc1e3c2ae26f4285d33d9df3d53d7207654"
+        }
+      },
+      "source": {
+        "blocker": null,
+        "endpoint": "https://geoservices.big.go.id/rbi/rest/services/BATASWILAYAH/BATAS_WILAYAH/MapServer/13",
+        "geometry_type": "esriGeometryPolygon",
+        "id": "big-admin-district",
+        "layers": [],
+        "license": null,
+        "model": "lcluc-aoi",
+        "name": "BIG 군·시 경계",
+        "object_id_field": "objectid",
+        "protocol": "ArcGIS REST",
+        "provider_id": 13,
+        "provider_version": 10.81,
+        "scope": "PROVIDER_METADATA_RESPONSE",
+        "status": "VERIFIED_REAL",
+        "title": "Area Batas Wilayah Administrasi Kabupaten/Kota",
+        "updated_at": null,
+        "where": "UPPER(wadmpr) = 'BANTEN'"
+      },
+      "stages": [
+        "SEARCH",
+        "ACQUIRE",
+        "NORMALIZE",
+        "QC",
+        "REGISTER",
+        "MODEL_HANDOFF"
+      ],
+      "standard_assets": {
+        "geojson": {
+          "bytes": 13259938,
+          "path": "standard.geojson",
+          "sha256": "6963f284426c2ac979671a99a8bbdd87db74e788977297d2c0fc897b15d9e49d"
+        }
+      },
+      "status": "REGISTERED_PRIVATE"
+    },
+    "big_coastline": {
+      "blockers": [
+        "INSTITUTIONAL_REGISTRATION_NOT_REQUESTED"
+      ],
+      "checked_at": "2026-12-30T11:11:40.263855+00:00",
+      "plan_id": "c6b680b43222e1f9b3a78fecff2c856503416c6c44801982de5b72da5f95a7b6",
+      "qc": {
+        "bbox_candidates": 4,
+        "complete_source": false,
+        "covered_aoi_fraction": 0.0,
+        "crs": "OGC:CRS84",
+        "geometry_repairs": [],
+        "inside_aoi_features": 2,
+        "official_admin_code_crosswalk_verified": false,
+        "status": "PASS",
+        "z_removed_in_standard_copy": 0
+      },
+      "raw_assets": {
+        "vector": {
+          "bytes": 3792830,
+          "path": "raw.geojson",
+          "sha256": "cfd7fe1b3058b5a106fa8f55be7ce08eaba30c7cf6c97a5978bed4f27eea5e6c"
+        }
+      },
+      "source": {
+        "blocker": null,
+        "endpoint": "https://geoservices.big.go.id/rbi/rest/services/GARISPANTAI/GarisPantai_25K/MapServer/0",
+        "geometry_type": "esriGeometryPolyline",
+        "id": "big-coastline",
+        "layers": [],
+        "license": null,
+        "model": null,
+        "name": "BIG 1:25,000 해안선",
+        "object_id_field": "OBJECTID",
+        "protocol": "ArcGIS REST",
+        "provider_id": 0,
+        "provider_version": 10.81,
+        "sample_bbox": [
+          105.72,
+          -6.5,
+          106.02,
+          -6.05
+        ],
+        "scope": "PROVIDER_METADATA_RESPONSE",
+        "status": "VERIFIED_REAL",
+        "title": "Peta Garis Pantai Skala 1:25.000",
+        "updated_at": null,
+        "where": "1=1"
+      },
+      "stages": [
+        "SEARCH",
+        "ACQUIRE",
+        "NORMALIZE",
+        "QC"
+      ],
+      "standard_assets": {
+        "geojson": {
+          "bytes": 2590085,
+          "path": "standard.geojson",
+          "sha256": "69389346226f401cd6ae4327d52f505dfb60ac73c6ffa51c7fcedaa032a4a584"
+        }
+      },
+      "status": "STAGING_VALIDATED"
+    },
+    "big_demnas": {
+      "blockers": [
+        "DEMNAS_NUMERIC_VALUES_INVALID"
+      ],
+      "checked_at": "2026-12-30T11:09:19.892338+00:00",
+      "plan_id": "ef8c6c9cc1dd4a0e821bfeb72ef767c3152d74e650fd81403f972a91149001c7",
+      "raw_assets": {
+        "demnas": {
+          "bytes": 262992,
+          "path": "demnas-native.tif",
+          "sha256": "0be1aac7791675c67aaa215e7ad4d56c7d7520eb0664db1f6d7f1c85a5832c22"
+        }
+      },
+      "source": {
+        "blocker": null,
+        "endpoint": "https://geoservices.big.go.id/raster/rest/services/DEMNAS/DEM_Indonesia/ImageServer",
+        "geometry_type": null,
+        "id": "big-demnas",
+        "layers": [],
+        "license": null,
+        "model": null,
+        "name": "BIG DEMNAS 수치 표본",
+        "protocol": "ArcGIS ImageServer",
+        "provider_id": null,
+        "provider_version": 10.81,
+        "scope": "PROVIDER_METADATA_RESPONSE",
+        "status": "VERIFIED_REAL",
+        "title": "DEMNAS/DEM_Indonesia",
+        "updated_at": null
+      },
+      "stages": [
+        "SEARCH",
+        "ACQUIRE",
+        "NORMALIZE"
+      ],
+      "status": "BLOCKED"
+    },
+    "big_rbi_toponym": {
+      "blockers": [
+        "INSTITUTIONAL_REGISTRATION_NOT_REQUESTED"
+      ],
+      "checked_at": "2026-12-30T11:11:33.638007+00:00",
+      "plan_id": "97f2051d41df2dfe65bedad927fea4e20e0c9c7e2ad325f4b2da611300ddc145",
+      "qc": {
+        "bbox_candidates": 4,
+        "complete_source": false,
+        "covered_aoi_fraction": 0.0,
+        "crs": "OGC:CRS84",
+        "geometry_repairs": [],
+        "inside_aoi_features": 4,
+        "official_admin_code_crosswalk_verified": false,
+        "status": "PASS",
+        "z_removed_in_standard_copy": 4
+      },
+      "raw_assets": {
+        "vector": {
+          "bytes": 2742,
+          "path": "raw.geojson",
+          "sha256": "a53e616c79808a558a569abf490d45a98ae712d100957384bc41af2b4735bfaf"
+        }
+      },
+      "source": {
+        "blocker": null,
+        "endpoint": "https://geoservices.big.go.id/rbi/rest/services/BASEMAP/Rupabumi_Indonesia/MapServer/7",
+        "geometry_type": "esriGeometryPoint",
+        "id": "big-rbi-toponym-25k",
+        "layers": [],
+        "license": null,
+        "model": null,
+        "name": "BIG RBI 지명 1:25,000",
+        "object_id_field": "OBJECTID",
+        "protocol": "ArcGIS REST",
+        "provider_id": 7,
+        "provider_version": 10.81,
+        "sample_bbox": [
+          106.10384002231933,
+          -6.46746,
+          106.16384002231933,
+          -6.4074599999999995
+        ],
+        "scope": "PROVIDER_METADATA_RESPONSE",
+        "status": "VERIFIED_REAL",
+        "title": "Toponim 25K",
+        "updated_at": null,
+        "where": "1=1"
+      },
+      "stages": [
+        "SEARCH",
+        "ACQUIRE",
+        "NORMALIZE",
+        "QC"
+      ],
+      "standard_assets": {
+        "geojson": {
+          "bytes": 2709,
+          "path": "standard.geojson",
+          "sha256": "44206f0ffd8eb6ab88cfb58713ea42acbdb0a01b26278244b37af9b7fd16c4a9"
+        }
+      },
+      "status": "STAGING_VALIDATED"
+    }
+  },
+  "schema": "sdss-datahub-pilot-evidence/1",
+  "stac_candidates": {
+    "landsat-sr": {
+      "candidate_ids": [
+        "LC08_L2SP_122065_20250927_02_T1"
+      ],
+      "collection": "landsat-c2-l2",
+      "plan_id": "a19ec39440f8c93aeffe8e9f62f76511a324c3aed62ad6d0e90ce645bb4b8d18",
+      "status": "PLAN_READY"
+    },
+    "landsat-st": {
+      "candidate_ids": [
+        "LC08_L2SP_122065_20250927_02_T1"
+      ],
+      "collection": "landsat-c2-l2",
+      "plan_id": "ab15c6e73087270228d77e4a000e13ede11d95c1c59e3866c0cb3c5b3ca84307",
+      "status": "PLAN_READY"
+    },
+    "sentinel-1-grd": {
+      "candidate_ids": [
+        "S1A_IW_GRDH_1SDV_20250928T223403_20250928T223430_061194_07A176_26A4_COG"
+      ],
+      "collection": "sentinel-1-grd",
+      "plan_id": "603a22a9bd0b19b1b74124e9db71cfdf192f6386cf8bb258540e44c1e77add57",
+      "status": "BLOCKED"
+    },
+    "sentinel-2-l2a": {
+      "candidate_ids": [
+        "S2C_MSIL2A_20250930T025541_R032_T48MXU_20250930T073322"
+      ],
+      "collection": "sentinel-2-l2a",
+      "plan_id": "577fdf8d993cf2a32a2b750cd2a3c9818dd33971de31ab4c3ba2fc690e249426",
+      "status": "PLAN_READY"
+    },
+    "sentinel-3-frp": {
+      "candidate_ids": [
+        "S3B_SL_2_FRP____20250930T151805_20250930T152105_20251001T204011_0179_111_324_5940_ESA_O_NT_004"
+      ],
+      "collection": "sentinel-3-sl-2-frp-ntc",
+      "plan_id": "7736c52eb21da9a64ba44a85826e7482c325268f63f30a1d8fa80cb1e5b8c361",
+      "status": "BLOCKED"
+    },
+    "sentinel-3-lst": {
+      "candidate_ids": [
+        "S3B_SL_2_LST____20250930T151805_20250930T152105_20251001T205126_0179_111_324_5940_ESA_O_NT_004"
+      ],
+      "collection": "sentinel-3-sl-2-lst-ntc",
+      "plan_id": "d09f0cdbc3ec8a0ab702646f62a7a27a58bd4258c2f00bca3eef956947555fe7",
+      "status": "BLOCKED"
+    },
+    "sentinel-3-olci": {
+      "candidate_ids": [
+        "S3B_OL_2_LFR____20250930T024311_20250930T024611_20251001T040746_0179_111_317_3060_ESA_O_NT_003"
+      ],
+      "collection": "sentinel-3-olci-2-lfr-ntc",
+      "plan_id": "737a9e5478efd9ffdc0eafc48e2d6c4eba7d3f0b5d983d29b1bb4d70698c87d8",
+      "status": "BLOCKED"
+    },
+    "sentinel-3-sst": {
+      "candidate_ids": [
+        "S3B_SL_2_WST____20250930T231943_20251001T010042_20251002T052531_6059_111_329______MAR_O_NT_003"
+      ],
+      "collection": "sentinel-3-sl-2-wst-ntc",
+      "plan_id": "e13520ae2dcf35c04981e51e96a927c014c6410899f7946feb235121820d868e",
+      "status": "BLOCKED"
+    }
+  },
+  "staging_storage_readback": {
+    "postgis_geometry_type": "MultiPolygon",
+    "private_dataset_read": true,
+    "seaweedfs_raw_and_standard_sha256_verified": true
+  }
+}

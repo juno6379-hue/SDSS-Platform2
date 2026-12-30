@@ -189,10 +189,10 @@ def pin(path):
     return {"path": path.name, "bytes": path.stat().st_size, "sha256": digest(path)}
 
 
-def produce_mosaic(config, roots, destination, manifest_sha):
+def produce_mosaic(config, roots, destination, manifest_sha, *, boundary_root=None):
     if destination.exists():
         raise FileExistsError(destination)
-    official = boundary(roots["platform"], province=config.region)
+    official = boundary(boundary_root or roots["platform"], province=config.region)
     aoi = official
     if config.geometry is not None:
         geometry = shape(config.geometry)
@@ -328,6 +328,7 @@ def main():
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--expected-sha256", required=True)
     parser.add_argument("--platform", type=Path, default=Path("."))
+    parser.add_argument("--boundary-root", type=Path)
     parser.add_argument("--legacy", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -339,6 +340,7 @@ def main():
         {"platform": args.platform, "legacy": args.legacy},
         args.output,
         args.expected_sha256,
+        boundary_root=args.boundary_root,
     )
     print(
         json.dumps(
