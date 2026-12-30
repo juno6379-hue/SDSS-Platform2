@@ -198,7 +198,7 @@ export default function App() {
     } catch (e) { setActionError(String(e)); }
   }
   const datasets = rows(resources.datasets), models = rows(resources.models), analyses = rows(resources.analyses);
-  useEffect(()=>{if(route.dataset&&resources.datasets!==undefined&&!errors.datasets&&!datasets.some(row=>String(row.id||row.dataset_id||'')===route.dataset)){const value={...route,dataset:''};history.replaceState(appHistoryState(appHistoryDepth(history.state)),'',routeHash(value));setRoute(value);}},[resources.datasets,errors.datasets,route]);
+  useEffect(()=>{if(step!==1&&route.dataset&&resources.datasets!==undefined&&!errors.datasets&&!datasets.some(row=>String(row.id||row.dataset_id||'')===route.dataset)){const value={...route,dataset:''};history.replaceState(appHistoryState(appHistoryDepth(history.state)),'',routeHash(value));setRoute(value);}},[resources.datasets,errors.datasets,route,step]);
   const connected = resources.health !== undefined && !errors.health;
   if (step === 0) return <DashboardReference resources={resources} errors={errors} connected={connected} loading={loading} onRefresh={()=>void refresh()} onNavigate={navigate} onOpenModel={id=>{setWorkspaceAgent(id);setWorkspaceTab('input');navigate(24);}}/>;
   if(step>=26&&step<=30)return <CatalogInsights step={step} datasetId={route.dataset} datasets={resources.datasets===undefined?undefined:datasets} error={errors.datasets} onNavigate={navigate} onDataset={id=>go(step,id,true)} onBack={previous} onOpenModel={id=>{setWorkspaceAgent(id);setWorkspaceTab('input');navigate(24);}}/>;

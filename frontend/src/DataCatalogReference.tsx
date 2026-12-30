@@ -1,34 +1,323 @@
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {InstitutionSources} from './InstitutionOperations';
-import {useEffect,useMemo,useState} from 'react';
-import {DashboardSidebar,ReferenceMap,ReferencePanel,DashboardIcon} from './DashboardReference';
+import {DashboardSidebar, ReferenceMap, ReferencePanel, DashboardIcon} from './DashboardReference';
 import {firstGroupProvinces} from './provinces';
-import {projectCatalogDataset,filterCatalog,catalogCsv,emptyCatalogFilters} from './catalogReferenceAdapter';
-import type {CatalogFilters} from './catalogReferenceAdapter';
-import './data-catalog-reference.css';
-import {catalogInsights,readCatalogSession,saveCatalogSession} from './catalogNavigation';
+import {catalogCsv, catalogMetrics, emptyCatalogFilters, filterCatalog, filterCatalogMetric} from './catalogReferenceAdapter';
+import type {CatalogFilters, CatalogMetric} from './catalogReferenceAdapter';
+import {useCatalogRegistry} from './catalogRegistry';
+import {catalogInsights, readCatalogSession, saveCatalogSession} from './catalogNavigation';
+import CatalogDrawer from './CatalogDrawer';
+import AuthenticatedDatasetLineage from './AuthenticatedDatasetLineage';
 import DatasetLineageDiagnostics from './DatasetLineageDiagnostics';
 import DataHubCollectionPanel from './DataHubCollectionPanel';
-const labels:Record<string,string>={PUBLIC:'공개',RESTRICTED:'제한 접근',CONFIDENTIAL:'기밀자료',VALIDATED:'검증됨',REJECTED:'반려',DRAFT:'검토 전'};
-const detailLabels:Record<string,string>={id:'데이터 ID',name:'데이터명',type:'데이터 유형',theme:'주제 분야',provider:'제공기관',provinces:'대상 주',from:'시작 시점 / 연도',to:'종료 시점 / 연도',access:'접근 분류',format:'파일 형식',quality:'품질 상태',crs:'좌표계 (CRS)',version:'버전',sha256:'SHA-256',license:'라이선스',registeredAt:'등록·갱신 시각'};
-const colors=['#087bff','#3299f0','#23b59f','#ffad53','#ff4a65','#ffc659','#b5bec9'];
-function known(value:string){return labels[value]||value||'미확인';}
-export default function DataCatalogReference({datasets,error,loading,onNavigate,onRefresh,datasetId,onDataset}:{datasetId:string;onDataset:(id:string)=>void;datasets?:Record<string,unknown>[];error?:string;loading:boolean;onNavigate:(step:number)=>void;onRefresh:()=>void}){
- const rows=useMemo(()=>!error?datasets?.map(projectCatalogDataset)||[]:[],[datasets,error]);const [draft,setDraft]=useState<CatalogFilters>(()=>readCatalogSession().draft);const [filters,setFilters]=useState<CatalogFilters>(()=>readCatalogSession().filters);const [selected,setSelected]=useState<string[]>(()=>readCatalogSession().selected);const detail=rows.find(r=>r.id===datasetId);const setDetail=(row:{id:string}|undefined)=>onDataset(row?.id||'');const [help,setHelp]=useState(false);const [columns,setColumns]=useState(false);const [showFormat,setShowFormat]=useState(false);const filtered=useMemo(()=>filterCatalog(rows,filters),[rows,filters]);const unknown=!datasets||!!error;const open=rows.filter(r=>r.access==='PUBLIC').length;const restricted=rows.filter(r=>['RESTRICTED','CONFIDENTIAL'].includes(r.access)).length;const quality=rows.filter(r=>r.quality==='VALIDATED').length;const providers=[...new Set(rows.map(r=>r.provider).filter(Boolean))];const lastDate=rows.map(r=>r.registeredAt).filter(Boolean).sort().at(-1);const themeNames=[...new Set(rows.map(r=>r.theme||'미분류'))];const themes=themeNames.map(name=>({name,count:rows.filter(r=>(r.theme||'미분류')===name).length}));let deg=0;const gradient=themes.map((t,i)=>{const start=deg;deg+=rows.length?t.count/rows.length*100:0;return `${colors[i%colors.length]} ${start}% ${deg}%`;}).join(',');const providerRows=providers.map(name=>({name,count:rows.filter(r=>r.provider===name).length})).slice(0,6);const maximum=Math.max(1,...providerRows.map(r=>r.count));const availableMetadata=[['기본 식별기록','ID / Title',rows.filter(r=>r.name&&r.id).length],['좌표계 기록','CRS Recorded',rows.filter(r=>r.crs).length],['시계열 기록','Time Period',rows.filter(r=>r.from||r.to).length],['제공기관 기록','Provider',rows.filter(r=>r.provider).length],['품질 검증 기록','Quality Validated',quality],['접근 분류 기록','Access Recorded',rows.filter(r=>r.access).length]] as [string,string,number][];
- useEffect(()=>{saveCatalogSession({draft,filters,selected});},[draft,filters,selected]);
- useEffect(()=>{if(datasets&&!error)setSelected(v=>v.filter(id=>rows.some(r=>r.id===id)));},[datasets,error,rows]);
- function update<K extends keyof CatalogFilters>(key:K,value:CatalogFilters[K]){setDraft(v=>({...v,[key]:value}));}
- function toggleProvince(name:string){update('provinces',draft.provinces.includes(name)?draft.provinces.filter(p=>p!==name):[...draft.provinces,name]);}
- function csv(){const chosen=selected.length?filtered.filter(row=>selected.includes(row.id)):filtered;const url=URL.createObjectURL(new Blob([catalogCsv(chosen)],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='sdss-dataset-catalog.csv';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
- const option=(key:'type'|'theme'|'provider'|'access'|'format',title:string,english:string)=><label>{title} <small>({english})</small><select value={draft[key]} onChange={e=>update(key,e.target.value)}><option value="">전체</option>{[...new Set(rows.map(r=>r[key]).filter(Boolean))].map(value=><option key={value} value={value}>{known(value)}</option>)}</select></label>;
- return <div className="dashboard-reference data-catalog-reference"><DashboardSidebar active={1} onNavigate={onNavigate}/><main className="db-main"><InstitutionSources/><div className="db-header"><div><h1>SDSS Data Catalog | <span>Indonesia First Group Data Hub</span></h1><p>1차 Group 6개 주 대상 데이터 카탈로그 및 품질 현황</p></div><div className="dc-header-actions"><button onClick={()=>setHelp(!help)}><DashboardIcon name="book" size={18}/>도움말</button><button onClick={()=>onNavigate(10)}><DashboardIcon name="bell" size={18}/>알림</button><button onClick={onRefresh} disabled={loading}><DashboardIcon name="globe" size={25}/><span>Indonesia SDSS<small>Data Catalog</small></span></button></div></div>
- {datasetId&&!detail&&<p className="dc-help">{datasets&&!error?'선택한 자료가 현재 Registry에 없습니다.':'상세 자료 조회 대기 · 현재 메타데이터 미확인'}<button onClick={()=>onDataset('')}>상세 선택 해제</button></p>}
- {help&&<div className="dc-help">실제 Registry 메타데이터만 검색합니다. 값이 없는 필드는 미확인으로 표시하며 해당 조건을 선택하면 검색 결과에서 제외됩니다. 지역 칩·기간 등 조건을 설정한 후 검색을 누르세요.<button onClick={()=>onNavigate(25)}>기존 위성 검색·다운로드 도구 →</button></div>}
- <DataHubCollectionPanel/>
- <div className="db-kpi-row">{[['등록 데이터셋','Total Datasets',unknown?'—':String(rows.length),'data','Registry 실제 등록 수'],['최근 등록 기록','Registered At',lastDate?lastDate.slice(0,10):'—','calendar','원본 자료 최신성과 별도'],['공개 분류','Open Access',unknown?'—':String(open),'globe',`접근 분류 미확인 ${rows.filter(r=>!r.access).length}건`],['제한자료','Restricted',unknown?'—':String(restricted),'lock','제한·기밀 분류 기준'],['제공기관 기록','Provider Sources',unknown?'—':String(providers.length),'link','기관 API 연결 수와 별도'],['품질 검증 기록','Quality Checked',unknown?'—':String(quality),'shield','독립 과학 승인과 별도']].map(([name,en,value,icon,note],index)=><button className={'db-kpi db-kpi-'+index} key={name} onClick={()=>index===5?onNavigate(10):onNavigate(11)}><span className="db-kpi-icon"><DashboardIcon name={icon} size={35}/></span><div><h3>{name}<small>{en}</small></h3><strong className={index===1?'dc-date-value':''}>{value}</strong><p>{note}</p></div><DashboardIcon className="db-kpi-tail" name="bars" size={26}/></button>)}</div>
- <div className="dc-top-grid"><ReferencePanel title="대상 지역 (Indonesia First Group 6개 주)" icon="location"><div className="dc-map-wrap"><ReferenceMap selected="" onSelect={id=>{const p=firstGroupProvinces.find(r=>r.id===id);if(p)toggleProvince(p.name);}}/><div className="dc-map-legend"><span><i/>1차 Group 6개 주 (공개 참조)</span><small>공식 사업 경계 미확정 · 2017 / ODbL 1.0</small></div></div></ReferencePanel><ReferencePanel title="카탈로그 검색 및 필터" icon="search" action="필터 초기화" onClick={()=>{setDraft({...emptyCatalogFilters});setFilters({...emptyCatalogFilters});setSelected([]);}}><form onSubmit={e=>{e.preventDefault();setFilters({...draft});setSelected([]);}}><div className="dc-search"><DashboardIcon name="search" size={18}/><input aria-label="데이터명·제공기관 검색" value={draft.text} onChange={e=>update('text',e.target.value)} placeholder="데이터명, 지역명, 제공기관 등 통합 검색하세요…"/><button>검색</button></div><label className="dc-province-label">지역 선택 <small>(Province)</small></label><div className="dc-province-chips">{firstGroupProvinces.map(p=><button type="button" key={p.id} className={draft.provinces.includes(p.name)?'active':''} aria-pressed={draft.provinces.includes(p.name)} onClick={()=>toggleProvince(p.name)}>{p.name}</button>)}</div><div className="dc-filter-three">{option('type','데이터 유형','Data Type')}{option('theme','주제 분야','Theme')}{option('provider','제공기관','Provider')}</div><div className="dc-filter-two"><label>시간 범위 <small>(Time Period)</small><div className="dc-time-filter"><input aria-label="시작 연도" type="number" min="1900" max="2200" value={draft.from} onChange={e=>update('from',e.target.value)} placeholder="시작 연도"/><span>~</span><input aria-label="종료 연도" type="number" min="1900" max="2200" value={draft.to} onChange={e=>update('to',e.target.value)} placeholder="종료 연도"/></div></label><label>공간 범위 <small>(Spatial Extent)</small><select aria-label="공간 범위" value={draft.provinces.length===1?draft.provinces[0]:''} onChange={e=>update('provinces',e.target.value?[e.target.value]:[])}><option value="">전체 (First Group 6개 주)</option>{firstGroupProvinces.map(p=><option key={p.id}>{p.name}</option>)}</select></label>{option('access','공개 수준','Access Level')}{option('format','파일 형식','File Format')}</div>{filters.from&&filters.to&&filters.from>filters.to&&<p className="dc-error" role="alert">시작 연도는 종료 연도보다 늦을 수 없습니다.</p>}</form></ReferencePanel></div>
- <div className="dc-middle-grid"><ReferencePanel title={`주제별 데이터 분포 (${unknown?'—':rows.length}개 데이터셋)`} icon="donut" onClick={()=>onNavigate(11)}><div className="db-dataset-body"><div className="db-donut" style={{background:rows.length?`conic-gradient(${gradient})`:'#e8edf3'}}><div><strong>{unknown?'—':rows.length}</strong><span>데이터셋<br/>(Datasets)</span></div></div><div className="db-dataset-legend">{themes.length?themes.slice(0,7).map((theme,i)=><div key={theme.name}><i style={{background:colors[i%colors.length]}}/><span>{theme.name}</span><b>{theme.count} <small>({Math.round(theme.count/rows.length*100)}%)</small></b></div>):<p className="dc-empty-small">{unknown?'분포 조회 미확인':'등록된 데이터 없음'}</p>}</div></div></ReferencePanel><ReferencePanel title="제공기관별 현황 (데이터셋 수)" icon="target" onClick={()=>onNavigate(11)}><div className="dc-provider-chart"><div className="dc-provider-axis"><span>{maximum}</span><span>{Math.round(maximum/2)}</span><span>0</span></div><div className="dc-provider-bars">{providerRows.length?providerRows.map((provider,i)=><div key={provider.name}><b>{provider.count}</b><i style={{height:`${provider.count/maximum*80}%`,background:colors[i%colors.length]}}/><span>{provider.name}</span></div>):<p>제공기관 메타데이터 {unknown?'조회 미확인':'미확인'}</p>}</div></div></ReferencePanel><ReferencePanel title="데이터 품질 현황 (명시 메타데이터 기준)" icon="clipboard" onClick={()=>onNavigate(10)}><div className="dc-quality-list">{availableMetadata.map(([title,en,value],i)=><div key={title}><DashboardIcon name={['report','location','clipboard','network','clipboard','warning'][i]} size={17}/><span>{title}<small> ({en})</small></span><i className="dc-quality-track"><b style={{width:`${rows.length?value/rows.length*100:0}%`,background:colors[i%colors.length]}}/></i><strong>{unknown?'—':rows.length?Math.round(value/rows.length*100):0}% <small>({unknown?'—':value}건)</small></strong></div>)}</div></ReferencePanel></div>
- <section className="db-panel dc-dataset-panel"><div className="db-panel-heading"><h2><DashboardIcon name="matrix" size={23}/>데이터셋 목록 <small>(검색 {unknown?'—':filtered.length} / 총 {unknown?'—':rows.length}개 · 선택 {selected.length})</small></h2><div><button onClick={()=>setColumns(!columns)}><DashboardIcon name="settings" size={14}/>표시 항목 설정</button><button onClick={csv} disabled={unknown||!filtered.length}><DashboardIcon name="report" size={14}/>목록 다운로드 (CSV)</button></div></div>{columns&&<label className="dc-columns"><input type="checkbox" checked={showFormat} onChange={e=>setShowFormat(e.target.checked)}/>파일 형식 열 표시</label>}{error&&<p role="alert" className="dc-error">Registry 조회 오류 · 기존 자료를 현재 응답으로 추정하지 않습니다.</p>}<div className="dc-table-scroll"><table><thead><tr><th><input type="checkbox" aria-label="검색 결과 전체 선택" checked={filtered.length>0&&filtered.every(r=>selected.includes(r.id))} onChange={e=>setSelected(e.target.checked?filtered.map(r=>r.id):[])}/></th>{['데이터명 (Dataset Name)','주제 (Theme)','유형 (Type)','대상 주 (Province)','기간 / 연도 (Time Period)','제공기관 (Provider)','품질상태 (Quality)','접근방식 (Access)',...(showFormat?['형식 (Format)']:[]),'상세보기'].map(name=><th key={name}>{name}</th>)}</tr></thead><tbody>{filtered.map(row=><tr key={row.id} className={selected.includes(row.id)?'selected':''}><td><input type="checkbox" aria-label={`${row.name} 선택`} checked={selected.includes(row.id)} onChange={e=>setSelected(v=>e.target.checked?[...v,row.id]:v.filter(id=>id!==row.id))}/></td><td><button className="dc-row-name" onClick={()=>setDetail(row)}><DashboardIcon name="layers" size={16}/>{row.name}</button></td><td>{known(row.theme)}</td><td>{known(row.type)}</td><td>{row.provinces.length?row.provinces.map(p=><span key={p} className="dc-region-tag">{p}</span>):'미확인'}</td><td>{row.from||row.to?`${row.from||'미확인'} – ${row.to||'미확인'}`:'미확인'}</td><td>{known(row.provider)}</td><td><span className={'dc-quality-pill '+(row.quality==='VALIDATED'?'validated':'')}>{known(row.quality)}</span></td><td>{known(row.access)}</td>{showFormat&&<td>{known(row.format)}</td>}<td><button className="dc-detail-button" onClick={()=>setDetail(row)} aria-label={`${row.name} 상세보기`}>›</button></td></tr>)}</tbody></table>{!filtered.length&&<p className="dc-table-empty">{unknown?'실제 Dataset Registry 응답을 확인하는 중이거나 연결되지 않았습니다.':'조건에 맞는 실제 등록 데이터셋이 없습니다.'}</p>}</div><div className="dc-table-status">선택 {selected.length}건 · 미확인 메타데이터는 분류·권한·품질 통과로 추정하지 않습니다.</div></section>
- <div className="dc-bottom-grid"><section className="db-panel"><div className="db-panel-heading"><h2><DashboardIcon name="bulb" size={19}/>카탈로그 활용 인사이트</h2></div><div className="dc-tips">{[['data','GeoAI 모델 입력자료 확인','지역·기간·유형·버전 기록 확인',11],['report','다운로드 전 이용조건 확인','공개·제한 접근과 라이선스 검토',11],['clipboard','메타데이터 / 품질 검토','품질·좌표계·출처 미확인 구별',10],['cube','GeoAI Toolbox로 전환','모델 선택 후 준비도 검증',12],['map','WebGIS 공간범위 연계','공개 참조 경계와 결과 구별',14]].map(([icon,title,text,id])=><button key={String(title)} onClick={()=>onNavigate(catalogInsights.find(item=>item.title===String(title)||item.step===28&&String(title).startsWith('메타데이터'))?.step||Number(id))}><DashboardIcon name={String(icon)} size={22}/><span><strong>{title}</strong><small>{text}</small></span><b>›</b></button>)}</div></section><section className="db-panel"><div className="db-panel-heading"><h2><DashboardIcon name="network" size={19}/>데이터 활용 워크플로우</h2></div><div className="dc-flow">{[['data','Data Catalog','메타데이터 확인',1],['cube','GeoAI Toolbox','모델 선택·준비도',12],['settings','Model Workspace','입력·실행 gate',12],['report','Results / Reports','검증 결과·근거',19]].map(([icon,title,text,id],i)=><button key={String(title)} onClick={()=>onNavigate(Number(id))}><DashboardIcon name={String(icon)} size={23}/><span><strong>{title}</strong><small>{text}</small></span>{i<3&&<b>→</b>}</button>)}</div></section></div>
- {detail&&<div className="dc-dialog-backdrop" onClick={()=>setDetail(undefined)}><section role="dialog" aria-modal="true" aria-label="등록 데이터 상세" className="dc-detail-dialog" onClick={e=>e.stopPropagation()}><div className="db-panel-heading"><h2>등록 데이터 상세</h2><button onClick={()=>setDetail(undefined)} aria-label="상세 닫기">× 닫기</button></div><h3>{detail.name}</h3><dl>{Object.entries(detail).map(([key,value])=><div key={key}><dt>{detailLabels[key]||key}</dt><dd>{Array.isArray(value)?value.join(' · ')||'미확인':key==='registeredAt'&&value&&Number.isFinite(new Date(value).getTime())?new Date(value).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',hour12:false})+' KST':known(value)}</dd></div>)}</dl><DatasetLineageDiagnostics key={`${detail.id}:${detail.version}:${detail.sha256}`}/><p>Registry의 읽기 전용 메타데이터입니다. 원본 파일을 다운로드하거나 Dataset 승인 상태를 변경하지 않습니다.</p><button onClick={()=>onNavigate(28)}>이 데이터 메타데이터·품질 검토 →</button><button onClick={()=>onNavigate(11)}>메타데이터 원본 검토 →</button></section></div>}
- </main></div>;
+import './data-catalog-reference.css';
+
+const labels: Record<string, string> = {
+  PUBLIC: '공개', RESTRICTED: '제한 접근', CONFIDENTIAL: '기밀자료', PRIVATE: '기관 비공개',
+  VALIDATED: '검증됨', REJECTED: '반려', DRAFT: '검토 전', PASS: '기술 QC 통과',
+  PASS_NATIVE_FILES: '원본 파일 QC 통과', WARNING: '기술 QC 경고', FAIL: '기술 QC 실패', MEASURED: 'QA 피복 측정',
+  PENDING_REVIEW: '공개 검토 대기',
+};
+const detailLabels: Record<string, string> = {
+  id: '데이터 ID', name: '데이터명', type: '데이터 유형', theme: '주제 분야', provider: '제공기관',
+  providerId: '제공기관 ID', provinces: '대상 주', from: '시작 시점 / 연도', to: '종료 시점 / 연도',
+  access: '접근 분류', format: '파일 형식', quality: '품질 상태', crs: '좌표계 (CRS)', version: '버전',
+  sha256: 'SHA-256', license: '라이선스', registeredAt: '등록 시각', publicationState: '공개 승인 상태',
+  receiptId: '등록 영수증 ID', sourceId: '수집원 ID', modelStatus: '모델 입력 상태',
+  qualityCheckStatus: '원본 품질 상태', assetCount: '파일 수', featureCount: '객체 수',
+  qaPolicy: 'QA 규칙', clearCoverage: 'QA 유효 피복', receiptSha256: '영수증 SHA-256',
+};
+const colors = ['#087bff', '#3299f0', '#23b59f', '#ffad53', '#ff4a65', '#ffc659', '#b5bec9'];
+const pageSize = 15;
+const metricNames = {
+  total: '등록 데이터셋', latest: '최근 등록 기록', public: '공개 분류', restricted: '제한자료',
+  providers: '제공기관 기록', quality: '품질 검증 기록',
+} as const;
+type CatalogProps = {
+  datasetId: string;
+  onDataset: (id: string) => void;
+  datasets?: Record<string, unknown>[];
+  error?: string;
+  loading: boolean;
+  onNavigate: (step: number) => void;
+  onRefresh: () => void;
+};
+
+function known(value: unknown) {
+  if (value === undefined || value === null || value === '') return '미확인';
+  return labels[String(value)] ?? String(value);
+}
+
+export default function DataCatalogReference({datasets, error: legacyError, loading, onNavigate, onRefresh, datasetId, onDataset}: CatalogProps) {
+  const registry = useCatalogRegistry(datasets, legacyError);
+  const {rows, error} = registry;
+  const organization = registry.scope === 'organization';
+  const unknown = !registry.registered;
+  const refreshing = organization ? registry.status === 'loading' : loading;
+  const refresh = () => organization ? registry.refresh() : onRefresh();
+  const [legacyDraft, setLegacyDraft] = useState<CatalogFilters>(() => readCatalogSession().draft);
+  const [legacyFilters, setLegacyFilters] = useState<CatalogFilters>(() => readCatalogSession().filters);
+  const [legacySelected, setLegacySelected] = useState<string[]>(() => readCatalogSession().selected);
+  const [privateDraft, setPrivateDraft] = useState<CatalogFilters>(emptyCatalogFilters);
+  const [privateFilters, setPrivateFilters] = useState<CatalogFilters>(emptyCatalogFilters);
+  const [privateSelected, setPrivateSelected] = useState<string[]>([]);
+  const [privateDatasetId, setPrivateDatasetId] = useState('');
+  const draft = organization ? privateDraft : legacyDraft;
+  const filters = organization ? privateFilters : legacyFilters;
+  const selected = organization ? privateSelected : legacySelected;
+  const setDraft = organization ? setPrivateDraft : setLegacyDraft;
+  const setFilters = organization ? setPrivateFilters : setLegacyFilters;
+  const setSelected = organization ? setPrivateSelected : setLegacySelected;
+  const activeDatasetId = organization ? privateDatasetId : datasetId;
+  const selectDataset = organization ? setPrivateDatasetId : onDataset;
+  const [metric, setMetric] = useState<CatalogMetric>();
+  const [drawer, setDrawer] = useState<'institutions' | 'collection'>();
+  const [receiptPlan, setReceiptPlan] = useState('');
+  const [token, setToken] = useState('');
+  const [help, setHelp] = useState(false);
+  const [columns, setColumns] = useState(false);
+  const [showFormat, setShowFormat] = useState(false);
+  const [sort, setSort] = useState<'registry' | 'title' | 'registered'>('registry');
+  const [page, setPage] = useState(1);
+  const listHeading = useRef<HTMLHeadingElement>(null);
+  const detail = rows.find(row => row.id === activeDatasetId);
+  const metrics = useMemo(() => catalogMetrics(rows), [rows]);
+  const filtered = useMemo(() => filterCatalog(metric ? filterCatalogMetric(rows, metric) : rows, filters), [rows, filters, metric]);
+  const ordered = useMemo(() => {
+    if (sort === 'registry') return filtered;
+    if (sort === 'title') return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+    return [...filtered].sort((a, b) => (Date.parse(b.registeredAt) || 0) - (Date.parse(a.registeredAt) || 0));
+  }, [filtered, sort]);
+  const pages = Math.max(1, Math.ceil(ordered.length / pageSize));
+  const currentPage = Math.min(page, pages);
+  const pageRows = ordered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  const providerNames = [...new Set(rows.map(row => row.providerId).filter(Boolean))];
+  const providerRows = providerNames.slice(0, 6).map(id => {
+    const matching = rows.filter(row => row.providerId === id);
+    return {id, name: matching[0]?.provider || id, count: matching.length};
+  });
+  const maxProvider = Math.max(1, ...providerRows.map(row => row.count));
+  const themes = [...new Set(rows.map(row => row.theme || '미분류'))].map(name => ({
+    name, count: rows.filter(row => (row.theme || '미분류') === name).length,
+  }));
+  let share = 0;
+  const gradient = themes.map((theme, index) => {
+    const start = share;
+    share += theme.count / rows.length * 100;
+    return `${colors[index % colors.length]} ${start}% ${share}%`;
+  }).join(',');
+  const metadata = [
+    ['기본 식별기록', rows.filter(row => row.name && row.id).length],
+    ['좌표계 기록', rows.filter(row => row.crs).length],
+    ['시계열 기록', rows.filter(row => row.from || row.to).length],
+    ['제공기관 기록', rows.filter(row => row.providerId).length],
+    ['품질 검증 기록', metrics.checkedCount],
+    ['접근 분류 기록', rows.filter(row => row.access).length],
+  ] as const;
+
+  useEffect(() => {
+    saveCatalogSession({draft: legacyDraft, filters: legacyFilters, selected: legacySelected});
+  }, [legacyDraft, legacyFilters, legacySelected]);
+  useEffect(() => {
+    if (!unknown) setSelected(current => current.filter(id => rows.some(row => row.id === id)));
+  }, [unknown, rows, setSelected]);
+  useEffect(() => {
+    setMetric(undefined);
+    setPage(1);
+  }, [organization]);
+  useEffect(() => {
+    if (!organization || registry.status === 'error') {
+      setPrivateDatasetId('');
+      setPrivateSelected([]);
+      setPrivateDraft(emptyCatalogFilters);
+      setPrivateFilters(emptyCatalogFilters);
+    }
+  }, [organization, registry.status]);
+
+  function update<K extends keyof CatalogFilters>(key: K, value: CatalogFilters[K]) {
+    setDraft(current => ({...current, [key]: value}));
+  }
+  function toggleProvince(name: string) {
+    setDraft(current => ({...current, provinces: current.provinces.includes(name)
+      ? current.provinces.filter(province => province !== name) : [...current.provinces, name]}));
+  }
+  function clearFilters() {
+    setDraft({...emptyCatalogFilters});
+    setFilters({...emptyCatalogFilters});
+    setSelected([]);
+    setMetric(undefined);
+    setPage(1);
+  }
+  function drillDown(key: CatalogMetric) {
+    clearFilters();
+    setMetric(key);
+    listHeading.current?.focus();
+  }
+  function closeDrawer() {
+    setDrawer(undefined);
+    setToken('');
+    setReceiptPlan('');
+  }
+  function openCollection(plan = '') {
+    setReceiptPlan(plan);
+    setDrawer('collection');
+    if (detail) selectDataset('');
+  }
+  function csv() {
+    const chosen = selected.length ? ordered.filter(row => selected.includes(row.id)) : ordered;
+    const url = URL.createObjectURL(new Blob([catalogCsv(chosen)], {type: 'text/csv;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'sdss-dataset-catalog.csv';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  const option = (key: 'type' | 'theme' | 'provider' | 'access' | 'format', title: string, english: string) =>
+    <label>{title} <small>({english})</small><select value={draft[key]} onChange={event => update(key, event.target.value)}>
+      <option value="">전체</option>
+      {[...new Set(rows.map(row => row[key]).filter(Boolean))].map(value => <option key={value} value={value}>{known(value)}</option>)}
+    </select></label>;
+  const number = (value: number) => unknown ? '—' : value.toLocaleString('ko-KR');
+  const latestDate = !unknown && metrics.latestRegisteredAt
+    ? new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Seoul', dateStyle: 'short'}).format(new Date(metrics.latestRegisteredAt))
+    : '—';
+  const kpis: {key: CatalogMetric; english: string; value: string; icon: string; note: string}[] = [
+    {key: 'total', english: 'Total Datasets', value: number(metrics.total), icon: 'data', note: '등록 Dataset ID 기준'},
+    {key: 'latest', english: 'Registered At', value: latestDate, icon: 'calendar', note: '등록 시각 · KST'},
+    {key: 'public', english: 'Open Access', value: number(metrics.publicCount), icon: 'globe', note: `접근 분류 미확인 ${number(metrics.unknownAccessCount)}건`},
+    {key: 'restricted', english: 'Restricted', value: number(metrics.restrictedCount), icon: 'lock', note: '제한 · 기밀 · 기관 비공개'},
+    {key: 'providers', english: 'Providers', value: number(metrics.providerCount), icon: 'link', note: '제공기관 ID 기준'},
+    {key: 'quality', english: 'Quality Checked', value: number(metrics.checkedCount), icon: 'shield', note: `기술 QC · QA 측정 ${number(metrics.qualityCounts.MEASURED)}건`},
+  ];
+
+  return <div className="dashboard-reference data-catalog-reference">
+    <DashboardSidebar active={1} onNavigate={onNavigate}/>
+    <main className="db-main">
+      <header className="db-header">
+        <div><h1>SDSS Data Catalog | <span>Indonesia First Group Data Hub</span></h1><p>1차 Group 6개 주 대상 데이터 카탈로그 및 품질 현황</p></div>
+        <div className="dc-header-actions">
+          <button aria-haspopup="dialog" onClick={() => setDrawer('institutions')}><DashboardIcon name="network" size={18}/>기관 연계 상태</button>
+          <button aria-haspopup="dialog" onClick={() => openCollection()}><DashboardIcon name="data" size={18}/>신규 수집</button>
+          <button onClick={refresh} disabled={refreshing}><DashboardIcon name="globe" size={18}/>갱신</button>
+          <button aria-expanded={help} onClick={() => setHelp(value => !value)}><DashboardIcon name="book" size={18}/>도움말</button>
+          <button onClick={() => onNavigate(10)}><DashboardIcon name="bell" size={18}/>알림</button>
+        </div>
+      </header>
+      <section aria-label="카탈로그 핵심 지표">
+        <p className="dc-registry-scope">전체 조회 가능 자료 · {organization ? '인증된 기관 카탈로그' : '기존 카탈로그 및 공개 조회'}
+          {refreshing ? ' · 조회 중' : error ? ' · 조회 실패' : unknown ? ' · 등록 현황 미확인' : ''}</p>
+        <div className="db-kpi-row">{kpis.map(({key, english, value, icon, note}, index) =>
+          <button className={`db-kpi db-kpi-${index}`} type="button" key={key} data-kpi={key} aria-pressed={metric === key} disabled={unknown} onClick={() => drillDown(key)}>
+            <span className="db-kpi-icon"><DashboardIcon name={icon} size={35}/></span>
+            <div><h3>{metricNames[key]}<small>{english}</small></h3><strong className={key === 'latest' ? 'dc-date-value' : ''} title={key === 'latest' && !unknown ? metrics.latestRegisteredAt : undefined}>{value}</strong><p>{note}</p></div>
+            <DashboardIcon className="db-kpi-tail" name="bars" size={26}/>
+          </button>)}</div>
+      </section>
+      {activeDatasetId && !detail && <p className="dc-help">{unknown ? '상세 자료 조회 대기 · 현재 메타데이터 미확인' : '선택한 자료가 현재 Registry에 없습니다.'}<button onClick={() => selectDataset('')}>상세 선택 해제</button></p>}
+      {help && <div className="dc-help">지역·기간·데이터 유형을 선택하고 검색할 수 있습니다. 값이 없는 필드는 미확인으로 표시됩니다.<button onClick={() => onNavigate(25)}>기존 위성 검색·다운로드 도구 →</button></div>}
+
+      <div className="dc-top-grid">
+        <ReferencePanel title="대상 지역 (Indonesia First Group 6개 주)" icon="location">
+          <div className="dc-map-wrap"><ReferenceMap selected="" onSelect={id => { const province = firstGroupProvinces.find(row => row.id === id); if (province) toggleProvince(province.name); }}/>
+            <div className="dc-map-legend"><span><i/>1차 Group 6개 주 (공개 참조)</span><small>공식 사업 경계 미확정 · 2017 / ODbL 1.0</small></div>
+          </div>
+        </ReferencePanel>
+        <ReferencePanel title="카탈로그 검색 및 필터" icon="search" action="필터 초기화" onClick={clearFilters}>
+          <form onSubmit={event => {event.preventDefault(); setFilters({...draft}); setSelected([]); setMetric(undefined); setPage(1);}}>
+            <div className="dc-search"><DashboardIcon name="search" size={18}/><input aria-label="데이터명·제공기관 검색" value={draft.text} onChange={event => update('text', event.target.value)} placeholder="데이터명, 지역명, 제공기관 등 통합 검색하세요…"/><button>검색</button></div>
+            <p className="dc-province-label">지역 선택 <small>(Province)</small></p>
+            <div className="dc-province-chips">{firstGroupProvinces.map(province => <button type="button" key={province.id} className={draft.provinces.includes(province.name) ? 'active' : ''} aria-pressed={draft.provinces.includes(province.name)} onClick={() => toggleProvince(province.name)}>{province.name}</button>)}</div>
+            <div className="dc-filter-three">{option('type', '데이터 유형', 'Data Type')}{option('theme', '주제 분야', 'Theme')}{option('provider', '제공기관', 'Provider')}</div>
+            <div className="dc-filter-two">
+              <div><label htmlFor="catalog-period-start">시간 범위 <small>(Time Period)</small></label><div className="dc-time-filter">
+                <input id="catalog-period-start" aria-label="시작 연도" type="number" min="1900" max="2200" value={draft.from} onChange={event => update('from', event.target.value)} placeholder="시작 연도"/>
+                <span>~</span><input aria-label="종료 연도" type="number" min="1900" max="2200" value={draft.to} onChange={event => update('to', event.target.value)} placeholder="종료 연도"/>
+              </div></div>
+              <label>공간 범위 <small>(Spatial Extent)</small><select value={draft.provinces.length === 1 ? draft.provinces[0] : ''} onChange={event => update('provinces', event.target.value ? [event.target.value] : [])}><option value="">전체 (First Group 6개 주)</option>{firstGroupProvinces.map(province => <option key={province.id}>{province.name}</option>)}</select></label>
+              {option('access', '공개 수준', 'Access Level')}{option('format', '파일 형식', 'File Format')}
+            </div>
+            {filters.from && filters.to && filters.from > filters.to && <p className="dc-error" role="alert">시작 연도는 종료 연도보다 늦을 수 없습니다.</p>}
+          </form>
+        </ReferencePanel>
+      </div>
+
+      <section className="db-panel dc-dataset-panel" aria-labelledby="catalog-datasets-heading">
+        <div className="db-panel-heading">
+          <h2 id="catalog-datasets-heading" ref={listHeading} tabIndex={-1}><DashboardIcon name="matrix" size={23}/>데이터셋 목록 <small>(검색 {unknown ? '—' : filtered.length} / 총 {number(metrics.total)}개 · 선택 {selected.length})</small></h2>
+          <div><button onClick={() => setColumns(value => !value)} aria-expanded={columns}><DashboardIcon name="settings" size={14}/>표시 항목 설정</button><button onClick={csv} disabled={unknown || !filtered.length}><DashboardIcon name="report" size={14}/>목록 다운로드 (CSV)</button></div>
+        </div>
+        {columns && <label className="dc-columns"><input type="checkbox" checked={showFormat} onChange={event => setShowFormat(event.target.checked)}/>파일 형식 열 표시</label>}
+        {metric && <p className="dc-metric-filter"><span>{metricNames[metric]} · {filtered.length}개 데이터셋
+          {metric === 'providers' && ` · ${metrics.providerCount}개 제공기관`}
+          {metric === 'restricted' && ` · 기관 비공개 ${metrics.accessCounts.PRIVATE} · 제한 ${metrics.accessCounts.RESTRICTED} · 기밀 ${metrics.accessCounts.CONFIDENTIAL}`}
+          {metric === 'quality' && ` · 통과 ${metrics.qualityCounts.PASS} · 경고 ${metrics.qualityCounts.WARNING} · 실패 ${metrics.qualityCounts.FAIL} · 피복 측정 ${metrics.qualityCounts.MEASURED}`}</span><button type="button" onClick={clearFilters}>집계 필터 해제</button></p>}
+        <div className="dc-table-scroll" role="region" aria-label="데이터셋 표" tabIndex={0}><table>
+          <thead><tr><th><input type="checkbox" aria-label="검색 결과 전체 선택" checked={filtered.length > 0 && filtered.every(row => selected.includes(row.id))} onChange={event => setSelected(event.target.checked ? filtered.map(row => row.id) : [])}/></th>
+            {['데이터명 (Dataset Name)', '주제 (Theme)', '유형 (Type)', '대상 주 (Province)', '기간 / 연도 (Time Period)', '제공기관 (Provider)', '품질상태 (Quality)', '접근방식 (Access)', ...(showFormat ? ['형식 (Format)'] : []), '상세보기'].map(name => <th key={name} scope="col">{name}</th>)}
+          </tr></thead>
+          <tbody>{pageRows.map(row => <tr key={row.id} className={selected.includes(row.id) ? 'selected' : ''}>
+            <td><input type="checkbox" aria-label={`${row.name} 선택`} checked={selected.includes(row.id)} onChange={event => setSelected(current => event.target.checked ? [...current, row.id] : current.filter(id => id !== row.id))}/></td>
+            <td><button className="dc-row-name" onClick={() => selectDataset(row.id)}><DashboardIcon name="layers" size={16}/>{row.name}</button></td>
+            <td>{known(row.theme)}</td><td>{known(row.type)}</td><td>{row.provinces.length ? row.provinces.map(province => <span key={province} className="dc-region-tag">{province}</span>) : '미확인'}</td>
+            <td>{row.from || row.to ? `${row.from || '미확인'} – ${row.to || '미확인'}` : '미확인'}</td><td>{known(row.provider)}</td>
+            <td><span className={`dc-quality-pill ${['VALIDATED', 'PASS', 'PASS_NATIVE_FILES'].includes(row.quality) ? 'validated' : ''}`}>{known(row.quality)}</span></td>
+            <td>{known(row.access)}</td>{showFormat && <td>{known(row.format)}</td>}
+            <td><button className="dc-detail-button" onClick={() => selectDataset(row.id)} aria-label={`${row.name} 상세보기`}>›</button></td>
+          </tr>)}</tbody>
+        </table>
+        {!filtered.length && <p className="dc-table-empty" role={error ? 'alert' : undefined}>{refreshing ? '등록 자료 조회 중'
+          : error ? `등록부 조회 실패 · ${organization ? error : '기존 데이터셋 API에 연결할 수 없습니다.'}`
+          : unknown ? '등록 현황 미확인' : '조건에 맞는 실제 등록 데이터셋이 없습니다.'}</p>}
+        </div>
+        <div className="dc-pagination">
+          <label>정렬 <select value={sort} onChange={event => {setSort(event.target.value as typeof sort); setPage(1);}}><option value="registry">등록부 순서</option><option value="registered">최근 등록순</option><option value="title">데이터명순</option></select></label>
+          {ordered.length > 0 && <nav aria-label="데이터셋 목록 페이지"><button type="button" disabled={currentPage <= 1} onClick={() => setPage(currentPage - 1)}>이전</button><span aria-live="polite">{currentPage} / {pages} 페이지</span><button type="button" disabled={currentPage >= pages} onClick={() => setPage(currentPage + 1)}>다음</button></nav>}
+        </div>
+      </section>
+
+      <details className="dc-statistics">
+        <summary>데이터 분포 및 품질 통계</summary>
+        <div className="dc-middle-grid">
+          <ReferencePanel title={`주제별 데이터 분포 (${number(metrics.total)}개 데이터셋)`} icon="donut" onClick={() => onNavigate(11)}>
+            <div className="db-dataset-body"><div className="db-donut" style={{background: rows.length ? `conic-gradient(${gradient})` : '#e8edf3'}}><div><strong>{number(metrics.total)}</strong><span>데이터셋<br/>(Datasets)</span></div></div>
+              <div className="db-dataset-legend">{themes.length ? themes.map((theme, index) => <div key={theme.name}><i style={{background: colors[index % colors.length]}}/><span>{theme.name}</span><b>{theme.count} <small>({Math.round(theme.count / rows.length * 100)}%)</small></b></div>) : <p className="dc-empty-small">{unknown ? '분포 조회 미확인' : '등록된 데이터 없음'}</p>}</div></div>
+          </ReferencePanel>
+          <ReferencePanel title={providerNames.length > 6 ? '제공기관별 현황 (6개 기관)' : '제공기관별 현황 (데이터셋 수)'} icon="target" onClick={() => onNavigate(11)}>
+            <div className="dc-provider-chart"><div className="dc-provider-axis"><span>{providerRows.length ? maxProvider : '—'}</span><span>{providerRows.length ? Math.round(maxProvider / 2) : '—'}</span><span>{providerRows.length ? '0' : '—'}</span></div><div className="dc-provider-bars">{providerRows.length ? providerRows.map((provider, index) => <div key={provider.id}><b>{provider.count}</b><i style={{height: `${provider.count / maxProvider * 82}px`, background: colors[index % colors.length]}}/><span>{provider.name}</span></div>) : <p>제공기관 {unknown ? '조회 미확인' : '미확인'}</p>}</div></div>
+          </ReferencePanel>
+          <ReferencePanel title="데이터 품질 현황" icon="clipboard" onClick={() => onNavigate(10)}>
+            <div className="dc-quality-list">{metadata.map(([title, value]) => <div key={title}><span>{title}</span><i className="dc-quality-track"><b style={{width: `${rows.length ? value / rows.length * 100 : 0}%`, background: colors[0]}}/></i><strong>{number(value)}건</strong></div>)}</div>
+            <p className="dc-quality-breakdown">QC 완료 결과 {Object.entries(metrics.qualityCounts).map(([status, count]) => `${known(status)} ${number(count)}건`).join(' · ') || '미확인'}</p>
+          </ReferencePanel>
+        </div>
+      </details>
+
+      <div className="dc-bottom-grid">
+        <section className="db-panel"><div className="db-panel-heading"><h2><DashboardIcon name="bulb" size={19}/>카탈로그 활용 인사이트</h2></div><div className="dc-tips">{catalogInsights.map(item => <button key={item.step} onClick={() => onNavigate(item.step)}><DashboardIcon name={item.icon} size={22}/><span><strong>{item.title}</strong></span><b>›</b></button>)}</div></section>
+        <section className="db-panel"><div className="db-panel-heading"><h2><DashboardIcon name="network" size={19}/>데이터 활용 워크플로우</h2></div><div className="dc-flow">{([['data', 'Data Catalog', '메타데이터 확인', 1], ['cube', 'GeoAI Toolbox', '모델 선택·준비도', 12], ['settings', 'Model Workspace', '입력·실행 gate', 12], ['report', 'Results / Reports', '검증 결과·근거', 19]] as const).map(([icon, title, description, step], index) => <button key={title} onClick={() => onNavigate(step)}><DashboardIcon name={icon} size={23}/><span><strong>{title}</strong><small>{description}</small></span>{index < 3 && <b>→</b>}</button>)}</div></section>
+      </div>
+
+      {drawer === 'institutions' && <CatalogDrawer title="기관 연계 상태" onClose={closeDrawer}>
+        <form className="dc-institution-connect" onSubmit={event => {event.preventDefault(); registry.connect(token.trim()); setToken('');}}>
+          <label>기관 저장소 조회 토큰<input type="password" autoComplete="off" value={token} onChange={event => setToken(event.target.value)}/></label>
+          <div><button type="submit" disabled={!token.trim() || refreshing}>기관 카탈로그 연결</button>
+            {organization && <button type="button" onClick={registry.disconnect}>기관 카탈로그 연결 해제</button>}</div>
+          {organization && <p role="status">{refreshing ? '기관 카탈로그 조회 중' : error || '기관 카탈로그 연결됨'}</p>}
+        </form>
+        <InstitutionSources catalogDetail/>
+      </CatalogDrawer>}
+      {drawer === 'collection' && <CatalogDrawer title="수집 관리" onClose={closeDrawer}><DataHubCollectionPanel initialPlanId={receiptPlan} onRegistered={refresh} readAuthorization={registry.authorization}/></CatalogDrawer>}
+      {!drawer && detail && <CatalogDrawer title="등록 데이터 상세" onClose={() => selectDataset('')} presentation="detail">
+        <div className="dc-detail-dialog"><h3>{detail.name}</h3><dl>{Object.entries(detail).map(([key, value]) => <div key={key}><dt>{detailLabels[key] || key}</dt><dd>{Array.isArray(value) ? value.join(' · ') || '미확인' : key === 'registeredAt' && value && Number.isFinite(Date.parse(String(value))) ? new Date(String(value)).toLocaleString('ko-KR', {timeZone: 'Asia/Seoul', hour12: false}) + ' KST' : known(value)}</dd></div>)}</dl>
+          {organization ? <AuthenticatedDatasetLineage key={detail.id} readLineage={registry.readLineage} datasetId={detail.id}/>
+            : <DatasetLineageDiagnostics key={`${detail.id}:${detail.version}:${detail.sha256}`}/>}
+          <p>Registry의 읽기 전용 메타데이터입니다.</p>
+          {/^[a-f0-9]{64}$/.test(detail.receiptId) && <button onClick={() => openCollection(detail.receiptId)}>수집 영수증 열기</button>}
+          <button onClick={() => onNavigate(28)}>이 데이터 메타데이터·품질 검토 →</button><button onClick={() => onNavigate(11)}>메타데이터 원본 검토 →</button>
+        </div>
+      </CatalogDrawer>}
+    </main>
+  </div>;
 }

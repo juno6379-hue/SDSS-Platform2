@@ -1,6 +1,7 @@
-import {useEffect, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import {ReferencePanel} from './DashboardReference';
 import {firstGroupProvinces} from './provinces';
+import {CollectionJobControls, SentinelGapPanel} from './DataHubCollectionActions';
 
 const base = '/api/v1/datahub/collection';
 type Source = {id: string; name: string; protocol: string; endpoint: string | null; blocker: string | null};
@@ -33,7 +34,9 @@ async function getJson<T>(relative: string, init?: RequestInit): Promise<T> {
   return body as T;
 }
 
-export default function DataHubCollectionPanel() {
+export default function DataHubCollectionPanel({initialPlanId, onRegistered, readAuthorization}: {
+  initialPlanId?: string; onRegistered?: () => void; readAuthorization?: () => string;
+} = {}) {
   const [sources, setSources] = useState<Source[]>([]);
   const [source, setSource] = useState('big-admin-district');
   const [region, setRegion] = useState('banten');
@@ -42,13 +45,22 @@ export default function DataHubCollectionPanel() {
   const [plan, setPlan] = useState<Plan>();
   const [receipt, setReceipt] = useState<Receipt>();
   const [lookup, setLookup] = useState('');
+  const [activePlan, setActivePlan] = useState('');
   const [optical, setOptical] = useState<OpticalAudit>();
   const [opticalError, setOpticalError] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const observedRegistration = useRef('');
   const current = sources.find(row => row.id === source);
   const dated = current?.protocol === 'STAC';
   const label = (value: string) => statuses[value] ?? value;
+  const request = useCallback(<T,>(path: string, init?: RequestInit) => {
+    const authentication = readAuthorization?.();
+    if (!authentication || (init?.method && init.method !== 'GET')) return getJson<T>(path, init);
+    const headers = new Headers(init?.headers);
+    headers.set('Authorization', authentication);
+    return getJson<T>(path, {...init, headers});
+  }, [readAuthorization]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -58,14 +70,37 @@ export default function DataHubCollectionPanel() {
     return () => controller.abort();
   }, []);
 
+  useEffect(() => {
+    if (!initialPlanId || !/^[a-f0-9]{64}$/.test(initialPlanId)) return;
+    const controller = new AbortController();
+    setLookup(initialPlanId);
+    setBusy(true);
+    void request<Receipt>('/plans/' + initialPlanId + '/status', {signal: controller.signal})
+      .then(currentReceipt => {
+        if (controller.signal.aborted) return;
+        setReceipt(currentReceipt);
+        setActivePlan(initialPlanId);
+      })
+      .catch(reason => { if (!controller.signal.aborted) setError(reason.message); })
+      .finally(() => { if (!controller.signal.aborted) setBusy(false); });
+    return () => controller.abort();
+  }, [initialPlanId, request]);
+
   async function refresh(id: string) {
-    setReceipt(await getJson<Receipt>('/plans/' + id + '/status'));
+    const currentReceipt = await request<Receipt>('/plans/' + id + '/status');
+    setReceipt(currentReceipt);
+    setActivePlan(id);
+    if (currentReceipt.dataset_id && currentReceipt.dataset_id !== observedRegistration.current) {
+      observedRegistration.current = currentReceipt.dataset_id;
+      onRegistered?.();
+    }
   }
 
   async function loadStatus(id: string) {
     setError('');
     setBusy(true);
     setReceipt(undefined);
+    setActivePlan('');
     try { await refresh(id); }
     catch (reason) { setError(reason instanceof Error ? reason.message : 'COLLECTION_API_FAILED'); }
     finally { setBusy(false); }
@@ -75,6 +110,7 @@ export default function DataHubCollectionPanel() {
     setBusy(true);
     setPlan(undefined);
     setReceipt(undefined);
+    setActivePlan('');
     setError('');
     try {
       const reply = await getJson<Plan>('/plans', {
@@ -93,7 +129,7 @@ export default function DataHubCollectionPanel() {
 
   async function auditOptical() {
     setOpticalError('');
-    try { setOptical(await getJson<OpticalAudit>('/banten-optical')); }
+    try { setOptical(await request<OpticalAudit>('/banten-optical')); }
     catch (reason) {
       setOpticalError(reason instanceof Error && reason.message === 'BANTEN_OPTICAL_VERIFICATION_PENDING'
         ? '반텐 광학 검증 결과 대기' : '반텐 광학 검증 조회 실패');
@@ -130,7 +166,8 @@ export default function DataHubCollectionPanel() {
         <ul>{plan.selected.map(row => <li key={row.id}>
           {row.id} {row.acquired?.slice(0, 10)} {row.missing_assets?.length ? ' · 미확인 ' + row.missing_assets.join(', ') : ''}
         </li>)}</ul>
-        <p>계획 ID <code style={{overflowWrap: 'anywhere'}}>{plan.plan_id}</code></p>
+        <p><button type="button" aria-label="생성한 수집계획 상태 조회" disabled={busy}
+          onClick={() => void loadStatus(plan.plan_id)}>계획 상태 조회</button> <code style={{overflowWrap: 'anywhere'}}>{plan.plan_id}</code></p>
       </div>}
       <form className="dc-filter-three" onSubmit={event => { event.preventDefault(); setPlan(undefined); void loadStatus(lookup.trim()); }}>
         <label>기존 수집계획 ID<input value={lookup} onChange={event => setLookup(event.target.value)} disabled={busy} spellCheck={false}/></label>
@@ -145,6 +182,8 @@ export default function DataHubCollectionPanel() {
         {receipt.model && <p>분석 입력 상태 · {label(receipt.model.status)}</p>}
         {receipt.blockers.map(reason => <p key={reason}>{label(reason)}</p>)}
       </div>}
+      {activePlan && receipt && <CollectionJobControls key={activePlan} api={request} planId={activePlan}
+        receiptStatus={receipt.status} onReceipt={() => refresh(activePlan)}/>}
       <button type="button" onClick={() => void auditOptical()}>반텐 연차 광학 품질 조회</button>
       {opticalError && <p role="status">{opticalError}</p>}
       {optical && <div aria-live="polite">
@@ -160,6 +199,7 @@ export default function DataHubCollectionPanel() {
           </tr>)}</tbody>
         </table></div>
       </div>}
+      <SentinelGapPanel api={getJson} base={base}/>
     </div>
   </ReferencePanel>;
 }

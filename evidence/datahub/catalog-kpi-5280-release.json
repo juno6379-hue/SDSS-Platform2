@@ -1,0 +1,168 @@
+{
+  "checked_at": "2026-12-30T14:52:30.259605+00:00",
+  "application": "http://127.0.0.1:5280/#/catalog",
+  "same_verified_api_and_web_images_as_5292": true,
+  "preserved_5280_datahub_volume": true,
+  "separate_5292_volume": true,
+  "prior_containers_stopped_for_rollback": true,
+  "api_image_id": "sha256:51551f2bb56029bf3268aecc0afef3322c753f52731b6d90798aaaab0ff9f6a4",
+  "web_image_id": "sha256:a582ed175d454b1facc776fd4e4549f0e503ca5376b743010a911c5e98be82e6",
+  "live_kpis_and_matching_drilldowns_verified": 6,
+  "authorized_catalog_and_private_receipt_reads": "PASS",
+  "anonymous_catalog_and_private_receipt_reads": "HTTP_403",
+  "csv_search_detail_lineage_and_receipt": "PASS",
+  "partial_and_unavailable_registry_unknown_display": "PASS",
+  "viewport_layouts": [
+    {
+      "viewportWidth": 1920,
+      "rootScrollWidth": 1905,
+      "sidebarWidth": 230,
+      "mainWidth": 1675,
+      "headerY": 10,
+      "kpiY": 111.078125,
+      "kpiInsideViewport": true,
+      "kpiColumns": 6,
+      "tableInternalOverflow": false,
+      "nominal_viewport": [
+        1920,
+        1080
+      ],
+      "zoom_layout_equivalent": 1
+    },
+    {
+      "viewportWidth": 1600,
+      "rootScrollWidth": 1585,
+      "sidebarWidth": 230,
+      "mainWidth": 1355,
+      "headerY": 10,
+      "kpiY": 111.078125,
+      "kpiInsideViewport": true,
+      "kpiColumns": 6,
+      "tableInternalOverflow": false,
+      "nominal_viewport": [
+        1600,
+        900
+      ],
+      "zoom_layout_equivalent": 1
+    },
+    {
+      "viewportWidth": 1366,
+      "rootScrollWidth": 1351,
+      "sidebarWidth": 230,
+      "mainWidth": 1121,
+      "headerY": 9,
+      "kpiY": 147.390625,
+      "kpiInsideViewport": true,
+      "kpiColumns": 3,
+      "tableInternalOverflow": false,
+      "nominal_viewport": [
+        1366,
+        768
+      ],
+      "zoom_layout_equivalent": 1
+    },
+    {
+      "viewportWidth": 1280,
+      "rootScrollWidth": 1265,
+      "sidebarWidth": 230,
+      "mainWidth": 1035,
+      "headerY": 9,
+      "kpiY": 147.390625,
+      "kpiInsideViewport": true,
+      "kpiColumns": 3,
+      "tableInternalOverflow": false,
+      "nominal_viewport": [
+        1280,
+        720
+      ],
+      "zoom_layout_equivalent": 1
+    },
+    {
+      "viewportWidth": 1536,
+      "rootScrollWidth": 1521,
+      "sidebarWidth": 230,
+      "mainWidth": 1291,
+      "headerY": 9,
+      "kpiY": 101.390625,
+      "kpiInsideViewport": true,
+      "kpiColumns": 6,
+      "tableInternalOverflow": false,
+      "nominal_viewport": [
+        1920,
+        1080
+      ],
+      "zoom_layout_equivalent": 1.25
+    },
+    {
+      "viewportWidth": 1280,
+      "rootScrollWidth": 1265,
+      "sidebarWidth": 230,
+      "mainWidth": 1035,
+      "headerY": 9,
+      "kpiY": 147.390625,
+      "kpiInsideViewport": true,
+      "kpiColumns": 3,
+      "tableInternalOverflow": false,
+      "nominal_viewport": [
+        1600,
+        900
+      ],
+      "zoom_layout_equivalent": 1.25
+    },
+    {
+      "viewportWidth": 1093,
+      "rootScrollWidth": 1078,
+      "sidebarWidth": 205,
+      "mainWidth": 873,
+      "headerY": 9,
+      "kpiY": 147.390625,
+      "kpiInsideViewport": true,
+      "kpiColumns": 3,
+      "tableInternalOverflow": true,
+      "nominal_viewport": [
+        1366,
+        768
+      ],
+      "zoom_layout_equivalent": 1.25
+    },
+    {
+      "viewportWidth": 1024,
+      "rootScrollWidth": 1009,
+      "sidebarWidth": 205,
+      "mainWidth": 804,
+      "headerY": 9,
+      "kpiY": 147.390625,
+      "kpiInsideViewport": true,
+      "kpiColumns": 3,
+      "tableInternalOverflow": true,
+      "nominal_viewport": [
+        1280,
+        720
+      ],
+      "zoom_layout_equivalent": 1.25
+    },
+    {
+      "viewportWidth": 390,
+      "rootScrollWidth": 375,
+      "sidebarWidth": 375,
+      "mainWidth": 375,
+      "headerY": 142,
+      "kpiY": 342.984375,
+      "kpiInsideViewport": true,
+      "kpiColumns": 2,
+      "tableInternalOverflow": true,
+      "nominal_viewport": [
+        390,
+        844
+      ],
+      "zoom_layout_equivalent": 1
+    }
+  ],
+  "existing_navigation_clicks": 7,
+  "existing_optical_and_esri_apis_on_both_ports": "HTTP_200",
+  "operator_role_reached_missing_plan_gate": 404,
+  "reviewer_role_reached_missing_plan_gate": 404,
+  "operator_registration_rejected": 403,
+  "new_collection_created_by_verification": false,
+  "legacy_dataset_endpoint_http": 502
+}

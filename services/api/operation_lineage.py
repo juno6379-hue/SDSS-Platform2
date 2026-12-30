@@ -6,7 +6,9 @@ from hmac import compare_digest
 from typing import Annotated, Literal
 
 from fastapi import HTTPException, Path, Request
+from fastapi.responses import JSONResponse
 
+from services.storage.dataset_catalog import catalog_snapshot
 from services.storage.objects import ObjectStore
 from services.storage.store import LineageStore, StorageError
 
@@ -78,6 +80,20 @@ def mount_operation_lineage(app):
             return {"status": "VERIFIED_PROJECT_STORAGE", "asset_count": len(inventory)}
         except _connection_errors():
             raise HTTPException(503, detail="PROJECT_STORAGE_PROBE_FAILED") from None
+
+    @app.get("/api/storage/catalog")
+    def storage_catalog(request: Request):
+        store, institution = _principal(request)
+        try:
+            with store.transaction(institution) as transaction:
+                catalog = catalog_snapshot(transaction)
+        except StorageError as exc:
+            if str(exc) == "CATALOG_SNAPSHOT_LIMIT_EXCEEDED":
+                raise HTTPException(503, detail="CATALOG_SNAPSHOT_LIMIT_EXCEEDED") from None
+            raise HTTPException(503, detail="AUTHORIZED_DATASET_CATALOG_UNAVAILABLE") from None
+        except _connection_errors():
+            raise HTTPException(503, detail="AUTHORIZED_DATASET_CATALOG_UNAVAILABLE") from None
+        return JSONResponse(catalog, headers={"Cache-Control": "private, no-store", "Vary": "Authorization"})
 
     @app.get("/api/lineage/{kind}/{key}")
     def lineage(request: Request, kind: EntityKind, key: EntityKey):

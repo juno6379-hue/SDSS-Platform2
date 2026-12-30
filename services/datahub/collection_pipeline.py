@@ -92,6 +92,10 @@ def worker_lock(path):
         yield
 
 
+class CollectionPaused(Exception):
+    """The worker reached a persisted checkpoint after a pause request."""
+
+
 class Collection:
     def __init__(self, root, workspace=None):
         self.root = Path(root).resolve()
@@ -195,7 +199,7 @@ class Collection:
                 "selected_count": len(plan["selected"]), "execution_started": False,
                 "blockers": [plan["source"]["blocker"] or ("NO_CANDIDATES" if not plan["selected"] else "WORKER_AUTHORIZATION_REQUIRED")]}
 
-    def run(self, plan_id, *, approval, max_bytes, register=False):
+    def run(self, plan_id, *, approval, max_bytes, register=False, stop=None):
         if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.:/-]{2,120}", approval):
             raise CollectionBlocked("COLLECTION_APPROVAL_REFERENCE_REQUIRED")
         if not 0 < max_bytes <= 2_000_000_000:
@@ -221,18 +225,24 @@ class Collection:
                 if name not in result["stages"]:
                     result["stages"].append(name)
                 checkpoint(directory / "receipt.json", encode(result))
+                check_pause()
 
             prior = self.status(plan_id)
             if prior.get("status") == "REGISTERED_PRIVATE":
                 return prior
-            stage("ACQUIRE", status="RUNNING")
+
+            def check_pause():
+                if stop is not None and stop():
+                    raise CollectionPaused
+
             try:
+                stage("ACQUIRE", status="RUNNING")
                 if source.protocol in ("ArcGIS REST", "WFS", "OGC API Features"):
                     self.vector(directory, plan, polygon, max_bytes, stage)
                 elif source.protocol == "ArcGIS ImageServer":
                     self.demnas(directory, plan, polygon, max_bytes, stage)
                 else:
-                    self.optical(directory, plan, polygon, max_bytes, stage)
+                    self.optical(directory, plan, polygon, max_bytes, stage, check_pause)
                 if register:
                     if result["qc"]["status"] == "PASS_NUMERIC_DATUM_PENDING":
                         raise CollectionBlocked("DEMNAS_VERTICAL_DATUM_NOT_VERIFIED_FOR_REGISTRATION")
@@ -241,10 +251,32 @@ class Collection:
                     stage("MODEL_HANDOFF", status="REGISTERED_PRIVATE", dataset_id=dataset_id)
                 else:
                     stage("QC", status="STAGING_VALIDATED", blockers=["INSTITUTIONAL_REGISTRATION_NOT_REQUESTED"])
+            except CollectionPaused:
+                result.update(status="PAUSED", checked_at=utcnow(), blockers=[])
+                checkpoint(directory / "receipt.json", encode(result))
             except Exception as error:
                 reason = str(error) if isinstance(error, CollectionBlocked) else type(error).__name__
-                stage(result["stage"], status="BLOCKED", blockers=[reason])
+                result.update(status="BLOCKED", checked_at=utcnow(), blockers=[reason])
+                checkpoint(directory / "receipt.json", encode(result))
             return result
+
+    def register_staged(self, plan_id):
+        directory, plan = self.load(plan_id)
+        with worker_lock(directory / "work.lock"):
+            receipt = self.status(plan_id)
+            if receipt.get("status") == "REGISTERED_PRIVATE":
+                return receipt
+            if (receipt.get("status") != "STAGING_VALIDATED"
+                    or receipt.get("qc", {}).get("status") not in {"PASS", "PASS_NATIVE_FILES"}
+                    or receipt.get("source") != plan["source"]
+                    or receipt.get("boundary_sha256") != plan["boundary_sha256"]):
+                raise CollectionBlocked("COLLECTION_QC_NOT_ELIGIBLE_FOR_REGISTRATION")
+            dataset_id = self.register(directory, plan_id, receipt)
+            receipt.update(stage="MODEL_HANDOFF", status="REGISTERED_PRIVATE", dataset_id=dataset_id,
+                           checked_at=utcnow(), blockers=[])
+            receipt["stages"].extend(("REGISTER", "MODEL_HANDOFF"))
+            checkpoint(directory / "receipt.json", encode(receipt))
+            return receipt
 
     def vector(self, directory, plan, polygon, maximum, stage):
         from shapely import force_2d, make_valid
@@ -390,7 +422,7 @@ class Collection:
         stage("QC", qc=qc, coverage=bounds, standard_assets={"cog": pin(output, directory)},
               model={"id": None, "status": "VERTICAL_DATUM_PENDING", "training_started": False})
 
-    def optical(self, directory, plan, polygon, maximum, stage):
+    def optical(self, directory, plan, polygon, maximum, stage, check_pause=None):
         from shapely.geometry import mapping, shape
 
         from services.datahub.westjava_native import Provider, ProviderLimit
@@ -442,7 +474,7 @@ class Collection:
                 if file.exists() and (not checksum.exists() or checksum.read_text() != pin(file, directory)["sha256"]):
                     raise CollectionBlocked("OPTICAL_ASSET_LOCAL_PIN_MISMATCH")
                 if not file.exists():
-                    self.transfer_optical(provider, sensor, band, asset, file)
+                    self.transfer_optical(provider, sensor, band, asset, file, check_pause)
                 details[band] = self.check_optical(file, key, band, asset["bytes"])
                 raw_assets[band] = pin(file, directory)
                 stage("ACQUIRE", planned_bytes=planned_bytes, raw_assets=raw_assets,
@@ -507,7 +539,7 @@ class Collection:
         return result | {"mosaic-input": pin(target, directory)}
 
     @staticmethod
-    def transfer_optical(provider, sensor, band, asset, file):
+    def transfer_optical(provider, sensor, band, asset, file, check_pause=None):
         from services.datahub.westjava_native import RANGE_SIZE
 
         partial = file.with_suffix(file.suffix + ".part")
@@ -516,6 +548,8 @@ class Collection:
         if offset > length:
             raise CollectionBlocked("RESUME_PARTIAL_EXCEEDS_PLAN")
         while offset < length:
+            if check_pause is not None:
+                check_pause()
             end = min(offset + RANGE_SIZE, length) - 1
             headers = {"If-Match": asset["etag"], "Accept-Encoding": "identity", "Range": f"bytes={offset}-{end}"}
             with provider.request(sensor, asset["uri"], headers=headers) as reply:

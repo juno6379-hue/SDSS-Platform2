@@ -1,5 +1,9 @@
 # SDSS-Platform2 지속 개발 원장
 
+## 2026-12-30 인증 카탈로그 5280 반영
+
+- `VERIFIED_REAL` 5292에서 검증한 카탈로그 API·웹을 기존 5280 작업 원장 및 역할에 연결했다. 실제 6개 KPI·검색·CSV·상세·계보·수집 영수증을 클릭 대조했고 데스크톱·모바일 9개 화면 조건 및 기존 메뉴를 확인했다. [운영·검증 문서](docs/data/CATALOG_DATASET_REGISTRY.md) · [재검증 기록](evidence/datahub/catalog-kpi-5280-release.json)
+
 ## 2026-12-30 반텐 6개 연도 광학 수집·QA·학습
 
 - Sentinel-2 승인 원본 224개와 Landsat 장면 24개를 재사용했다. 동일 Landsat 장면의 미보유 포화 QA 8개 1,785,182바이트를 확인해 확보했다.

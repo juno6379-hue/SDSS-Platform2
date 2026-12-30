@@ -43,6 +43,13 @@ def test_vector_run_replay_and_scope(tmp_path, monkeypatch):
     worker = pipeline.Collection(tmp_path)
     plan = worker.plan("big-admin-district", "banten", *DATES, 8)
     pid = plan["plan_id"]
+    paused = worker.run(pid, approval="reviewed-fixture", max_bytes=15000, stop=lambda: bool(acquire_calls))
+    assert paused["status"] == "PAUSED"
+    assert paused["stage"] == "NORMALIZE"
+    assert paused["transferred_bytes"] == len(fixture)
+    assert worker.status(pid) == paused
+    with pytest.raises(sources.CollectionBlocked, match="COLLECTION_QC_NOT_ELIGIBLE_FOR_REGISTRATION"):
+        worker.register_staged(pid)
     response = worker.run(pid, approval="reviewed-fixture", max_bytes=15000)
     assert response["status"] == "STAGING_VALIDATED"
     assert response["qc"]["inside_aoi_features"] == 1

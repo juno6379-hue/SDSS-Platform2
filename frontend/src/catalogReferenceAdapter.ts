@@ -1,9 +1,93 @@
 import { diagnosticRecord, diagnosticText } from './inputDiagnosticsAdapter.ts';
-export type CatalogDataset = {id:string;name:string;type:string;theme:string;provider:string;provinces:string[];from:string;to:string;access:string;format:string;quality:string;crs:string;version:string;sha256:string;license:string;registeredAt:string};
+export type CatalogDataset = {id:string;name:string;type:string;theme:string;provider:string;providerId:string;provinces:string[];from:string;to:string;access:string;format:string;quality:string;qualityCheckStatus:string;crs:string;version:string;sha256:string;license:string;registeredAt:string;publicationState:string;receiptId:string;sourceId:string;modelStatus:string;assetCount:number|string;featureCount:number|string;qaPolicy:string;clearCoverage:string;receiptSha256:string};
+export type CatalogMetric = 'total'|'latest'|'public'|'restricted'|'providers'|'quality';
 export type CatalogFilters = {text:string;provinces:string[];type:string;theme:string;provider:string;from:string;to:string;access:string;format:string};
 export const emptyCatalogFilters:CatalogFilters={text:'',provinces:[],type:'',theme:'',provider:'',from:'',to:'',access:'',format:''};
 function string(value:unknown):string {if(typeof value==='number')return String(value);if(typeof value!=='string'||!value.trim())return '';const text=diagnosticText(value);return text.startsWith('[비공개')?'':text;}
-export function projectCatalogDataset(value:unknown):CatalogDataset {const row=diagnosticRecord(value),metadata=diagnosticRecord(row.metadata),time=diagnosticRecord(row.time_range||metadata.time_range),source=diagnosticRecord(row.source);const province=row.provinces||row.province||metadata.provinces||metadata.province;return {id:string(row.id||row.dataset_id),name:string(row.name||row.title||metadata.title||row.dataset_id||row.id),type:string(row.data_type||metadata.data_type||row.kind),theme:string(row.theme||metadata.theme),provider:string(row.provider||metadata.provider||source.institution||source.provider),provinces:(Array.isArray(province)?province:province?[province]:[]).map(string).filter(Boolean),from:string(row.start_date||metadata.start_date||time.start||row.year),to:string(row.end_date||metadata.end_date||time.end||row.year),access:string(row.access_class||metadata.access_class),format:string(row.file_format||row.format||metadata.file_format),quality:string(row.quality_status||metadata.quality_status),crs:string(row.crs||metadata.crs),version:string(row.version||metadata.version),sha256:string(row.sha256),license:string(row.license||metadata.license),registeredAt:string(row.updated_at||row.created_at||row.recorded_at)};}
+const accessClasses = new Set(['PUBLIC','PRIVATE','RESTRICTED','CONFIDENTIAL']);
+const restrictedClasses = new Set(['PRIVATE','RESTRICTED','CONFIDENTIAL']);
+const qualityStates:Record<string,string> = {
+  PASS:'PASS', PASS_NATIVE_FILES:'PASS', VALIDATED:'PASS', WARNING:'WARNING',
+  PASS_NUMERIC_DATUM_PENDING:'WARNING', FAIL:'FAIL', REJECTED:'FAIL',
+  QA_COVERAGE_MEASURED:'MEASURED',
+};
+const count = (value:unknown) => typeof value==='number' && Number.isSafeInteger(value) && value>=0 ? value : '';
+function registrationTime(value:unknown) {
+  const candidate=string(value);
+  return /^\d{4}-\d{2}-\d{2}T.+(?:Z|[+-]\d{2}:\d{2})$/i.test(candidate) && Number.isFinite(Date.parse(candidate))
+    ? candidate : '';
+}
+export function projectCatalogDataset(value:unknown):CatalogDataset {
+  const row=diagnosticRecord(value), metadata=diagnosticRecord(row.metadata), time=diagnosticRecord(row.time_range||metadata.time_range);
+  const source=diagnosticRecord(row.source), qc=diagnosticRecord(row.qc), model=diagnosticRecord(row.model);
+  const province=row.provinces||row.province||metadata.provinces||metadata.province;
+  const access=string(row.access_class||metadata.access_class||row.access);
+  const qualityCheckStatus=string(row.quality_check_status||qc.status||row.quality_status||metadata.quality_status);
+  const fraction=row.qa_valid_fraction;
+  return {
+    id:string(row.id||row.dataset_id), name:string(row.name||row.title||metadata.title||row.dataset_id||row.id),
+    type:string(row.data_type||metadata.data_type||row.kind), theme:string(row.theme||metadata.theme),
+    provider:string(row.provider||metadata.provider||source.institution||source.provider),
+    providerId:string(row.provider_institution_id||source.institution_id||metadata.provider_institution_id),
+    provinces:(Array.isArray(province)?province:province?[province]:[]).map(string).filter(Boolean),
+    from:string(row.start_date||metadata.start_date||time.start||row.year), to:string(row.end_date||metadata.end_date||time.end||row.year),
+    access:accessClasses.has(access)?access:'', format:string(row.file_format||row.format||metadata.file_format),
+    quality:Object.hasOwn(qualityStates,qualityCheckStatus)?qualityStates[qualityCheckStatus]:'',
+    qualityCheckStatus, crs:string(row.crs||metadata.crs),
+    version:string(row.version||metadata.version), sha256:string(row.sha256), license:string(row.license||metadata.license),
+    registeredAt:registrationTime(row.registered_at||metadata.registered_at),
+    publicationState:string(row.publication_state), receiptId:string(row.receipt_id), sourceId:string(row.source_id||source.id),
+    modelStatus:string(row.model_input_status||model.status), assetCount:count(row.asset_count), featureCount:count(row.feature_count),
+    qaPolicy:string(row.qa_policy), receiptSha256:string(row.receipt_sha256),
+    clearCoverage:typeof fraction==='number'&&Number.isFinite(fraction)&&fraction>=0&&fraction<=1
+      ? `${(fraction*100).toFixed(2)}%`:'',
+  };
+}
+
+export function uniqueCatalogDatasets(values:unknown[]) {
+  const byId=new Map<string,CatalogDataset>();
+  for (const value of values) {
+    const row=projectCatalogDataset(value);
+    if (row.id && !byId.has(row.id)) byId.set(row.id,row);
+  }
+  return [...byId.values()];
+}
+
+export function catalogMetrics(rows:CatalogDataset[]) {
+  const qualityCounts={PASS:0,WARNING:0,FAIL:0,MEASURED:0};
+  const accessCounts={PUBLIC:0,PRIVATE:0,RESTRICTED:0,CONFIDENTIAL:0};
+  const providers=new Set<string>();
+  let latestRegisteredAt='', unknownAccessCount=0;
+  for (const row of rows) {
+    if (Object.hasOwn(qualityCounts,row.quality)) qualityCounts[row.quality as keyof typeof qualityCounts]++;
+    if (accessClasses.has(row.access)) accessCounts[row.access as keyof typeof accessCounts]++;
+    else unknownAccessCount++;
+    if (row.providerId) providers.add(row.providerId);
+    if (row.registeredAt && (!latestRegisteredAt || Date.parse(row.registeredAt)>Date.parse(latestRegisteredAt))) {
+      latestRegisteredAt=row.registeredAt;
+    }
+  }
+  return {
+    total:rows.length, latestRegisteredAt, publicCount:accessCounts.PUBLIC,
+    restrictedCount:accessCounts.PRIVATE+accessCounts.RESTRICTED+accessCounts.CONFIDENTIAL, providerCount:providers.size,
+    checkedCount:qualityCounts.PASS+qualityCounts.WARNING+qualityCounts.FAIL+qualityCounts.MEASURED,
+    qualityCounts, accessCounts, unknownAccessCount,
+  };
+}
+
+export function filterCatalogMetric(rows:CatalogDataset[], metric:CatalogMetric) {
+  switch(metric) {
+    case 'latest': {
+      const latest=catalogMetrics(rows).latestRegisteredAt;
+      return latest ? rows.filter(row=>Date.parse(row.registeredAt)===Date.parse(latest)) : [];
+    }
+    case 'public': return rows.filter(row=>row.access==='PUBLIC');
+    case 'restricted': return rows.filter(row=>restrictedClasses.has(row.access));
+    case 'providers': return rows.filter(row=>row.providerId);
+    case 'quality': return rows.filter(row=>['PASS','WARNING','FAIL','MEASURED'].includes(row.quality));
+    case 'total': return rows;
+  }
+}
 // 값이 없는 메타데이터는 제한된 필터에 일치하지 않는다. ID·파일경로에서 분류를 추정하지 않는다.
 export function filterCatalog(rows:CatalogDataset[],filters:CatalogFilters) {if(filters.from&&filters.to&&filters.from>filters.to)return [];if([filters.from,filters.to].some(value=>value&&!/^\d{4}$/.test(value)))return [];return rows.filter(row=>{if(filters.text&&!`${row.name} ${row.id} ${row.provider} ${row.theme} ${row.provinces.join(' ')}`.toLocaleLowerCase().includes(filters.text.trim().toLocaleLowerCase()))return false;if(filters.provinces.length&&!filters.provinces.some(p=>row.provinces.some(v=>v.toLocaleLowerCase()===p.toLocaleLowerCase())))return false;for(const key of ['type','theme','provider','access','format'] as const)if(filters[key]&&row[key]!==filters[key])return false;const start=/^\d{4}/.test(row.from)?row.from.slice(0,4):'',end=/^\d{4}/.test(row.to||row.from)?(row.to||row.from).slice(0,4):'';if(filters.from&&(!end||end<filters.from))return false;if(filters.to&&(!start||start>filters.to))return false;return true;});}
 // CSV 수식 삽입을 막고 쉼표·따옴표·줄바꿈을 표준 quoting으로 보존한다.
