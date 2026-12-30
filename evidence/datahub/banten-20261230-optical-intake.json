@@ -1,0 +1,2140 @@
+{
+  "checked_at": "2026-12-30T13:57:31.862628+00:00",
+  "coverage_grid_m": 100,
+  "landsat_archive": {
+    "assets": [
+      {
+        "bytes": 222768,
+        "etag": "\"0x8D8CC189632028B\"",
+        "native_grid": {
+          "bounds": [
+            429585.0,
+            -915915.0,
+            657615.0,
+            -683385.0
+          ],
+          "crs": "EPSG:32648",
+          "resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "path": "data/raw/explorer/province/banten-optical/landsat-native/2020/LC08_L2SP_123065_20200803_02_T1/qa_radsat.tif",
+        "raster_bands": [
+          {
+            "data_type": "uint16",
+            "spatial_resolution": 30,
+            "unit": "bit index"
+          }
+        ],
+        "received_at": "2026-12-30T13:25:20.216411+00:00",
+        "sha256": "4d1813b13aec3a643c654c844c193d833e41452e93b3e350886a42c7366d8468",
+        "uri": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/123/065/LC08_L2SP_123065_20200803_20200914_02_T1/LC08_L2SP_123065_20200803_20200914_02_T1_QA_RADSAT.TIF"
+      },
+      {
+        "bytes": 222803,
+        "etag": "\"0x8D949AF1A724E7E\"",
+        "native_grid": {
+          "bounds": [
+            428085.0,
+            -915915.0,
+            656115.0,
+            -683385.0
+          ],
+          "crs": "EPSG:32648",
+          "resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "path": "data/raw/explorer/province/banten-optical/landsat-native/2021/LC08_L2SP_123065_20210705_02_T1/qa_radsat.tif",
+        "raster_bands": [
+          {
+            "data_type": "uint16",
+            "spatial_resolution": 30,
+            "unit": "bit index"
+          }
+        ],
+        "received_at": "2026-12-30T13:25:23.854959+00:00",
+        "sha256": "2cb2c6a7fec48b32dd07015c17f62b84742757ec73b10c859e22abbd5727f4f1",
+        "uri": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/123/065/LC08_L2SP_123065_20210705_20210713_02_T1/LC08_L2SP_123065_20210705_20210713_02_T1_QA_RADSAT.TIF"
+      },
+      {
+        "bytes": 223320,
+        "etag": "\"0x8DA6C40BE718514\"",
+        "native_grid": {
+          "bounds": [
+            461685.0,
+            -756015.0,
+            689715.0,
+            -523785.0
+          ],
+          "crs": "EPSG:32648",
+          "resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "path": "data/raw/explorer/province/banten-optical/landsat-native/2022/LC08_L2SP_123064_20220708_02_T1/qa_radsat.tif",
+        "raster_bands": [
+          {
+            "data_type": "uint16",
+            "spatial_resolution": 30,
+            "unit": "bit index"
+          }
+        ],
+        "received_at": "2026-12-30T13:25:27.433968+00:00",
+        "sha256": "afcb552c2029e0ca3642606ac8891fe092a4e91bc12ccc52472029b3768121fb",
+        "uri": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/123/064/LC08_L2SP_123064_20220708_20220721_02_T1/LC08_L2SP_123064_20220708_20220721_02_T1_QA_RADSAT.TIF"
+      },
+      {
+        "bytes": 222768,
+        "etag": "\"0x8DA819E0994D3BD\"",
+        "native_grid": {
+          "bounds": [
+            425085.0,
+            -915915.0,
+            653115.0,
+            -683385.0
+          ],
+          "crs": "EPSG:32648",
+          "resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "path": "data/raw/explorer/province/banten-optical/landsat-native/2022/LC08_L2SP_123065_20220809_02_T1/qa_radsat.tif",
+        "raster_bands": [
+          {
+            "data_type": "uint16",
+            "spatial_resolution": 30,
+            "unit": "bit index"
+          }
+        ],
+        "received_at": "2026-12-30T13:25:32.291062+00:00",
+        "sha256": "9d6e4ff5683941af1cf910bbc67b8811e70dd003f5c0a3bd86cf324ed23b74d3",
+        "uri": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/123/065/LC08_L2SP_123065_20220809_20220818_02_T1/LC08_L2SP_123065_20220809_20220818_02_T1_QA_RADSAT.TIF"
+      },
+      {
+        "bytes": 222882,
+        "etag": "\"0x8DBA038C7739BAC\"",
+        "native_grid": {
+          "bounds": [
+            428085.0,
+            -915915.0,
+            656115.0,
+            -683385.0
+          ],
+          "crs": "EPSG:32648",
+          "resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "path": "data/raw/explorer/province/banten-optical/landsat-native/2023/LC08_L2SP_123065_20230812_02_T1/qa_radsat.tif",
+        "raster_bands": [
+          {
+            "data_type": "uint16",
+            "spatial_resolution": 30,
+            "unit": "bit index"
+          }
+        ],
+        "received_at": "2026-12-30T13:25:35.851973+00:00",
+        "sha256": "818c23f47c64c3ae7f2a27721199e70f14ae60f102bbe4330abbbb6ba4e8fd6f",
+        "uri": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2023/123/065/LC08_L2SP_123065_20230812_20230818_02_T1/LC08_L2SP_123065_20230812_20230818_02_T1_QA_RADSAT.TIF"
+      },
+      {
+        "bytes": 222753,
+        "etag": "\"0x8DCC2E27FCD9405\"",
+        "native_grid": {
+          "bounds": [
+            427785.0,
+            -915915.0,
+            655815.0,
+            -683385.0
+          ],
+          "crs": "EPSG:32648",
+          "resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "path": "data/raw/explorer/province/banten-optical/landsat-native/2024/LC08_L2SP_123065_20240814_02_T1/qa_radsat.tif",
+        "raster_bands": [
+          {
+            "data_type": "uint16",
+            "spatial_resolution": 30,
+            "unit": "bit index"
+          }
+        ],
+        "received_at": "2026-12-30T13:25:39.866643+00:00",
+        "sha256": "4d805b8c7f11cb4718d113ddd8e7379696c484f3725a76810c611a2efc15031c",
+        "uri": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/123/065/LC08_L2SP_123065_20240814_20240822_02_T1/LC08_L2SP_123065_20240814_20240822_02_T1_QA_RADSAT.TIF"
+      },
+      {
+        "bytes": 225114,
+        "etag": "\"0x8DE2461D1336745\"",
+        "native_grid": {
+          "bounds": [
+            461985.0,
+            -756015.0,
+            690015.0,
+            -523785.0
+          ],
+          "crs": "EPSG:32648",
+          "resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "path": "data/raw/explorer/province/banten-optical/landsat-native/2025/LC08_L2SP_123064_20251004_02_T1/qa_radsat.tif",
+        "raster_bands": [
+          {
+            "data_type": "uint16",
+            "spatial_resolution": 30,
+            "unit": "bit index"
+          }
+        ],
+        "received_at": "2026-12-30T13:25:43.807865+00:00",
+        "sha256": "413d97793803fcad062af1dea9eed12107bb864a4258debe0f0196471e24f4e8",
+        "uri": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2025/123/064/LC08_L2SP_123064_20251004_20251115_02_T1/LC08_L2SP_123064_20251004_20251115_02_T1_QA_RADSAT.TIF"
+      },
+      {
+        "bytes": 222774,
+        "etag": "\"0x8DE24694638CB87\"",
+        "native_grid": {
+          "bounds": [
+            427485.0,
+            -915915.0,
+            655515.0,
+            -683685.0
+          ],
+          "crs": "EPSG:32648",
+          "resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "path": "data/raw/explorer/province/banten-optical/landsat-native/2025/LC08_L2SP_123065_20251004_02_T1/qa_radsat.tif",
+        "raster_bands": [
+          {
+            "data_type": "uint16",
+            "spatial_resolution": 30,
+            "unit": "bit index"
+          }
+        ],
+        "received_at": "2026-12-30T13:25:48.398150+00:00",
+        "sha256": "79ac8c7d9467c12937bccbd7af28e4696f081a3ec5a09ec45d50246bc867ce59",
+        "uri": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2025/123/065/LC08_L2SP_123065_20251004_20251115_02_T1/LC08_L2SP_123065_20251004_20251115_02_T1_QA_RADSAT.TIF"
+      }
+    ],
+    "completed": "2026-12-30T13:25:48.439814+00:00",
+    "original_reflectance_and_qa_pixel_assets": 168,
+    "qa_new_bytes": 1785182,
+    "qa_radsat_new": 8,
+    "same_scene_qa_radsat_reused": 16,
+    "scenes": 24
+  },
+  "production_deployment": "BLOCKED_INDEPENDENT_VALIDATION_AND_HUMAN_APPROVAL_REQUIRED",
+  "region": "banten",
+  "rows": [
+    {
+      "aoi_pixels": 935591,
+      "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+      "checked_at": "2026-12-30T13:31:30.013437+00:00",
+      "clear_fraction": 0.7927769719888285,
+      "clear_pixels": 741715,
+      "mosaics": {
+        "reflectance": {
+          "bytes": 10315979,
+          "path": "data/staging/banten-optical-intake/annual/sentinel-2/2025/reflectance.tif",
+          "sha256": "d6bb4fb31410996d3b2739281818a23684a48d685a8c92417cebe4029e0d53c5"
+        },
+        "support": {
+          "bytes": 115076,
+          "path": "data/staging/banten-optical-intake/annual/sentinel-2/2025/support.tif",
+          "sha256": "2b43b8643a7d4a2c31edf69055c3d4f8ca2c864170057c9ebb723f19ca92349a"
+        }
+      },
+      "physical_fraction": 0.9999967934706512,
+      "physical_pixels": 935588,
+      "publication": {
+        "clear_fraction": 0.7927769719888285,
+        "dataset_id": "banten-optical-sentinel-2-2025-native-764ca031185c0a01034d",
+        "physical_fraction": 0.9999967934706512,
+        "radsat_scenes": 0,
+        "receipt_sha256": "764ca031185c0a01034dc4a3a5d0550d171c0aae6bddf461d18fe5b743cd7c2d",
+        "registration": "REGISTERED_PRIVATE",
+        "scene_count": 5,
+        "sensor": "sentinel-2",
+        "training_gate": "QUALITY_BLOCKED",
+        "verified_originals": 35,
+        "year": 2025
+      },
+      "qa_policy": "native-mask-before-resampling-v2",
+      "radsat_scenes": 0,
+      "resolution_m": 100,
+      "scene_count": 5,
+      "sensor": "sentinel-2",
+      "training_gate": "QUALITY_BLOCKED",
+      "year": 2025
+    },
+    {
+      "aoi_pixels": 935591,
+      "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+      "checked_at": "2026-12-30T13:37:06.490841+00:00",
+      "clear_fraction": 0.9269777071391239,
+      "clear_pixels": 867272,
+      "mosaics": {
+        "reflectance": {
+          "bytes": 14773129,
+          "path": "data/staging/banten-optical-intake/annual/landsat/2025/reflectance.tif",
+          "sha256": "d4b9674584b2306f2943e0275c4eb4970ddfcbc59916517ff602f42d51a94383"
+        },
+        "support": {
+          "bytes": 83397,
+          "path": "data/staging/banten-optical-intake/annual/landsat/2025/support.tif",
+          "sha256": "d36c2d2f70fac051174a043a77db2a1a52869b0f4f08b834424c53e6341649a7"
+        }
+      },
+      "physical_fraction": 0.9999486955304188,
+      "physical_pixels": 935543,
+      "publication": {
+        "candidate_status": "WEAK_REFERENCE_CANDIDATE",
+        "clear_fraction": 0.9269777071391239,
+        "dataset_id": "banten-optical-landsat-2025-native-77f63afe73913c87a076",
+        "model_id": "banten-optical-landsat-2025-native-77f63afe73913c87a076-rf",
+        "physical_fraction": 0.9999486955304188,
+        "radsat_scenes": 4,
+        "receipt_sha256": "77f63afe73913c87a076daafed1287e9be153d786838817b38213fb23a72464e",
+        "registration": "REGISTERED_PRIVATE",
+        "scene_count": 4,
+        "sensor": "landsat",
+        "training_gate": "COVERAGE_PASSED_REVIEW_REFERENCE",
+        "verified_originals": 32,
+        "weak_agreement": 0.7343839053310066,
+        "year": 2025
+      },
+      "qa_policy": "native-mask-before-resampling-v2",
+      "radsat_scenes": 4,
+      "resolution_m": 100,
+      "rf_evaluation": {
+        "candidate": {
+          "bytes": 1915084,
+          "path": "data/staging/banten-optical-intake/annual/landsat/2025/rf-candidate.npz",
+          "sha256": "bb7491268b406bd631a6d6ce99de6a06c0b67a95d36c5d75b7a2762c9219fac2"
+        },
+        "holdout_band_m": 300,
+        "holdout_samples": 170193,
+        "independent_accuracy": null,
+        "reference": "Esri / Impact Observatory v003",
+        "reference_asset": {
+          "bytes": 123008438,
+          "path": "data/raw/explorer/province/esri-v003/2025/48M_20250101-20251231.tif",
+          "sha256": "72e7c053f7c7b9fcfd84dc4151e97e372869dd7984b2f872999a5893ecc5ee28"
+        },
+        "reference_year": 2025,
+        "samples": 9203,
+        "status": "WEAK_REFERENCE_CANDIDATE",
+        "weak_agreement": {
+          "class_codes": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            11
+          ],
+          "confusion_matrix_reference_rows": [
+            [
+              1445,
+              28,
+              577,
+              339,
+              125,
+              12,
+              60
+            ],
+            [
+              202,
+              76661,
+              2342,
+              6076,
+              2275,
+              57,
+              8039
+            ],
+            [
+              183,
+              72,
+              187,
+              82,
+              26,
+              7,
+              81
+            ],
+            [
+              1635,
+              2690,
+              1401,
+              20330,
+              2637,
+              150,
+              6532
+            ],
+            [
+              595,
+              1733,
+              213,
+              2809,
+              23873,
+              637,
+              2375
+            ],
+            [
+              16,
+              5,
+              1,
+              5,
+              22,
+              59,
+              4
+            ],
+            [
+              36,
+              318,
+              53,
+              423,
+              281,
+              52,
+              2432
+            ]
+          ],
+          "eligible_pixels": 170193,
+          "macro_f1": 0.4404441223359345,
+          "mean_iou": 0.3334696200136285,
+          "overall_accuracy": 0.7343839053310066,
+          "per_class": [
+            {
+              "class_code": 1,
+              "f1": 0.43147208121827413,
+              "iou": 0.2750809061488673,
+              "predicted_pixels": 4112,
+              "reference_pixels": 2586
+            },
+            {
+              "class_code": 2,
+              "f1": 0.865448551865838,
+              "iou": 0.7628112002228901,
+              "predicted_pixels": 81507,
+              "reference_pixels": 95652
+            },
+            {
+              "class_code": 4,
+              "f1": 0.06910569105691057,
+              "iou": 0.035789473684210524,
+              "predicted_pixels": 4774,
+              "reference_pixels": 638
+            },
+            {
+              "class_code": 5,
+              "f1": 0.621342013172573,
+              "iou": 0.45068611585271234,
+              "predicted_pixels": 30064,
+              "reference_pixels": 35375
+            },
+            {
+              "class_code": 7,
+              "f1": 0.7766860786674041,
+              "iou": 0.6349033270391745,
+              "predicted_pixels": 29239,
+              "reference_pixels": 32235
+            },
+            {
+              "class_code": 8,
+              "f1": 0.10865561694290976,
+              "iou": 0.05744888023369036,
+              "predicted_pixels": 974,
+              "reference_pixels": 112
+            },
+            {
+              "class_code": 11,
+              "f1": 0.21039882342763214,
+              "iou": 0.11756743691385478,
+              "predicted_pixels": 19523,
+              "reference_pixels": 3595
+            }
+          ]
+        }
+      },
+      "scene_count": 4,
+      "sensor": "landsat",
+      "training_gate": "COVERAGE_PASSED_REVIEW_REFERENCE",
+      "year": 2025
+    },
+    {
+      "aoi_pixels": 935591,
+      "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+      "checked_at": "2026-12-30T13:31:30.106884+00:00",
+      "clear_fraction": 0.8797017072631096,
+      "clear_pixels": 823041,
+      "mosaics": {
+        "reflectance": {
+          "bytes": 11192230,
+          "path": "data/staging/banten-optical-intake/annual/sentinel-2/2024/reflectance.tif",
+          "sha256": "a607008f1393d9a62e22a077b9b69017c4ca9e2c617ab152d47c85c872bbeaed"
+        },
+        "support": {
+          "bytes": 103399,
+          "path": "data/staging/banten-optical-intake/annual/sentinel-2/2024/support.tif",
+          "sha256": "e267fa76743dafb32081be2ce94327b4ad5755aaa11ae4d524ee354fd7ee99bd"
+        }
+      },
+      "physical_fraction": 0.9999989311568838,
+      "physical_pixels": 935590,
+      "publication": {
+        "candidate_status": "WEAK_REFERENCE_CANDIDATE",
+        "clear_fraction": 0.8797017072631096,
+        "dataset_id": "banten-optical-sentinel-2-2024-derived-ef0245d3e8a7ce47fe2e",
+        "model_id": "banten-optical-sentinel-2-2024-derived-ef0245d3e8a7ce47fe2e-rf",
+        "physical_fraction": 0.9999989311568838,
+        "radsat_scenes": 0,
+        "receipt_sha256": "ef0245d3e8a7ce47fe2e503479545ed82f3fe2a28a1a1742b77043ff5a3f397e",
+        "registration": "REGISTERED_PRIVATE",
+        "scene_count": 5,
+        "sensor": "sentinel-2",
+        "training_gate": "COVERAGE_PASSED_REVIEW_REFERENCE",
+        "verified_originals": 0,
+        "weak_agreement": 0.682301623793045,
+        "year": 2024
+      },
+      "qa_policy": "native-mask-before-resampling-v2",
+      "radsat_scenes": 0,
+      "resolution_m": 100,
+      "rf_evaluation": {
+        "candidate": {
+          "bytes": 2165144,
+          "path": "data/staging/banten-optical-intake/annual/sentinel-2/2024/rf-candidate.npz",
+          "sha256": "eccba49561febcbfb8bf8209651329cad8dc7b1be74496db37a4710860da3b89"
+        },
+        "holdout_band_m": 300,
+        "holdout_samples": 165292,
+        "independent_accuracy": null,
+        "reference": "Esri / Impact Observatory v003",
+        "reference_asset": {
+          "bytes": 121643198,
+          "path": "data/raw/explorer/province/esri-v003/2024/48M_20240101-20241231.tif",
+          "sha256": "234554863f5077404aa95d44dd2a1598e0b2515ce918f0248a6dec1c7e7c2579"
+        },
+        "reference_year": 2024,
+        "samples": 9199,
+        "status": "WEAK_REFERENCE_CANDIDATE",
+        "weak_agreement": {
+          "class_codes": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            11
+          ],
+          "confusion_matrix_reference_rows": [
+            [
+              1083,
+              46,
+              418,
+              188,
+              130,
+              22,
+              43
+            ],
+            [
+              1142,
+              71499,
+              2533,
+              8032,
+              2738,
+              45,
+              8069
+            ],
+            [
+              98,
+              30,
+              161,
+              42,
+              22,
+              15,
+              21
+            ],
+            [
+              1761,
+              3141,
+              1937,
+              14433,
+              3782,
+              174,
+              7022
+            ],
+            [
+              899,
+              1394,
+              579,
+              4065,
+              22577,
+              433,
+              2013
+            ],
+            [
+              15,
+              0,
+              9,
+              3,
+              46,
+              52,
+              1
+            ],
+            [
+              47,
+              432,
+              84,
+              669,
+              328,
+              45,
+              2974
+            ]
+          ],
+          "eligible_pixels": 165292,
+          "macro_f1": 0.3961371730874257,
+          "mean_iou": 0.28961972604148406,
+          "overall_accuracy": 0.682301623793045,
+          "per_class": [
+            {
+              "class_code": 1,
+              "f1": 0.31053763440860216,
+              "iou": 0.18380855397148677,
+              "predicted_pixels": 5045,
+              "reference_pixels": 1930
+            },
+            {
+              "class_code": 2,
+              "f1": 0.8382063305978898,
+              "iou": 0.7214760698681143,
+              "predicted_pixels": 76542,
+              "reference_pixels": 94058
+            },
+            {
+              "class_code": 4,
+              "f1": 0.05270049099836334,
+              "iou": 0.027063371995293326,
+              "predicted_pixels": 5721,
+              "reference_pixels": 389
+            },
+            {
+              "class_code": 5,
+              "f1": 0.4836634161053584,
+              "iou": 0.31896837499171254,
+              "predicted_pixels": 27432,
+              "reference_pixels": 32250
+            },
+            {
+              "class_code": 7,
+              "f1": 0.7332218307000309,
+              "iou": 0.5788083884530585,
+              "predicted_pixels": 29623,
+              "reference_pixels": 31960
+            },
+            {
+              "class_code": 8,
+              "f1": 0.11403508771929824,
+              "iou": 0.06046511627906977,
+              "predicted_pixels": 786,
+              "reference_pixels": 126
+            },
+            {
+              "class_code": 11,
+              "f1": 0.2405954210824367,
+              "iou": 0.1367482067316535,
+              "predicted_pixels": 20143,
+              "reference_pixels": 4579
+            }
+          ]
+        }
+      },
+      "scene_count": 5,
+      "sensor": "sentinel-2",
+      "training_gate": "COVERAGE_PASSED_REVIEW_REFERENCE",
+      "year": 2024
+    },
+    {
+      "aoi_pixels": 935591,
+      "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+      "checked_at": "2026-12-30T13:37:19.160614+00:00",
+      "clear_fraction": 0.9642044440359089,
+      "clear_pixels": 902101,
+      "mosaics": {
+        "reflectance": {
+          "bytes": 15266103,
+          "path": "data/staging/banten-optical-intake/annual/landsat/2024/reflectance.tif",
+          "sha256": "5d26f1a7d1e6e3d17aeae5a6103da59d97561512773d2241c629113a5f99d496"
+        },
+        "support": {
+          "bytes": 93882,
+          "path": "data/staging/banten-optical-intake/annual/landsat/2024/support.tif",
+          "sha256": "dbc8869c91140c58203fa96c77822aa911ef8a4fba61970380658f75291022cb"
+        }
+      },
+      "physical_fraction": 0.9999893115688372,
+      "physical_pixels": 935581,
+      "publication": {
+        "candidate_status": "WEAK_REFERENCE_CANDIDATE",
+        "clear_fraction": 0.9642044440359089,
+        "dataset_id": "banten-optical-landsat-2024-derived-6c6e8312a558cfcde597",
+        "model_id": "banten-optical-landsat-2024-derived-6c6e8312a558cfcde597-rf",
+        "physical_fraction": 0.9999893115688372,
+        "radsat_scenes": 4,
+        "receipt_sha256": "6c6e8312a558cfcde597ab792c3cb2808a47feef482bbaa4052f97acb2733861",
+        "registration": "REGISTERED_PRIVATE",
+        "scene_count": 4,
+        "sensor": "landsat",
+        "training_gate": "COVERAGE_PASSED_REVIEW_REFERENCE",
+        "verified_originals": 0,
+        "weak_agreement": 0.7423899045680256,
+        "year": 2024
+      },
+      "qa_policy": "native-mask-before-resampling-v2",
+      "radsat_scenes": 4,
+      "resolution_m": 100,
+      "rf_evaluation": {
+        "candidate": {
+          "bytes": 1863743,
+          "path": "data/staging/banten-optical-intake/annual/landsat/2024/rf-candidate.npz",
+          "sha256": "d4a005dd6f420801fd325079a09e8fed97adb7cc9d2aa2a16af3fb04172c7076"
+        },
+        "holdout_band_m": 300,
+        "holdout_samples": 177823,
+        "independent_accuracy": null,
+        "reference": "Esri / Impact Observatory v003",
+        "reference_asset": {
+          "bytes": 121643198,
+          "path": "data/raw/explorer/province/esri-v003/2024/48M_20240101-20241231.tif",
+          "sha256": "234554863f5077404aa95d44dd2a1598e0b2515ce918f0248a6dec1c7e7c2579"
+        },
+        "reference_year": 2024,
+        "samples": 9216,
+        "status": "WEAK_REFERENCE_CANDIDATE",
+        "weak_agreement": {
+          "class_codes": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            11
+          ],
+          "confusion_matrix_reference_rows": [
+            [
+              1339,
+              24,
+              645,
+              272,
+              161,
+              22,
+              37
+            ],
+            [
+              427,
+              85886,
+              1474,
+              5793,
+              1893,
+              57,
+              7936
+            ],
+            [
+              160,
+              23,
+              237,
+              36,
+              20,
+              19,
+              31
+            ],
+            [
+              1357,
+              2136,
+              1277,
+              17711,
+              4308,
+              162,
+              7150
+            ],
+            [
+              718,
+              1138,
+              272,
+              3771,
+              23923,
+              533,
+              2117
+            ],
+            [
+              28,
+              0,
+              3,
+              1,
+              23,
+              70,
+              1
+            ],
+            [
+              59,
+              363,
+              60,
+              888,
+              380,
+              34,
+              2848
+            ]
+          ],
+          "eligible_pixels": 177823,
+          "macro_f1": 0.4417396627581205,
+          "mean_iou": 0.3314250833058084,
+          "overall_accuracy": 0.7423899045680256,
+          "per_class": [
+            {
+              "class_code": 1,
+              "f1": 0.40649666059502126,
+              "iou": 0.2550962088016765,
+              "predicted_pixels": 4088,
+              "reference_pixels": 2500
+            },
+            {
+              "class_code": 2,
+              "f1": 0.8898443813589175,
+              "iou": 0.8015492300513299,
+              "predicted_pixels": 89570,
+              "reference_pixels": 103466
+            },
+            {
+              "class_code": 4,
+              "f1": 0.1054739652870494,
+              "iou": 0.05567300916138125,
+              "predicted_pixels": 3968,
+              "reference_pixels": 526
+            },
+            {
+              "class_code": 5,
+              "f1": 0.5660908059386637,
+              "iou": 0.3947884623957915,
+              "predicted_pixels": 28472,
+              "reference_pixels": 34101
+            },
+            {
+              "class_code": 7,
+              "f1": 0.7572966128521684,
+              "iou": 0.6093945028912041,
+              "predicted_pixels": 30708,
+              "reference_pixels": 32472
+            },
+            {
+              "class_code": 8,
+              "f1": 0.13685239491691104,
+              "iou": 0.07345225603357818,
+              "predicted_pixels": 897,
+              "reference_pixels": 126
+            },
+            {
+              "class_code": 11,
+              "f1": 0.23012281835811246,
+              "iou": 0.13002191380569758,
+              "predicted_pixels": 20120,
+              "reference_pixels": 4632
+            }
+          ]
+        }
+      },
+      "scene_count": 4,
+      "sensor": "landsat",
+      "training_gate": "COVERAGE_PASSED_REVIEW_REFERENCE",
+      "year": 2024
+    },
+    {
+      "aoi_pixels": 935591,
+      "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+      "checked_at": "2026-12-30T13:42:54.599278+00:00",
+      "clear_fraction": 0.9206202282835128,
+      "clear_pixels": 861324,
+      "mosaics": {
+        "reflectance": {
+          "bytes": 11629136,
+          "path": "data/staging/banten-optical-intake/annual/sentinel-2/2023/reflectance.tif",
+          "sha256": "e4d9dcecb75fee1d0074b432efcb917230aabcb5f9b83ce97481fa19608a55e8"
+        },
+        "support": {
+          "bytes": 88395,
+          "path": "data/staging/banten-optical-intake/annual/sentinel-2/2023/support.tif",
+          "sha256": "81430af260b0d1f9400271f19b5eb4006e703a8528074ab8927936f8b9cca85f"
+        }
+      },
+      "physical_fraction": 1.0,
+      "physical_pixels": 935591,
+      "publication": {
+        "candidate_status": "WEAK_REFERENCE_CANDIDATE",
+        "clear_fraction": 0.9206202282835128,
+        "dataset_id": "banten-optical-sentinel-2-2023-derived-27c8285219602f2ed90f",
+        "model_id": "banten-optical-sentinel-2-2023-derived-27c8285219602f2ed90f-rf",
+        "physical_fraction": 1.0,
+        "radsat_scenes": 0,
+        "receipt_sha256": "27c8285219602f2ed90f3f2c18a027b22fa94071354f5385d5de77c96bd47f19",
+        "registration": "REGISTERED_PRIVATE",
+        "scene_count": 5,
+        "sensor": "sentinel-2",
+        "training_gate": "COVERAGE_PASSED_REVIEW_REFERENCE",
+        "verified_originals": 0,
+        "weak_agreement": 0.6948573677873483,
+        "year": 2023
+      },
+      "qa_policy": "native-mask-before-resampling-v2",
+      "radsat_scenes": 0,
+      "resolution_m": 100,
+      "rf_evaluation": {
+        "candidate": {
+          "bytes": 2026647,
+          "path": "data/staging/banten-optical-intake/annual/sentinel-2/2023/rf-candidate.npz",
+          "sha256": "fb51b30f249ce536dab98d51c4a5a60db0a479cca7f841ff079520cade090c50"
+        },
+        "holdout_band_m": 300,
+        "holdout_samples": 172752,
+        "independent_accuracy": null,
+        "reference": "Esri / Impact Observatory v003",
+        "reference_asset": {
+          "bytes": 120936446,
+          "path": "data/raw/explorer/province/esri-v003/2023/48M_20230101-20240101.tif",
+          "sha256": "7d33e3c8e792356155673c9aba4cbd7ca3bdf0a2eedbc19a2c23d0cacde64bd2"
+        },
+        "reference_year": 2023,
+        "samples": 9461,
+        "status": "WEAK_REFERENCE_CANDIDATE",
+        "weak_agreement": {
+          "class_codes": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            11
+          ],
+          "confusion_matrix_reference_rows": [
+            [
+              1098,
+              43,
+              597,
+              171,
+              110,
+              55,
+              76
+            ],
+            [
+              485,
+              81475,
+              1201,
+              5181,
+              2066,
+              50,
+              9047
+            ],
+            [
+              110,
+              9,
+              157,
+              10,
+              10,
+              11,
+              20
+            ],
+            [
+              1171,
+              2491,
+              1261,
+              12955,
+              4785,
+              300,
+              9438
+            ],
+            [
+              833,
+              1624,
+              175,
+              4555,
+              20339,
+              911,
+              2999
+            ],
+            [
+              17,
+              0,
+              1,
+              2,
+              17,
+              107,
+              1
+            ],
+            [
+              47,
+              596,
+              74,
+              1497,
+              593,
+              74,
+              3907
+            ]
+          ],
+          "eligible_pixels": 172752,
+          "macro_f1": 0.4064075205046186,
+          "mean_iou": 0.2966557181784634,
+          "overall_accuracy": 0.6948573677873483,
+          "per_class": [
+            {
+              "class_code": 1,
+              "f1": 0.37151074268313317,
+              "iou": 0.22813214211510494,
+              "predicted_pixels": 3761,
+              "reference_pixels": 2150
+            },
+            {
+              "class_code": 2,
+              "f1": 0.8772874347889288,
+              "iou": 0.781399854221813,
+              "predicted_pixels": 86238,
+              "reference_pixels": 99505
+            },
+            {
+              "class_code": 4,
+              "f1": 0.08278407592934353,
+              "iou": 0.04317931793179318,
+              "predicted_pixels": 3466,
+              "reference_pixels": 327
+            },
+            {
+              "class_code": 5,
+              "f1": 0.45638695131402807,
+              "iou": 0.29566150124380947,
+              "predicted_pixels": 24371,
+              "reference_pixels": 32401
+            },
+            {
+              "class_code": 7,
+              "f1": 0.6853224610822831,
+              "iou": 0.5212855934592614,
+              "predicted_pixels": 27920,
+              "reference_pixels": 31436
+            },
+            {
+              "class_code": 8,
+              "f1": 0.1294615849969752,
+              "iou": 0.06921086675291074,
+              "predicted_pixels": 1508,
+              "reference_pixels": 145
+            },
+            {
+              "class_code": 11,
+              "f1": 0.24209939273763786,
+              "iou": 0.13772075152455146,
+              "predicted_pixels": 25488,
+              "reference_pixels": 6788
+            }
+          ]
+        }
+      },
+      "scene_count": 5,
+      "sensor": "sentinel-2",
+      "training_gate": "COVERAGE_PASSED_REVIEW_REFERENCE",
+      "year": 2023
+    },
+    {
+      "aoi_pixels": 935591,
+      "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+      "checked_at": "2026-12-30T13:39:22.635729+00:00",
+      "clear_fraction": 0.8697016110672292,
+      "clear_pixels": 813685,
+      "mosaics": {
+        "reflectance": {
+          "bytes": 14053716,
+          "path": "data/staging/banten-optical-intake/annual/landsat/2023/reflectance.tif",
+          "sha256": "007c95697dc06df28594fd1a6d88316e10de9b8352cb1914ac1182385d445ade"
+        },
+        "support": {
+          "bytes": 111806,
+          "path": "data/staging/banten-optical-intake/annual/landsat/2023/support.tif",
+          "sha256": "55db1cc9c839c49e0bcba9bcf0b23d3ee239af55994e2d5820d3a63302dfb453"
+        }
+      },
+      "physical_fraction": 0.9997017927705589,
+      "physical_pixels": 935312,
+      "publication": {
+        "candidate_status": "WEAK_REFERENCE_CANDIDATE",
+        "clear_fraction": 0.8697016110672292,
+        "dataset_id": "banten-optical-landsat-2023-derived-e75fcba0d7413a5cc018",
+        "model_id": "banten-optical-landsat-2023-derived-e75fcba0d7413a5cc018-rf",
+        "physical_fraction": 0.9997017927705589,
+        "radsat_scenes": 4,
+        "receipt_sha256": "e75fcba0d7413a5cc01816fa5a5966f531b921a42737eb8939c9bf4eb0c03394",
+        "registration": "REGISTERED_PRIVATE",
+        "scene_count": 4,
+        "sensor": "landsat",
+        "training_gate": "COVERAGE_PASSED_REVIEW_REFERENCE",
+        "verified_originals": 0,
+        "weak_agreement": 0.7015361787553461,
+        "year": 2023
+      },
+      "qa_policy": "native-mask-before-resampling-v2",
+      "radsat_scenes": 4,
+      "resolution_m": 100,
+      "rf_evaluation": {
+        "candidate": {
+          "bytes": 2017689,
+          "path": "data/staging/banten-optical-intake/annual/landsat/2023/rf-candidate.npz",
+          "sha256": "f67970274bef0f6a6ebc6c30f9593c0d3a778c4ea889767e0af3cae80907c76f"
+        },
+        "holdout_band_m": 300,
+        "holdout_samples": 160398,
+        "independent_accuracy": null,
+        "reference": "Esri / Impact Observatory v003",
+        "reference_asset": {
+          "bytes": 120936446,
+          "path": "data/raw/explorer/province/esri-v003/2023/48M_20230101-20240101.tif",
+          "sha256": "7d33e3c8e792356155673c9aba4cbd7ca3bdf0a2eedbc19a2c23d0cacde64bd2"
+        },
+        "reference_year": 2023,
+        "samples": 9418,
+        "status": "WEAK_REFERENCE_CANDIDATE",
+        "weak_agreement": {
+          "class_codes": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            11
+          ],
+          "confusion_matrix_reference_rows": [
+            [
+              1082,
+              16,
+              535,
+              302,
+              100,
+              35,
+              60
+            ],
+            [
+              450,
+              72248,
+              411,
+              5678,
+              1686,
+              14,
+              11906
+            ],
+            [
+              129,
+              11,
+              124,
+              16,
+              5,
+              3,
+              18
+            ],
+            [
+              1809,
+              1968,
+              1107,
+              14605,
+              4299,
+              218,
+              6364
+            ],
+            [
+              617,
+              981,
+              178,
+              3288,
+              20798,
+              456,
+              2481
+            ],
+            [
+              20,
+              0,
+              9,
+              3,
+              19,
+              72,
+              0
+            ],
+            [
+              95,
+              927,
+              56,
+              1186,
+              386,
+              31,
+              3596
+            ]
+          ],
+          "eligible_pixels": 160398,
+          "macro_f1": 0.4205615369860182,
+          "mean_iou": 0.3093386959482407,
+          "overall_accuracy": 0.7015361787553461,
+          "per_class": [
+            {
+              "class_code": 1,
+              "f1": 0.3417561591914087,
+              "iou": 0.2060952380952381,
+              "predicted_pixels": 4202,
+              "reference_pixels": 2130
+            },
+            {
+              "class_code": 2,
+              "f1": 0.8573191570153788,
+              "iou": 0.7502700008307718,
+              "predicted_pixels": 76151,
+              "reference_pixels": 92393
+            },
+            {
+              "class_code": 4,
+              "f1": 0.09097578870139399,
+              "iou": 0.04765564950038432,
+              "predicted_pixels": 2420,
+              "reference_pixels": 306
+            },
+            {
+              "class_code": 5,
+              "f1": 0.5267998845765401,
+              "iou": 0.3575888157089342,
+              "predicted_pixels": 25078,
+              "reference_pixels": 30370
+            },
+            {
+              "class_code": 7,
+              "f1": 0.7415674249447336,
+              "iou": 0.5892786309287698,
+              "predicted_pixels": 27293,
+              "reference_pixels": 28799
+            },
+            {
+              "class_code": 8,
+              "f1": 0.15126050420168066,
+              "iou": 0.08181818181818182,
+              "predicted_pixels": 829,
+              "reference_pixels": 123
+            },
+            {
+              "class_code": 11,
+              "f1": 0.2342518402709921,
+              "iou": 0.1326643547554047,
+              "predicted_pixels": 24425,
+              "reference_pixels": 6277
+            }
+          ]
+        }
+      },
+      "scene_count": 4,
+      "sensor": "landsat",
+      "training_gate": "COVERAGE_PASSED_REVIEW_REFERENCE",
+      "year": 2023
+    },
+    {
+      "aoi_pixels": 935591,
+      "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+      "checked_at": "2026-12-30T13:45:44.176788+00:00",
+      "clear_fraction": 0.5982368363953907,
+      "clear_pixels": 559705,
+      "mosaics": {
+        "reflectance": {
+          "bytes": 8134679,
+          "path": "data/staging/banten-optical-intake/annual/sentinel-2/2022/reflectance.tif",
+          "sha256": "1c7267a33f816f4d18786971a5f0669c462df20ff857dfab00a4839550e3b454"
+        },
+        "support": {
+          "bytes": 150435,
+          "path": "data/staging/banten-optical-intake/annual/sentinel-2/2022/support.tif",
+          "sha256": "c6739cdbefd6a07c9e4f231012bdd8b5f539ac1664dc7ebd2afa583e8cd90030"
+        }
+      },
+      "physical_fraction": 0.9999957246275349,
+      "physical_pixels": 935587,
+      "publication": {
+        "clear_fraction": 0.5982368363953907,
+        "dataset_id": "banten-optical-sentinel-2-2022-derived-a84c7f0134114e66346b",
+        "physical_fraction": 0.9999957246275349,
+        "radsat_scenes": 0,
+        "receipt_sha256": "a84c7f0134114e66346bc190deec099713f4442a2caffacbf007cd8c11d8f199",
+        "registration": "REGISTERED_PRIVATE",
+        "scene_count": 7,
+        "sensor": "sentinel-2",
+        "training_gate": "QUALITY_BLOCKED",
+        "verified_originals": 0,
+        "year": 2022
+      },
+      "qa_policy": "native-mask-before-resampling-v2",
+      "radsat_scenes": 0,
+      "resolution_m": 100,
+      "scene_count": 7,
+      "sensor": "sentinel-2",
+      "training_gate": "QUALITY_BLOCKED",
+      "year": 2022
+    },
+    {
+      "aoi_pixels": 935591,
+      "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+      "checked_at": "2026-12-30T13:44:57.485304+00:00",
+      "clear_fraction": 0.8441990143128781,
+      "clear_pixels": 789825,
+      "mosaics": {
+        "reflectance": {
+          "bytes": 13571990,
+          "path": "data/staging/banten-optical-intake/annual/landsat/2022/reflectance.tif",
+          "sha256": "fa3febe9ecb80cfcda3768869e36ce8b3261fac5c7b863018fcc94782d19b270"
+        },
+        "support": {
+          "bytes": 98016,
+          "path": "data/staging/banten-optical-intake/annual/landsat/2022/support.tif",
+          "sha256": "e42c086ec7bf0bd19f79d1ecc9b862a0ea2a91fd1b4236c0b928a82b8206e6a9"
+        }
+      },
+      "physical_fraction": 0.9999326628836746,
+      "physical_pixels": 935528,
+      "publication": {
+        "candidate_status": "WEAK_REFERENCE_CANDIDATE",
+        "clear_fraction": 0.8441990143128781,
+        "dataset_id": "banten-optical-landsat-2022-derived-ee8fff2d981a09627f95",
+        "model_id": "banten-optical-landsat-2022-derived-ee8fff2d981a09627f95-rf",
+        "physical_fraction": 0.9999326628836746,
+        "radsat_scenes": 4,
+        "receipt_sha256": "ee8fff2d981a09627f9514288f80108f5872ab8a123f3e8b3f1a3506c1d4b4b1",
+        "registration": "REGISTERED_PRIVATE",
+        "scene_count": 4,
+        "sensor": "landsat",
+        "training_gate": "COVERAGE_PASSED_REVIEW_REFERENCE",
+        "verified_originals": 0,
+        "weak_agreement": 0.715542949962564,
+        "year": 2022
+      },
+      "qa_policy": "native-mask-before-resampling-v2",
+      "radsat_scenes": 4,
+      "resolution_m": 100,
+      "rf_evaluation": {
+        "candidate": {
+          "bytes": 1985353,
+          "path": "data/staging/banten-optical-intake/annual/landsat/2022/rf-candidate.npz",
+          "sha256": "c6199a8063d9440b0a5cdd5d61cd4d7e7fbf495b5933946935d1ccd4602e29bc"
+        },
+        "holdout_band_m": 300,
+        "holdout_samples": 157602,
+        "independent_accuracy": null,
+        "reference": "Esri / Impact Observatory v003",
+        "reference_asset": {
+          "bytes": 139474410,
+          "path": "data/raw/explorer/province/esri-v003/2022/48M_20220101-20230101.tif",
+          "sha256": "60583194822b8d1736d14369bdc2823064d69c9f6e3ac7958832d41048174c5f"
+        },
+        "reference_year": 2022,
+        "samples": 9197,
+        "status": "WEAK_REFERENCE_CANDIDATE",
+        "weak_agreement": {
+          "class_codes": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            11
+          ],
+          "confusion_matrix_reference_rows": [
+            [
+              1423,
+              26,
+              566,
+              297,
+              99,
+              34,
+              34
+            ],
+            [
+              332,
+              72170,
+              1600,
+              7715,
+              2325,
+              39,
+              9279
+            ],
+            [
+              203,
+              58,
+              220,
+              80,
+              18,
+              5,
+              66
+            ],
+            [
+              1736,
+              3271,
+              1212,
+              17977,
+              3286,
+              76,
+              6230
+            ],
+            [
+              420,
+              969,
+              117,
+              1885,
+              19012,
+              238,
+              1494
+            ],
+            [
+              17,
+              3,
+              1,
+              2,
+              11,
+              18,
+              0
+            ],
+            [
+              33,
+              311,
+              57,
+              466,
+              195,
+              25,
+              1951
+            ]
+          ],
+          "eligible_pixels": 157602,
+          "macro_f1": 0.42554790035546725,
+          "mean_iou": 0.31922622003816553,
+          "overall_accuracy": 0.715542949962564,
+          "per_class": [
+            {
+              "class_code": 1,
+              "f1": 0.42842089417431883,
+              "iou": 0.27260536398467433,
+              "predicted_pixels": 4164,
+              "reference_pixels": 2479
+            },
+            {
+              "class_code": 2,
+              "f1": 0.8477224140766322,
+              "iou": 0.7356928785500214,
+              "predicted_pixels": 76808,
+              "reference_pixels": 93460
+            },
+            {
+              "class_code": 4,
+              "f1": 0.09947999095636446,
+              "iou": 0.05234356412086605,
+              "predicted_pixels": 3773,
+              "reference_pixels": 650
+            },
+            {
+              "class_code": 5,
+              "f1": 0.5779456678990516,
+              "iou": 0.40641602423529943,
+              "predicted_pixels": 28422,
+              "reference_pixels": 33788
+            },
+            {
+              "class_code": 7,
+              "f1": 0.7747193414967095,
+              "iou": 0.6322790914230603,
+              "predicted_pixels": 24946,
+              "reference_pixels": 24135
+            },
+            {
+              "class_code": 8,
+              "f1": 0.07392197125256673,
+              "iou": 0.03837953091684435,
+              "predicted_pixels": 435,
+              "reference_pixels": 52
+            },
+            {
+              "class_code": 11,
+              "f1": 0.1766250226326272,
+              "iou": 0.09686708703639342,
+              "predicted_pixels": 19054,
+              "reference_pixels": 3038
+            }
+          ]
+        }
+      },
+      "scene_count": 4,
+      "sensor": "landsat",
+      "training_gate": "COVERAGE_PASSED_REVIEW_REFERENCE",
+      "year": 2022
+    },
+    {
+      "aoi_pixels": 935591,
+      "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+      "checked_at": "2026-12-30T13:50:27.177685+00:00",
+      "clear_fraction": 0.7494439343687573,
+      "clear_pixels": 701173,
+      "mosaics": {
+        "reflectance": {
+          "bytes": 10080625,
+          "path": "data/staging/banten-optical-intake/annual/sentinel-2/2021/reflectance.tif",
+          "sha256": "95aa151c221fa72f4e9f7290c7ea767bdeeba07e5e1218680a3c11c570e641cd"
+        },
+        "support": {
+          "bytes": 154759,
+          "path": "data/staging/banten-optical-intake/annual/sentinel-2/2021/support.tif",
+          "sha256": "6d45ec71a5f0cb9ec8522ddbd962a7dc61ee79a4f9904ebe4b594a627e9f56ee"
+        }
+      },
+      "physical_fraction": 1.0,
+      "physical_pixels": 935591,
+      "publication": {
+        "clear_fraction": 0.7494439343687573,
+        "dataset_id": "banten-optical-sentinel-2-2021-derived-d2890c38b32334b88d8c",
+        "physical_fraction": 1.0,
+        "radsat_scenes": 0,
+        "receipt_sha256": "d2890c38b32334b88d8c73bb683afdf9a04b0bcb161061cc1e49fa2952b79e53",
+        "registration": "REGISTERED_PRIVATE",
+        "scene_count": 5,
+        "sensor": "sentinel-2",
+        "training_gate": "QUALITY_BLOCKED",
+        "verified_originals": 0,
+        "year": 2021
+      },
+      "qa_policy": "native-mask-before-resampling-v2",
+      "radsat_scenes": 0,
+      "resolution_m": 100,
+      "scene_count": 5,
+      "sensor": "sentinel-2",
+      "training_gate": "QUALITY_BLOCKED",
+      "year": 2021
+    },
+    {
+      "aoi_pixels": 935591,
+      "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+      "checked_at": "2026-12-30T13:47:51.654052+00:00",
+      "clear_fraction": 0.8894623826009442,
+      "clear_pixels": 832173,
+      "mosaics": {
+        "reflectance": {
+          "bytes": 14106044,
+          "path": "data/staging/banten-optical-intake/annual/landsat/2021/reflectance.tif",
+          "sha256": "cfe72072f555bea3248acc15dd0fe7b774e0f26eb399d8e0e6621a5d02d4740f"
+        },
+        "support": {
+          "bytes": 97009,
+          "path": "data/staging/banten-optical-intake/annual/landsat/2021/support.tif",
+          "sha256": "42bf0a0292c502e7774351700d3e23e690e68fecd485b73b4803bc649250e891"
+        }
+      },
+      "physical_fraction": 0.9998247097289307,
+      "physical_pixels": 935427,
+      "publication": {
+        "candidate_status": "WEAK_REFERENCE_CANDIDATE",
+        "clear_fraction": 0.8894623826009442,
+        "dataset_id": "banten-optical-landsat-2021-derived-95049203e2d91819a933",
+        "model_id": "banten-optical-landsat-2021-derived-95049203e2d91819a933-rf",
+        "physical_fraction": 0.9998247097289307,
+        "radsat_scenes": 4,
+        "receipt_sha256": "95049203e2d91819a933bed38523ba555a0fbd925b00b4f2a551ff6f47f515fa",
+        "registration": "REGISTERED_PRIVATE",
+        "scene_count": 4,
+        "sensor": "landsat",
+        "training_gate": "COVERAGE_PASSED_REVIEW_REFERENCE",
+        "verified_originals": 0,
+        "weak_agreement": 0.7494568929971506,
+        "year": 2021
+      },
+      "qa_policy": "native-mask-before-resampling-v2",
+      "radsat_scenes": 4,
+      "resolution_m": 100,
+      "rf_evaluation": {
+        "candidate": {
+          "bytes": 1778233,
+          "path": "data/staging/banten-optical-intake/annual/landsat/2021/rf-candidate.npz",
+          "sha256": "104d8197c9f48b83b4005b4efa0a2ca6c4c84577186b6cbff54f4e15a769d815"
+        },
+        "holdout_band_m": 300,
+        "holdout_samples": 162491,
+        "independent_accuracy": null,
+        "reference": "Esri / Impact Observatory v003",
+        "reference_asset": {
+          "bytes": 137540759,
+          "path": "data/raw/explorer/province/esri-v003/2021/48M_20210101-20220101.tif",
+          "sha256": "436ccfbec48e7530d68ea58c1f813ad6df6258a7323f5d6d480ef06153637564"
+        },
+        "reference_year": 2021,
+        "samples": 9196,
+        "status": "WEAK_REFERENCE_CANDIDATE",
+        "weak_agreement": {
+          "class_codes": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            11
+          ],
+          "confusion_matrix_reference_rows": [
+            [
+              977,
+              31,
+              723,
+              339,
+              109,
+              36,
+              47
+            ],
+            [
+              664,
+              79368,
+              151,
+              5018,
+              2017,
+              22,
+              8296
+            ],
+            [
+              100,
+              11,
+              117,
+              23,
+              9,
+              1,
+              23
+            ],
+            [
+              1263,
+              2925,
+              678,
+              18575,
+              3956,
+              92,
+              7091
+            ],
+            [
+              494,
+              1042,
+              62,
+              2548,
+              20409,
+              163,
+              1708
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              13,
+              25,
+              2
+            ],
+            [
+              33,
+              252,
+              11,
+              525,
+              210,
+              22,
+              2309
+            ]
+          ],
+          "eligible_pixels": 162491,
+          "macro_f1": 0.4337645600544918,
+          "mean_iou": 0.3276054179977078,
+          "overall_accuracy": 0.7494568929971506,
+          "per_class": [
+            {
+              "class_code": 1,
+              "f1": 0.3373036423269463,
+              "iou": 0.2028654485049834,
+              "predicted_pixels": 3531,
+              "reference_pixels": 2262
+            },
+            {
+              "class_code": 2,
+              "f1": 0.8859766137359417,
+              "iou": 0.7952944477288897,
+              "predicted_pixels": 83629,
+              "reference_pixels": 95536
+            },
+            {
+              "class_code": 4,
+              "f1": 0.11549851924975321,
+              "iou": 0.061288632792037716,
+              "predicted_pixels": 1742,
+              "reference_pixels": 284
+            },
+            {
+              "class_code": 5,
+              "f1": 0.6029963154733886,
+              "iou": 0.4316354510387136,
+              "predicted_pixels": 27029,
+              "reference_pixels": 34580
+            },
+            {
+              "class_code": 7,
+              "f1": 0.7679918719072796,
+              "iou": 0.623365913255956,
+              "predicted_pixels": 26723,
+              "reference_pixels": 26426
+            },
+            {
+              "class_code": 8,
+              "f1": 0.12437810945273632,
+              "iou": 0.06631299734748011,
+              "predicted_pixels": 361,
+              "reference_pixels": 41
+            },
+            {
+              "class_code": 11,
+              "f1": 0.20220684823539714,
+              "iou": 0.11247503531589459,
+              "predicted_pixels": 19476,
+              "reference_pixels": 3362
+            }
+          ]
+        }
+      },
+      "scene_count": 4,
+      "sensor": "landsat",
+      "training_gate": "COVERAGE_PASSED_REVIEW_REFERENCE",
+      "year": 2021
+    },
+    {
+      "aoi_pixels": 935591,
+      "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+      "checked_at": "2026-12-30T13:52:53.911735+00:00",
+      "clear_fraction": 0.8427133223812542,
+      "clear_pixels": 788435,
+      "mosaics": {
+        "reflectance": {
+          "bytes": 11123884,
+          "path": "data/staging/banten-optical-intake/annual/sentinel-2/2020/reflectance.tif",
+          "sha256": "6bd0884fd6e094a8a53df21e75551978b2f0e9985dec49ede1d2bac20b6c217d"
+        },
+        "support": {
+          "bytes": 141137,
+          "path": "data/staging/banten-optical-intake/annual/sentinel-2/2020/support.tif",
+          "sha256": "5aa1398f3a159701dc765172479c325f05b769d3260e93a88b621a7e22b81963"
+        }
+      },
+      "physical_fraction": 1.0,
+      "physical_pixels": 935591,
+      "publication": {
+        "candidate_status": "WEAK_REFERENCE_CANDIDATE",
+        "clear_fraction": 0.8427133223812542,
+        "dataset_id": "banten-optical-sentinel-2-2020-derived-9bbe9b1301a0eed561d3",
+        "model_id": "banten-optical-sentinel-2-2020-derived-9bbe9b1301a0eed561d3-rf",
+        "physical_fraction": 1.0,
+        "radsat_scenes": 0,
+        "receipt_sha256": "9bbe9b1301a0eed561d34e2b1a20d0591bf9337f807cb8209cea5c4ca9dd9930",
+        "registration": "REGISTERED_PRIVATE",
+        "scene_count": 5,
+        "sensor": "sentinel-2",
+        "training_gate": "COVERAGE_PASSED_REVIEW_REFERENCE",
+        "verified_originals": 0,
+        "weak_agreement": 0.6934345936522072,
+        "year": 2020
+      },
+      "qa_policy": "native-mask-before-resampling-v2",
+      "radsat_scenes": 0,
+      "resolution_m": 100,
+      "rf_evaluation": {
+        "candidate": {
+          "bytes": 1962898,
+          "path": "data/staging/banten-optical-intake/annual/sentinel-2/2020/rf-candidate.npz",
+          "sha256": "d1d1aa351dcce00030bf8f98ab03287ee2bcb10ac2652850eb5a7c977b15f487"
+        },
+        "holdout_band_m": 300,
+        "holdout_samples": 159457,
+        "independent_accuracy": null,
+        "reference": "Esri / Impact Observatory v003",
+        "reference_asset": {
+          "bytes": 139102310,
+          "path": "data/raw/explorer/province/esri-v003/2020/48M_20200101-20210101.tif",
+          "sha256": "fe37bab86252e8520097146d3b04476cc92153f88cce9b724c50455302fa6d6d"
+        },
+        "reference_year": 2020,
+        "samples": 9187,
+        "status": "WEAK_REFERENCE_CANDIDATE",
+        "weak_agreement": {
+          "class_codes": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            11
+          ],
+          "confusion_matrix_reference_rows": [
+            [
+              817,
+              61,
+              629,
+              216,
+              100,
+              14,
+              28
+            ],
+            [
+              795,
+              72528,
+              788,
+              7568,
+              4522,
+              114,
+              8286
+            ],
+            [
+              157,
+              13,
+              362,
+              50,
+              19,
+              0,
+              12
+            ],
+            [
+              1343,
+              3284,
+              1492,
+              16720,
+              3472,
+              45,
+              6668
+            ],
+            [
+              608,
+              1916,
+              215,
+              2989,
+              17756,
+              371,
+              1755
+            ],
+            [
+              13,
+              0,
+              1,
+              0,
+              10,
+              17,
+              0
+            ],
+            [
+              25,
+              393,
+              11,
+              549,
+              333,
+              19,
+              2373
+            ]
+          ],
+          "eligible_pixels": 159457,
+          "macro_f1": 0.40018204160209014,
+          "mean_iou": 0.2902719780506087,
+          "overall_accuracy": 0.6934345936522072,
+          "per_class": [
+            {
+              "class_code": 1,
+              "f1": 0.290592210563756,
+              "iou": 0.16999583853516437,
+              "predicted_pixels": 3758,
+              "reference_pixels": 1865
+            },
+            {
+              "class_code": 2,
+              "f1": 0.8394638764786222,
+              "iou": 0.723341444927594,
+              "predicted_pixels": 78195,
+              "reference_pixels": 94601
+            },
+            {
+              "class_code": 4,
+              "f1": 0.17611286791534905,
+              "iou": 0.09655908242197919,
+              "predicted_pixels": 3498,
+              "reference_pixels": 613
+            },
+            {
+              "class_code": 5,
+              "f1": 0.5471562275017998,
+              "iou": 0.37661050545094155,
+              "predicted_pixels": 28092,
+              "reference_pixels": 33024
+            },
+            {
+              "class_code": 7,
+              "f1": 0.6852688047547374,
+              "iou": 0.5212235073093406,
+              "predicted_pixels": 26212,
+              "reference_pixels": 25610
+            },
+            {
+              "class_code": 8,
+              "f1": 0.05475040257648953,
+              "iou": 0.028145695364238412,
+              "predicted_pixels": 580,
+              "reference_pixels": 41
+            },
+            {
+              "class_code": 11,
+              "f1": 0.20792990142387732,
+              "iou": 0.11602777234500293,
+              "predicted_pixels": 19122,
+              "reference_pixels": 3703
+            }
+          ]
+        }
+      },
+      "scene_count": 5,
+      "sensor": "sentinel-2",
+      "training_gate": "COVERAGE_PASSED_REVIEW_REFERENCE",
+      "year": 2020
+    },
+    {
+      "aoi_pixels": 935591,
+      "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+      "checked_at": "2026-12-30T13:52:16.218236+00:00",
+      "clear_fraction": 0.8060349020031189,
+      "clear_pixels": 754119,
+      "mosaics": {
+        "reflectance": {
+          "bytes": 13125766,
+          "path": "data/staging/banten-optical-intake/annual/landsat/2020/reflectance.tif",
+          "sha256": "d95dd1538d6520be92d5e7af0f41fb6326c7e5270adf8357ff4745e9b1b491fb"
+        },
+        "support": {
+          "bytes": 107525,
+          "path": "data/staging/banten-optical-intake/annual/landsat/2020/support.tif",
+          "sha256": "f2597be0070083492bd7d4e0ac77b24a5acb78203d59120b5059dc11cdf3faa0"
+        }
+      },
+      "physical_fraction": 0.9998770830416283,
+      "physical_pixels": 935476,
+      "publication": {
+        "candidate_status": "WEAK_REFERENCE_CANDIDATE",
+        "clear_fraction": 0.8060349020031189,
+        "dataset_id": "banten-optical-landsat-2020-derived-25a55358a3f0c91b1f56",
+        "model_id": "banten-optical-landsat-2020-derived-25a55358a3f0c91b1f56-rf",
+        "physical_fraction": 0.9998770830416283,
+        "radsat_scenes": 4,
+        "receipt_sha256": "25a55358a3f0c91b1f5604bb10e381e200e70ba69f175c160ca9fe958b5b15d1",
+        "registration": "REGISTERED_PRIVATE",
+        "scene_count": 4,
+        "sensor": "landsat",
+        "training_gate": "COVERAGE_PASSED_REVIEW_REFERENCE",
+        "verified_originals": 0,
+        "weak_agreement": 0.7101790763430725,
+        "year": 2020
+      },
+      "qa_policy": "native-mask-before-resampling-v2",
+      "radsat_scenes": 4,
+      "resolution_m": 100,
+      "rf_evaluation": {
+        "candidate": {
+          "bytes": 1846365,
+          "path": "data/staging/banten-optical-intake/annual/landsat/2020/rf-candidate.npz",
+          "sha256": "6c73c8321f7faf4a5d269fb7ebc3efe83ccd66192cc639299a587434fb30826f"
+        },
+        "holdout_band_m": 300,
+        "holdout_samples": 148540,
+        "independent_accuracy": null,
+        "reference": "Esri / Impact Observatory v003",
+        "reference_asset": {
+          "bytes": 139102310,
+          "path": "data/raw/explorer/province/esri-v003/2020/48M_20200101-20210101.tif",
+          "sha256": "fe37bab86252e8520097146d3b04476cc92153f88cce9b724c50455302fa6d6d"
+        },
+        "reference_year": 2020,
+        "samples": 9170,
+        "status": "WEAK_REFERENCE_CANDIDATE",
+        "weak_agreement": {
+          "class_codes": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            11
+          ],
+          "confusion_matrix_reference_rows": [
+            [
+              1131,
+              34,
+              815,
+              232,
+              121,
+              37,
+              38
+            ],
+            [
+              294,
+              67807,
+              383,
+              7942,
+              2126,
+              8,
+              6595
+            ],
+            [
+              206,
+              17,
+              374,
+              38,
+              14,
+              0,
+              13
+            ],
+            [
+              1912,
+              3774,
+              762,
+              16377,
+              4173,
+              111,
+              6087
+            ],
+            [
+              554,
+              893,
+              84,
+              2412,
+              17642,
+              337,
+              1729
+            ],
+            [
+              16,
+              0,
+              1,
+              1,
+              3,
+              23,
+              0
+            ],
+            [
+              39,
+              430,
+              10,
+              488,
+              293,
+              28,
+              2136
+            ]
+          ],
+          "eligible_pixels": 148540,
+          "macro_f1": 0.4300837468116924,
+          "mean_iou": 0.3153274797316291,
+          "overall_accuracy": 0.7101790763430725,
+          "per_class": [
+            {
+              "class_code": 1,
+              "f1": 0.3448170731707317,
+              "iou": 0.2083256585006447,
+              "predicted_pixels": 4152,
+              "reference_pixels": 2408
+            },
+            {
+              "class_code": 2,
+              "f1": 0.8577193093415976,
+              "iou": 0.7508831378802476,
+              "predicted_pixels": 72955,
+              "reference_pixels": 85155
+            },
+            {
+              "class_code": 4,
+              "f1": 0.24199288256227758,
+              "iou": 0.13765182186234817,
+              "predicted_pixels": 2429,
+              "reference_pixels": 662
+            },
+            {
+              "class_code": 5,
+              "f1": 0.5397290973206341,
+              "iou": 0.36960888307115936,
+              "predicted_pixels": 27490,
+              "reference_pixels": 33196
+            },
+            {
+              "class_code": 7,
+              "f1": 0.7347312745975887,
+              "iou": 0.5806918797932918,
+              "predicted_pixels": 24372,
+              "reference_pixels": 23651
+            },
+            {
+              "class_code": 8,
+              "f1": 0.0782312925170068,
+              "iou": 0.04070796460176991,
+              "predicted_pixels": 544,
+              "reference_pixels": 44
+            },
+            {
+              "class_code": 11,
+              "f1": 0.21336529817201078,
+              "iou": 0.1194230124119423,
+              "predicted_pixels": 16598,
+              "reference_pixels": 3424
+            }
+          ]
+        }
+      },
+      "scene_count": 4,
+      "sensor": "landsat",
+      "training_gate": "COVERAGE_PASSED_REVIEW_REFERENCE",
+      "year": 2020
+    }
+  ],
+  "schema": "sdss-banten-optical-verification-evidence/1",
+  "sentinel2_archive": {
+    "assets": 224,
+    "authorized_bytes": 21626452905,
+    "new_source_bytes": 0,
+    "scenes": 32
+  },
+  "stage": "PRIVATE_STAGING",
+  "storage_verification": {
+    "postgis_dataset_readback": 12,
+    "private_model_readback": 9,
+    "seaweedfs_2025_original_objects_verified": 67
+  },
+  "thresholds": {
+    "clear_fraction": 0.8,
+    "physical_fraction": 0.95
+  },
+  "ui": {
+    "auth_level": "loopback",
+    "banten_optical_panel_clicked": true,
+    "existing_lcluc_swipe_opened": true,
+    "origin": "http://127.0.0.1:5280",
+    "position": "Data Catalog / 반텐 연차 광학 품질 조회",
+    "summary_http_sha256": "f15a68c4bf9188a8d004fe97214ddb3d63daa083b23c42715da6be583fc7d514",
+    "visible_private_rows": 12,
+    "visible_qa_blocks": 3,
+    "visible_rows": 12,
+    "visible_weak_candidates": 9
+  }
+}

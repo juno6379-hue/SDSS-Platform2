@@ -7,6 +7,11 @@ type Source = {id: string; name: string; protocol: string; endpoint: string | nu
 type Candidate = {id: string | number; acquired?: string; missing_assets?: string[]};
 type Plan = {plan_id: string; status: string; selected: Candidate[]; additional_candidates_possible: boolean; source: Source};
 type Receipt = {status: string; stage: string; stages?: string[]; blockers: string[]; dataset_id?: string; transferred_bytes?: number; qc?: {status: string; inside_aoi_features?: number}; model?: {status: string}};
+type OpticalAudit = {
+  resolution_m: number;
+  rows: {sensor: string; year: number; scene_count: number; radsat_scenes: number; physical_fraction: number;
+    clear_fraction: number; registration: string; training_gate: string; candidate_status?: string}[];
+};
 
 const statuses: Record<string, string> = {
   SEARCH: '검색', ACQUIRE: '원천 수집', NORMALIZE: '표준화', QC: '품질검증',
@@ -37,6 +42,8 @@ export default function DataHubCollectionPanel() {
   const [plan, setPlan] = useState<Plan>();
   const [receipt, setReceipt] = useState<Receipt>();
   const [lookup, setLookup] = useState('');
+  const [optical, setOptical] = useState<OpticalAudit>();
+  const [opticalError, setOpticalError] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const current = sources.find(row => row.id === source);
@@ -84,6 +91,15 @@ export default function DataHubCollectionPanel() {
     }
   }
 
+  async function auditOptical() {
+    setOpticalError('');
+    try { setOptical(await getJson<OpticalAudit>('/banten-optical')); }
+    catch (reason) {
+      setOpticalError(reason instanceof Error && reason.message === 'BANTEN_OPTICAL_VERIFICATION_PENDING'
+        ? '반텐 광학 검증 결과 대기' : '반텐 광학 검증 조회 실패');
+    }
+  }
+
   return <ReferencePanel title="자료 검색 및 수집계획" icon="search">
     <div className="dc-help">
       <form className="dc-filter-three" onSubmit={event => { event.preventDefault(); void search(); }}>
@@ -128,6 +144,21 @@ export default function DataHubCollectionPanel() {
         {receipt.dataset_id && <p>등록 ID · <code style={{overflowWrap: 'anywhere'}}>{receipt.dataset_id}</code></p>}
         {receipt.model && <p>분석 입력 상태 · {label(receipt.model.status)}</p>}
         {receipt.blockers.map(reason => <p key={reason}>{label(reason)}</p>)}
+      </div>}
+      <button type="button" onClick={() => void auditOptical()}>반텐 연차 광학 품질 조회</button>
+      {opticalError && <p role="status">{opticalError}</p>}
+      {optical && <div aria-live="polite">
+        <p>One Map 반텐 전역 · {optical.resolution_m}m 검사 격자</p>
+        <div className="dc-table-scroll"><table>
+          <thead><tr><th>센서</th><th>연도</th><th>장면</th><th>물리 피복</th><th>QA 유효 피복</th><th>Data Lake</th><th>학습 검수</th></tr></thead>
+          <tbody>{optical.rows.map(row => <tr key={row.sensor + row.year}>
+            <td>{row.sensor === 'sentinel-2' ? 'Sentinel-2' : 'Landsat'}</td><td>{row.year}</td>
+            <td>{row.scene_count}{row.sensor === 'landsat' && ' · 포화 QA ' + row.radsat_scenes}</td>
+            <td>{(row.physical_fraction * 100).toFixed(2)}%</td><td>{(row.clear_fraction * 100).toFixed(2)}%</td>
+            <td>{row.registration === 'REGISTERED_PRIVATE' ? '기관 비공개 등록' : '등록 대기'}</td>
+            <td>{row.training_gate === 'QUALITY_BLOCKED' ? 'QA 기준 미달' : row.candidate_status === 'WEAK_REFERENCE_CANDIDATE' ? '약한 참조 후보' : '참조 검토 대기'}</td>
+          </tr>)}</tbody>
+        </table></div>
       </div>}
     </div>
   </ReferencePanel>;

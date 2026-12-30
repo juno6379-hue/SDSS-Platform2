@@ -10,6 +10,7 @@ from services.api.datahub_collection import mount_collection
 from services.datahub import collection_pipeline as pipeline
 from services.datahub import collection_sources as sources
 from services.datahub.collection_vector_protocols import configuration
+from services.lcluc.banten_optical_intake import landsat_qa
 
 DATES = date(2025, 7, 1), date(2025, 9, 30)
 
@@ -85,3 +86,20 @@ def test_operator_protocols_and_loopback_sources(tmp_path, monkeypatch):
     monkeypatch.setenv("SDSS_DATAHUB_WFS_URL", "https://unknown.example/wfs")
     with pytest.raises(sources.CollectionBlocked, match="CONFIGURATION_INVALID"):
         configuration("WFS")
+
+
+def test_banten_landsat_rebases_matching_westjava_qa_receipt(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    folder = tmp_path / "data/raw/explorer/province/west-java-optical/landsat-qa/2025/held-scene"
+    folder.mkdir(parents=True)
+    raw = folder / "qa_radsat.tif"
+    raw.write_bytes(b"qa-fixture")
+    uri = "https://example.invalid/qa_radsat.tif"
+    item = {"id": "held-scene", "assets": {"qa_radsat": {"href": uri}}}
+    original = pipeline.pin(raw, tmp_path)
+    receipt = folder / "qa_radsat.receipt.json"
+    receipt.write_bytes(pipeline.encode(original | {"uri": uri, "path": raw.as_posix()}))
+    assert landsat_qa(item, tmp_path / "banten") == original
+    receipt.write_bytes(pipeline.encode(original | {"uri": uri, "path": (tmp_path / "wrong.tif").as_posix()}))
+    with pytest.raises(ValueError, match="PATH_MISMATCH"):
+        landsat_qa(item, tmp_path / "banten")

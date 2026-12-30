@@ -1,5 +1,12 @@
 # SDSS-Platform2 지속 개발 원장
 
+## 2026-12-30 반텐 6개 연도 광학 수집·QA·학습
+
+- Sentinel-2 승인 원본 224개와 Landsat 장면 24개를 재사용했다. 동일 Landsat 장면의 미보유 포화 QA 8개 1,785,182바이트를 확인해 확보했다.
+- 반텐 2020~2025 광학 합성 12개를 One Map 100m 등면적 격자에서 분석했다. Sentinel-2 2021·2022·2025 유효 피복이 80% 미만이라 학습을 차단했다.
+- VERIFIED_REAL · Staging 비공개 데이터셋 12건, 2025 원본 67개, 약한 참조 RF 후보 9개를 등록했다. PostGIS 데이터셋·모델과 5280의 조회를 확인했다.
+- 기존 5280 Data Catalog 및 반텐 LCLUC 스와이프와 광학 미리보기를 확인했다. 약한 참조 RF 결과의 운영 배포는 독립 검증과 사람 승인 대기다. [운영·검증 기록](docs/data/BANTEN_OPTICAL_INTAKE_VERIFICATION.md).
+
 ## 2026-12-30 반텐 DataHub 수집 v2
 
 - 원본 프롬프트를 기준으로 STAC·ArcGIS REST·WFS·OGC API 검색, 승인 워커, 공유 Data Lake 등록, 기존 Data Catalog 상태 조회를 연결했다.

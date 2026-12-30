@@ -8,7 +8,13 @@ from fastapi import HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
 
 from services.datahub.collection_pipeline import Collection
-from services.datahub.collection_sources import SOURCES, CollectionBlocked, inspect, source_info
+from services.datahub.collection_sources import (
+    SOURCES,
+    CollectionBlocked,
+    inspect,
+    read_json,
+    source_info,
+)
 
 from .results import check_local
 
@@ -38,6 +44,24 @@ def mount_collection(app, store):
     def sources(request: Request):
         check_local(request)
         return {"sources": [source_info(key) for key in SOURCES]}
+
+    @app.get("/api/v1/datahub/collection/banten-optical")
+    def banten_optical(request: Request):
+        check_local(request)
+        path = collection.workspace / "banten-optical-summary.json"
+        try:
+            with path.open("rb") as stream:
+                raw = stream.read(65537)
+            if len(raw) > 65536:
+                raise CollectionBlocked("BANTEN_OPTICAL_SUMMARY_TOO_LARGE")
+            data = read_json(raw)
+            if data.get("schema") != "sdss-banten-optical-summary/1":
+                raise CollectionBlocked("BANTEN_OPTICAL_SUMMARY_CONTRACT_INVALID")
+            return data
+        except FileNotFoundError:
+            raise HTTPException(404, detail="BANTEN_OPTICAL_VERIFICATION_PENDING") from None
+        except CollectionBlocked as error:
+            raise failure(error) from error
 
     @app.get("/api/v1/datahub/collection/sources/{source}")
     def inspect_source(source: str, request: Request):
