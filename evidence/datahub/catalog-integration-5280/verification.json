@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-31T16:17:35.793891+00:00",
+  "origin": "http://127.0.0.1:5280",
+  "institutions_http": 200,
+  "unauthorized_http": 403,
+  "registered_datasets": 22,
+  "sample_product": "landsat-st",
+  "sample_date": "2025-10-04",
+  "lineage_http": 200,
+  "catalog_one_map": 6,
+  "global_search_connected": true,
+  "catalog_csv_rows": 1,
+  "private_data_survives_navigation": true,
+  "private_data_cleared_on_disconnect": true,
+  "private_id_and_credential_not_persisted": true,
+  "land_sat_receipt": true,
+  "insight_routes_verified": 5,
+  "webgis_route": "#/view/14",
+  "model_workspace_route": "#/view/24?model=lcluc&tab=input",
+  "viewport_widths": [
+    1366,
+    390
+  ],
+  "page_errors": 0
+}

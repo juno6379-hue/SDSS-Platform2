@@ -49,6 +49,22 @@ def test_annual_record_has_measurement_without_claiming_gate_pass_or_provider():
     assert projected["provider_institution_id"] is None and projected["publication_state"] == "PENDING_REVIEW"
 
 
+def test_landsat_st_catalog_uses_the_verified_temperature_observation():
+    row = node("datahub-" + "a" * 64, schema="sdss-datahub-dataset/1", access="PRIVATE", region="banten",
+               source={"id": "landsat-st", "protocol": "STAC",
+                       "endpoint": "https://planetarycomputer.microsoft.com/api/stac/v1"},
+               qc={"technical_profile": "landsat-c2-l2sp-st-window/1", "status": "PASS",
+                   "crs": "EPSG:32648", "acquired": "2025-10-04T03:06:29Z"},
+               assets={"standard-surface-temperature": {"sha256": "b" * 64}})
+    projected = project_dataset(row)
+    assert projected["start_date"] == projected["end_date"] == "2025-10-04"
+    assert projected["registered_at"].startswith("2026-12-30")
+    assert (projected["product_id"], projected["file_format"], projected["crs"]) == (
+        "landsat-st", "GeoTIFF", "EPSG:32648")
+    row["document"]["assets"] = {}
+    assert project_dataset(row)["start_date"] is None
+
+
 class CatalogConnection:
     def __init__(self, rows):
         self.rows = rows

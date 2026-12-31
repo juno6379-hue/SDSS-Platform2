@@ -7,7 +7,7 @@ import { diagnosticRecord } from './inputDiagnosticsAdapter';
 import DashboardMap, {regionKo} from './DashboardMap';
 import {blockerLabels,dataCategories,datasetCategory,jobCounts,latestObservation,latestOptical,requiredRows} from './dashboardOverview';
 import type {OpticalOverview} from './dashboardOverview';
-import {useCatalogRegistry} from './catalogRegistry';
+import type {CatalogRegistry} from './catalogRegistry';
 import {COMMON_RESULT_STEP, parseRoute} from './catalogNavigation';
 import {readProvinceLandCover,readProvinceOptical} from './lclucExplorerData';
 import './dashboard-reference.css';
@@ -115,7 +115,7 @@ export function DashboardCollectionEvidence() {
     <CollectionRows state={state}/></section>;
 }
 
-type DashboardProps = {onNavigate:(step:number)=>void;onOpenModel:(id:string)=>void;onOpenProvince:(id:string)=>void};
+type DashboardProps = {registry:CatalogRegistry;onNavigate:(step:number)=>void;onOpenModel:(id:string)=>void;onOpenProvince:(id:string)=>void};
 type OpticalState = {state:'ready'|'unavailable'|'error';value?:OpticalOverview};
 
 async function dashboardOptical(region:string, signal:AbortSignal):Promise<OpticalOverview | undefined> {
@@ -124,7 +124,7 @@ async function dashboardOptical(region:string, signal:AbortSignal):Promise<Optic
   return annual.optical && Object.keys(annual.optical).length ? {sensors:annual.optical} : undefined;
 }
 
-export default function DashboardReference({onNavigate,onOpenModel,onOpenProvince}:DashboardProps) {
+export default function DashboardReference({registry,onNavigate,onOpenModel,onOpenProvince}:DashboardProps) {
   const [revision,setRevision]=useState(0);
   const [sources,setSources]=useState(initialSources);
   const [optical,setOptical]=useState<Record<string,OpticalState>>({});
@@ -132,7 +132,6 @@ export default function DashboardReference({onNavigate,onOpenModel,onOpenProvinc
   const [preview,setPreview]=useState<ProvincePreview>();
   const [credential,setCredential]=useState('');
   const [showCatalogLogin,setShowCatalogLogin]=useState(false);
-  const registry=useCatalogRegistry();
 
   useEffect(()=>{
     const controller=new AbortController();
@@ -172,7 +171,7 @@ export default function DashboardReference({onNavigate,onOpenModel,onOpenProvinc
   const storageLabel=sources.storage.status==='error'?'저장소 조회 실패':
     sources.storage.value?.status==='CONFIGURED_PROBE_REQUIRED'?'저장소 설정 확인 · 연결 시험 필요':
     sources.storage.value?.status==='BLOCKED'?'저장소 구성 대기':'저장소 설정 조회 중';
-  const datasets=registry.registered?registry.rows:undefined;
+  const datasets=registry.scope==='organization'&&registry.registered?registry.rows:undefined;
   const newest=datasets&&latestObservation(datasets);
   const grouped=datasets?dataCategories.map(category=>datasets.filter(row=>datasetCategory(row)===category).length):undefined;
   let angle=0;
@@ -264,8 +263,8 @@ export default function DashboardReference({onNavigate,onOpenModel,onOpenProvinc
           </div>
           <div className="db-catalog-login">
             <button type="button" onClick={()=>setShowCatalogLogin(v=>!v)} aria-expanded={showCatalogLogin}>기관 카탈로그 {datasets?'연결 상태':'연결'}</button>
-            <span role="status">{registry.status==='loading'?'인증 조회 중':registry.error|| (datasets?'기관 등록부 조회 완료':'기관 인증 대기')}</span>
-            {showCatalogLogin&&(datasets?<button type="button" onClick={registry.disconnect}>연결 해제</button>:
+            <span role="status">{registry.status==='loading'?'인증 조회 중':(registry.scope==='organization'&&registry.error) || (datasets?'기관 등록부 조회 완료':'기관 인증 대기')}</span>
+            {showCatalogLogin&&(registry.scope==='organization'&&registry.status!=='error'?<button type="button" onClick={registry.disconnect}>연결 해제</button>:
               <form onSubmit={event=>{event.preventDefault();registry.connect(credential);setCredential('');}}>
                 <label>기관 저장소 조회 토큰 <input type="password" autoComplete="off" value={credential} onChange={event=>setCredential(event.target.value)}/></label>
                 <button type="submit" disabled={!credential.trim()||registry.status==='loading'}>등록부 조회</button>

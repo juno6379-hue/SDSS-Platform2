@@ -1,5 +1,7 @@
 # SDSS-Platform2 v4.2 이해자료 색인
 
+[카탈로그 메뉴 연계](V42_BANTEN_DATAHUB_COLLECTION.md#카탈로그-메뉴-연계) · 기관 등록 목록과 동일 Dataset 검토, 검색·WebGIS 연결.
+
 [5280 통합 현황판·LCLUC 복구](V42_LCLUC_SIX_PROVINCE_ESRI_SWIPE.md#5280-통합-현황판과-workspace-복구) · 6개 주 지도와 반텐·서자바 분석.
 
 [반텐 DataHub 수집·등록](V42_BANTEN_DATAHUB_COLLECTION.md) · BIG 경계 실증, 승인 워커, 위성 제품별 검증 범위.

@@ -1,8 +1,19 @@
 import { diagnosticRecord, diagnosticText } from './inputDiagnosticsAdapter.ts';
-export type CatalogDataset = {id:string;name:string;type:string;theme:string;provider:string;providerId:string;provinces:string[];from:string;to:string;access:string;format:string;quality:string;qualityCheckStatus:string;crs:string;version:string;sha256:string;license:string;registeredAt:string;publicationState:string;receiptId:string;sourceId:string;modelStatus:string;assetCount:number|string;featureCount:number|string;qaPolicy:string;clearCoverage:string;receiptSha256:string};
+export type CatalogDataset = {id:string;name:string;type:string;theme:string;provider:string;providerId:string;provinces:string[];from:string;to:string;access:string;format:string;quality:string;qualityCheckStatus:string;crs:string;version:string;sha256:string;license:string;registeredAt:string;publicationState:string;receiptId:string;sourceId:string;product:string;modelStatus:string;assetCount:number|string;featureCount:number|string;qaPolicy:string;clearCoverage:string;receiptSha256:string};
 export type CatalogMetric = 'total'|'latest'|'public'|'restricted'|'providers'|'quality';
-export type CatalogFilters = {text:string;provinces:string[];type:string;theme:string;provider:string;from:string;to:string;access:string;format:string};
-export const emptyCatalogFilters:CatalogFilters={text:'',provinces:[],type:'',theme:'',provider:'',from:'',to:'',access:'',format:''};
+export type CatalogFilters = {text:string;provinces:string[];type:string;theme:string;provider:string;from:string;to:string;access:string;format:string;product:string;quality:string};
+export const emptyCatalogFilters:CatalogFilters={text:'',provinces:[],type:'',theme:'',provider:'',from:'',to:'',access:'',format:'',product:'',quality:''};
+export const catalogProductLabels:Record<string,string> = {
+  'landsat-st':'Landsat ST','landsat-sr':'Landsat SR','sentinel-2-l2a':'Sentinel-2 L2A',
+  'sentinel-1-grd':'Sentinel-1 GRD','sentinel-3-lst':'Sentinel-3 LST','sentinel-3-sst':'Sentinel-3 SST',
+  'sentinel-3-olci':'Sentinel-3 OLCI LFR','sentinel-3-olci-water':'Sentinel-3 OLCI WFR','sentinel-3-frp':'Sentinel-3 FRP',
+};
+const provinceNames:Record<string,string[]> = {
+  banten:['반텐'], 'west java':['서자바','Jawa Barat'], 'east java':['동자바','Jawa Timur'],
+  'south sulawesi':['남술라웨시','Sulawesi Selatan'], gorontalo:['고론탈로'],
+  'southeast sulawesi':['남동술라웨시','Sulawesi Tenggara'],
+};
+function normalize(value:string) {return value.normalize('NFKC').toLowerCase().replace(/[‐‑‒–—]/gu,'-');}
 function string(value:unknown):string {if(typeof value==='number')return String(value);if(typeof value!=='string'||!value.trim())return '';const text=diagnosticText(value);return text.startsWith('[비공개')?'':text;}
 const accessClasses = new Set(['PUBLIC','PRIVATE','RESTRICTED','CONFIDENTIAL']);
 const restrictedClasses = new Set(['PRIVATE','RESTRICTED','CONFIDENTIAL']);
@@ -37,6 +48,7 @@ export function projectCatalogDataset(value:unknown):CatalogDataset {
     version:string(row.version||metadata.version), sha256:string(row.sha256), license:string(row.license||metadata.license),
     registeredAt:registrationTime(row.registered_at||metadata.registered_at),
     publicationState:string(row.publication_state), receiptId:string(row.receipt_id), sourceId:string(row.source_id||source.id),
+    product:string(row.product_id),
     modelStatus:string(row.model_input_status||model.status), assetCount:count(row.asset_count), featureCount:count(row.feature_count),
     qaPolicy:string(row.qa_policy), receiptSha256:string(row.receipt_sha256),
     clearCoverage:typeof fraction==='number'&&Number.isFinite(fraction)&&fraction>=0&&fraction<=1
@@ -88,7 +100,35 @@ export function filterCatalogMetric(rows:CatalogDataset[], metric:CatalogMetric)
     case 'total': return rows;
   }
 }
-// 값이 없는 메타데이터는 제한된 필터에 일치하지 않는다. ID·파일경로에서 분류를 추정하지 않는다.
-export function filterCatalog(rows:CatalogDataset[],filters:CatalogFilters) {if(filters.from&&filters.to&&filters.from>filters.to)return [];if([filters.from,filters.to].some(value=>value&&!/^\d{4}$/.test(value)))return [];return rows.filter(row=>{if(filters.text&&!`${row.name} ${row.id} ${row.provider} ${row.theme} ${row.provinces.join(' ')}`.toLocaleLowerCase().includes(filters.text.trim().toLocaleLowerCase()))return false;if(filters.provinces.length&&!filters.provinces.some(p=>row.provinces.some(v=>v.toLocaleLowerCase()===p.toLocaleLowerCase())))return false;for(const key of ['type','theme','provider','access','format'] as const)if(filters[key]&&row[key]!==filters[key])return false;const start=/^\d{4}/.test(row.from)?row.from.slice(0,4):'',end=/^\d{4}/.test(row.to||row.from)?(row.to||row.from).slice(0,4):'';if(filters.from&&(!end||end<filters.from))return false;if(filters.to&&(!start||start>filters.to))return false;return true;});}
+export function catalogYearError(from:string,to:string) {
+  if ([from,to].some(value=>value&&(!/^\d{4}$/.test(value)||Number(value)<1900||Number(value)>2200))) {
+    return '연도는 1900~2200 사이의 네 자리로 입력하세요.';
+  }
+  return from&&to&&from>to?'시작 연도는 종료 연도보다 늦을 수 없습니다.':'';
+}
+
+export function filterCatalog(rows:CatalogDataset[],filters:CatalogFilters) {
+  if (catalogYearError(filters.from,filters.to)) return [];
+  const terms=normalize(filters.text).trim().split(/\s+/u).filter(Boolean);
+  const provinces=new Set(filters.provinces.map(normalize));
+  return rows.filter(row=>{
+    if (provinces.size&&!row.provinces.some(place=>provinces.has(normalize(place)))) return false;
+    for (const key of ['type','theme','access','format','product','quality'] as const) {
+      if (filters[key]&&row[key]!==filters[key]) return false;
+    }
+    if (filters.provider&&row.providerId!==filters.provider&&row.provider!==filters.provider) return false;
+    const from=/^\d{4}/.test(row.from)?row.from.slice(0,4):'';
+    const end=row.to||row.from;
+    const to=/^\d{4}/.test(end)?end.slice(0,4):'';
+    if (filters.from&&(!to||to<filters.from) || filters.to&&(!from||from>filters.to)) return false;
+    if (!terms.length) return true;
+    const aliases=row.provinces.flatMap(place=>provinceNames[normalize(place)]??[]);
+    const searchable=normalize([row.name,row.id,row.provider,row.providerId,row.sourceId,row.product,
+      catalogProductLabels[row.product],row.type,row.theme,row.format,row.from,row.to,...row.provinces,...aliases]
+      .filter(Boolean).join(' '));
+    const words=new Set(searchable.split(/[^\p{L}\p{N}]+/u));
+    return terms.every(term=>/^[a-z]{1,2}$/.test(term)?words.has(term):searchable.includes(term));
+  });
+}
 // CSV 수식 삽입을 막고 쉼표·따옴표·줄바꿈을 표준 quoting으로 보존한다.
 export function catalogCsv(rows:CatalogDataset[]) {const columns:[keyof CatalogDataset,string][]=[['id','Dataset ID'],['name','데이터명'],['type','데이터 유형'],['theme','주제'],['provider','제공기관'],['provinces','대상 주'],['from','시작 기간'],['to','종료 기간'],['access','접근 분류'],['format','파일 형식'],['quality','품질'],['version','버전'],['sha256','SHA-256']];const escape=(value:unknown)=>{let text=Array.isArray(value)?value.join(' · '):String(value??'');if(/^(?:\s*[=+@-]|[\t\r])/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"';};return '\uFEFF'+[columns.map(([,label])=>escape(label)).join(','),...rows.map(row=>columns.map(([key])=>escape(row[key]||'미확인')).join(','))].join('\r\n');}

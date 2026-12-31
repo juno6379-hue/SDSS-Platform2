@@ -1,5 +1,9 @@
 # SDSS-Platform2 지속 개발 원장
 
+## 카탈로그 기관 등록부·활용 화면 연결
+
+- `VERIFIED_REAL` 5280 인증 기관 등록부 22건을 대시보드와 카탈로그에서 조회했다. 반텐 Landsat ST 검색·CSV·상세·수집 영수증과 인증 계보를 열고, 같은 Dataset 선택으로 모델 Workspace와 WebGIS에 이동했다. 데이터 접근 권한과 작업 승인은 기존 API에서 검증한다. [사용 및 검증 기록](docs/data/CATALOG_DATASET_REGISTRY.md)
+
 ## First Group 통합 현황판과 LCLUC Workspace 복구
 
 - `VERIFIED_REAL` 5280에서 6개 주 지도, One Map 군·시 129개, 기관 등록부 22건, 반텐·서자바 7개 분석 탭과 반텐 보고서·CSV를 확인했다. [통합 화면 증거](docs/ui/WORKSPACES_5280.md)

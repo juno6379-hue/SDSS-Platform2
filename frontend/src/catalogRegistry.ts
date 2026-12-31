@@ -36,6 +36,8 @@ function lineageNode(value:unknown):LineageNode {
   return {kind:record.kind,nodeKey:record.node_key,sha256:record.sha256};
 }
 
+export type CatalogRegistry = ReturnType<typeof useCatalogRegistry>;
+
 export function useCatalogRegistry(legacyRows?:Record<string,unknown>[],legacyError?:string) {
   const [state,setState]=useState<State>({status:'idle'});
   const token=useRef('');
@@ -52,7 +54,7 @@ export function useCatalogRegistry(legacyRows?:Record<string,unknown>[],legacyEr
     setState({status:'loading'});
     try {
       const reply=await fetch(API_BASE+'/storage/catalog',{
-        signal:controller.signal,cache:'no-store',headers:{Authorization:'Bearer '+token.current},
+        signal:AbortSignal.any([controller.signal,AbortSignal.timeout(20000)]),cache:'no-store',headers:{Authorization:'Bearer '+token.current},
       });
       if (reply.status===401||reply.status===403) throw new Error('기관 카탈로그 조회 권한이 확인되지 않았습니다.');
       if (!reply.ok) throw new Error('기관 카탈로그 응답을 확인할 수 없습니다.');
@@ -84,7 +86,8 @@ export function useCatalogRegistry(legacyRows?:Record<string,unknown>[],legacyEr
     if (state.status!=='ready'||!credential||!state.rows?.some(row=>row.id===id)
       ||!/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,159}$/.test(id)) throw new Error('현재 기관 목록의 Dataset ID를 확인하세요.');
     const reply=await fetch(`${API_BASE}/lineage/dataset/${encodeURIComponent(id)}`,{
-      signal,cache:'no-store',headers:{Authorization:`Bearer ${credential}`},
+      signal:signal ? AbortSignal.any([signal,AbortSignal.timeout(20000)]) : AbortSignal.timeout(20000),
+      cache:'no-store',headers:{Authorization:`Bearer ${credential}`},
     });
     if (!reply.ok||credential!==token.current) throw new Error('기관 계보 조회 권한 또는 저장소 연결을 확인할 수 없습니다.');
     const data=diagnosticRecord(await reply.json()),node=lineageNode(data.node);

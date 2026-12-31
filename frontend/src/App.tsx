@@ -1,7 +1,7 @@
 import {resultIdFromHash,resultReviewHash} from './institutionOpsClient';
 import {InstitutionJobs,ModelReleases} from './InstitutionOperations';
 import { SDSSHeader, SDSSFooter } from './SDSSChrome';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
 import type { GeoJSONSource } from 'maplibre-gl';
 import { showAdminBoundaries } from './adminBoundaryMap';
@@ -17,6 +17,9 @@ import GeoQuery from './GeoQuery';
 import DashboardReference, {DashboardCollectionEvidence} from './DashboardReference';
 import DataCatalogReference from './DataCatalogReference';
 import CatalogInsights from './CatalogInsights';
+import {useCatalogRegistry} from './catalogRegistry';
+import {emptyCatalogFilters} from './catalogReferenceAdapter';
+import type {CatalogFilters} from './catalogReferenceAdapter';
 import {COMMON_RESULT_STEP,LCLUC_POSTPROCESS_STEP,parseRoute,routeHash,appHistoryDepth,appHistoryState,navigationResponseCurrent,insightDatasetId,readCatalogSession} from './catalogNavigation';
 import LclucPostprocess from './LclucPostprocess';
 import MapbiomasKnowledge from './MapbiomasKnowledge';
@@ -120,7 +123,13 @@ export default function App() {
   const [workspaceTab, setWorkspaceTab] = useState(()=>parseRoute(window.location.hash).tab);
   const navigationGeneration=useRef(0);
   function go(next:number,dataset=route.dataset,replace=false){navigationGeneration.current++;setBusy(false);const value={step:next,dataset:next===1||(next>=26&&next<=30)?dataset:'',model:workspaceAgent,tab:workspaceTab};const hash=routeHash(value);if(window.location.hash!==hash){const depth=appHistoryDepth(history.state);history[replace?'replaceState':'pushState'](appHistoryState(replace?depth:depth+1),'',hash);}setRoute(value);setActionResult(undefined);setActionError('');}
-  const navigate=(next:number)=>go(next,next>=26&&next<=30?insightDatasetId(route.dataset,readCatalogSession().selected,rows(resources.datasets).map(row=>String(row.id||row.dataset_id||''))):route.dataset);
+  function openCatalogInsight(next:number, explicit?:string) {
+    const id=insightDatasetId(explicit ?? (organization ? privateDatasetId : route.dataset),
+      organization ? privateSelected : readCatalogSession().selected, catalogRegistry.rows.map(row=>row.id));
+    if (organization) setPrivateDatasetId(id);
+    go(next, organization ? '' : id);
+  }
+  const navigate=(next:number)=>next>=26&&next<=30 ? openCatalogInsight(next) : go(next,route.dataset);
   function previous(){if(appHistoryDepth(history.state)>0)history.back();else go(1,route.dataset,true);}
   useEffect(()=>{const update=()=>{navigationGeneration.current++;setBusy(false);const value=parseRoute(window.location.hash);const linkedResult=resultIdFromHash(window.location.hash);const canonical=value.step===COMMON_RESULT_STEP&&linkedResult?resultReviewHash(linkedResult):routeHash(value);if(canonical!==window.location.hash)history.replaceState(appHistoryState(appHistoryDepth(history.state)),'',canonical);setRoute(value);setWorkspaceAgent(value.model);setWorkspaceTab(value.tab);setActionResult(undefined);setActionError('');};update();window.addEventListener('popstate',update);window.addEventListener('hashchange',update);return()=>{window.removeEventListener('popstate',update);window.removeEventListener('hashchange',update);};},[]);
   useEffect(()=>{if(step===24){const value={...route,model:workspaceAgent,tab:workspaceTab};history.replaceState(appHistoryState(appHistoryDepth(history.state)),'',routeHash(value));}},[workspaceAgent,workspaceTab,step]);
@@ -128,6 +137,27 @@ export default function App() {
   useEffect(() => { window.scrollTo({top:0,behavior:'instant'}); }, [step,workspaceAgent,workspaceTab]);
   const [resources, setResources] = useState<Record<string, unknown>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const legacyDatasets=useMemo(()=>resources.datasets===undefined ? undefined : rows(resources.datasets),[resources.datasets]);
+  const registry=useCatalogRegistry(legacyDatasets,errors.datasets);
+  const organization=registry.scope==='organization';
+  const [privateDraft,setPrivateDraft]=useState<CatalogFilters>(emptyCatalogFilters);
+  const [privateFilters,setPrivateFilters]=useState<CatalogFilters>(emptyCatalogFilters);
+  const [privateSelected,setPrivateSelected]=useState<string[]>([]);
+  const [privateDatasetId,setPrivateDatasetId]=useState('');
+  function clearPrivateCatalog() {
+    setPrivateDraft(emptyCatalogFilters);setPrivateFilters(emptyCatalogFilters);
+    setPrivateSelected([]);setPrivateDatasetId('');
+  }
+  const catalogRegistry={
+    ...registry,
+    connect:(credential:string)=>{clearPrivateCatalog();registry.connect(credential);},
+    disconnect:()=>{clearPrivateCatalog();registry.disconnect();},
+  };
+  useEffect(()=>{
+    if(registry.status==='error')clearPrivateCatalog();
+  },[registry.status]);
+  const privateCatalog={privateDraft,setPrivateDraft,privateFilters,setPrivateFilters,
+    privateSelected,setPrivateSelected,privateDatasetId,setPrivateDatasetId};
   const [loading, setLoading] = useState(false);
   const [bboxText, setBboxText] = useState('106.6,-6.4,107.1,-6.0');
   const [bbox, setBbox] = useState<Bbox>([106.6, -6.4, 107.1, -6]);
@@ -198,19 +228,39 @@ export default function App() {
     } catch (e) { setActionError(String(e)); }
   }
   const datasets = rows(resources.datasets), models = rows(resources.models), analyses = rows(resources.analyses);
-  useEffect(()=>{if(step!==1&&route.dataset&&resources.datasets!==undefined&&!errors.datasets&&!datasets.some(row=>String(row.id||row.dataset_id||'')===route.dataset)){const value={...route,dataset:''};history.replaceState(appHistoryState(appHistoryDepth(history.state)),'',routeHash(value));setRoute(value);}},[resources.datasets,errors.datasets,route,step]);
+  useEffect(()=>{if(!organization&&step!==1&&route.dataset&&resources.datasets!==undefined&&!errors.datasets&&!datasets.some(row=>String(row.id||row.dataset_id||'')===route.dataset)){const value={...route,dataset:''};history.replaceState(appHistoryState(appHistoryDepth(history.state)),'',routeHash(value));setRoute(value);}},[resources.datasets,errors.datasets,organization,route,step]);
   const connected = resources.health !== undefined && !errors.health;
-  if (step === 0) return <DashboardReference onNavigate={navigate} onOpenModel={id=>{setWorkspaceAgent(id);setWorkspaceTab('input');navigate(24);}}
-    onOpenProvince={id=>{
-      const province=firstGroupProvinces.find(item=>item.id===id);
-      if (!province) return;
-      const bounds=province.provinceBbox as Bbox;
-      setGeometry(undefined);setProvinceGeometry(undefined);setBbox(bounds);setBboxText(bounds.join(','));setMapBounds(bounds);
-      navigate(14);
-    }}/>;
-  if(step>=26&&step<=30)return <CatalogInsights step={step} datasetId={route.dataset} datasets={resources.datasets===undefined?undefined:datasets} error={errors.datasets} onNavigate={navigate} onDataset={id=>go(step,id,true)} onBack={previous} onOpenModel={id=>{setWorkspaceAgent(id);setWorkspaceTab('input');navigate(24);}}/>;
-  if (step === 1) return <DataCatalogReference datasetId={route.dataset} onDataset={id=>go(1,id)} datasets={resources.datasets===undefined?undefined:datasets} error={errors.datasets} loading={loading} onRefresh={()=>void refresh()} onNavigate={navigate}/>;
-  return <div className={currentMenu === 5 ? "app mlops-page" : step===24?"app reference-workspace":step===12||step===13?"app toolbox-page":"app"}><SDSSHeader onSearch={query=>{setCatalogSearch(query);navigate(11);}} onNavigate={navigate} onRefresh={()=>void refresh()} loading={loading} connected={connected}/><PlatformSidebar step={step===25?1:step} connected={connected} onNavigate={navigate}/><main><div className="content">{currentMenu !== 5 && <PlatformContext step={step} agent={workspaceAgent} tab={workspaceTab}/>}{currentMenu !== 5 && import.meta.env.VITE_FIXTURE_MODE === 'true' && <div className="readiness-warning" role="status"><strong>합성 통합시험 전용 · 실제 정확도 아님</strong><span>운영 API·카탈로그와 분리된 임시 시험 화면입니다.</span></div>}{currentMenu !== 5 && <div className="page-heading"><div><span className="eyebrow">SPATIAL DECISION SUPPORT SYSTEM</span><h1>{step === 24 ? 'Model Analysis Workspace' : step===25?'관측자료 검색·다운로드':titleForStep(step)}</h1><p>인도네시아 기후행동을 위한 데이터, 분석, 검증과 의사결정.</p></div><span className="region-badge">◎ INDONESIA</span></div>}
+  function openProvince(id:string) {
+    const province=firstGroupProvinces.find(item=>item.id===id);
+    if (!province) return;
+    const bounds=province.provinceBbox as Bbox;
+    setGeometry(undefined);setProvinceGeometry(undefined);setBbox(bounds);setBboxText(bounds.join(','));setMapBounds(bounds);
+    navigate(14);
+  }
+  function openModel(id:string) {
+    setWorkspaceAgent(id);setWorkspaceTab('input');navigate(24);
+  }
+  function searchFromHeader(text:string) {
+    if (!organization) {
+      setCatalogSearch(text);navigate(11);
+      return;
+    }
+    const filters={...emptyCatalogFilters,text};
+    setPrivateDraft(filters);setPrivateFilters(filters);
+    setPrivateDatasetId('');setPrivateSelected([]);
+    go(1,'');
+  }
+  if (step === 0) return <DashboardReference registry={catalogRegistry} onNavigate={navigate} onOpenModel={openModel}
+    onOpenProvince={openProvince}/>;
+  if(step>=26&&step<=30)return <CatalogInsights step={step} registry={catalogRegistry}
+    loading={loading} datasetId={organization?privateDatasetId:route.dataset}
+    selected={organization?privateSelected:readCatalogSession().selected}
+    onNavigate={navigate} onDataset={id=>organization?setPrivateDatasetId(id):go(step,id,true)}
+    onBack={previous} onOpenModel={openModel} onOpenProvince={openProvince}/>;
+  if (step === 1) return <DataCatalogReference registry={catalogRegistry} privateCatalog={privateCatalog}
+    datasetId={route.dataset} onDataset={id=>go(1,id)} loading={loading} onRefresh={()=>void refresh()}
+    onNavigate={navigate} onOpenInsight={openCatalogInsight}/>;
+  return <div className={currentMenu === 5 ? "app mlops-page" : step===24?"app reference-workspace":step===12||step===13?"app toolbox-page":"app"}><SDSSHeader onSearch={searchFromHeader} onNavigate={navigate} onRefresh={()=>void refresh()} loading={loading} connected={connected}/><PlatformSidebar step={step===25?1:step} connected={connected} onNavigate={navigate}/><main><div className="content">{currentMenu !== 5 && <PlatformContext step={step} agent={workspaceAgent} tab={workspaceTab}/>}{currentMenu !== 5 && import.meta.env.VITE_FIXTURE_MODE === 'true' && <div className="readiness-warning" role="status"><strong>합성 통합시험 전용 · 실제 정확도 아님</strong><span>운영 API·카탈로그와 분리된 임시 시험 화면입니다.</span></div>}{currentMenu !== 5 && <div className="page-heading"><div><span className="eyebrow">SPATIAL DECISION SUPPORT SYSTEM</span><h1>{step === 24 ? 'Model Analysis Workspace' : step===25?'관측자료 검색·다운로드':titleForStep(step)}</h1><p>인도네시아 기후행동을 위한 데이터, 분석, 검증과 의사결정.</p></div><span className="region-badge">◎ INDONESIA</span></div>}
       {currentMenu !== 5 && <nav className="local-tabs" aria-label="현재 메뉴의 세부 기능">{menuSections[currentMenu].map(([id, label]) => <button key={id} aria-current={step === id ? 'page' : undefined} className={step === id ? 'active' : ''} onClick={() => navigate(id)}>{label}</button>)}</nav>}
       {(step === 12 || step === 13) && <ToolboxHub tools={resources.tools===undefined?undefined:rows(resources.tools)} datasets={resources.datasets===undefined?undefined:datasets} models={resources.models===undefined?undefined:models} jobs={resources.jobs===undefined?undefined:rows(resources.jobs)} errors={errors} loading={loading} connected={connected} onNavigate={navigate} onRefresh={()=>void refresh()} onOpen={id => {setWorkspaceAgent(id);setWorkspaceTab('input');navigate(24);}}/>}
       {step === 24 && <ModelWorkspace agentId={workspaceAgent} tab={workspaceTab} onTab={setWorkspaceTab} onBack={() => navigate(12)} onNavigate={navigate} tools={rows(resources.tools)}>
@@ -220,7 +270,8 @@ export default function App() {
         {workspaceTab === 'history' && <ResourceList title="실제 서버 Job·Trace" data={resources.jobs} error={errors.jobs}/>}
       </ModelWorkspace>}
       {step === 10 && <><DashboardCollectionEvidence/><details className="panel"><summary>기존 표본별 수집 재고</summary><CollectionStatus/></details></>}
-      {step === 11 && <><section className="panel"><label>등록 데이터 검색<input value={catalogSearch} onChange={e=>setCatalogSearch(e.target.value)} placeholder="ID, 지역, 출처, 메타데이터 검색"/></label><p className="help">서버에서 조회한 등록 데이터의 메타데이터를 검색합니다.</p></section><ResourceList title="데이터 메타데이터·출처" data={resources.datasets===undefined?undefined:datasets.filter(row=>JSON.stringify(row).toLocaleLowerCase().includes(catalogSearch.toLocaleLowerCase()))} error={errors.datasets}/></>}
+      {step === 11 && organization && <section className="panel"><h2>기관 데이터 메타데이터·출처</h2><p>인증된 카탈로그에서 같은 등록 데이터와 계보를 조회합니다.</p><button onClick={()=>openCatalogInsight(28)}>기관 메타데이터 열기</button></section>}
+      {step === 11 && !organization && <><section className="panel"><label>등록 데이터 검색<input value={catalogSearch} onChange={e=>setCatalogSearch(e.target.value)} placeholder="ID, 지역, 출처, 메타데이터 검색"/></label><p className="help">서버에서 조회한 등록 데이터의 메타데이터를 검색합니다.</p></section><ResourceList title="데이터 메타데이터·출처" data={resources.datasets===undefined?undefined:datasets.filter(row=>JSON.stringify(row).toLocaleLowerCase().includes(catalogSearch.toLocaleLowerCase()))} error={errors.datasets}/></>}
       {step === 14 && <><MapView bbox={bbox} geometry={geometry} boundary={provinceGeometry} viewBounds={mapBounds}/><AnalysisReview initialSelected={activeAnalysis} analyses={analyses} onView={(geo,bounds)=>{setGeometry(geo);setProvinceGeometry(undefined);if(bounds){setBbox(bounds);setMapBounds(bounds);}}}/></>}
       {(step === 15 || step === 16) && <GeoQuery initialKind={step === 15 ? 'execution' : 'evidence'} analyses={analyses} onAgentCenter={()=>navigate(9)} onReviewResult={id=>{setActiveAnalysis(id);navigate(14);}}/>}
       {currentMenu === 5 && (

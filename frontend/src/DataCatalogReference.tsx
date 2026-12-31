@@ -2,9 +2,11 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 import {InstitutionSources} from './InstitutionOperations';
 import {DashboardSidebar, ReferenceMap, ReferencePanel, DashboardIcon} from './DashboardReference';
 import {firstGroupProvinces} from './provinces';
-import {catalogCsv, catalogMetrics, emptyCatalogFilters, filterCatalog, filterCatalogMetric} from './catalogReferenceAdapter';
+import {catalogCsv, catalogMetrics, catalogProductLabels, catalogYearError, emptyCatalogFilters, filterCatalog, filterCatalogMetric} from './catalogReferenceAdapter';
 import type {CatalogFilters, CatalogMetric} from './catalogReferenceAdapter';
-import {useCatalogRegistry} from './catalogRegistry';
+import type {CatalogRegistry} from './catalogRegistry';
+import type {Dispatch, SetStateAction} from 'react';
+import {COMMON_RESULT_STEP} from './catalogNavigation';
 import {catalogInsights, readCatalogSession, saveCatalogSession} from './catalogNavigation';
 import CatalogDrawer from './CatalogDrawer';
 import AuthenticatedDatasetLineage from './AuthenticatedDatasetLineage';
@@ -24,6 +26,7 @@ const detailLabels: Record<string, string> = {
   access: '접근 분류', format: '파일 형식', quality: '품질 상태', crs: '좌표계 (CRS)', version: '버전',
   sha256: 'SHA-256', license: '라이선스', registeredAt: '등록 시각', publicationState: '공개 승인 상태',
   receiptId: '등록 영수증 ID', sourceId: '수집원 ID', modelStatus: '모델 입력 상태',
+  product: '제품 ID',
   qualityCheckStatus: '원본 품질 상태', assetCount: '파일 수', featureCount: '객체 수',
   qaPolicy: 'QA 규칙', clearCoverage: 'QA 유효 피복', receiptSha256: '영수증 SHA-256',
 };
@@ -36,11 +39,21 @@ const metricNames = {
 type CatalogProps = {
   datasetId: string;
   onDataset: (id: string) => void;
-  datasets?: Record<string, unknown>[];
-  error?: string;
+  registry: CatalogRegistry;
+  privateCatalog: {
+    privateDraft: CatalogFilters;
+    setPrivateDraft: Dispatch<SetStateAction<CatalogFilters>>;
+    privateFilters: CatalogFilters;
+    setPrivateFilters: Dispatch<SetStateAction<CatalogFilters>>;
+    privateSelected: string[];
+    setPrivateSelected: Dispatch<SetStateAction<string[]>>;
+    privateDatasetId: string;
+    setPrivateDatasetId: (id: string) => void;
+  };
   loading: boolean;
   onNavigate: (step: number) => void;
   onRefresh: () => void;
+  onOpenInsight: (step: number, datasetId?: string) => void;
 };
 
 function known(value: unknown) {
@@ -48,8 +61,7 @@ function known(value: unknown) {
   return labels[String(value)] ?? String(value);
 }
 
-export default function DataCatalogReference({datasets, error: legacyError, loading, onNavigate, onRefresh, datasetId, onDataset}: CatalogProps) {
-  const registry = useCatalogRegistry(datasets, legacyError);
+export default function DataCatalogReference({registry, privateCatalog, loading, onNavigate, onOpenInsight, onRefresh, datasetId, onDataset}: CatalogProps) {
   const {rows, error} = registry;
   const organization = registry.scope === 'organization';
   const unknown = !registry.registered;
@@ -58,10 +70,8 @@ export default function DataCatalogReference({datasets, error: legacyError, load
   const [legacyDraft, setLegacyDraft] = useState<CatalogFilters>(() => readCatalogSession().draft);
   const [legacyFilters, setLegacyFilters] = useState<CatalogFilters>(() => readCatalogSession().filters);
   const [legacySelected, setLegacySelected] = useState<string[]>(() => readCatalogSession().selected);
-  const [privateDraft, setPrivateDraft] = useState<CatalogFilters>(emptyCatalogFilters);
-  const [privateFilters, setPrivateFilters] = useState<CatalogFilters>(emptyCatalogFilters);
-  const [privateSelected, setPrivateSelected] = useState<string[]>([]);
-  const [privateDatasetId, setPrivateDatasetId] = useState('');
+  const {privateDraft, setPrivateDraft, privateFilters, setPrivateFilters, privateSelected, setPrivateSelected,
+    privateDatasetId, setPrivateDatasetId} = privateCatalog;
   const draft = organization ? privateDraft : legacyDraft;
   const filters = organization ? privateFilters : legacyFilters;
   const selected = organization ? privateSelected : legacySelected;
@@ -119,27 +129,29 @@ export default function DataCatalogReference({datasets, error: legacyError, load
     saveCatalogSession({draft: legacyDraft, filters: legacyFilters, selected: legacySelected});
   }, [legacyDraft, legacyFilters, legacySelected]);
   useEffect(() => {
-    if (!unknown) setSelected(current => current.filter(id => rows.some(row => row.id === id)));
+    if (!unknown) setSelected(current => {
+      const valid = current.filter(id => rows.some(row => row.id === id));
+      return valid.length === current.length ? current : valid;
+    });
   }, [unknown, rows, setSelected]);
   useEffect(() => {
     setMetric(undefined);
     setPage(1);
   }, [organization]);
-  useEffect(() => {
-    if (!organization || registry.status === 'error') {
-      setPrivateDatasetId('');
-      setPrivateSelected([]);
-      setPrivateDraft(emptyCatalogFilters);
-      setPrivateFilters(emptyCatalogFilters);
-    }
-  }, [organization, registry.status]);
 
   function update<K extends keyof CatalogFilters>(key: K, value: CatalogFilters[K]) {
     setDraft(current => ({...current, [key]: value}));
   }
+  function applyFacet<K extends keyof CatalogFilters>(key: K, value: CatalogFilters[K]) {
+    update(key, value);
+    setFilters(current => ({...current, [key]: value}));
+    setMetric(undefined);
+    setSelected([]);
+    setPage(1);
+  }
   function toggleProvince(name: string) {
-    setDraft(current => ({...current, provinces: current.provinces.includes(name)
-      ? current.provinces.filter(province => province !== name) : [...current.provinces, name]}));
+    applyFacet('provinces', draft.provinces.includes(name)
+      ? draft.provinces.filter(province => province !== name) : [...draft.provinces, name]);
   }
   function clearFilters() {
     setDraft({...emptyCatalogFilters});
@@ -174,11 +186,24 @@ export default function DataCatalogReference({datasets, error: legacyError, load
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  const option = (key: 'type' | 'theme' | 'provider' | 'access' | 'format', title: string, english: string) =>
-    <label>{title} <small>({english})</small><select value={draft[key]} onChange={event => update(key, event.target.value)}>
+  const option = (key: 'type' | 'theme' | 'provider' | 'access' | 'format' | 'product' | 'quality', title: string, english: string) => {
+    const values = new Map<string, string>();
+    for (const row of rows) {
+      const id = key === 'provider' ? row.providerId || row.provider : row[key];
+      if (!id) continue;
+      const label = key === 'product' ? catalogProductLabels[id] ?? known(id) : known(row[key] || id);
+      values.set(id, label);
+    }
+    const current = draft[key];
+    if (current && !values.has(current)) values.set(current, known(current));
+    return <label>{title} <small>({english})</small><select value={current} onChange={event => applyFacet(key, event.target.value)}>
       <option value="">전체</option>
-      {[...new Set(rows.map(row => row[key]).filter(Boolean))].map(value => <option key={value} value={value}>{known(value)}</option>)}
+      {[...values].sort(([, left], [, right]) => left.localeCompare(right, 'ko')).map(([id, label]) =>
+        <option key={id} value={id}>{label}</option>)}
     </select></label>;
+  };
+  const yearError = catalogYearError(draft.from, draft.to);
+  const selectedProvince = filters.provinces.length === 1 ? firstGroupProvinces.find(row => row.name === filters.provinces[0])?.id ?? '' : '';
   const number = (value: number) => unknown ? '—' : value.toLocaleString('ko-KR');
   const latestDate = !unknown && metrics.latestRegisteredAt
     ? new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Seoul', dateStyle: 'short'}).format(new Date(metrics.latestRegisteredAt))
@@ -220,32 +245,37 @@ export default function DataCatalogReference({datasets, error: legacyError, load
 
       <div className="dc-top-grid">
         <ReferencePanel title="대상 지역 (Indonesia First Group 6개 주)" icon="location">
-          <div className="dc-map-wrap"><ReferenceMap selected="" onSelect={id => { const province = firstGroupProvinces.find(row => row.id === id); if (province) toggleProvince(province.name); }}/>
-            <div className="dc-map-legend"><span><i/>1차 Group 6개 주 (공개 참조)</span><small>공식 사업 경계 미확정 · 2017 / ODbL 1.0</small></div>
+          <div className="dc-map-wrap"><ReferenceMap selected={selectedProvince} onReset={()=>applyFacet('provinces',[])}
+            onSelect={id => { const province = firstGroupProvinces.find(row => row.id === id); if (province) toggleProvince(province.name); }}/>
           </div>
         </ReferencePanel>
         <ReferencePanel title="카탈로그 검색 및 필터" icon="search" action="필터 초기화" onClick={clearFilters}>
-          <form onSubmit={event => {event.preventDefault(); setFilters({...draft}); setSelected([]); setMetric(undefined); setPage(1);}}>
-            <div className="dc-search"><DashboardIcon name="search" size={18}/><input aria-label="데이터명·제공기관 검색" value={draft.text} onChange={event => update('text', event.target.value)} placeholder="데이터명, 지역명, 제공기관 등 통합 검색하세요…"/><button>검색</button></div>
+          <form onSubmit={event => {
+            event.preventDefault();
+            if (yearError) return;
+            setFilters({...draft}); setSelected([]); setMetric(undefined); setPage(1);
+          }}>
+            <div className="dc-search"><DashboardIcon name="search" size={18}/><input aria-label="데이터명·제공기관 검색" value={draft.text} onChange={event => update('text', event.target.value)} placeholder="데이터명, 제품, 지역, 제공기관 또는 Dataset ID"/><button disabled={Boolean(yearError)}>검색</button></div>
             <p className="dc-province-label">지역 선택 <small>(Province)</small></p>
             <div className="dc-province-chips">{firstGroupProvinces.map(province => <button type="button" key={province.id} className={draft.provinces.includes(province.name) ? 'active' : ''} aria-pressed={draft.provinces.includes(province.name)} onClick={() => toggleProvince(province.name)}>{province.name}</button>)}</div>
             <div className="dc-filter-three">{option('type', '데이터 유형', 'Data Type')}{option('theme', '주제 분야', 'Theme')}{option('provider', '제공기관', 'Provider')}</div>
+            <div className="dc-filter-two">{option('product', '제품', 'Product')}{option('quality', '품질 상태', 'Quality')}</div>
             <div className="dc-filter-two">
               <div><label htmlFor="catalog-period-start">시간 범위 <small>(Time Period)</small></label><div className="dc-time-filter">
                 <input id="catalog-period-start" aria-label="시작 연도" type="number" min="1900" max="2200" value={draft.from} onChange={event => update('from', event.target.value)} placeholder="시작 연도"/>
                 <span>~</span><input aria-label="종료 연도" type="number" min="1900" max="2200" value={draft.to} onChange={event => update('to', event.target.value)} placeholder="종료 연도"/>
               </div></div>
-              <label>공간 범위 <small>(Spatial Extent)</small><select value={draft.provinces.length === 1 ? draft.provinces[0] : ''} onChange={event => update('provinces', event.target.value ? [event.target.value] : [])}><option value="">전체 (First Group 6개 주)</option>{firstGroupProvinces.map(province => <option key={province.id}>{province.name}</option>)}</select></label>
+              <label>공간 범위 <small>(Spatial Extent)</small><select value={draft.provinces.length > 1 ? '_multiple' : draft.provinces[0] ?? ''} onChange={event => applyFacet('provinces', event.target.value ? [event.target.value] : [])}><option value="">전체 (First Group 6개 주)</option>{draft.provinces.length > 1 && <option value="_multiple" disabled>{draft.provinces.length}개 지역 선택</option>}{firstGroupProvinces.map(province => <option key={province.id}>{province.name}</option>)}</select></label>
               {option('access', '공개 수준', 'Access Level')}{option('format', '파일 형식', 'File Format')}
             </div>
-            {filters.from && filters.to && filters.from > filters.to && <p className="dc-error" role="alert">시작 연도는 종료 연도보다 늦을 수 없습니다.</p>}
+            {yearError && <p className="dc-error" role="alert">{yearError}</p>}
           </form>
         </ReferencePanel>
       </div>
 
       <section className="db-panel dc-dataset-panel" aria-labelledby="catalog-datasets-heading">
         <div className="db-panel-heading">
-          <h2 id="catalog-datasets-heading" ref={listHeading} tabIndex={-1}><DashboardIcon name="matrix" size={23}/>데이터셋 목록 <small>(검색 {unknown ? '—' : filtered.length} / 총 {number(metrics.total)}개 · 선택 {selected.length})</small></h2>
+          <h2 id="catalog-datasets-heading" ref={listHeading} tabIndex={-1}><DashboardIcon name="matrix" size={23}/>데이터셋 목록 <small aria-live="polite">(검색 {unknown ? '—' : filtered.length} / 총 {number(metrics.total)}개 · 선택 {selected.length})</small></h2>
           <div><button onClick={() => setColumns(value => !value)} aria-expanded={columns}><DashboardIcon name="settings" size={14}/>표시 항목 설정</button><button onClick={csv} disabled={unknown || !filtered.length}><DashboardIcon name="report" size={14}/>목록 다운로드 (CSV)</button></div>
         </div>
         {columns && <label className="dc-columns"><input type="checkbox" checked={showFormat} onChange={event => setShowFormat(event.target.checked)}/>파일 형식 열 표시</label>}
@@ -280,11 +310,11 @@ export default function DataCatalogReference({datasets, error: legacyError, load
       <details className="dc-statistics">
         <summary>데이터 분포 및 품질 통계</summary>
         <div className="dc-middle-grid">
-          <ReferencePanel title={`주제별 데이터 분포 (${number(metrics.total)}개 데이터셋)`} icon="donut" onClick={() => onNavigate(11)}>
+          <ReferencePanel title={`주제별 데이터 분포 (${number(metrics.total)}개 데이터셋)`} icon="donut" action="등록 메타데이터" onClick={() => onOpenInsight(28)}>
             <div className="db-dataset-body"><div className="db-donut" style={{background: rows.length ? `conic-gradient(${gradient})` : '#e8edf3'}}><div><strong>{number(metrics.total)}</strong><span>데이터셋<br/>(Datasets)</span></div></div>
               <div className="db-dataset-legend">{themes.length ? themes.map((theme, index) => <div key={theme.name}><i style={{background: colors[index % colors.length]}}/><span>{theme.name}</span><b>{theme.count} <small>({Math.round(theme.count / rows.length * 100)}%)</small></b></div>) : <p className="dc-empty-small">{unknown ? '분포 조회 미확인' : '등록된 데이터 없음'}</p>}</div></div>
           </ReferencePanel>
-          <ReferencePanel title={providerNames.length > 6 ? '제공기관별 현황 (6개 기관)' : '제공기관별 현황 (데이터셋 수)'} icon="target" onClick={() => onNavigate(11)}>
+          <ReferencePanel title={providerNames.length > 6 ? '제공기관별 현황 (6개 기관)' : '제공기관별 현황 (데이터셋 수)'} icon="target" action="등록 메타데이터" onClick={() => onOpenInsight(28)}>
             <div className="dc-provider-chart"><div className="dc-provider-axis"><span>{providerRows.length ? maxProvider : '—'}</span><span>{providerRows.length ? Math.round(maxProvider / 2) : '—'}</span><span>{providerRows.length ? '0' : '—'}</span></div><div className="dc-provider-bars">{providerRows.length ? providerRows.map((provider, index) => <div key={provider.id}><b>{provider.count}</b><i style={{height: `${provider.count / maxProvider * 82}px`, background: colors[index % colors.length]}}/><span>{provider.name}</span></div>) : <p>제공기관 {unknown ? '조회 미확인' : '미확인'}</p>}</div></div>
           </ReferencePanel>
           <ReferencePanel title="데이터 품질 현황" icon="clipboard" onClick={() => onNavigate(10)}>
@@ -295,8 +325,8 @@ export default function DataCatalogReference({datasets, error: legacyError, load
       </details>
 
       <div className="dc-bottom-grid">
-        <section className="db-panel"><div className="db-panel-heading"><h2><DashboardIcon name="bulb" size={19}/>카탈로그 활용 인사이트</h2></div><div className="dc-tips">{catalogInsights.map(item => <button key={item.step} onClick={() => onNavigate(item.step)}><DashboardIcon name={item.icon} size={22}/><span><strong>{item.title}</strong></span><b>›</b></button>)}</div></section>
-        <section className="db-panel"><div className="db-panel-heading"><h2><DashboardIcon name="network" size={19}/>데이터 활용 워크플로우</h2></div><div className="dc-flow">{([['data', 'Data Catalog', '메타데이터 확인', 1], ['cube', 'GeoAI Toolbox', '모델 선택·준비도', 12], ['settings', 'Model Workspace', '입력·실행 gate', 12], ['report', 'Results / Reports', '검증 결과·근거', 19]] as const).map(([icon, title, description, step], index) => <button key={title} onClick={() => onNavigate(step)}><DashboardIcon name={icon} size={23}/><span><strong>{title}</strong><small>{description}</small></span>{index < 3 && <b>→</b>}</button>)}</div></section>
+        <section className="db-panel"><div className="db-panel-heading"><h2><DashboardIcon name="bulb" size={19}/>카탈로그 활용 인사이트</h2></div><div className="dc-tips">{catalogInsights.map(item => <button key={item.step} onClick={() => onOpenInsight(item.step)}><DashboardIcon name={item.icon} size={22}/><span><strong>{item.title}</strong></span><b>›</b></button>)}</div></section>
+        <section className="db-panel"><div className="db-panel-heading"><h2><DashboardIcon name="network" size={19}/>데이터 활용 워크플로우</h2></div><div className="dc-flow">{([['data', 'Data Catalog', '메타데이터 확인', 1], ['cube', 'GeoAI Toolbox', '모델 선택·준비도', 12], ['settings', 'Model Workspace', '입력·실행 gate', 29], ['report', 'Results / Reports', '검증 결과·근거', COMMON_RESULT_STEP]] as const).map(([icon, title, description, step], index) => <button key={title} onClick={() => onNavigate(step)}><DashboardIcon name={icon} size={23}/><span><strong>{title}</strong><small>{description}</small></span>{index < 3 && <b>→</b>}</button>)}</div></section>
       </div>
 
       {drawer === 'institutions' && <CatalogDrawer title="기관 연계 상태" onClose={closeDrawer}>
@@ -315,7 +345,8 @@ export default function DataCatalogReference({datasets, error: legacyError, load
             : <DatasetLineageDiagnostics key={`${detail.id}:${detail.version}:${detail.sha256}`}/>}
           <p>Registry의 읽기 전용 메타데이터입니다.</p>
           {/^[a-f0-9]{64}$/.test(detail.receiptId) && <button onClick={() => openCollection(detail.receiptId)}>수집 영수증 열기</button>}
-          <button onClick={() => onNavigate(28)}>이 데이터 메타데이터·품질 검토 →</button><button onClick={() => onNavigate(11)}>메타데이터 원본 검토 →</button>
+          <button onClick={() => onOpenInsight(28,detail.id)}>이 데이터 메타데이터·품질 검토 →</button>
+          <button onClick={() => onOpenInsight(30,detail.id)}>이 데이터 WebGIS 공간범위 검토 →</button>
         </div>
       </CatalogDrawer>}
     </main>

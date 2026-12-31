@@ -1,7 +1,7 @@
 """Project institution-authorized dataset nodes into a bounded catalog snapshot."""
 
 from collections import Counter
-from datetime import timezone
+from datetime import datetime, timezone
 from math import isfinite
 from urllib.parse import urlsplit
 
@@ -54,6 +54,17 @@ def official_source(source):
     return None, None
 
 
+def observed_on(qc):
+    value = text(qc.get("acquired"))
+    if not value:
+        return None
+    try:
+        stamp = datetime.fromisoformat(value)
+    except ValueError:
+        return None
+    return stamp.astimezone(timezone.utc).date().isoformat() if stamp.tzinfo else None
+
+
 def project_dataset(row):
     """Allowlist catalog fields so receipts, asset paths and signed URLs stay server-side."""
     doc = row["document"]
@@ -74,20 +85,29 @@ def project_dataset(row):
     crs = text(doc.get("crs"))
     from_date = text(doc.get("start_date"))
     to_date = text(doc.get("end_date"))
+    product_id = None
     receipt_id = None
     receipt_sha256 = None
     qa_policy = None
     qa_valid_fraction = None
     publication = text(doc.get("publication_state"))
     if schema == "sdss-datahub-dataset/1":
+        product_id = text(source.get("id")) if provider_id else None
         if text(source.get("geometry_type")) in {"esriGeometryPolygon", "esriGeometryPolyline", "esriGeometryPoint"}:
             file_format, data_type, crs = "GeoJSON", "벡터", "OGC:CRS84"
         elif source.get("protocol") == "STAC":
             data_type = "위성영상"
+        thermal = record(record(doc.get("assets")).get("standard-surface-temperature"))
+        if (product_id == "landsat-st" and qc.get("technical_profile") == "landsat-c2-l2sp-st-window/1"
+                and qc.get("status") == "PASS" and DIGEST.fullmatch(str(thermal.get("sha256", "")))):
+            data_type, theme, file_format = "위성영상", "지표온도", "GeoTIFF"
+            crs = text(qc.get("crs"))
+            from_date = to_date = observed_on(qc)
         if key.startswith("datahub-") and len(key) == 72:
             receipt_id = key[len("datahub-"):]
     if schema == "sdss-banten-optical-annual/1":
         region = "banten"
+        product_id = {"sentinel-2": "sentinel-2-l2a", "landsat": "landsat-sr"}.get(text(doc.get("sensor")))
         if type(year) is int and 1900 <= year <= 2200:
             title = f"Banten {text(doc.get('sensor')) or '광학 합성'} {year}"
             from_date, to_date = str(year), str(year)
@@ -110,7 +130,8 @@ def project_dataset(row):
     return {
         "id": key, "name": title, "data_type": data_type, "theme": theme,
         "provider": provider, "provider_institution_id": provider_id,
-        "source_id": text(source.get("id")), "provinces": [PROVINCES[region]] if region in PROVINCES else [],
+        "source_id": text(source.get("id")), "product_id": product_id,
+        "provinces": [PROVINCES[region]] if region in PROVINCES else [],
         "start_date": from_date, "end_date": to_date, "access_class": access if access in ACCESS else None,
         "quality_status": "MEASURED" if qa_policy else QC_RESULTS.get(qc_status), "quality_check_status": qc_status,
         "publication_state": publication, "model_input_status": text(model.get("status")),
