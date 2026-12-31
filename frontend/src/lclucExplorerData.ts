@@ -4,6 +4,7 @@ import type { FeatureCollection, MultiPolygon, Point, Polygon } from 'geojson';
 export const SENTINEL_API = '/api/lcluc/banten-sentinel-explorer';
 export type MapBounds = [number, number, number, number];
 export type ProvinceLandCover = {
+  region?: string;
   bounds?: MapBounds;
   colors?: Record<number, string>;
   years: Record<number, string>;
@@ -11,15 +12,19 @@ export type ProvinceLandCover = {
 };
 type ProvinceOpticalYear = {
   scene_count: number;
+  held_scene_count?: number;
+  quality_policy?: string;
   display_clear_pct: number;
+  display_present_pct?: number;
   coverage_audit_valid_pct: number;
   batch_sha256: string;
   layers: Record<string, string>;
-  scenes: { id: string; date: string; receipt_sha256: string }[];
+  scenes: { id: string; date: string; receipt_sha256?: string; stac_sha256?: string }[];
 };
 export type ProvinceOpticalSensor = 'sentinel-2' | 'landsat';
 export type ProvinceOpticalDisplay = {
   region: string;
+  coverage_scope?: 'partial_windows' | 'province_composite';
   preview_resolution_map_m: number;
   sensors: Partial<Record<ProvinceOpticalSensor, Record<number, ProvinceOpticalYear>>>;
   changes: Partial<Record<ProvinceOpticalSensor, Record<string, string>>>;
@@ -33,11 +38,21 @@ export async function readProvinceOptical(region: string, signal: AbortSignal) {
   return data;
 }
 export function readBantenLandCover(signal: AbortSignal) {
-  return read<ProvinceLandCover>('/api/lcluc/banten-province-display', signal);
+  return readProvinceLandCover('banten', signal);
 }
-export function readProvinceLandCover(region: string, signal: AbortSignal) {
-  return region === 'banten' ? readBantenLandCover(signal)
-    : read<ProvinceLandCover>(`/api/lcluc/province-display/${encodeURIComponent(region)}`, signal);
+export async function readProvinceLandCover(region: string, signal: AbortSignal) {
+  const route = region === 'banten' ? '/api/lcluc/banten-province-display'
+    : `/api/lcluc/province-display/${encodeURIComponent(region)}`;
+  const data = await read<ProvinceLandCover>(route, signal);
+  if ((region !== 'banten' || data.region != null) && data.region !== region) throw new Error('연차 지도 지역 불일치');
+  const bounds = data.bounds;
+  if (bounds && (!Array.isArray(bounds) || bounds.length !== 4 || !bounds.every(Number.isFinite)
+    || bounds[0] >= bounds[2] || bounds[1] >= bounds[3])) throw new Error('연차 지도 표시 범위 오류');
+  if (!data.years || typeof data.years !== 'object' || Array.isArray(data.years)
+    || !Object.entries(data.years).every(([year, url]) => /^\d{4}$/.test(year) && url === `${route}/${year}`)) {
+    throw new Error('연차 지도 발행 목록 오류');
+  }
+  return data;
 }
 export type LandCoverClass = { code: number; name: string; color: string };
 export type ExplorerCase = {

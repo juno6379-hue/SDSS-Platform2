@@ -1,0 +1,91 @@
+{
+  "origin": "http://127.0.0.1:5280",
+  "verified_at": "2026-12-31T05:04:09.442787+00:00",
+  "maps": {
+    "banten": {
+      "panels": 2,
+      "png": [
+        "/api/lcluc/banten-province-display/2020",
+        "/api/lcluc/banten-province-display/2025"
+      ]
+    },
+    "west_java": {
+      "panels": 2,
+      "png": [
+        "/api/lcluc/province-display/west_java/2020",
+        "/api/lcluc/province-display/west_java/2025"
+      ]
+    },
+    "east_java": {
+      "panels": 2,
+      "png": [
+        "/api/lcluc/province-display/east_java/2020",
+        "/api/lcluc/province-display/east_java/2025"
+      ]
+    },
+    "south_sulawesi": {
+      "panels": 2,
+      "png": [
+        "/api/lcluc/province-display/south_sulawesi/2020",
+        "/api/lcluc/province-display/south_sulawesi/2025"
+      ]
+    },
+    "gorontalo": {
+      "panels": 2,
+      "png": [
+        "/api/lcluc/province-display/gorontalo/2020",
+        "/api/lcluc/province-display/gorontalo/2025"
+      ]
+    },
+    "southeast_sulawesi": {
+      "panels": 2,
+      "png": [
+        "/api/lcluc/province-display/southeast_sulawesi/2020",
+        "/api/lcluc/province-display/southeast_sulawesi/2025"
+      ]
+    }
+  },
+  "comparison_tabs": {
+    "banten": [
+      "시계열 분석",
+      "변화 탐지",
+      "전환 행렬",
+      "핫스팟 분석",
+      "지역 비교",
+      "결과 내보내기",
+      "지도 분석"
+    ],
+    "west_java": [
+      "시계열 분석",
+      "변화 탐지",
+      "전환 행렬",
+      "핫스팟 분석",
+      "지역 비교",
+      "결과 내보내기",
+      "지도 분석"
+    ]
+  },
+  "boundary": {
+    "provinces": 6,
+    "districts": 129,
+    "names": [
+      "Banten",
+      "Jawa Barat",
+      "Jawa Timur",
+      "Gorontalo",
+      "Sulawesi Selatan",
+      "Sulawesi Tenggara"
+    ]
+  },
+  "analysis": {
+    "status": 200,
+    "common_valid_ha": 935231.32,
+    "changed_ha": 78998.91,
+    "recalculation": "DIFFERS_FROM_PUBLISHED"
+  },
+  "report": {
+    "status": 201,
+    "csv_bytes": 598,
+    "asset": "/api/lcluc/banten-province-reports/0c62e0f1c6d06ca4aba4726b6e9f4ab7c0ba01a6c44b08fb976d0ca1d7e2dab6/csv"
+  }
+}

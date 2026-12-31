@@ -1,17 +1,20 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import maplibregl from 'maplibre-gl';
-import { adminBoundaryStartLayer, showAdminBoundaries } from './adminBoundaryMap';
 import { Icon } from './Icon';
-import { api, agentApi } from './api';
+import { API_BASE } from './api';
 import { firstGroupProvinces } from './provinces';
-import { diagnosticRecord, diagnosticText } from './inputDiagnosticsAdapter';
+import { diagnosticRecord } from './inputDiagnosticsAdapter';
+import DashboardMap, {regionKo} from './DashboardMap';
+import {blockerLabels,dataCategories,datasetCategory,jobCounts,latestObservation,latestOptical,requiredRows} from './dashboardOverview';
+import type {OpticalOverview} from './dashboardOverview';
+import {useCatalogRegistry} from './catalogRegistry';
+import {COMMON_RESULT_STEP, parseRoute} from './catalogNavigation';
+import {readProvinceLandCover,readProvinceOptical} from './lclucExplorerData';
 import './dashboard-reference.css';
 type Row=Record<string,unknown>;
+type ProvincePreview = { year: string; url: string; resolution: number };
 const menu:[number,string,string][]=[[0,'대시보드','home'],[1,'데이터 카탈로그','data'],[12,'GeoAI 툴박스','cube'],[14,'WebGIS 분석','map'],[7,'GeoLLM Assistant','chat'],[6,'Model & MLOps','settings'],[19,'Reports & RDTR','report']];
 const models=[['lcluc','LCLUC','Land Cover / Land Use Change','globe'],['climate','Climate Downscaling','기후 상세화','cloud'],['carbon','Net Carbon Footprint','탄소 순배출량','leaf'],['biodiversity','Biodiversity Mapping','생물다양성 지도','two-leaves'],['coastal','Sea Level Rise & Land Subsidence','해수면 상승 및 지반침하','waves'],['flood','Flood & Drought','홍수 및 가뭄','drop']];
-const agentIds:Record<string,string>={lcluc:'lcluc-agent',climate:'climate-downscaling-agent',carbon:'net-carbon-footprint-agent',biodiversity:'biodiversity-agent',coastal:'sea-level-subsidence-agent',flood:'flood-drought-agent'};
-const regionKo=['남술라웨시','고론탈로','남동술라웨시','반텐','서자바','동자바'];
 const palette=['#006cce','#229cf0','#28ba99','#4bbce6','#ff9038','#ffc567','#b7c0ca'];
 // 대시보드 참조의 채움·이중 색조 아이콘은 이 화면 안에서만 적용한다.
 function DashboardIcon({name,size=24,className=''}:{name:string;size?:number;className?:string}) {
@@ -37,59 +40,294 @@ function DashboardIcon({name,size=24,className=''}:{name:string;size?:number;cla
  }
  return <svg width={size} height={size} viewBox="0 0 24 24" className={`sdss-icon db-filled-icon ${className}`} aria-hidden="true" focusable="false">{shape}</svg>;
 }
-function list(value:unknown):Row[]{if(Array.isArray(value))return value.map(diagnosticRecord);for(const key of ['items','agents','datasets','models','jobs','analyses']){const rows=diagnosticRecord(value)[key];if(Array.isArray(rows))return rows.map(diagnosticRecord);}return [];}
-function kstStamp(value:unknown){const date=new Date(typeof value==='string'?value:'');return Number.isFinite(date.getTime())?date.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})+' KST':'조회 시각 미확인';}
-function count(value:unknown){return typeof value==='number'&&Number.isFinite(value)?value.toLocaleString('ko-KR'):'—';}
-function Panel({title,icon,onClick,children,action='상세보기'}:{title:string;icon:string;onClick?:()=>void;children:ReactNode;action?:string}){return <section className="db-panel"><div className="db-panel-heading"><h2><DashboardIcon name={icon} size={23}/>{title}</h2>{onClick&&<button onClick={onClick}>{action} →</button>}</div>{children}</section>;}
-function DashboardMap({selected,onSelect}:{selected:string;onSelect:(id:string)=>void}){
- const node=useRef<HTMLDivElement>(null);const onSelectRef=useRef(onSelect);useEffect(()=>{onSelectRef.current=onSelect;},[onSelect]);const instance=useRef<maplibregl.Map|null>(null);const [error,setError]=useState('');const [boundaryLoaded,setBoundaryLoaded]=useState(false);
- useEffect(()=>{if(!node.current)return;const map=new maplibregl.Map({container:node.current,style:{version:8,sources:{imagery:{type:'raster',tiles:['https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,attribution:'Tiles © Esri, Maxar, Earthstar Geographics'}},layers:[{id:'imagery',source:'imagery',type:'raster',paint:{'raster-opacity':0.92,'raster-saturation':-0.55}}]},center:[117,-3],zoom:3.7,attributionControl:{compact:true}});instance.current=map;map.addControl(new maplibregl.NavigationControl({showCompass:true}),'top-right');map.addControl(new maplibregl.ScaleControl({maxWidth:100,unit:'metric'}),'bottom-left');const resize=new ResizeObserver(()=>map.resize());resize.observe(node.current);const removeAdmin=showAdminBoundaries(map, loaded => {
-   setBoundaryLoaded(loaded);
-   if (!loaded) {
-     setError('One Map / BIG 경계 조회 실패');
-     return;
-   }
-   map.setLayoutProperty('onemap-province-name', 'visibility', 'none');
-   map.on('click', adminBoundaryStartLayer, event => {
-     const id = event.features?.[0]?.properties?.province_id;
-     if (typeof id === 'string') onSelectRef.current(id);
-   });
-   firstGroupProvinces.forEach((province,index)=>{
-     const b=province.provinceBbox;
-     const label=document.createElement('button');
-     label.className='db-map-region-label';
-     label.textContent=province.name;
-     const local=document.createElement('small');
-     local.textContent=`(${regionKo[index]})`;
-     label.appendChild(local);
-     label.setAttribute('aria-label',`${province.name} 공개 참조 범위 보기`);
-     label.addEventListener('click',()=>onSelectRef.current(province.id));
-     const offset=([[-40,0],[0,-25],[20,30],[-35,15],[-10,60],[40,55]][index] as [number,number]);
-     new maplibregl.Marker({element:label,anchor:'bottom',offset}).setLngLat([(b[0]+b[2])/2,(b[1]+b[3])/2]).addTo(map);
-   });
- });
- map.on('error',()=>setError('기저지도 일부 연결 확인 필요'));
- map.on('load',()=>map.fitBounds([[102,-10],[128,4]],{padding:{left:20,right:10,top:15,bottom:30},duration:0}));
- return()=>{removeAdmin();resize.disconnect();map.remove();instance.current=null;};},[]);
- useEffect(()=>{const map=instance.current;if(!map||!selected)return;const region=firstGroupProvinces.find(p=>p.id===selected);if(region){const b=region.provinceBbox;map.fitBounds([[b[0],b[1]],[b[2],b[3]]],{padding:50,duration:500});}},[selected]);
- return <div className="db-map"><div ref={node} className="db-map-canvas"/><div className="db-map-caption">{boundaryLoaded?'One Map / BIG 주·군·시 경계 · 사업 통계 승인 대기':'공개 6주 경계 불러오는 중…'}{error&&<span>{error}</span>}</div><button className="db-map-home" title="첫 그룹 전체 보기" onClick={()=>instance.current?.fitBounds([[102,-10],[128,4]],{padding:20})}><DashboardIcon name="expand" size={17}/></button></div>;
-}
-export function DashboardSidebar({onNavigate,active=0}:{onNavigate:(step:number)=>void;active?:number}) {return <aside className="db-sidebar"><button className="db-brand" onClick={()=>onNavigate(0)}><span className="db-brand-globe"/><strong>Indonesia<br/>Climate Action<br/>GeoAI Platform</strong></button><nav aria-label="전체 플랫폼 메뉴">{menu.map(([id,label,icon])=><button key={id} className={id===active?'active':''} aria-current={id===active?'page':undefined} onClick={()=>onNavigate(id)}><DashboardIcon name={icon} size={25}/><span>{label}</span></button>)}</nav><div className="db-coast-photo" aria-hidden="true"/><div className="db-side-motto"><DashboardIcon name="leaf" size={29}/><span>Data for<br/>A Resilient Indonesia</span></div></aside>;}
-export default function DashboardReference({resources,errors,connected,loading,onRefresh,onNavigate,onOpenModel}:{resources:Record<string,unknown>;errors:Record<string,string>;connected:boolean;loading:boolean;onRefresh:()=>void;onNavigate:(step:number)=>void;onOpenModel:(id:string)=>void}){
- const [agents,setAgents]=useState<Row[]>();const [collection,setCollection]=useState<Row>();const [collectionPending,setCollectionPending]=useState(true);const [selected,setSelected]=useState('');const [lastUpdated,setLastUpdated]=useState(new Date());const [fetchError,setFetchError]=useState('');const [revision,setRevision]=useState(0);
- // 가벼운 Registry 조회는 무거운 실파일 준비도 응답을 기다리지 않고 독립 표시한다.
- useEffect(()=>{let active=true;setFetchError('');setCollectionPending(true);
- agentApi('/v1/agents').then(value=>{if(active)setAgents(list(value));}).catch(()=>{if(active){setAgents(undefined);setFetchError(old=>old?old+' · Agent Registry 연결 확인 필요':'Agent Registry 연결 확인 필요');}});
- api('/data/collection-status').then(value=>{if(active){setCollection(diagnosticRecord(value));setLastUpdated(new Date());}}).catch(()=>{if(active){setCollection(undefined);setFetchError(old=>old?old+' · 수집 현황 연결 확인 필요':'수집 현황 연결 확인 필요');}}).finally(()=>{if(active)setCollectionPending(false);});
- return()=>{active=false;};},[revision]);
+type SourceState = {status:'loading'|'ready'|'error';value?:Row;observedAt?:number};
+type SourceKey = 'health'|'storage'|'collection'|'jobs'|'models'|'results';
+const endpoints: Record<SourceKey,string> = {
+  health:'/health', storage:'/storage/status', collection:'/collection-progress', jobs:'/jobs?limit=100',
+  models:'/mlops/lifecycle?evidence_kind=real&limit=100', results:'/common-results?limit=100',
+};
+const sourceLabels: Record<SourceKey,string> = {
+  health:'로컬 API',storage:'기관 저장소',collection:'수집 검증',jobs:'기관 작업',models:'모델 이력',results:'공통 결과',
+};
+const initialSources = () => Object.fromEntries(Object.keys(endpoints).map(key=>[key,{status:'loading'}])) as Record<SourceKey,SourceState>;
 
- const datasets=resources.datasets===undefined||errors.datasets?undefined:list(resources.datasets);const jobs=resources.jobs===undefined||errors.jobs?undefined:list(resources.jobs);const analyses=resources.analyses===undefined||errors.analyses?undefined:list(resources.analyses);const readiness=diagnosticRecord(collection?.training_readiness);const inventory=diagnosticRecord(collection?.patch_inventory);const categories=['위성영상','기후','토지/산림','연안','재난','정책/계획','미분류'];const grouped=categories.map(name=>datasets?.filter(row=>(typeof row.category==='string'&&categories.includes(row.category)?row.category:'미분류')===name).length||0);let angle=0;const gradient=grouped.map((value,i)=>{const from=angle;angle+=datasets?.length?value/datasets.length*100:0;return `${palette[i]} ${from}% ${angle}%`;}).join(',');const counts=['queued','running','completed','blocked'].map(status=>jobs?.filter(row=>{const s=String(row.status||'').toLowerCase();return status==='completed'?['completed','succeeded'].includes(s):status==='blocked'?['blocked','failed','cancelled'].includes(s):status==='queued'?['queued','pending','created'].includes(s):s===status;}).length);const jobMax=Math.max(1,...counts.map(v=>v||0));
- const rawBlockers=Array.isArray(readiness.blockers)?readiness.blockers:[];const alerts=[...rawBlockers.map(value=>typeof value==='string'?diagnosticText(value):diagnosticText(diagnosticRecord(value).detail||diagnosticRecord(value).code||'준비도 차단 조건')), ...(fetchError?[fetchError]:[]),...Object.entries(errors).filter(([,v])=>v).map(([key])=>`${key} API 연결 확인 필요`)];const date=lastUpdated.toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',weekday:'short'});const time=lastUpdated.toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false});
- return <div className="dashboard-reference"><DashboardSidebar onNavigate={onNavigate}/><main className="db-main"><div className="db-header"><div><h1>SDSS Dashboard | <span>Indonesia First Group Overview</span></h1><p>1차 Group 6개 주 대상 통합 현황판</p></div><div className="db-status-chips"><button onClick={()=>{onRefresh();setRevision(v=>v+1);}} disabled={loading}><DashboardIcon name="clipboard" size={21}/><span>{date}<small>Last Updated {time} (KST)</small></span></button><button onClick={()=>onNavigate(22)}><i className={connected?'ok':'warn'}/><span>운영 현황<strong>{connected?'개발 API 연결':'연결 확인 필요'}</strong></span></button><button onClick={()=>onNavigate(10)}><i className="blue"/><span>데이터 최신성<strong>원본 기준일 미확인</strong></span></button><button onClick={()=>onNavigate(9)}><i className="warn"/><span>모델 준비도<strong>{readiness.ready_for_training===true?'학습 입력 충족':'검증·승인 대기'}</strong></span></button></div></div>
- <div className="db-kpi-row">{[['대상 주 (First Group)','6','개 주','location','first-group'],['GeoAI 모델',agents?String(agents.length):'—','개 등록','network','registry'],['등록 데이터셋',datasets?count(datasets.length):'—','개','data','datasets'],['최근 실행 Job',jobs?count(jobs.length):'—','건','play','jobs'],['운영 서비스','—','개','cloud','services'],['경고/차단 항목',collection?count(alerts.length):'—','건','warning','alerts']].map(([label,value,unit,icon,key],index)=><button className={'db-kpi db-kpi-'+index} key={key} onClick={()=>onNavigate([1,12,11,22,18,10][index])}><span className="db-kpi-icon"><DashboardIcon name={icon} size={36}/></span><div><h3>{label}</h3><strong>{value}<small>{unit}</small></strong><p>{index===0?'첫 번째 수집 그룹':index===1?'등록 상태 · 승인과 별도':index===2?'서버 Registry 조회':index===3?'기존 API 저장 기록':index===4?'운영 지표 API 미연결':'현재 진단에 보고된 조건'}</p></div><DashboardIcon className="db-kpi-tail" name={index===0?'map':index===4?'settings':'bars'} size={25}/></button>)}</div>
- <div className="db-top-grid"><Panel title="인도네시아 대상 지역 (First Group 6개 주)" icon="location"><div className="db-map-layout"><DashboardMap selected={selected} onSelect={setSelected}/><div className="db-provinces"><h3>대상 6개 주 목록</h3>{firstGroupProvinces.map((p,i)=><button key={p.id} className={selected===p.id?'selected':''} onClick={()=>setSelected(p.id)}><b>{i+1}</b><span>{p.name}<small>({regionKo[i]})</small></span></button>)}<div className="db-region-legend"><span><i/>대상 주 (First Group)</span><small>공개 참조 경계 · 2017<br/>ODbL 1.0 / geoBoundaries<br/>공식 사업 경계 미확정</small></div></div></div></Panel><Panel title="모델별 현황 (6개 GeoAI 모델)" icon="network" action="전체 모델 보기" onClick={()=>onNavigate(12)}><div className="db-model-list">{models.map(([id,title,subtitle,icon],index)=>{const record=agents?.find(row=>row.agent_id===agentIds[id]);const state=String(record?.readiness||'미확인');return <button key={id} onClick={()=>onOpenModel(id)}><span className={'db-model-icon model-color-'+index}><DashboardIcon name={icon} size={26}/></span><span className="db-model-name"><strong>{title}</strong><small>({subtitle})</small></span><span className="db-model-progress" aria-label="검증된 진행률 미제공"><i/></span><span className="db-model-percent">—</span><b className={id==='lcluc'?'db-model-state draft':'db-model-state'}>{String(record?.model_approval_status|| (state==='NOT_IMPLEMENTED'?'External':state))}</b><small className="db-model-note">{id==='lcluc'?'검증·승인 필요':'외부 모델 연계 대기'}</small></button>})}</div></Panel></div>
- <div className="db-middle-grid"><Panel title={`데이터 현황 (총 ${datasets?count(datasets.length):'—'}개 데이터셋)`} icon="data" onClick={()=>onNavigate(11)}><div className="db-dataset-body"><div className="db-donut" style={{background:datasets?.length?`conic-gradient(${gradient})`:'#e8edf3'}}><div><strong>{datasets?count(datasets.length):'—'}</strong><span>데이터셋<br/>datasets</span></div></div><div className="db-dataset-legend">{categories.map((name,i)=><div key={name}><i style={{background:palette[i]}}/><span>{name}</span><b>{datasets?count(grouped[i]):'—'} <small>({datasets===undefined?'—':datasets.length?Math.round(grouped[i]/datasets.length*100):0}%)</small></b></div>)}</div></div></Panel><Panel title="Job 및 워크플로 현황" icon="play" onClick={()=>onNavigate(22)}><div className="db-job-chart"><div className="db-chart-y"><span>{count(jobMax)}</span><span>{count(Math.round(jobMax/2))}</span><span>0</span></div><div className="db-job-bars">{['Queued','Running','Completed','Blocked'].map((name,i)=><div key={name}><div className="db-job-bar-space"><b>{counts[i]===undefined?'—':count(counts[i])}</b><i style={{height:`${counts[i]===undefined?0:(counts[i]||0)/jobMax*95}%`,background:['#aeb7c1','#359ff2','#27b28c','#ff5b5f'][i]}}/></div><strong>{name}</strong><small>{['대기중','실행중','완료','차단·실패'][i]}</small></div>)}</div></div><p className="db-chart-note">기존 /api 저장 기록 · 실제 DAG 실행 현황과 별도</p></Panel><Panel title="지역별 핵심 지표 (주요 리스크 지표 비교)" icon="bars" onClick={()=>onNavigate(14)}><div className="db-regional-legend"><span><i/>산림변화율 (%)</span><span><i/>홍수위험도</span><span><i/>가뭄위험도</span></div><div className="db-regional-chart"><div className="db-regional-axis"><span>100</span><span>80</span><span>60</span><span>40</span><span>20</span><span>0</span></div><div className="db-regional-plot"><span className="db-regional-empty">독립 검증된 지역별 과학 지표 연결 대기</span><div>{firstGroupProvinces.map((p,i)=><span key={p.id}><b>—</b><strong>{p.name}</strong><small>({regionKo[i]})</small></span>)}</div></div></div></Panel></div>
- <div className="db-bottom-grid"><Panel title="알림 및 이슈 (최근 주요 알림)" icon="bell" action="전체 보기" onClick={()=>onNavigate(10)}><div className="db-alerts">{alerts.length?alerts.slice(0,5).map((text,i)=><button key={i} onClick={()=>onNavigate(10)} title={text}><DashboardIcon name={i===0?'warning':'help'} size={17}/><span>{text}</span><small>{kstStamp(collection?.recorded_at)}</small></button>):<div className="db-alert-empty">{collection?'현재 응답에 보고된 차단 조건 없음 · 기관 승인/과학 검증 완료와 별도':collectionPending?'입력·모델 진단 조회 중 · 차단 유무 미확인':'진단 조회 실패 · 차단 유무 미확인'}</div>}</div></Panel><Panel title="최근 분석 결과 미리보기 (저장분석·근거검토)" icon="map" action="더 많은 결과 보기" onClick={()=>onNavigate(19)}><div className="db-outputs">{[['LCLUC 변화탐지','Land Cover Change','forest'],['기후 상세화','Downscaled Climate','temperature'],['홍수/가뭄 위험도','Flood & Drought Risk','water']].map(([title,subtitle,icon],i)=><button key={title} onClick={()=>i===0&&analyses?.length?onNavigate(19):onOpenModel(models[[0,1,5][i]][0])}><div><DashboardIcon name={icon} size={22}/><span><strong>{title}</strong><small>({subtitle})</small></span></div><div className="db-output-placeholder"><DashboardIcon name={i===0?'layers':'map'} size={38}/><span>{i===0&&analyses?.length?`저장된 분석 ${analyses.length}건 · 근거 검토`:'검증된 Result 연결 대기'}</span></div></button>)}</div></Panel></div><footer className="db-footer"><span>실제 API/공개 참조 경계 기준 · 과학 지표/운영 승인 미검증</span><span>품질 적격 패치 {count(inventory.total)} · 등록 모델은 운영 승인과 별도</span></footer></main></div>;
+function count(value:unknown) {
+  return typeof value==='number'&&Number.isFinite(value)?value.toLocaleString('ko-KR',{maximumFractionDigits:2}):'—';
+}
+function kstStamp(value:number|undefined) {
+  if (value===undefined) return '조회 시각 미확인';
+  return new Date(value).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',
+    minute:'2-digit',hour12:false})+' KST';
+}
+function Panel({title,icon,onClick,children,action='상세보기'}:{title:string;icon:string;onClick?:()=>void;children:ReactNode;action?:string}) {
+  return <section className="db-panel"><div className="db-panel-heading"><h2><DashboardIcon name={icon} size={23}/>{title}</h2>
+    {onClick&&<button type="button" onClick={onClick}>{action} →</button>}</div>{children}</section>;
+}
+export function DashboardSidebar({onNavigate,active=0}:{onNavigate:(step:number)=>void;active?:number}) {
+  return <aside className="db-sidebar"><button type="button" className="db-brand" onClick={()=>onNavigate(0)}><span className="db-brand-globe"/>
+    <strong>Indonesia<br/>Climate Action<br/>GeoAI Platform</strong></button><nav aria-label="전체 플랫폼 메뉴">
+    {menu.map(([id,label,icon])=><button type="button" key={id} className={id===active?'active':''}
+      aria-current={id===active?'page':undefined} onClick={()=>onNavigate(id)}><DashboardIcon name={icon} size={25}/><span>{label}</span></button>)}</nav>
+    <div className="db-coast-photo" aria-hidden="true"/><div className="db-side-motto"><DashboardIcon name="leaf" size={29}/>
+      <span>Data for<br/>A Resilient Indonesia</span></div></aside>;
+}
+
+async function overviewSource(key:SourceKey,signal:AbortSignal) {
+  const response=await fetch(API_BASE+endpoints[key],{signal:AbortSignal.any([signal,AbortSignal.timeout(20000)]),cache:'no-store'});
+  if (!response.ok) throw new Error('조회 실패');
+  const data=diagnosticRecord(await response.json());
+  if (key==='collection') requiredRows(data,'datasets');
+  else if (key==='jobs') requiredRows(data,'jobs');
+  else if (key==='models') requiredRows(data,'candidates');
+  else if (key==='results') requiredRows(data,'results');
+  else if (typeof data.status!=='string') throw new Error('상태 미확인');
+  return data;
+}
+
+function CollectionRows({state}:{state:SourceState}) {
+  if (state.status!=='ready') return <p role="status">{state.status==='loading'?'수집 검증 조회 중':'수집 검증 조회 실패'}</p>;
+  return <div className="db-verified-rows" data-collection-source="local-evidence">
+    {requiredRows(state.value,'datasets').map(row=>{
+      const measure=diagnosticRecord(row.measure);
+      return <div key={String(row.id)}><span><b>{String(row.label)}</b><small>
+        {row.status==='VERIFIED_REAL'?'검증 기록':row.status==='BLOCKED'?'차단·미확인':String(row.status??'미확인')}</small></span>
+        <span>{measure.verified!=null?count(measure.verified)+' '+String(measure.unit??''):'미확인'}
+          {measure.expected!=null&&' / '+count(measure.expected)}</span>
+        {typeof row.evidence_error==='string'&&<small>{row.evidence_error==='EVIDENCE_REVIEW_STALE_OR_FUTURE'?'검증 기준일 경과':row.evidence_error}</small>}
+      </div>;
+    })}
+  </div>;
+}
+
+export function DashboardCollectionEvidence() {
+  const [state,setState]=useState<SourceState>({status:'loading'});
+  const [revision,setRevision]=useState(0);
+  useEffect(()=>{
+    const controller=new AbortController();
+    setState({status:'loading'});
+    void overviewSource('collection',controller.signal).then(value=>{
+      if(!controller.signal.aborted)setState({status:'ready',value,observedAt:Date.now()});
+    },()=>{if(!controller.signal.aborted)setState({status:'error'});});
+    return ()=>controller.abort();
+  },[revision]);
+  return <section className="panel" aria-label="6개 주 수집 검증"><div className="section-title"><h2>1차 6개 주 수집 검증</h2>
+    <button type="button" onClick={()=>setRevision(v=>v+1)} disabled={state.status==='loading'}>검증 기록 새로 조회</button></div>
+    <CollectionRows state={state}/></section>;
+}
+
+type DashboardProps = {onNavigate:(step:number)=>void;onOpenModel:(id:string)=>void;onOpenProvince:(id:string)=>void};
+type OpticalState = {state:'ready'|'unavailable'|'error';value?:OpticalOverview};
+
+async function dashboardOptical(region:string, signal:AbortSignal):Promise<OpticalOverview | undefined> {
+  if (region !== 'banten') return readProvinceOptical(region,signal);
+  const annual = await readProvinceLandCover(region,signal);
+  return annual.optical && Object.keys(annual.optical).length ? {sensors:annual.optical} : undefined;
+}
+
+export default function DashboardReference({onNavigate,onOpenModel,onOpenProvince}:DashboardProps) {
+  const [revision,setRevision]=useState(0);
+  const [sources,setSources]=useState(initialSources);
+  const [optical,setOptical]=useState<Record<string,OpticalState>>({});
+  const [selected,setSelected]=useState('');
+  const [preview,setPreview]=useState<ProvincePreview>();
+  const [credential,setCredential]=useState('');
+  const [showCatalogLogin,setShowCatalogLogin]=useState(false);
+  const registry=useCatalogRegistry();
+
+  useEffect(()=>{
+    const controller=new AbortController();
+    setSources(initialSources());
+    setOptical({});
+    for (const key of Object.keys(endpoints) as SourceKey[]) void overviewSource(key,controller.signal).then(value=>{
+      if(!controller.signal.aborted)setSources(rows=>({...rows,[key]:{status:'ready',value,observedAt:Date.now()}}));
+    },()=>{if(!controller.signal.aborted)setSources(rows=>({...rows,[key]:{status:'error'}}));});
+    for (const {id} of firstGroupProvinces) void dashboardOptical(id,AbortSignal.any([controller.signal,AbortSignal.timeout(20000)])).then(
+      value=>{if(!controller.signal.aborted)setOptical(rows=>({...rows,[id]:value?{state:'ready',value}:{state:'unavailable'}}));},
+      ()=>{if(!controller.signal.aborted)setOptical(rows=>({...rows,[id]:{state:'error'}}));},
+    );
+    return ()=>controller.abort();
+  },[revision]);
+  useEffect(()=>{
+    const controller=new AbortController();
+    const id=selected||'banten';
+    setPreview(undefined);
+    void readProvinceLandCover(id,controller.signal).then(value=>{
+      const prefix=id==='banten'?'/api/lcluc/banten-province-display':'/api/lcluc/province-display/'+id;
+      const data=diagnosticRecord(value);
+      const years=Object.entries(diagnosticRecord(data.years))
+        .filter(([year,url])=>/^\d{4}$/.test(year)&&url===prefix+'/'+year);
+      const latest=years.sort(([left],[right])=>right.localeCompare(left))[0];
+      if(latest&&typeof data.data_resolution_m==='number'&&data.data_resolution_m>0&&!controller.signal.aborted) {
+        setPreview({year:latest[0],url:String(latest[1]),resolution:data.data_resolution_m});
+      }
+    }).catch(()=>{ /* 수집 및 결과 API 조회 상태는 독립적이다. */ });
+    return ()=>controller.abort();
+  },[selected,revision]);
+
+  const statuses=Object.values(sources);
+  const loading=statuses.some(source=>source.status==='loading');
+  const stamps=statuses.flatMap(source=>source.observedAt===undefined?[]:[source.observedAt]);
+  const lastUpdated=stamps.length?Math.max(...stamps):undefined;
+  const checkedApi=sources.health.value?.status==='VERIFIED_REAL'&&sources.health.value.scope==='LOCAL_API_PROCESS_ONLY';
+  const storageLabel=sources.storage.status==='error'?'저장소 조회 실패':
+    sources.storage.value?.status==='CONFIGURED_PROBE_REQUIRED'?'저장소 설정 확인 · 연결 시험 필요':
+    sources.storage.value?.status==='BLOCKED'?'저장소 구성 대기':'저장소 설정 조회 중';
+  const datasets=registry.registered?registry.rows:undefined;
+  const newest=datasets&&latestObservation(datasets);
+  const grouped=datasets?dataCategories.map(category=>datasets.filter(row=>datasetCategory(row)===category).length):undefined;
+  let angle=0;
+  const gradient=grouped?.map((value,i)=>{
+    const start=angle;angle+=datasets?.length?100*value/datasets.length:0;
+    return [palette[i],start+'%',angle+'%'].join(' ');
+  }).join(',');
+  const jobs=sources.jobs.value&&requiredRows(sources.jobs.value,'jobs');
+  const counts=jobs&&jobCounts(jobs);
+  const jobMax=Math.max(1,...(counts??[]));
+  const candidates=sources.models.value&&requiredRows(sources.models.value,'candidates');
+  const modelCounts=diagnosticRecord(sources.models.value?.counts);
+  const results=sources.results.value&&requiredRows(sources.results.value,'results');
+  const collections=sources.collection.value&&requiredRows(sources.collection.value,'datasets');
+  const alerts=[
+    ...(collections??[]).filter(row=>row.status==='BLOCKED').map(row=>({key:String(row.id),title:String(row.label),nav:10,
+      detail:row.evidence_error==='EVIDENCE_REVIEW_STALE_OR_FUTURE'?'검증 기준일 경과':'검증 차단 · 수집 근거 보기',at:sources.collection.observedAt})),
+    ...blockerLabels(sources.jobs.value?.blockers).map(detail=>({key:detail,title:'기관 작업',nav:22,detail,at:sources.jobs.observedAt})),
+    ...(typeof modelCounts.approval_pending==='number'&&modelCounts.approval_pending>0
+      ?[{key:'model-approval',title:'모델 검토 대기',nav:6,detail:count(modelCounts.approval_pending)+'개 후보',at:sources.models.observedAt}]:[]),
+    ...(Object.entries(sources) as [SourceKey,SourceState][]).filter(([,source])=>source.status==='error')
+      .map(([key])=>({key,title:sourceLabels[key],nav:key==='jobs'?22:key==='models'?6:key==='results'?COMMON_RESULT_STEP:key==='storage'?1:10,
+        detail:'조회 실패',at:undefined})),
+  ];
+  const region=firstGroupProvinces.find(province=>province.id===selected);
+  const latest=()=>{setRevision(v=>v+1);registry.refresh();};
+  const accuracyStep = parseRoute('#/toolbox/lcluc/accuracy').step;
+  const hasAccuracyCenter = accuracyStep !== 1;
+  const openValidation = () => onNavigate(hasAccuracyCenter ? accuracyStep : 10);
+  const scroll=(id:string)=>document.getElementById(id)?.scrollIntoView({block:'start'});
+  const kpis=[
+    {key:'provinces',title:'대상 주 (First Group)',value:firstGroupProvinces.length,unit:'개 주',icon:'location',note:'6개 주 지도',action:()=>scroll('db-first-group-map')},
+    {key:'models',title:'등록 모델 후보',value:candidates?.length,unit:'개',icon:'network',note:'기관 MLOps 조회 범위',action:()=>onNavigate(6)},
+    {key:'datasets',title:'등록 데이터셋',value:datasets?.length,unit:'개',icon:'data',note:datasets?'기관 카탈로그':'기관 인증이 필요합니다',action:()=>onNavigate(1)},
+    {key:'jobs',title:'최근 기관 작업',value:jobs?.length,unit:'건',icon:'play',note:'최근 최대 100건',action:()=>onNavigate(22)},
+    {key:'services',title:'확인된 서비스',value:checkedApi?1:undefined,unit:'개',icon:'cloud',note:'로컬 API 프로세스',action:()=>scroll('db-service-check')},
+    {key:'alerts',title:'경고·차단 항목',value:collections||alerts.length?alerts.length:undefined,unit:'건',icon:'warning',note:'수집·운영 응답 기준',action:()=>scroll('db-alerts-panel')},
+  ];
+  const resultKinds=[['LCLUC 변화탐지','Land Cover Change','forest','lcluc'],['기후 상세화','Downscaled Climate','temperature','climate'],
+    ['홍수·가뭄 위험','Flood & Drought Risk','water','flood']];
+
+  return <div className="dashboard-reference">
+    <DashboardSidebar onNavigate={onNavigate}/>
+    <main className="db-main overview-main">
+      <div className="db-header"><div><h1>SDSS Dashboard | <span>Indonesia First Group Overview</span></h1><p>1차 Group 6개 주 대상 통합 현황판</p></div>
+        <div className="db-status-chips">
+          <button type="button" aria-label="대시보드 새로고침" onClick={latest} disabled={loading}><DashboardIcon name="clipboard" size={21}/>
+            <span>최근 조회<small>{kstStamp(lastUpdated)}</small></span></button>
+          <button type="button" onClick={()=>scroll('db-service-check')}><i className={checkedApi?'ok':'warn'}/>
+            <span>운영 현황<strong>{checkedApi?'로컬 API 확인':sources.health.status==='error'?'조회 실패':'상태 조회 중'}</strong></span></button>
+          <button type="button" onClick={()=>onNavigate(1)}><i className="blue"/><span>데이터 최신성<strong>{newest??'관측일 미확인'}</strong></span></button>
+          <button type="button" onClick={()=>onNavigate(6)}><i className="warn"/><span>모델 준비도
+            <strong>{candidates?'활성 '+count(modelCounts.active)+'개 · 승인대기 '+count(modelCounts.approval_pending)+'개':'검증·승인 미확인'}</strong></span></button>
+        </div>
+      </div>
+      <div className="db-kpi-row">{kpis.map((kpi,index)=><button type="button" className={'db-kpi db-kpi-'+index}
+        key={kpi.key} data-dashboard-kpi={kpi.key} onClick={kpi.action}><span className="db-kpi-icon"><DashboardIcon name={kpi.icon} size={36}/></span>
+        <div><h3>{kpi.title}</h3><strong>{count(kpi.value)}<small>{kpi.unit}</small></strong><p>{kpi.note}</p></div>
+      </button>)}</div>
+      <div className="db-top-grid">
+        <div id="db-first-group-map"><Panel title="인도네시아 대상 지역 (First Group 6개 주)" icon="location"><div className="db-map-layout">
+          <DashboardMap key={revision} selected={selected} onSelect={setSelected} onReset={()=>setSelected('')}/>
+          <div className="db-provinces"><h3>대상 6개 주 목록</h3>{firstGroupProvinces.map((p,i)=><button type="button" key={p.id}
+            className={selected===p.id?'selected':''} aria-pressed={selected===p.id} onClick={()=>setSelected(p.id)}><b>{i+1}</b>
+            <span>{p.name}<small>({regionKo[i]})</small></span></button>)}
+            <div className="db-region-legend"><span><i/>대상 주 (First Group)</span></div>
+          </div>
+        </div><div className="db-region-actions"><span aria-live="polite">{region?'선택 지역 · '+region.name:'대상 6개 주 전체'}</span>
+          <button type="button" onClick={()=>region?onOpenProvince(region.id):onNavigate(14)}>WebGIS에서 보기</button></div>
+        </Panel></div>
+        <Panel title="모델별 현황 (6개 GeoAI 모델)" icon="network" action="전체 모델 보기" onClick={()=>onNavigate(12)}>
+          <div className="db-model-list">{models.map(([id,title,subtitle,icon],index)=>{
+            const record=id==='lcluc'&&candidates;
+            return <button type="button" key={id} onClick={()=>onOpenModel(id)}><span className={'db-model-icon model-color-'+index}>
+              <DashboardIcon name={icon} size={26}/></span><span className="db-model-name"><strong>{title}</strong><small>({subtitle})</small></span>
+              <b className={id==='lcluc'?'db-model-state draft':'db-model-state'}>{record?'후보 '+count(record.length)+'개':'등록 상태 미확인'}</b>
+              <small className="db-model-note">{record?'검증 '+count(modelCounts.validated)+' · 활성 '+count(modelCounts.active):'툴박스에서 입력·검증 조건 보기'}</small>
+            </button>;
+          })}</div>
+        </Panel>
+      </div>
+      <div className="db-middle-grid">
+        <Panel title={datasets?'데이터 현황 (총 '+count(datasets.length)+'개 데이터셋)':'데이터 현황'} icon="data" onClick={()=>onNavigate(1)}>
+          <div className="db-dataset-body"><div className="db-donut" style={{background:datasets?.length?'conic-gradient('+gradient+')':'#e8edf3'}}>
+            <div><strong>{count(datasets?.length)}</strong><span>데이터셋<br/>datasets</span></div></div>
+            <div className="db-dataset-legend">{dataCategories.map((name,i)=><div key={name}><i style={{background:palette[i]}}/><span>{name}</span>
+              <b>{count(grouped?.[i])}{datasets&&datasets.length>0&&<small> ({Math.round((grouped?.[i]??0)/datasets.length*100)}%)</small>}</b>
+            </div>)}</div>
+          </div>
+          <div className="db-catalog-login">
+            <button type="button" onClick={()=>setShowCatalogLogin(v=>!v)} aria-expanded={showCatalogLogin}>기관 카탈로그 {datasets?'연결 상태':'연결'}</button>
+            <span role="status">{registry.status==='loading'?'인증 조회 중':registry.error|| (datasets?'기관 등록부 조회 완료':'기관 인증 대기')}</span>
+            {showCatalogLogin&&(datasets?<button type="button" onClick={registry.disconnect}>연결 해제</button>:
+              <form onSubmit={event=>{event.preventDefault();registry.connect(credential);setCredential('');}}>
+                <label>기관 저장소 조회 토큰 <input type="password" autoComplete="off" value={credential} onChange={event=>setCredential(event.target.value)}/></label>
+                <button type="submit" disabled={!credential.trim()||registry.status==='loading'}>등록부 조회</button>
+              </form>)}
+          </div>
+        </Panel>
+        <Panel title="Job 및 워크플로 현황" icon="play" onClick={()=>onNavigate(22)}>
+          <div className="db-job-chart"><div className="db-chart-y"><span>{counts?count(jobMax):'—'}</span><span>{counts?count(Math.floor(jobMax/2)):'—'}</span>
+            <span>{counts?'0':'—'}</span></div><div className="db-job-bars">{['Queued','Running','Completed','Blocked'].map((name,i)=><div key={name}>
+              <div className="db-job-bar-space"><b>{count(counts?.[i])}</b>
+                <i style={{height:(counts?.[i]??0)/jobMax*95+'%',background:['#aeb7c1','#359ff2','#27b28c','#ff5b5f'][i]}}/></div>
+              <strong>{name}</strong><small>{['대기중','실행중','완료','차단·실패'][i]}</small>
+            </div>)}</div></div>
+          <p className="db-chart-note">{jobs?'기관 작업 '+count(jobs.length)+'건 · '+(sources.jobs.value?.status==='BLOCKED'?'실행 준비 차단':'최근 조회'):
+            sources.jobs.status==='loading'?'기관 작업 조회 중':'기관 작업 조회 실패'}</p>
+        </Panel>
+        <Panel title="지역별 위성영상 발행 현황" icon="bars" action="검증 기록" onClick={openValidation}>
+          <div className="db-verified-rows">{(region?[region]:firstGroupProvinces).map(p=>{
+            const state=optical[p.id];
+            const sentinel=latestOptical(state?.value,'sentinel-2'),landsat=latestOptical(state?.value,'landsat');
+            const coverage=(row:typeof sentinel)=>row?row[0]+'년 '+count(row[1].display_clear_pct)+'%':'미확인';
+            return <div key={p.id}><button type="button" className="db-text-action" onClick={()=>onOpenProvince(p.id)}>{p.name}</button>
+              <span>{state?.state==='error'?'발행 검증 실패':state?.state==='unavailable'?'발행 목록 없음':!state?'조회 중':
+                'S2 '+coverage(sentinel)+' · L '+coverage(landsat)}</span>
+              {state?.value?.coverage_scope==='partial_windows'&&<small>일부 관측창</small>}
+            </div>;
+          })}</div>
+          <p className="db-chart-note">발행 영상의 표시 유효율 · 지역 과학 지표는 검증 센터에서 확인</p>
+        </Panel>
+      </div>
+      <div className="db-bottom-grid">
+        <div id="db-alerts-panel"><Panel title="알림 및 이슈" icon="bell" action="수집 검증" onClick={()=>onNavigate(10)}>
+          <div className="db-alerts">{alerts.length?alerts.map(issue=><button type="button" key={issue.key} onClick={()=>onNavigate(issue.nav)}
+            title={issue.detail}><DashboardIcon name="warning" size={17}/><span>{issue.title} · {issue.detail}</span>
+            <small>{kstStamp(issue.at)}</small></button>):<p className="db-alert-empty">{loading?'검증·운영 상태 조회 중':'현재 조회에 보고된 항목 없음'}</p>}</div>
+        </Panel></div>
+        <Panel title="최근 분석 결과와 참조 영상" icon="map" action="공통 결과 보기" onClick={()=>onNavigate(COMMON_RESULT_STEP)}>
+          <div className="db-outputs">{resultKinds.map(([title,subtitle,icon,id])=><button type="button" key={id}
+            onClick={()=>id==='lcluc'&&preview?onOpenProvince(selected||'banten'):onOpenModel(id)}>
+            <div><DashboardIcon name={icon} size={22}/><span><strong>{title}</strong><small>({subtitle})</small></span></div>
+            {id==='lcluc'&&preview?<div className="db-output-preview"><img src={preview.url} alt="발행된 연차 토지피복 참조 지도" onError={()=>setPreview(undefined)}/>
+              <small>{region?.name??'Banten'} · {preview.year} · Esri 참조 · {preview.resolution}m</small></div>:
+              <div className="db-output-placeholder"><span>모델 워크스페이스 보기</span></div>}
+          </button>)}</div>
+          <p className="db-chart-note">{results?'공통 결과 최근 조회 '+count(results.length)+'건':sources.results.status==='error'?'공통 결과 조회 실패':'공통 결과 조회 중'}</p>
+        </Panel>
+      </div>
+      <div className="db-bottom-grid">
+        <Panel title="수집 및 품질 근거" icon="shield" action="수집 상세" onClick={()=>onNavigate(10)}><CollectionRows state={sources.collection}/></Panel>
+        <div id="db-service-check"><Panel title="서비스 확인 범위" icon="cloud" action="기관 카탈로그" onClick={()=>onNavigate(1)}>
+          <div className="db-verified-rows">
+            <div><b>API 프로세스</b><span>{checkedApi?'조회 확인':sources.health.status==='error'?'조회 실패':'미확인'}</span></div>
+            <div><b>기관 저장소</b><span>{storageLabel}</span></div>
+            <div><b>기관 작업 실행</b><span>{sources.jobs.value?.status==='BLOCKED'?'차단':sources.jobs.value?.status==='READY'?'준비 상태 조회':'미확인'}</span></div>
+            <div><b>{hasAccuracyCenter?'정확도 검증':'수집 품질'}</b><button type="button" className="db-text-action" onClick={openValidation}>
+              {hasAccuracyCenter?'검증 센터 보기':'수집 검증 보기'}</button></div>
+          </div>
+        </Panel></div>
+      </div>
+      <footer className="db-footer"><span>First Group 6개 주 · 실제 조회 범위 기준</span><span>{kstStamp(lastUpdated)}</span></footer>
+    </main>
+  </div>;
 }
 
 export { Panel as ReferencePanel, DashboardMap as ReferenceMap, DashboardIcon };

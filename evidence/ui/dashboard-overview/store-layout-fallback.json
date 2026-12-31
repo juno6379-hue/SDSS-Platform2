@@ -1,0 +1,15 @@
+{
+  "origin": "http://127.0.0.1:5280",
+  "at": "2026-12-31T04:56:35.996326+00:00",
+  "checks": [
+    "live boundaries, six province labels",
+    "institution registry responds and KPI matches",
+    "injected One Map and jobs HTTP 503; public ADM1 fallback and unknown jobs",
+    "job retry recovered genuine zero"
+  ],
+  "catalog_count": 22,
+  "layout_extra_pixels": {
+    "1280": 0,
+    "390": 0
+  }
+}

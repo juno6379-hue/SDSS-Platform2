@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-12-31T04:59:16.869380+00:00",
+  "origin": "http://127.0.0.1:5280",
+  "dashboard": {
+    "one_map_provinces": 6,
+    "districts": 129,
+    "selected_verified": [
+      "Banten",
+      "West Java",
+      "East Java",
+      "Gorontalo",
+      "South Sulawesi",
+      "Southeast Sulawesi"
+    ],
+    "catalog_count": 22,
+    "actions": {
+      "등록 데이터셋": "#/catalog",
+      "최근 기관 작업": "#/view/22",
+      "등록 모델 후보": "#/view/6",
+      "WebGIS West Java": "PASS",
+      "공통 결과 보기": "#/reports/results"
+    },
+    "apis": {
+      "/api/health": 200,
+      "/api/jobs": 200,
+      "/api/collection-progress": 200,
+      "/api/mlops/lifecycle": 200,
+      "/api/common-results": 200
+    }
+  }
+}

@@ -66,6 +66,7 @@ def metadata(store, region, url):
     index = optical_index(store, region)
     return {
         "region": region,
+        "coverage_scope": index.get("coverage_scope", "province_composite"),
         "preview_resolution_map_m": index["preview_resolution_map_m"],
         "sensors": {
             sensor: {

@@ -21,8 +21,9 @@ const outlines = [
   { id: 'onemap-province-outline', level: 'province', color: '#5fe3ff', width: 2.5, minzoom: 0 },
 ] as const;
 
-export function drawAdminBoundaries(map: LibreMap, data: AdminBoundary, visible = true) {
+export function drawAdminBoundaries(map: LibreMap, data: AdminBoundary, visible = true, showLabels = true) {
   const visibility = visible ? 'visible' : 'none';
+  const useSymbolLabels = showLabels && Boolean(map.getStyle()?.glyphs);
   if (!map.getSource(sourceId)) {
     map.addSource(sourceId, { type: 'geojson', data: data.geojson });
     map.addSource('onemap-province-labels', { type: 'geojson', data: data.province_labels });
@@ -38,7 +39,7 @@ export function drawAdminBoundaries(map: LibreMap, data: AdminBoundary, visible 
         paint: { 'line-color': line.color, 'line-width': line.width },
       });
     }
-    map.addLayer({
+    if (useSymbolLabels) map.addLayer({
       id: 'onemap-province-name', type: 'symbol', source: 'onemap-province-labels', maxzoom: 10,
       layout: {
         'text-field': ['get', 'name'], 'text-font': ['Arial Bold'],
@@ -48,7 +49,7 @@ export function drawAdminBoundaries(map: LibreMap, data: AdminBoundary, visible 
       },
       paint: { 'text-color': '#e6fbff', 'text-halo-color': '#14283b', 'text-halo-width': 1.7 },
     });
-    map.addLayer({
+    if (useSymbolLabels) map.addLayer({
       id: 'onemap-district-name', type: 'symbol', source: sourceId, minzoom: 8,
       filter: ['==', ['get', 'level'], 'district'],
       layout: {
@@ -59,7 +60,7 @@ export function drawAdminBoundaries(map: LibreMap, data: AdminBoundary, visible 
     });
   }
   for (const layer of [adminBoundaryStartLayer, ...outlines.map(line => line.id), 'onemap-province-name', 'onemap-district-name']) {
-    map.setLayoutProperty(layer, 'visibility', visibility);
+    if (map.getLayer(layer)) map.setLayoutProperty(layer, 'visibility', visibility);
   }
 }
 

@@ -1,0 +1,3360 @@
+{
+  "schema": "sdss-lcluc-workspace-assets/1",
+  "assets": [
+    {
+      "path": "data/curated/explorer/banten-province/annual-display.json",
+      "bytes": 1545,
+      "sha256": "1e6a26e67b4a2ad862a3c1437d565ff3638fd00f7e8170e05f301539a28b3067"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/annual-optical-display.json",
+      "bytes": 6183,
+      "sha256": "406f5d125587f8b1344168d06f448f2ed416b7e9ee47763a2605fcf6f1a265ff"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/esri-2020.png",
+      "bytes": 126134,
+      "sha256": "fa54eadbde66013221df947ba68a3c906d25cea7e0b769a65b5742b95e032c48"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/esri-2021.png",
+      "bytes": 131163,
+      "sha256": "0502e434fb9775f98b302789f8db4b9bdc1dfd2dcd2adee8546c6969ff67688a"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/esri-2022.png",
+      "bytes": 130552,
+      "sha256": "2cf558fd5e3fb3668a4ae0e29c5d170bcdb6d50842d2399529b507396d7cca22"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/esri-2023.png",
+      "bytes": 137889,
+      "sha256": "a352b4ff8924133ad8f822eb075486901d5da51c9fd08486b2d2f8489639903f"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/esri-2024.png",
+      "bytes": 133209,
+      "sha256": "f80d130de6655549b1aef971d66de655c85b8a9757359c3365d8226fd1544160"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/esri-2025.png",
+      "bytes": 133707,
+      "sha256": "7d6430e51f89eb878390aad76e52bc4a6b13c614d3f7d891c86495ecfb1988c5"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/esri-coverage-and-change.json",
+      "bytes": 33422,
+      "sha256": "495c94ec9859e9c6b26f75a7592cc41004a2163fc35a87050ab59e358c2c621c"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/esri-worldcover-2021-agreement.json",
+      "bytes": 3582,
+      "sha256": "6885933806376588eb3b3051a55f835cb938793fd40daf4d75c1d606425d7a80"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-2020.png",
+      "bytes": 1019168,
+      "sha256": "22fa2cc34b553453ac9871b8dc45241434e15091fab9dac97fc02e6c34442d34"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-2021.png",
+      "bytes": 1101974,
+      "sha256": "3396d6d2d23e969664d276fb97874a4f906290d6f5b8c62ec7ede0e1d703ecef"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-2022.png",
+      "bytes": 1069270,
+      "sha256": "f03fea942875aee01b2526606367c2ddae8902e632274fb1621ceef004eaf6b3"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-2023.png",
+      "bytes": 1106888,
+      "sha256": "271876405db83b6a44bf4268d588bde6f929a521b1dfa7b7bd60140e49e726e1"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-2024.png",
+      "bytes": 1158253,
+      "sha256": "6fe33ad70a2490449f2be227a9d3bb519eeee4b50aba8ef1443f861119e03b66"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-2025.png",
+      "bytes": 1190128,
+      "sha256": "c3bd01af59da52d55483fc9758b126621a1c110624b5b46ebfe2b46e551cbd3d"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-esri-support.json",
+      "bytes": 3122,
+      "sha256": "23763cac1622f3c973f907629156708adb8d18aa542f3746df23ee1ab879e5f8"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/1988/agriculture.png",
+      "bytes": 637764,
+      "sha256": "cce5174b4d61c6a5959fd1d49b4aca307929c819f5372a45dc40cd5857b07dcb"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/1988/manifest.json",
+      "bytes": 2800,
+      "sha256": "d030d8e97a90881048c48541bd20c8495d9f4674b0f4a43f9749b6fdab09b8e2"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/1988/mndwi.png",
+      "bytes": 490234,
+      "sha256": "1467cadc860a96ad50964e78ccad513c6d40a805a59254af3871e167c30ad1c9"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/1988/natural.png",
+      "bytes": 600745,
+      "sha256": "5f05883ef9ce8a26c8746e2a9ae1cd8dbf82a2c5e693e0aaf548460eeba887b3"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/1988/ndmi.png",
+      "bytes": 485478,
+      "sha256": "852341fe5c089284bfe54807cc68056bc3fbc95741927dc24811d6834ed02ca8"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/1988/ndvi.png",
+      "bytes": 474590,
+      "sha256": "a2697e79dd6ca79f92e0492aeee18a402383eb733b4a200d859bed9940ea9820"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/1988/reflectance.tif",
+      "bytes": 4492822,
+      "sha256": "0817445b1ae5cbf98c581a4cb2a7c7e27d27296854df42b0c1c4ce508c95735e"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/1988/swir.png",
+      "bytes": 642768,
+      "sha256": "ab7e929b98f1a972b2bee4ef9a25db4f7f8103815cc714aeae4048f47f11da02"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/1988/urban.png",
+      "bytes": 657870,
+      "sha256": "8c4041c1f1ac096fe47d5897e24218881be234cd2ec241ccba1d88956d068d92"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/1990/agriculture.png",
+      "bytes": 640120,
+      "sha256": "6a558632ce7f325aa9e3605f64da40b775c0849dc3c4ef1884bcc6f6fb760b6b"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/1990/manifest.json",
+      "bytes": 2800,
+      "sha256": "86b927911de686bff5acbb7f34ab5bfb8a841585a07eb28d963a8eec0b425a97"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/1990/mndwi.png",
+      "bytes": 496523,
+      "sha256": "4630468be2158012f7eaa8952b6a3de0bb308fe7bfda58437c133f34d94daf71"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/1990/natural.png",
+      "bytes": 577274,
+      "sha256": "fe09e741c42ecff2714973cea25b208322a721bb73436440a32ffe44f9f1de54"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/1990/ndmi.png",
+      "bytes": 476258,
+      "sha256": "63ea69b11741006babe2372e0b23d68e8b7ba238057091a69448a0784c1387bb"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/1990/ndvi.png",
+      "bytes": 470266,
+      "sha256": "091875b7a6ff4d9bf77f55fc01441ec01776c0f66f60f03a16b5ccd04e18ea2b"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/1990/reflectance.tif",
+      "bytes": 4593820,
+      "sha256": "37f6b1b1e5545540fadc93ac4cad8428634c7f5abe6d659fe9c2a1cbacd89275"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/1990/swir.png",
+      "bytes": 637365,
+      "sha256": "df1c9ebcb4bdb36ad725744cbaec953586c1eb999af81b7348163b45a9b13330"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/1990/urban.png",
+      "bytes": 653392,
+      "sha256": "f0bdbfd4e601d7ae2dbdc98dc6ccc7922e983cdcbd7b6b6441751826e79961f2"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2000/agriculture.png",
+      "bytes": 547517,
+      "sha256": "feec2f65b21f314274b5fc64a0a58eeb44a9ce55ea2a5f1ab04b3225230cb5e8"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2000/manifest.json",
+      "bytes": 2800,
+      "sha256": "3fadc709ea20795eb01e92321ffa1e7098e91b3be37ed0fb34e030d773483937"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2000/mndwi.png",
+      "bytes": 441905,
+      "sha256": "d57aa17da0da58e3fe19cdbdbd42add20b2188832c3dcc0bce4145ee745a6f91"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2000/natural.png",
+      "bytes": 516011,
+      "sha256": "c294687e43b3b205f2eb9f86d25136365ba374183b81539b3f993b1a9e3e6191"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2000/ndmi.png",
+      "bytes": 412911,
+      "sha256": "5edfcbb61d3a91ec494919b6e1ab16c0d9f314a761654e0d460f3e41ea83435d"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2000/ndvi.png",
+      "bytes": 419907,
+      "sha256": "837b1e0b4f88d20ab0ae34e9f2ef031d855ea700226f0fca3a9fcbce7159724d"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2000/reflectance.tif",
+      "bytes": 3832619,
+      "sha256": "5ae32982b2be6434017f178abea0bc1f028dc39e5f0236412d3ccf3a387cd582"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2000/swir.png",
+      "bytes": 546419,
+      "sha256": "6577b042b3bedf7ce4c989c7a5229e4d9d4e5d22019691776785e3799f3a23e8"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2000/urban.png",
+      "bytes": 562838,
+      "sha256": "131c3eed85248478ca53e249830f0e6ff9b947b7fae42f5568c1ed356f2f6ba9"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2010/agriculture.png",
+      "bytes": 478835,
+      "sha256": "b082d8305d0b865ec726e9f4469e7ac8a641e56f84ad90056b922bb56ed2f21a"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2010/manifest.json",
+      "bytes": 2800,
+      "sha256": "5dbc24d81f2d66f2cd9b6bc09b3c72be669ec8f4402effaddb40ce142629a07d"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2010/mndwi.png",
+      "bytes": 397065,
+      "sha256": "03ef5bb1fba563a561a908be368c0eb5a47b5100a7fc3ac69f3a063ab7f8755e"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2010/natural.png",
+      "bytes": 454623,
+      "sha256": "116f8ab7c0b7b445857e1eb65a89252fa210164fda47b59fd6bb7cf0f347ece6"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2010/ndmi.png",
+      "bytes": 374898,
+      "sha256": "0aa037f839b61757259f234493f52c39ff15f42fe99ddc888497657638de5121"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2010/ndvi.png",
+      "bytes": 375382,
+      "sha256": "a6f50f592efb9596383c47708a6e10430ac189fec4944d22d4a929b217696266"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2010/reflectance.tif",
+      "bytes": 3260656,
+      "sha256": "9532432b2750ecb00780b49ef18b695f2be443249fb71147ebcf46ba614f0af5"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2010/swir.png",
+      "bytes": 475581,
+      "sha256": "ada9aa833759208ed68370c02ada22595f38d4b5d85bb01768d1313a8b53ec11"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2010/urban.png",
+      "bytes": 501529,
+      "sha256": "5ab3f45591e85e0bcd3a785d260d865240f5bade9194e902d792b3664d85be62"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020/agriculture.png",
+      "bytes": 1050851,
+      "sha256": "0da0f6b3e9728ce1beb01ffdd65ae84ca02674a96bdc843076fa7287f33ddcee"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020/manifest.json",
+      "bytes": 4334,
+      "sha256": "34da225027492bc2810078880d0604233686e9533be9299c7dbeaad7a4b8165b"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020/mndwi.png",
+      "bytes": 734464,
+      "sha256": "d097a34aa1ffe32175b4243ab09ddb7a9654a8abbdb6f19c1ef0a9b52d439e97"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020/natural.png",
+      "bytes": 1017934,
+      "sha256": "9c3ae868fcbef46de89179e307c4f8aab2446924b41f1936f0e8257ae83eb23d"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020/ndmi.png",
+      "bytes": 783563,
+      "sha256": "1962f7e7b597c3aa03fe446fdd5315d406221c4c3ddf5707ea361cde3b0856e5"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020/ndvi.png",
+      "bytes": 753334,
+      "sha256": "81f2fdeb210205016e558b992325cc14d4e42ef7a6c91febd57538b8c8f54969"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020/reflectance.tif",
+      "bytes": 7672307,
+      "sha256": "b1dca531160abc59bd729c8af5ac27560a166aa9f59f847548672e966e661847"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020/swir.png",
+      "bytes": 1067850,
+      "sha256": "4301e2be87aeb2952b0bdf107d3d85cf6a0f5a2cfeaa4809579444f55f3404ac"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020/urban.png",
+      "bytes": 1097028,
+      "sha256": "051a13bb030b5d4f7ac77c8a44a3cfffe89c275e4df3f6753857115ad3accbc4"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020-2022/agriculture.png",
+      "bytes": 1216469,
+      "sha256": "88c8849f90b9f025c5038dfb335e3b4c6e28b390a8fb5fc133b57441794a0bbd"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020-2022/manifest.json",
+      "bytes": 3141,
+      "sha256": "18f1e97d4b67ee3909a18399abc87316b8efbb0983c048f760dd014af67a7655"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020-2022/mndwi.png",
+      "bytes": 836185,
+      "sha256": "999a9ab8c344799c81a9ba3f4b1ba277e74167f8a08b1869363795cf693b2bbf"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020-2022/natural.png",
+      "bytes": 1160596,
+      "sha256": "450a18d8eaa29114acddf3064e7bda775bb001766823f4db7c19feabe4ffb83a"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020-2022/ndmi.png",
+      "bytes": 864487,
+      "sha256": "7b533c8dd5186c936984b9a5cd9bd66fc3e34a33c41208580e823ef9e6ce3919"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020-2022/ndvi.png",
+      "bytes": 840231,
+      "sha256": "367cbb0abeb517977fdcb386bb3b17883aa4594c4ce4b5d8f8246df485651feb"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020-2022/reflectance.tif",
+      "bytes": 9099586,
+      "sha256": "b82d666e86b079bb74e49e54d33c762e2c19a7d02b71109e439cf6a07206e82d"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020-2022/swir.png",
+      "bytes": 1234806,
+      "sha256": "8074ebabf397b2bbaf9b4431556daf206164c9dbe0df2e2c9d7b231cc528d062"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020-2022/urban.png",
+      "bytes": 1256381,
+      "sha256": "32e1cd90b55b08409b063b324828c2f9222ef1b8fff5a5d0af34300e62e96ace"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020-rf-cover.tif",
+      "bytes": 122110,
+      "sha256": "9ad8a7f5533be44709b746899573861dab3ed792456a0250bc72827a5ea8f8b9"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2020-rf.npz",
+      "bytes": 3380461,
+      "sha256": "4db1d63d4c0af86e11a6fd2ee87276894c1cbecc6ef8ed4a6d6ab6c55fcfc08d"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2021/agriculture.png",
+      "bytes": 1147621,
+      "sha256": "6ce6663b12ddb5952155d58cc801b0da71e58c091b28129f9feb87d1ce005913"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2021/manifest.json",
+      "bytes": 4334,
+      "sha256": "6715e08672b63044b888a362c3b06426a0eb20e14c1a9560ac5c3ab3559eda63"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2021/mndwi.png",
+      "bytes": 809287,
+      "sha256": "458f82774178873faa093c14cf32ba53c984027d55feb03e27ee4c0ce35d8236"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2021/natural.png",
+      "bytes": 1097093,
+      "sha256": "02c5c4b3458c4446cff19300247dab0e6b0fc128788d30ae27ccec0c4fd94e24"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2021/ndmi.png",
+      "bytes": 829607,
+      "sha256": "52c2e39b2553d5b86c23311009c5963dc4aa486b854c17d649be6a062908876c"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2021/ndvi.png",
+      "bytes": 803999,
+      "sha256": "e5003d29dbfe57eec45507abd409868455ec39992692ae383763d695457bddf6"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2021/reflectance.tif",
+      "bytes": 8406893,
+      "sha256": "9f503f7d930f2d32da27cc0d86b846bad8cbbcbfd2183354ce2629af8219bfa6"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2021/swir.png",
+      "bytes": 1161717,
+      "sha256": "6ef3d4da8a2200abc56b4308f5a013c27214cbc1f9c7d26bd694478e5984a0ec"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2021/urban.png",
+      "bytes": 1188865,
+      "sha256": "7d02e4a4a0aa38103dce995e0b6a19498b375ca6230cde4617eff839acb11a50"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2022/agriculture.png",
+      "bytes": 1094045,
+      "sha256": "5cfd9a6f5249c15b15ea972b793aa45be16bb6657284bd2b1062b0e738f98513"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2022/manifest.json",
+      "bytes": 4335,
+      "sha256": "08b5104abf5a2c36b7406d7a6294c8380de05984b38e406bca82b57ca7b62e3a"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2022/mndwi.png",
+      "bytes": 778741,
+      "sha256": "f18a499b405643efb9b378919ac1b323a8b6bc530d01f74de2d847157470a0b5"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2022/natural.png",
+      "bytes": 1057343,
+      "sha256": "93f15c5dbfdd088c79772553878b497436482995464d5cbba71b05795d548b14"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2022/ndmi.png",
+      "bytes": 789236,
+      "sha256": "337ed2de24745fb98133900aa8b67b4055ac723e793ff5fa1c9fc2f3066d6ecc"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2022/ndvi.png",
+      "bytes": 775010,
+      "sha256": "64954f08a16c0fb5d6d9bc1e4cd0a7fa58298fa9abba7b5765ef1a951550f009"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2022/reflectance.tif",
+      "bytes": 7998782,
+      "sha256": "9a695e7bb1124d7d427047405f558254c458fbe8efae33308fee41d1e0789919"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2022/swir.png",
+      "bytes": 1110314,
+      "sha256": "cbbcb7baf2cc187fa58268cf8f3b39d4c65ae1eadc8105ee5df30bec2c5f18b0"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2022/urban.png",
+      "bytes": 1130082,
+      "sha256": "3f29a9e66063c732be587478a1cc45f6cebe4b8e23a2ee74c340842f7249b039"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2023/agriculture.png",
+      "bytes": 1121179,
+      "sha256": "f6e3b2c58471fd524fd35141b63f8d0389f83ff20dc2d7ef9954f5354824661e"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2023/manifest.json",
+      "bytes": 4335,
+      "sha256": "59358638281dbd49cd37729121aa78d3788697428b761c547487a86e72cb360a"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2023/mndwi.png",
+      "bytes": 768355,
+      "sha256": "9c923340c6617047e8470e1c57a521dfd64e11ce1ed5ea13fbf545b5d3fce864"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2023/natural.png",
+      "bytes": 1096337,
+      "sha256": "be8abf247ab6ed2eaa1bede958a50851a071604d47405aac34c5d9f5535199e6"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2023/ndmi.png",
+      "bytes": 841370,
+      "sha256": "ee5aeaa9275788ae6e221508818e2df6db829743bff187d4d714bad08951bf74"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2023/ndvi.png",
+      "bytes": 798817,
+      "sha256": "b065802b3b96d121a85cca9e576e5918c6d1c5abeb263c306a62969a8886efcd"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2023/reflectance.tif",
+      "bytes": 8261455,
+      "sha256": "2bbfafd34b67332e568c7928139d24e1bf3436df27666766e55b237f804d79f0"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2023/swir.png",
+      "bytes": 1141418,
+      "sha256": "3888f24ba4f7ca18026f2c80a9fef5a7eb6bfd16bae87f4eadfd5dfe45eeac62"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2023/urban.png",
+      "bytes": 1179008,
+      "sha256": "3731473333dc856c53eb8152520e547783559016ef755b63d5e6835216e60ae9"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2023-2025/agriculture.png",
+      "bytes": 1217315,
+      "sha256": "57973b4cafc6fe3a0b7a0dd7918bdb24637ac0c366f78249ff32e7d0b0c59d78"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2023-2025/manifest.json",
+      "bytes": 3140,
+      "sha256": "aa88fcfe3b0022408b1c3707ed24e93c1bd8e5025cd28f06a8868af21fd28873"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2023-2025/mndwi.png",
+      "bytes": 823130,
+      "sha256": "bfdf3cf2487826578c04e9f899c62032f9d0bc3c966e465c33fd48e48e329628"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2023-2025/natural.png",
+      "bytes": 1177468,
+      "sha256": "6194dd30edf38deb2dcbd833dc342e1d722b07bdf8f872e699c25593d120bb14"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2023-2025/ndmi.png",
+      "bytes": 882809,
+      "sha256": "f240ff98e0bb51d959b3be83cb21eba01e0f0e97838ec74169214b442c4c0838"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2023-2025/ndvi.png",
+      "bytes": 849421,
+      "sha256": "9efa2dc2bbe4044b61fdd34066bb372bbd0950b38b15504989d015d00807ca74"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2023-2025/reflectance.tif",
+      "bytes": 9182678,
+      "sha256": "5c6c1bf523ce15fd678487db7f9ed6b1fb57e8609f3675e9be6938489d83d18d"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2023-2025/swir.png",
+      "bytes": 1243695,
+      "sha256": "7b414984d7afd899caf776d1ad5bec58d3f8c9b7f20fafc5aee7c6a73a464fa5"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2023-2025/urban.png",
+      "bytes": 1269263,
+      "sha256": "0205aa44c890188f6823caacd1bcd709dd72c2ecb05425fe78cb2f406c87336d"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2024/agriculture.png",
+      "bytes": 1202155,
+      "sha256": "3a20b148adcbc301d675a407d5debeeb092c1a58f12f7a40d1bb327a91ef1f77"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2024/manifest.json",
+      "bytes": 4334,
+      "sha256": "c817182fe9a878aabf4da521f3654d4bef016ebd1fddaf983aa688ae844c0c98"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2024/mndwi.png",
+      "bytes": 794812,
+      "sha256": "f16ee1e914e079dcd6fb9436e561c8158ab1eb6072326649ace37c18e009d0f6"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2024/natural.png",
+      "bytes": 1149492,
+      "sha256": "5361a2f96c80f82011d881ecf70a7b8f8f737db87cda34fe9db4d2a62db692df"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2024/ndmi.png",
+      "bytes": 884626,
+      "sha256": "149470454ae35b3db3c8c01e3905d1f4368198ca144531a12be95477a99a6d1b"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2024/ndvi.png",
+      "bytes": 836571,
+      "sha256": "f26caff2899d549a325fdc71ac592b9a26947b025210cf67c3cedb91c0f6c45f"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2024/reflectance.tif",
+      "bytes": 8910247,
+      "sha256": "f51c9799a28eaec74b520182820851ca2c282f81b46c7bf5c99a732f3bd62034"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2024/swir.png",
+      "bytes": 1225735,
+      "sha256": "3a68c87386307052d28639ca243363d1626209dd30c857b9397c0dabec725577"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2024/urban.png",
+      "bytes": 1247189,
+      "sha256": "20c0d447aaa8c92a07493c04e1234bb0ff53b9bde583628ba41ffbb9fab8a49b"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2025/agriculture.png",
+      "bytes": 1200027,
+      "sha256": "bd27e5326b43a0658311cc980381f3df378adba13eff13dee9bdea706b3fbadd"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2025/manifest.json",
+      "bytes": 4332,
+      "sha256": "17476e8fe64c4df64e0a47086dfb854460d267d11ec8f5cab43b487c2212979b"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2025/mndwi.png",
+      "bytes": 872395,
+      "sha256": "ede16cdc4633afb1f55ecdc9e75df1ad52136c2209d8b23df4aa8a4a29ef0fd5"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2025/natural.png",
+      "bytes": 1183152,
+      "sha256": "94c4c4e549e0464082b189af0a7031478e4deefb3611b99108c08050e7a2f14f"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2025/ndmi.png",
+      "bytes": 871791,
+      "sha256": "05734c3ff4c4181d479eb09b0748ce3130e132633d95ed628eb8d334ef9be7f6"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2025/ndvi.png",
+      "bytes": 860159,
+      "sha256": "19a0282c0ec34cf4495dc946b4aa7fc3bccd9e045036aa836ddf997689abf282"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2025/reflectance.tif",
+      "bytes": 8716187,
+      "sha256": "997f0b4b42685e6d3afd93f63513bc523c5279b378073899ae33e3e40f8cb87e"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2025/swir.png",
+      "bytes": 1222715,
+      "sha256": "ce135d3caedcf5c170eec01e710729b6c6c330e3a258a9c1512c4f2367eac072"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/2025/urban.png",
+      "bytes": 1253979,
+      "sha256": "3cc1f2dd68e33b0e98a25972a6ac740660bd1ce309e9ba10f84f2d1377ce4f71"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/rf-report.json",
+      "bytes": 3147,
+      "sha256": "0f7a08d7792dacad6c9072b51bbb6e68479e4bc465fa764f72dcfe17fb175b17"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/sentinel2-benchmark/2020-rf-cover.npz",
+      "bytes": 3585878,
+      "sha256": "5a6356f06903548a5b580901b1c434c518ee72e75748e40e30b84fa821d50f22"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/sentinel2-benchmark/2020-rf-cover.tif",
+      "bytes": 147177,
+      "sha256": "9ec5ea6d9f46f1966c950cce7666ca87afa6fc8ea6591409559621b9966bc4f0"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/landsat-explore/sentinel2-benchmark/rf-report.json",
+      "bytes": 3387,
+      "sha256": "f61a3274f684337d559e6f67091e68d810e69bc417a0fb4f1518bf765da1f7ee"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/mapbiomas-4.1-transitions.json",
+      "bytes": 154450,
+      "sha256": "0f02a4e05d9628ef57770a3e631888898be6084dcbf8bb2f97c93098b1e9402c"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/mapbiomas-4.1-trend.json",
+      "bytes": 12572,
+      "sha256": "55314ca9ec7b8340811355a8016d89506634e8752d302a7071ccf6c9f7c84e82"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/reports/0c62e0f1c6d06ca4aba4726b6e9f4ab7c0ba01a6c44b08fb976d0ca1d7e2dab6.json",
+      "bytes": 26247,
+      "sha256": "0c62e0f1c6d06ca4aba4726b6e9f4ab7c0ba01a6c44b08fb976d0ca1d7e2dab6"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/reports/143a595e0ad597e2088fe4187d05a39a8dcafb02fe7314f2da4b4a9607aa2267.json",
+      "bytes": 23525,
+      "sha256": "143a595e0ad597e2088fe4187d05a39a8dcafb02fe7314f2da4b4a9607aa2267"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/reports/18c0a4e5f20f5635a7108d40e8bef38cf377d459b1378f630301026cc3807beb.json",
+      "bytes": 2704,
+      "sha256": "18c0a4e5f20f5635a7108d40e8bef38cf377d459b1378f630301026cc3807beb"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/reports/75cd5aaaa51f96f0c6c487a28730d476887db8935cc5c1da0f9071e5adb59125.json",
+      "bytes": 2723,
+      "sha256": "75cd5aaaa51f96f0c6c487a28730d476887db8935cc5c1da0f9071e5adb59125"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-2-2020.png",
+      "bytes": 1247946,
+      "sha256": "245399fe5290e7791d9f07c8c243a724b24d86e9d3cade3738006f8758eab425"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-2-2021.png",
+      "bytes": 1159791,
+      "sha256": "5f27184385404e97a8185ac4edfddc5787cf7f98f645b2678b774c2011766551"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-2-2022.png",
+      "bytes": 270021,
+      "sha256": "155658b701021c1bf242c2484cbdd45647a3fab991ce241140a4c0486f4a5b0f"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-2-2023.png",
+      "bytes": 476042,
+      "sha256": "30cdcc6bf9d4023ddb783c4032f9b25c5802544e536bd97e0ee96521437aebe5"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-2-2024.png",
+      "bytes": 394014,
+      "sha256": "c430ab2c5641a4f87c357c2516b571c01ec599529ce66b3462243fdaaf7204eb"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-2-2025.png",
+      "bytes": 331243,
+      "sha256": "6823c5c3e840e434937191e97205542997df242aa18d72c0e988fc58b6621da0"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-esri-support.json",
+      "bytes": 3118,
+      "sha256": "731c0abc70b3a2d1dab79fadb764f52dbc45dfb5728f9be5a0c9719acb6cb8f5"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2020/infrared.png",
+      "bytes": 1193590,
+      "sha256": "321866a2e0395f4eb68bc75d5ee052c9d6abdb579a96cbed64ae89ff6b8a9dd2"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2020/land-cover.json",
+      "bytes": 1192,
+      "sha256": "f5994175f3af638bd8bd210beaad53be35c07fefb9b86471c4ab0061cc85728a"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2020/land-cover.tif",
+      "bytes": 2579072,
+      "sha256": "e50459eb4d24f7839b34df3fb7f8f5dbc31a50852ed0aa3fb830b0423497d7b6"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2020/natural.png",
+      "bytes": 1227221,
+      "sha256": "05cec19b4776c938834a73bf5a70ae0bd27ef07bc4923d2a0ea2672bc0ebb633"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2020/nbr.png",
+      "bytes": 929725,
+      "sha256": "ef9efe8184574fb877a5d105d7083a41896d9d2fec847b3588b3118f68786955"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2020/ndvi.png",
+      "bytes": 895189,
+      "sha256": "fe92514e5448ac6fc87f6af44cf96110e82ed33b740043175c2be91adbca328e"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2020/ndwi.png",
+      "bytes": 869496,
+      "sha256": "b2fc48cfcb6d3e23768cd57bd0bfd542105871f3cec0f2efaf9c34618a698f1e"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2020/quality.png",
+      "bytes": 73661,
+      "sha256": "a9a8aec8fd87fbaa2a130078acb56797c0bc5806df489603def2cafc25b38fd2"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2020/spectral.json",
+      "bytes": 19865,
+      "sha256": "7a866112a1b137ad5c4af6889c56353a6ae6e48d3b60867ba55202e4dacb2a16"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2020/spectral.tif",
+      "bytes": 277146306,
+      "sha256": "f11b9df56823618d6db4882bbae12acceb17921aeeee8f5866025ca6e87fb4d4"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2021/infrared.png",
+      "bytes": 1075330,
+      "sha256": "b9d18d94121f676dd5cec01f7f04bb304f89d460e3c02c7646006e94c37e9362"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2021/land-cover.json",
+      "bytes": 1192,
+      "sha256": "61ac56a7f1a31870a67f9039496533eed4eae6c06fab26d9ebc55d5859553726"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2021/land-cover.tif",
+      "bytes": 2672440,
+      "sha256": "1468185ddcea474741d208ce72186504d7c2c89c208d7ffa36638aff60590bd9"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2021/natural.png",
+      "bytes": 1113353,
+      "sha256": "f68cb0d12bd2b2133c456fc8109b067aa74791c1b4aee82335caab604f8763f0"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2021/nbr.png",
+      "bytes": 861022,
+      "sha256": "18900d72b4caad092a8d2bef06464f82c2326c7a0c5ec15109e764fb39e6f164"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2021/ndvi.png",
+      "bytes": 825442,
+      "sha256": "c026bead9b4d38b91edd3d19c66f767ec3c814fc0d8b981cdd571e7c4c927125"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2021/ndwi.png",
+      "bytes": 803028,
+      "sha256": "639de695fb9bfc27c810c26f42f244c89366d53c23b24589f12bd14f6475d15b"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2021/quality.png",
+      "bytes": 89783,
+      "sha256": "0baa97dfb8120378339b8d96e742e53f96a7c84da8f97486107e22ed8762a765"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2021/spectral.json",
+      "bytes": 19900,
+      "sha256": "b363878fd1be3aa8d4ad759d0d9d3bb61f4f0398f1d22563c30e8851787cde13"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2021/spectral.tif",
+      "bytes": 248729894,
+      "sha256": "258a0a36dba453de178d5896d0153aacd42b1ba627f492fc1562fcd55d1125f4"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2022/infrared.png",
+      "bytes": 620883,
+      "sha256": "5c162d070342430a78721d137a679db1422f345f1bbaa3de29418a97132cbdb4"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2022/land-cover.json",
+      "bytes": 1192,
+      "sha256": "5665823a9f6353e1ed807d2f3e549899a559022782a0d35bce9655786535710b"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2022/land-cover.tif",
+      "bytes": 2734016,
+      "sha256": "6e675c2d74ee45900aa97668eb38c7c3126beeb0e4d90927e575b2b55838c86f"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2022/natural.png",
+      "bytes": 250400,
+      "sha256": "cefaef07a95df14eb00c8c0d3a833bbf906af99dfbdf8c39d5be349c59784af1"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2022/nbr.png",
+      "bytes": 455470,
+      "sha256": "25306865e4dd616c497147f8cbcac27f07231a2a3351460d09f6fe68c58c4472"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2022/ndvi.png",
+      "bytes": 221864,
+      "sha256": "477f2c7b6878c4b8f6b62f9d00d2dd675b52522a2a88ed0a4c8990bfaa586846"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2022/ndwi.png",
+      "bytes": 246239,
+      "sha256": "9fa89ff6647263923f9da9efa2e8c1214ec6b921ab914fe04e83cb07c357fd8b"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2022/quality.png",
+      "bytes": 79661,
+      "sha256": "3bb5950db40d1db7d4933f8ccf30b6526a95ad4990d37843be259e2ac32bd984"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2022/spectral.json",
+      "bytes": 26967,
+      "sha256": "451b0589d8bbcb9bd1fb127bd2f27b9933ed3bbc634d6943f387aa336b1aaae7"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2022/spectral.tif",
+      "bytes": 178289681,
+      "sha256": "0bb59f4b9db5f61a42311b2e414a8d2a1360c7dc01c5c0bca31a10113c07c688"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2023/infrared.png",
+      "bytes": 939650,
+      "sha256": "7e23fe320b283cd2ac790183a8262ff68ec4bf79a29fd47528ba36bb9900cc03"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2023/land-cover.json",
+      "bytes": 1192,
+      "sha256": "237483f67a3f0c06dcc7adc08feb52ff402ad6125ba719e0f9daf15fba2c517a"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2023/land-cover.tif",
+      "bytes": 2819798,
+      "sha256": "13345abc4a93bfe5980faf94f03e49e4769d1068bb58ce83c5a21bc5d7ec6915"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2023/natural.png",
+      "bytes": 470316,
+      "sha256": "460fdfffb598b47918301cab3247ee48a128c1934fffbcad7c3ca8cca4ad0103"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2023/nbr.png",
+      "bytes": 844907,
+      "sha256": "25b959ebe5fb52c3f8c01d34cb1964ee25e6d8b260d51b94f37dbd88f3ae8a96"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2023/ndvi.png",
+      "bytes": 446048,
+      "sha256": "a855c9845244ec6afea1871aa5e602dd82cbf152b006672a968b74a030950402"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2023/ndwi.png",
+      "bytes": 381642,
+      "sha256": "379208a5fe09c0e2ee6d6ccf7c3463c4997219ffc0b71bc1a3e6e356a22cce3f"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2023/quality.png",
+      "bytes": 34167,
+      "sha256": "9e849f61290704018184b78060b4f35a7e30887bafe9934e6e1610e2d25b6111"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2023/spectral.json",
+      "bytes": 19861,
+      "sha256": "28220f70d4d2b36491135ac53a5b6f6c0dea13ee24c141f8af36a84aae2640d0"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2023/spectral.tif",
+      "bytes": 275809964,
+      "sha256": "647af5662133153e987d49071e6bc0acc4f37098cb6aa24f70d0a3ce89cf93f3"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2024/infrared.png",
+      "bytes": 857178,
+      "sha256": "e93a5edd3e1f48380d0238d8b1643ce66484dd08b078995a28fdc3d79b0538c9"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2024/land-cover.json",
+      "bytes": 1192,
+      "sha256": "c6871a180d4c8d439a50603cd2662429796d2ca0bf673dcc3a5380809653f43f"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2024/land-cover.tif",
+      "bytes": 2699354,
+      "sha256": "f7305687d902694a09a2b300f1598c456778c96198a375ef9b4942401cc51319"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2024/natural.png",
+      "bytes": 364301,
+      "sha256": "0e895f7ab6b56b0deadb596221e67b4aaf0d8249ebb2c2cde3f86f722d705fb4"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2024/nbr.png",
+      "bytes": 735569,
+      "sha256": "d6aa93dee461f88ee5cd55df1352f32fdb399c8cafa8cec49715e943d5ae5ef2"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2024/ndvi.png",
+      "bytes": 322219,
+      "sha256": "111c1e0164fe46c230287c442210477c355d13443018063198b9f3e3e89893f9"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2024/ndwi.png",
+      "bytes": 329970,
+      "sha256": "69b396b63782e81b38aa15a3607761c360182cc818147599852ad11aff582f47"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2024/quality.png",
+      "bytes": 48681,
+      "sha256": "a746effe97bd1e97d6a6f63260f46b2731a5d6df29885a527f0a427b5cf0fd93"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2024/spectral.json",
+      "bytes": 19861,
+      "sha256": "a521d247ec11089b4f538c7e3b481c3f88301f4a9d8ed085f9d5dd600a13ebe4"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2024/spectral.tif",
+      "bytes": 258897024,
+      "sha256": "c2f03e4c15ac1e45163056ec73008f44b5b9f97f44471477b8522adbc194d447"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2025/infrared.png",
+      "bytes": 810127,
+      "sha256": "bb48c08e7cdbbdde9bcd8d06cea922d88bc24342e7a9796a30b1f4fe366448c0"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2025/land-cover.json",
+      "bytes": 1192,
+      "sha256": "2d9f28874ad15e8fc8e8e246a23befeb3499ad2dfea381f3e5ad9d0644189c14"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2025/land-cover.tif",
+      "bytes": 2693836,
+      "sha256": "b41ec8669a3ff5840fc83bc2cdffa2a95c5d5e53ae383c8dea13ffbc84eeee7f"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2025/natural.png",
+      "bytes": 320873,
+      "sha256": "f7e5a3fcc2ea4986a429a39ae38e3052f062c231d208fbf440d847abf34cfa37"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2025/nbr.png",
+      "bytes": 717324,
+      "sha256": "7bfdf64c804208f4a6f4e41356f84453d1c656439e3b54a1d3a8157ff6b4a0ab"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2025/ndvi.png",
+      "bytes": 336615,
+      "sha256": "ec1aeafbefd26db2f36d8b33495158cbf2806dbf89eb57f142fdfecac7950df1"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2025/ndwi.png",
+      "bytes": 322819,
+      "sha256": "b786a1a10a6dfa8342177eaf0db3cd1223fbc71273f08b68411f5faf6b57e3d8"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2025/quality.png",
+      "bytes": 57547,
+      "sha256": "dc7914a6cedf20d82ef198eb5864079469f242e3b900476b97b14e830dd713b5"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2025/spectral.json",
+      "bytes": 19869,
+      "sha256": "7fe7cee2055d38288a717547d8c9c4698977c68c36b53faad63914bed9795730"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/2025/spectral.tif",
+      "bytes": 240010442,
+      "sha256": "5a69147bc3920d53851763db355b20b346eaa516eeab08c0e6c31c4d66838471"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2020-2021.json",
+      "bytes": 496,
+      "sha256": "cbaffec845d6f320163c4fac5b8191b6e83d3d80ddd99988e303de90ee029e6e"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2020-2021.png",
+      "bytes": 43332,
+      "sha256": "15df4fb884665ac8e726c3631ec4c73123ca03324f30db84d684ec96b6f4345f"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2020-2021.tif",
+      "bytes": 3074444,
+      "sha256": "cae6d972cfd620aa81db7fad6019b30a444717ae995ea47fc910a14b766feedd"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2020-2022.json",
+      "bytes": 495,
+      "sha256": "a343898c473b97238c48ed58ad47838de0d2f8a715e3a20cbaf0e771fd85eaaa"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2020-2022.png",
+      "bytes": 49877,
+      "sha256": "e2174528ea8cc81ea2ab6f61bc339ee64bb93a8fa62989f4d8e349bfd98deddd"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2020-2022.tif",
+      "bytes": 3229194,
+      "sha256": "5498a45faa1b3b7287b8b93bb3cc554537aab4924ee2438bfab1ca5b2c57a712"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2020-2023.json",
+      "bytes": 496,
+      "sha256": "aef01dbf2c24fb7ddc12effd65dab628237f945fcec92fdead840e54a8973090"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2020-2023.png",
+      "bytes": 59411,
+      "sha256": "eb16b7d9db3b32076f527d9d6899a7308861b2b1e95f7953f3d74e321daecfb6"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2020-2023.tif",
+      "bytes": 3429136,
+      "sha256": "19ba6e7f66ce0bcde29e7b6f781002e6b38a642defaf72040baf34b4eadb7220"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2020-2024.json",
+      "bytes": 496,
+      "sha256": "58876d4d04613e2096894728de3a4614a2ec95afa2f6682a68b3ad91b3f77c25"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2020-2024.png",
+      "bytes": 53891,
+      "sha256": "8db53814b8630b92625f97a5e697837934685bf29ae2cef9d1cd3d075f94e437"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2020-2024.tif",
+      "bytes": 3243269,
+      "sha256": "1638c90c9601b6641e3d1cd7d5fab60f03a74f9c21d4fcc60e7d8eade2151453"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2020-2025.json",
+      "bytes": 496,
+      "sha256": "bbcf1b47af67ce55daceb8e649116b3e666c630080bd5fe71e85053c9d91c38b"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2020-2025.png",
+      "bytes": 56118,
+      "sha256": "6fdd9f3a3151585fcc3d5742113357311147a9447d883ca4162a271cd1dff1d8"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2020-2025.tif",
+      "bytes": 3255915,
+      "sha256": "69c26e9c9bf144206ab4b370876fcd9b64a9ca2b26fa588c58ebb6f27d651e3d"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2021-2022.json",
+      "bytes": 495,
+      "sha256": "862bdc57454c9f65394fd7ab861e9da079b813ef82f87b1f2d3939d9169ece0f"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2021-2022.png",
+      "bytes": 44695,
+      "sha256": "9dc08f5bf3479a24cd5573ade32672fa1f28830aa3f19e6e66014907985e8232"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2021-2022.tif",
+      "bytes": 3200427,
+      "sha256": "10b91858d08b801f63563bb630af17e12372ba5e5394bb8b291d86800720ce49"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2021-2023.json",
+      "bytes": 496,
+      "sha256": "428ad18d414a68d7c3ea27decf8ddeda311f281b267ae7fa316747146d8dac28"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2021-2023.png",
+      "bytes": 56901,
+      "sha256": "69a1025870b35fd26c3f480a50ad8c6b613cc1b69e3673a97bb32af7b8fbcd25"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2021-2023.tif",
+      "bytes": 3475590,
+      "sha256": "963547dbbdab091114101593eb55f40e98c48131539400677221ba520bb79ab7"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2021-2024.json",
+      "bytes": 496,
+      "sha256": "4e397de8bb2fdf7e0faa7b674c95283f264372cfa4cbf5cc1707416339e5e5dd"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2021-2024.png",
+      "bytes": 51512,
+      "sha256": "87f7057e1bb612f0c6ca5e8e3a5886aa293c0d20148afed33e174d0004558bba"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2021-2024.tif",
+      "bytes": 3262661,
+      "sha256": "d46bfe6ce42c0f551bedc934a1d785065c6e541fdc0d9ea94b0cb989a07a98b1"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2021-2025.json",
+      "bytes": 496,
+      "sha256": "92e77512fa3fc242dc728efc4783a875e47b077bcc0b1bafe51015f93e10a678"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2021-2025.png",
+      "bytes": 52585,
+      "sha256": "2468c9c640557db0cca625a5c4e5611900ae805513a0d3f8ec865740a5f8da23"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2021-2025.tif",
+      "bytes": 3268718,
+      "sha256": "90a46028487ddb0a0a8d9b46bdfaf40c62f83e5b4572fd8ef7fb772355e81687"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2022-2023.json",
+      "bytes": 495,
+      "sha256": "f5ca3418bc8d916643ad997f6826c8220128dc158880aec1b7cec95f475458e6"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2022-2023.png",
+      "bytes": 56359,
+      "sha256": "93c4650021e8b0864b4df3fe7daa4b819897dba38241d83d990849975f4895da"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2022-2023.tif",
+      "bytes": 3450230,
+      "sha256": "e717d201be4bba8f48da72398c7dc1f4120229444e81bef2f7b3a4f31e5dc4a7"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2022-2024.json",
+      "bytes": 496,
+      "sha256": "fb45200b5ae13fb52f207f30753609696b61d7dc12745acd52a432cf3bea205a"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2022-2024.png",
+      "bytes": 52441,
+      "sha256": "e731261341ac22cb2e38058056be0ba0b2cb1df9c2015dc46a92e25551ec5534"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2022-2024.tif",
+      "bytes": 3299329,
+      "sha256": "cfe32b5581413d24dbc1b77895663488645dbe7a0d0a0b825c80e2ecb3b7cfc3"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2022-2025.json",
+      "bytes": 496,
+      "sha256": "7224bf70b30f1d25327a907de95fdaaba3ad431dae84584e3bad1928fbdb5190"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2022-2025.png",
+      "bytes": 51846,
+      "sha256": "d0c4b170234da78c1a4df9d89e7e143031e818de106ca760746ebd1177d8c91c"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2022-2025.tif",
+      "bytes": 3261426,
+      "sha256": "f6a9e69f9c32883d795bb64f1439320fb67eb5185897677954698d14abd26098"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2023-2024.json",
+      "bytes": 496,
+      "sha256": "0689ac9f4e046de3088508cba1c353502894ea84111c4fec40ccdaca4aeb11aa"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2023-2024.png",
+      "bytes": 50160,
+      "sha256": "5ef68ae7559375e82f28bf715f3c22e27c0a5a9cfb6bffb6b9b74894c31ae9c7"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2023-2024.tif",
+      "bytes": 3374697,
+      "sha256": "a657157aad9cbdf70512bbcf967b1f631f8733ee33a637b2324e63b1da4de307"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2023-2025.json",
+      "bytes": 495,
+      "sha256": "0f18342cf3440d19cea5976015a77d59e0e2bc4cd440250fcdee2daa19443c0a"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2023-2025.png",
+      "bytes": 55665,
+      "sha256": "2e378684d7444167788aa3fcf5b4aed14103ca466140c550251601b0f433e638"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2023-2025.tif",
+      "bytes": 3391536,
+      "sha256": "cfdbc1fe7acef490f5ba90881f5bf51356caea36b828c3ae7a7b5663462093c6"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2024-2025.json",
+      "bytes": 496,
+      "sha256": "11fa5c514f97a4ec7820c842c938a9460a227f0be9e05f60d9bb7096468a72af"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2024-2025.png",
+      "bytes": 42957,
+      "sha256": "24d357c2f4f6c4ffba6e57b58df934a261d102041e30f6bbe8655e2e24a094a2"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/sentinel-explore/change/2024-2025.tif",
+      "bytes": 3113037,
+      "sha256": "7588e607fa7372d61f2d5e9973d0960a80c64480bc6cda9401ddfeb2212de8ea"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/spatial/2020-2021.json",
+      "bytes": 17558,
+      "sha256": "da3d91f5f4e9ebdee77a4b4083deaff5d7eff07c7b39dc9f8dcdefe4ff66c7fa"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/spatial/2020-2021.png",
+      "bytes": 25715,
+      "sha256": "f3f143bef9f76b2ac4b262455ac559e349816a38cbfbe72cbbd0276879e2b84b"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/spatial/2020-2025.json",
+      "bytes": 20977,
+      "sha256": "399cc49c19df221500c8dec5928c2c8e1d41f743fba348347057987064dc5ad6"
+    },
+    {
+      "path": "data/curated/explorer/banten-province/spatial/2020-2025.png",
+      "bytes": 28230,
+      "sha256": "de8ef39026dfe9aec3521e4829b2211246136fd83349a96e5158fae2687afd93"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/index.json",
+      "bytes": 40071,
+      "sha256": "7652668e326bb2a29674f3ebd83c94b91259476c0cecf61dd56850a8a8fd498a"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2020-2021-change-3e6433ec9a3dcf44e698274a779ab23d6d20eb0717e2f0b145f121392ce4a7a5.png",
+      "bytes": 4771,
+      "sha256": "3e6433ec9a3dcf44e698274a779ab23d6d20eb0717e2f0b145f121392ce4a7a5"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2020-2022-change-2d14bfe335fd14e4f5e0873bb50e893411a018cd2ddd69b10fe1d10d84196a3f.png",
+      "bytes": 4687,
+      "sha256": "2d14bfe335fd14e4f5e0873bb50e893411a018cd2ddd69b10fe1d10d84196a3f"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2020-2023-change-2e36a3e33797bda9a8958fbd4cd6be5318c649b4feadbe50dbf9ab2f06e067f1.png",
+      "bytes": 4744,
+      "sha256": "2e36a3e33797bda9a8958fbd4cd6be5318c649b4feadbe50dbf9ab2f06e067f1"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2020-2024-change-295ecd5ca2c47ba57d7be9388c59e56e58ab4223b8a262f48200659049d8fc74.png",
+      "bytes": 4659,
+      "sha256": "295ecd5ca2c47ba57d7be9388c59e56e58ab4223b8a262f48200659049d8fc74"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2020-2025-change-013d1c313e26034399f537a1b5dc7eddc4a13b8c4c29016d724aacb9f12ea79a.png",
+      "bytes": 4818,
+      "sha256": "013d1c313e26034399f537a1b5dc7eddc4a13b8c4c29016d724aacb9f12ea79a"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2020-cir-f25d62a893b4faf63697515cd2aa97ba615a39d4046e3a7841b213826631b85e.png",
+      "bytes": 9752,
+      "sha256": "f25d62a893b4faf63697515cd2aa97ba615a39d4046e3a7841b213826631b85e"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2020-natural-41e6033bcaaaedd3d493cea0d034d54c9306046feabd7477979fda500d6775d5.png",
+      "bytes": 9983,
+      "sha256": "41e6033bcaaaedd3d493cea0d034d54c9306046feabd7477979fda500d6775d5"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2020-nbr-711af46d23e192ab71f496ad530aaff16c4d3ff4fbc5dc54ae16cd349501134f.png",
+      "bytes": 12046,
+      "sha256": "711af46d23e192ab71f496ad530aaff16c4d3ff4fbc5dc54ae16cd349501134f"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2020-ndvi-9712b1f8bbf212bb5c2c7407c9c57f54e410ba0970ae6d885b26ede36e69295a.png",
+      "bytes": 12058,
+      "sha256": "9712b1f8bbf212bb5c2c7407c9c57f54e410ba0970ae6d885b26ede36e69295a"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2020-ndwi-2515b1054045ee65f2eecffdebf254e91305b49d832aa4831f2da2ae8d9eb154.png",
+      "bytes": 11941,
+      "sha256": "2515b1054045ee65f2eecffdebf254e91305b49d832aa4831f2da2ae8d9eb154"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2020-quality-349c81001ac6c056b35775ad6fbe80949e589ac961c7ead4acc2c350a33f42ac.png",
+      "bytes": 14199,
+      "sha256": "349c81001ac6c056b35775ad6fbe80949e589ac961c7ead4acc2c350a33f42ac"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2021-2022-change-6a5b2ab0b65a88b25c06fc54ebe6294fa7a5048f7e9dae2c8053f27063fa3a9d.png",
+      "bytes": 4614,
+      "sha256": "6a5b2ab0b65a88b25c06fc54ebe6294fa7a5048f7e9dae2c8053f27063fa3a9d"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2021-2023-change-5c0b4c6389628026e634c736d3d27d2de50ec1c48a77e29d4ecb53810c5059fc.png",
+      "bytes": 4666,
+      "sha256": "5c0b4c6389628026e634c736d3d27d2de50ec1c48a77e29d4ecb53810c5059fc"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2021-2024-change-49a3df52c7932921413b3a58ec90ce950cde3353685eb0c503043d51b8d9482e.png",
+      "bytes": 4629,
+      "sha256": "49a3df52c7932921413b3a58ec90ce950cde3353685eb0c503043d51b8d9482e"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2021-2025-change-aa3c58bc59ac004e934dbe8f4949907585affe6b613cef926b3157ff3794a57c.png",
+      "bytes": 4810,
+      "sha256": "aa3c58bc59ac004e934dbe8f4949907585affe6b613cef926b3157ff3794a57c"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2021-cir-619952b913cc1dfe9c1ec57eef86b65ab0c591e69b78ec9653c34330999db508.png",
+      "bytes": 8437,
+      "sha256": "619952b913cc1dfe9c1ec57eef86b65ab0c591e69b78ec9653c34330999db508"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2021-natural-fc70606ac7b7054f9e6d119bcda425dab9c9855eb94266b16e94b314001a95d6.png",
+      "bytes": 8476,
+      "sha256": "fc70606ac7b7054f9e6d119bcda425dab9c9855eb94266b16e94b314001a95d6"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2021-nbr-871a48353c3212a656dea8511d9da8e9cc1aee5245b74da79fa02804e205d990.png",
+      "bytes": 10677,
+      "sha256": "871a48353c3212a656dea8511d9da8e9cc1aee5245b74da79fa02804e205d990"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2021-ndvi-0325bf02cb5ca1ad7d5787f162a31d801f3b9512e9315f83101b3110785b91c9.png",
+      "bytes": 10608,
+      "sha256": "0325bf02cb5ca1ad7d5787f162a31d801f3b9512e9315f83101b3110785b91c9"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2021-ndwi-85259c059124f38575434d9133116a9fb971fe875b209af95e6890cd4830f938.png",
+      "bytes": 10344,
+      "sha256": "85259c059124f38575434d9133116a9fb971fe875b209af95e6890cd4830f938"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2021-quality-c9ce0c95578020844acbfc21fe51d68c0388ed14adbbfe878cb6f2667c031335.png",
+      "bytes": 13249,
+      "sha256": "c9ce0c95578020844acbfc21fe51d68c0388ed14adbbfe878cb6f2667c031335"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2022-2023-change-c82540ab60c1a27acbf5fbc21db65279d7defb9b4dcf5a73a59de721a7a0f327.png",
+      "bytes": 4702,
+      "sha256": "c82540ab60c1a27acbf5fbc21db65279d7defb9b4dcf5a73a59de721a7a0f327"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2022-2024-change-8f1f8ee0865bba3fadcb9bea1fb73861fda3594b903836c7d82d41e45003c7bf.png",
+      "bytes": 4894,
+      "sha256": "8f1f8ee0865bba3fadcb9bea1fb73861fda3594b903836c7d82d41e45003c7bf"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2022-2025-change-ae0f157babc81822d6893dd9d48bec1f693938b8d76b7dfd79ed16d72f088263.png",
+      "bytes": 4627,
+      "sha256": "ae0f157babc81822d6893dd9d48bec1f693938b8d76b7dfd79ed16d72f088263"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2022-cir-1aa41896595695816e15e3ea2d2f389587a2e349ea4575a0c849f48e190faae4.png",
+      "bytes": 9566,
+      "sha256": "1aa41896595695816e15e3ea2d2f389587a2e349ea4575a0c849f48e190faae4"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2022-natural-2eed767d6540ae508189a1944a892f2c8a8eb76ba7124e37c3623b83af761ac0.png",
+      "bytes": 9517,
+      "sha256": "2eed767d6540ae508189a1944a892f2c8a8eb76ba7124e37c3623b83af761ac0"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2022-nbr-af49c78008289c3db2f5f8457f5638d853f8d331cd161aca7e86942497b845de.png",
+      "bytes": 11724,
+      "sha256": "af49c78008289c3db2f5f8457f5638d853f8d331cd161aca7e86942497b845de"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2022-ndvi-15feeb96a207dd3355fed265a103ba5c7c6f3482f468acb1c45714d10f888f3b.png",
+      "bytes": 11671,
+      "sha256": "15feeb96a207dd3355fed265a103ba5c7c6f3482f468acb1c45714d10f888f3b"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2022-ndwi-20e5e2b2c177e5ac27f2a9c744fc24709b58085a558fa440bd6277386c9785af.png",
+      "bytes": 11522,
+      "sha256": "20e5e2b2c177e5ac27f2a9c744fc24709b58085a558fa440bd6277386c9785af"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2022-quality-62f382e9c5e2643feec82e8a988b966ec2d0108a4327e26306736d4612748004.png",
+      "bytes": 13842,
+      "sha256": "62f382e9c5e2643feec82e8a988b966ec2d0108a4327e26306736d4612748004"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2023-2024-change-bdcdeb28fa34c2e46cefd8e1d6513bcad367962446c43b8dfffec2558fbd78ae.png",
+      "bytes": 4645,
+      "sha256": "bdcdeb28fa34c2e46cefd8e1d6513bcad367962446c43b8dfffec2558fbd78ae"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2023-2025-change-9fe0978b23f2324dcfce96cc6f404bb52924918abbe12d9970db4d7615f6ae55.png",
+      "bytes": 4636,
+      "sha256": "9fe0978b23f2324dcfce96cc6f404bb52924918abbe12d9970db4d7615f6ae55"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2023-cir-b728cd2111dd8364ffb4ee39aaeead5e8bc9b149e6484854ca9edde3801e5942.png",
+      "bytes": 8320,
+      "sha256": "b728cd2111dd8364ffb4ee39aaeead5e8bc9b149e6484854ca9edde3801e5942"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2023-natural-1468cba7af0034fd307d9abdf8f48d843c13b2ed0bbb87f216ef21545984ea23.png",
+      "bytes": 8227,
+      "sha256": "1468cba7af0034fd307d9abdf8f48d843c13b2ed0bbb87f216ef21545984ea23"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2023-nbr-33dd96f2f3f6a804726d5d2532dfcdd942f2003ad3fc69557edb09a2ade9d489.png",
+      "bytes": 10627,
+      "sha256": "33dd96f2f3f6a804726d5d2532dfcdd942f2003ad3fc69557edb09a2ade9d489"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2023-ndvi-223d8322841f2260c4f9eaddb192748f123b69b928e6d2cca7cf243860b660b9.png",
+      "bytes": 10525,
+      "sha256": "223d8322841f2260c4f9eaddb192748f123b69b928e6d2cca7cf243860b660b9"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2023-ndwi-2f4a7d551f454d2cf2db82939ea85f2f8598bda6e84b94cadeba4e553181acd9.png",
+      "bytes": 10335,
+      "sha256": "2f4a7d551f454d2cf2db82939ea85f2f8598bda6e84b94cadeba4e553181acd9"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2023-quality-2122ad2acd335cda2cdcc514dee1364350a35d08b631a4572b218c4ed141e199.png",
+      "bytes": 13389,
+      "sha256": "2122ad2acd335cda2cdcc514dee1364350a35d08b631a4572b218c4ed141e199"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2024-2025-change-06fb90f427c1f0a30d9a8b59d1439e10ce693cfdf8601b31db818d47220c7c08.png",
+      "bytes": 4596,
+      "sha256": "06fb90f427c1f0a30d9a8b59d1439e10ce693cfdf8601b31db818d47220c7c08"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2024-cir-52872f83b905aff86d83a811bbab44044197a379c6980d936bc5e610d9a59279.png",
+      "bytes": 9303,
+      "sha256": "52872f83b905aff86d83a811bbab44044197a379c6980d936bc5e610d9a59279"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2024-natural-70071e6b289c2cefd1a5ca069d6a52c4f162b9bc38953697789c60f461260d3d.png",
+      "bytes": 9194,
+      "sha256": "70071e6b289c2cefd1a5ca069d6a52c4f162b9bc38953697789c60f461260d3d"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2024-nbr-badfd75a65fbea6185dd3107cf83645dec2c27f538619ec531b469c0726f7f07.png",
+      "bytes": 11506,
+      "sha256": "badfd75a65fbea6185dd3107cf83645dec2c27f538619ec531b469c0726f7f07"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2024-ndvi-858d49501baf349fcdb182dae58c65af1bcc2ab2bb56a2024cd1fd3d3b157e27.png",
+      "bytes": 11322,
+      "sha256": "858d49501baf349fcdb182dae58c65af1bcc2ab2bb56a2024cd1fd3d3b157e27"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2024-ndwi-e79524c6163f389268cfe567aa1ec4b5faa7b911e2c2de1c50aad581505fc6f9.png",
+      "bytes": 11077,
+      "sha256": "e79524c6163f389268cfe567aa1ec4b5faa7b911e2c2de1c50aad581505fc6f9"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2024-quality-74826954dbc63486ccd04e4fab16deaef4a72b08abacd866aa04b7e81bb49a1a.png",
+      "bytes": 13207,
+      "sha256": "74826954dbc63486ccd04e4fab16deaef4a72b08abacd866aa04b7e81bb49a1a"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2025-cir-a2dccdba686868380a8348f83e52b7897d2899ec3c211834ac2b5fd7a4f411bd.png",
+      "bytes": 10090,
+      "sha256": "a2dccdba686868380a8348f83e52b7897d2899ec3c211834ac2b5fd7a4f411bd"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2025-natural-205033d6638852c36533ee7de22929346a1e7d3390c22a99748250047980b794.png",
+      "bytes": 10107,
+      "sha256": "205033d6638852c36533ee7de22929346a1e7d3390c22a99748250047980b794"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2025-nbr-d6a2aa97fc41e17f28b5be4fa46a48ad36f6dbf3f4c4a54230edc517ad42b33d.png",
+      "bytes": 12267,
+      "sha256": "d6a2aa97fc41e17f28b5be4fa46a48ad36f6dbf3f4c4a54230edc517ad42b33d"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2025-ndvi-1bdfd3cd80f00164287f720580b2555b5bed71758db2a97d15d9e0391d57783b.png",
+      "bytes": 12208,
+      "sha256": "1bdfd3cd80f00164287f720580b2555b5bed71758db2a97d15d9e0391d57783b"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2025-ndwi-357acb9a407c83092c5db7b3194a7800ac1dea7c13054b40d1c8ef8b56bf6ec9.png",
+      "bytes": 11902,
+      "sha256": "357acb9a407c83092c5db7b3194a7800ac1dea7c13054b40d1c8ef8b56bf6ec9"
+    },
+    {
+      "path": "data/curated/explorer/east-java-province/optical/sentinel-2-2025-quality-c7f107d56d007ffe3d3f6c50714f008e0159a874268f9de336d92c15cf24f15e.png",
+      "bytes": 13581,
+      "sha256": "c7f107d56d007ffe3d3f6c50714f008e0159a874268f9de336d92c15cf24f15e"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/index.json",
+      "bytes": 40070,
+      "sha256": "58ffcf187438f8e6ca1c4e2f994f39c55671613b9e3ee268a18a2bf06e9265d5"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2020-2021-change-977e22041a235c74fcd7c30016cc811acabf8258fbb0c143631518c65703cf8d.png",
+      "bytes": 2664,
+      "sha256": "977e22041a235c74fcd7c30016cc811acabf8258fbb0c143631518c65703cf8d"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2020-2022-change-590c96c97080403c21dd7df20466b168fe4b80dbb43a01a20340066c9b1a560e.png",
+      "bytes": 2778,
+      "sha256": "590c96c97080403c21dd7df20466b168fe4b80dbb43a01a20340066c9b1a560e"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2020-2023-change-abf5233b2ebe0ba8eba5fa239de62b700ae519632250aa0cada1485f9ae1a25b.png",
+      "bytes": 2086,
+      "sha256": "abf5233b2ebe0ba8eba5fa239de62b700ae519632250aa0cada1485f9ae1a25b"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2020-2024-change-c333b24eafaa237391181978f26ca2cb493c7aa8cd60ee8d8fe7f38e71286263.png",
+      "bytes": 2935,
+      "sha256": "c333b24eafaa237391181978f26ca2cb493c7aa8cd60ee8d8fe7f38e71286263"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2020-2025-change-e2ff247f76bd9f0faab050be59c0f3e51fa3f82a26d989bc3aa786329d7790d7.png",
+      "bytes": 2729,
+      "sha256": "e2ff247f76bd9f0faab050be59c0f3e51fa3f82a26d989bc3aa786329d7790d7"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2020-cir-f2b88ab0056f368f03a9216d5c903d18c980a78db0d57ecadef90202c0d2940d.png",
+      "bytes": 24639,
+      "sha256": "f2b88ab0056f368f03a9216d5c903d18c980a78db0d57ecadef90202c0d2940d"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2020-natural-25d5cc2d7ff9798d06ab7e5ee288818362d2fa018f6fdf1b962daa4d051e93c0.png",
+      "bytes": 25478,
+      "sha256": "25d5cc2d7ff9798d06ab7e5ee288818362d2fa018f6fdf1b962daa4d051e93c0"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2020-nbr-fa09751ec2d1f4dae578a5f1ffadac27e17e83fe08ad744508a23d604854e0a2.png",
+      "bytes": 23814,
+      "sha256": "fa09751ec2d1f4dae578a5f1ffadac27e17e83fe08ad744508a23d604854e0a2"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2020-ndvi-ef2fd298dcd25d2b7b1a4296155cfaa63ea0e7cd45e010abb4c68ac472eec336.png",
+      "bytes": 22641,
+      "sha256": "ef2fd298dcd25d2b7b1a4296155cfaa63ea0e7cd45e010abb4c68ac472eec336"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2020-ndwi-9c30cf2a84d66a997c5c8921f5faa07e0bda99a874f452263cff5242192f1b9e.png",
+      "bytes": 22411,
+      "sha256": "9c30cf2a84d66a997c5c8921f5faa07e0bda99a874f452263cff5242192f1b9e"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2020-quality-8a49d13bb7ec61bb889aaee5fa4e3e5282d9b76ee00ff72404a26f5e4a4b648e.png",
+      "bytes": 9815,
+      "sha256": "8a49d13bb7ec61bb889aaee5fa4e3e5282d9b76ee00ff72404a26f5e4a4b648e"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2021-2022-change-d0e3ba9ed1bb07e1b559cddc498b8517c1c23d6c0024250460568e3a42986386.png",
+      "bytes": 2570,
+      "sha256": "d0e3ba9ed1bb07e1b559cddc498b8517c1c23d6c0024250460568e3a42986386"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2021-2023-change-1885195c91053da843dae5a2691b9f74fffa107f0a6ae25d05df36c18d881da5.png",
+      "bytes": 2085,
+      "sha256": "1885195c91053da843dae5a2691b9f74fffa107f0a6ae25d05df36c18d881da5"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2021-2024-change-85ed41ae1c07b41b895d7ddcdaa91043d914d4f12f2eff74265590ec2a4ae3df.png",
+      "bytes": 2688,
+      "sha256": "85ed41ae1c07b41b895d7ddcdaa91043d914d4f12f2eff74265590ec2a4ae3df"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2021-2025-change-3cca42ed2719b035daecfa80a6e06fbf573d3884dece526539e8a4ff3e073e6b.png",
+      "bytes": 2573,
+      "sha256": "3cca42ed2719b035daecfa80a6e06fbf573d3884dece526539e8a4ff3e073e6b"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2021-cir-b6d2243cd2d97f089bcc4f850a6c5047c7847aa7626700d948fd9857d8df999d.png",
+      "bytes": 23484,
+      "sha256": "b6d2243cd2d97f089bcc4f850a6c5047c7847aa7626700d948fd9857d8df999d"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2021-natural-0e8c02262285f536c57b807d63d2620d30a1eedb81ba6ef326a2cd99ea39638c.png",
+      "bytes": 24121,
+      "sha256": "0e8c02262285f536c57b807d63d2620d30a1eedb81ba6ef326a2cd99ea39638c"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2021-nbr-a842ac7f151565f16dacb40e1b90020757d9c06f305603fff3ad3016705cd062.png",
+      "bytes": 22475,
+      "sha256": "a842ac7f151565f16dacb40e1b90020757d9c06f305603fff3ad3016705cd062"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2021-ndvi-cc96893435ed1aacafa7c3debc87852dfd5ed07baac7d7bc55c591b91752ad62.png",
+      "bytes": 21699,
+      "sha256": "cc96893435ed1aacafa7c3debc87852dfd5ed07baac7d7bc55c591b91752ad62"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2021-ndwi-76a7f9e89d9de2c138a178d062e5e4bffde370516faf4b56d4c497a5e81fb902.png",
+      "bytes": 21799,
+      "sha256": "76a7f9e89d9de2c138a178d062e5e4bffde370516faf4b56d4c497a5e81fb902"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2021-quality-0ea9960a085a64c7061adfb762323e7fc22fb3c5f3d03127f78501d8dd17f52f.png",
+      "bytes": 11668,
+      "sha256": "0ea9960a085a64c7061adfb762323e7fc22fb3c5f3d03127f78501d8dd17f52f"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2022-2023-change-ba75f1c41cb5ed9494ffc3a7d8923e104e2738d1e42ec6ad0abe7e4eec0e98d8.png",
+      "bytes": 2080,
+      "sha256": "ba75f1c41cb5ed9494ffc3a7d8923e104e2738d1e42ec6ad0abe7e4eec0e98d8"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2022-2024-change-f3c11896ed429d1e09b355b6f612c98b418d4f8eae39fb53ad4ebc2ba84a21c7.png",
+      "bytes": 2744,
+      "sha256": "f3c11896ed429d1e09b355b6f612c98b418d4f8eae39fb53ad4ebc2ba84a21c7"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2022-2025-change-177cb40f683e844c01a31e34adc9fa025bf601f4770f77183f252c19a3d999f6.png",
+      "bytes": 2667,
+      "sha256": "177cb40f683e844c01a31e34adc9fa025bf601f4770f77183f252c19a3d999f6"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2022-cir-7a353ca3ef2dc52b805e9940cb5767ff6fd1f32f26f7dde6b2b21edac7bc1535.png",
+      "bytes": 24631,
+      "sha256": "7a353ca3ef2dc52b805e9940cb5767ff6fd1f32f26f7dde6b2b21edac7bc1535"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2022-natural-3b62e2198cbabbd38d107fe6163e9c4e53a6f85ae81270826b4935f6c516831a.png",
+      "bytes": 25291,
+      "sha256": "3b62e2198cbabbd38d107fe6163e9c4e53a6f85ae81270826b4935f6c516831a"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2022-nbr-94b10c21da5b44513810198643e72dd5e99a8d780102a10a471dc58bea055af6.png",
+      "bytes": 24018,
+      "sha256": "94b10c21da5b44513810198643e72dd5e99a8d780102a10a471dc58bea055af6"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2022-ndvi-78cf192fca81c93bbae71d43e395afce418348df9ad199b53d9ed549615553a9.png",
+      "bytes": 23308,
+      "sha256": "78cf192fca81c93bbae71d43e395afce418348df9ad199b53d9ed549615553a9"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2022-ndwi-4f292b24fc11b21a25376e370b11e995abb25757f186957188332641c644d829.png",
+      "bytes": 23089,
+      "sha256": "4f292b24fc11b21a25376e370b11e995abb25757f186957188332641c644d829"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2022-quality-3c7a97dea4198145a6fff01629d7184033cf83e90b76a9a1940d57b477e7df15.png",
+      "bytes": 11150,
+      "sha256": "3c7a97dea4198145a6fff01629d7184033cf83e90b76a9a1940d57b477e7df15"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2023-2024-change-a35884e199b51cb7d71ad7eaf4ba5cd79d7df2dded0e4e8e7ad6effdd3112a48.png",
+      "bytes": 2130,
+      "sha256": "a35884e199b51cb7d71ad7eaf4ba5cd79d7df2dded0e4e8e7ad6effdd3112a48"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2023-2025-change-44658196bed735261c7d95988c475e5c1bd9e0c74cd69b59fa02df4cd07777d9.png",
+      "bytes": 2102,
+      "sha256": "44658196bed735261c7d95988c475e5c1bd9e0c74cd69b59fa02df4cd07777d9"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2023-cir-ea1033c8538686320ddbffa076e111bbeceec91867657365c2f74a53f684eb60.png",
+      "bytes": 17524,
+      "sha256": "ea1033c8538686320ddbffa076e111bbeceec91867657365c2f74a53f684eb60"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2023-natural-c8d98dbfbed6e2f9e9069a44b3d388e7944eb92b125d24cdeb7cff83917b219b.png",
+      "bytes": 17168,
+      "sha256": "c8d98dbfbed6e2f9e9069a44b3d388e7944eb92b125d24cdeb7cff83917b219b"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2023-nbr-3096cb75b80c6c92c2946de5bd5dfb425f4fcde6c3c66a93da65410888292cc5.png",
+      "bytes": 15769,
+      "sha256": "3096cb75b80c6c92c2946de5bd5dfb425f4fcde6c3c66a93da65410888292cc5"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2023-ndvi-f77d5526d18735e96af9a631af76c22886a195dc4cfaaa3ce859bf2c8f9c1604.png",
+      "bytes": 14775,
+      "sha256": "f77d5526d18735e96af9a631af76c22886a195dc4cfaaa3ce859bf2c8f9c1604"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2023-ndwi-fd71701f14b1f68a5e25d52fb5c16020e977661b010ae0ef3154d3a9c269c94a.png",
+      "bytes": 14961,
+      "sha256": "fd71701f14b1f68a5e25d52fb5c16020e977661b010ae0ef3154d3a9c269c94a"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2023-quality-21f55ed4823d8e8de82c86bdd256b6fd3a4c21930144c871d805e3fe5fce9371.png",
+      "bytes": 9515,
+      "sha256": "21f55ed4823d8e8de82c86bdd256b6fd3a4c21930144c871d805e3fe5fce9371"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2024-2025-change-37a2ce568707392c863ea5a23d21ec686f48e14be7cedcdb5ecbed55aa6db4fa.png",
+      "bytes": 2684,
+      "sha256": "37a2ce568707392c863ea5a23d21ec686f48e14be7cedcdb5ecbed55aa6db4fa"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2024-cir-1d1b5ce39710216e32aadff58307f913ca68e2d7d22b04e6be672e27272c5e91.png",
+      "bytes": 24053,
+      "sha256": "1d1b5ce39710216e32aadff58307f913ca68e2d7d22b04e6be672e27272c5e91"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2024-natural-4b0ab70d22fa66a64b117c1cb8d02890b824b2a933d6722774594732d9b855a9.png",
+      "bytes": 24282,
+      "sha256": "4b0ab70d22fa66a64b117c1cb8d02890b824b2a933d6722774594732d9b855a9"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2024-nbr-a3e0dab5cfe0eb00ae6e334894113c6bba60d02d761b85e02045d63388aa9f0d.png",
+      "bytes": 22780,
+      "sha256": "a3e0dab5cfe0eb00ae6e334894113c6bba60d02d761b85e02045d63388aa9f0d"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2024-ndvi-785c2352a1a22089d579d2312adcabe5e0ca6e708f0391019c81da06365461c4.png",
+      "bytes": 21714,
+      "sha256": "785c2352a1a22089d579d2312adcabe5e0ca6e708f0391019c81da06365461c4"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2024-ndwi-a7f20c9f85d342173a41997d687e43013ef01c0289f6da4b8d861cc83369fb28.png",
+      "bytes": 21615,
+      "sha256": "a7f20c9f85d342173a41997d687e43013ef01c0289f6da4b8d861cc83369fb28"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2024-quality-7957aacd49e732eddcb6f102f6d0c3f1bccd060266799d5cd093e42a0fed6250.png",
+      "bytes": 10571,
+      "sha256": "7957aacd49e732eddcb6f102f6d0c3f1bccd060266799d5cd093e42a0fed6250"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2025-cir-57ea30b45cab69595825a2058c4939ba08c2a5e25337175017d90b3e295cb1d3.png",
+      "bytes": 23906,
+      "sha256": "57ea30b45cab69595825a2058c4939ba08c2a5e25337175017d90b3e295cb1d3"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2025-natural-1bdb2ecb42e57e025f7d98a7db7addc41ad2bb407ad4fb56cadb03374adec7d8.png",
+      "bytes": 24330,
+      "sha256": "1bdb2ecb42e57e025f7d98a7db7addc41ad2bb407ad4fb56cadb03374adec7d8"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2025-nbr-ed83a43c20cdcbca349f1a917fc7c9d3d12a03f3ce8a9a01e219d745d4ef9d5c.png",
+      "bytes": 22888,
+      "sha256": "ed83a43c20cdcbca349f1a917fc7c9d3d12a03f3ce8a9a01e219d745d4ef9d5c"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2025-ndvi-1cc25527b4a74413b25ee9b999f939752216cceadaff030ae7876ba6ef58e08f.png",
+      "bytes": 22450,
+      "sha256": "1cc25527b4a74413b25ee9b999f939752216cceadaff030ae7876ba6ef58e08f"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2025-ndwi-261e04d923af972e036df2ae3afbdb70c496b36c3d426ac9815f6f9a8faf6175.png",
+      "bytes": 21893,
+      "sha256": "261e04d923af972e036df2ae3afbdb70c496b36c3d426ac9815f6f9a8faf6175"
+    },
+    {
+      "path": "data/curated/explorer/gorontalo-province/optical/sentinel-2-2025-quality-70c389ecf5289a0cdd0512542864445163c7f16b9ce274d999d1cf87643f1384.png",
+      "bytes": 10828,
+      "sha256": "70c389ecf5289a0cdd0512542864445163c7f16b9ce274d999d1cf87643f1384"
+    },
+    {
+      "path": "data/curated/explorer/imagery-index.json",
+      "bytes": 4274,
+      "sha256": "303dddb12da30e283d5c0205f39289399bd5e166b06209e9f0b3ba9d7778ec92"
+    },
+    {
+      "path": "data/curated/explorer/landsat-2020.png",
+      "bytes": 28138,
+      "sha256": "20b446a1b06abb167098475a4f2e455258c26401bcae1c462a87166c3392c2d2"
+    },
+    {
+      "path": "data/curated/explorer/landsat-2020.zip",
+      "bytes": 97349,
+      "sha256": "a11414118a088efb6801927247a776878437de99e1353c2910c8d7a071e7f17e"
+    },
+    {
+      "path": "data/curated/explorer/landsat-2025.png",
+      "bytes": 28164,
+      "sha256": "95e3411aad9fa3b153b822c69d969c539dd832d56bf3edd94aa9a83c43362cf5"
+    },
+    {
+      "path": "data/curated/explorer/landsat-2025.zip",
+      "bytes": 92614,
+      "sha256": "e0bbeabc772b87f73cc8dfc3693d63e664d535679b21d81b762528c7643129ce"
+    },
+    {
+      "path": "data/curated/explorer/palu-2018-09-23.zip",
+      "bytes": 1013113,
+      "sha256": "f0f43f8d48bd9d521e3fa4462ee85e4289063a53c1b6ef18df5ac05a7feefd6d"
+    },
+    {
+      "path": "data/curated/explorer/palu-2018-10-02.zip",
+      "bytes": 1021595,
+      "sha256": "11cfbaee41ac5a85933b3dcb0c4ae87967a8d648eb5f7e8e9be553049d38db93"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/banten/esri-2020-fa54eadbde66013221df947ba68a3c906d25cea7e0b769a65b5742b95e032c48.png",
+      "bytes": 126134,
+      "sha256": "fa54eadbde66013221df947ba68a3c906d25cea7e0b769a65b5742b95e032c48"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/banten/esri-2021-0502e434fb9775f98b302789f8db4b9bdc1dfd2dcd2adee8546c6969ff67688a.png",
+      "bytes": 131163,
+      "sha256": "0502e434fb9775f98b302789f8db4b9bdc1dfd2dcd2adee8546c6969ff67688a"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/banten/esri-2022-2cf558fd5e3fb3668a4ae0e29c5d170bcdb6d50842d2399529b507396d7cca22.png",
+      "bytes": 130552,
+      "sha256": "2cf558fd5e3fb3668a4ae0e29c5d170bcdb6d50842d2399529b507396d7cca22"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/banten/esri-2023-a352b4ff8924133ad8f822eb075486901d5da51c9fd08486b2d2f8489639903f.png",
+      "bytes": 137889,
+      "sha256": "a352b4ff8924133ad8f822eb075486901d5da51c9fd08486b2d2f8489639903f"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/banten/esri-2024-f80d130de6655549b1aef971d66de655c85b8a9757359c3365d8226fd1544160.png",
+      "bytes": 133209,
+      "sha256": "f80d130de6655549b1aef971d66de655c85b8a9757359c3365d8226fd1544160"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/banten/esri-2025-7d6430e51f89eb878390aad76e52bc4a6b13c614d3f7d891c86495ecfb1988c5.png",
+      "bytes": 133707,
+      "sha256": "7d6430e51f89eb878390aad76e52bc4a6b13c614d3f7d891c86495ecfb1988c5"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/banten/index.json",
+      "bytes": 2782,
+      "sha256": "21c3c5aeccfc7737d457f0e69467d2a879c104c9fcabbb15485264c7c1c7b5d9"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/east_java/esri-2020-6e3e07f0b47162a5f902c987d10a690eeb2a43ecec6e999e41119f6229871533.png",
+      "bytes": 107945,
+      "sha256": "6e3e07f0b47162a5f902c987d10a690eeb2a43ecec6e999e41119f6229871533"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/east_java/esri-2021-f803e523a7ec8c52540933757794e186861cd0ebb72d106dcbeb38dc0e25bd85.png",
+      "bytes": 107926,
+      "sha256": "f803e523a7ec8c52540933757794e186861cd0ebb72d106dcbeb38dc0e25bd85"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/east_java/esri-2022-b424ee0e4210a0361e054b0e215afc774182be3ffdda5865f9a7a2303e9f0936.png",
+      "bytes": 106415,
+      "sha256": "b424ee0e4210a0361e054b0e215afc774182be3ffdda5865f9a7a2303e9f0936"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/east_java/esri-2023-928c6fae0a6fefbc1a4a2dda9d4b4b9b5c7b165d48d6e3e57da464f5ac642440.png",
+      "bytes": 110097,
+      "sha256": "928c6fae0a6fefbc1a4a2dda9d4b4b9b5c7b165d48d6e3e57da464f5ac642440"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/east_java/esri-2024-41544eda4a4d196a79a093a9f9ac745f5298a4faa2133c0163d82fd547299720.png",
+      "bytes": 110113,
+      "sha256": "41544eda4a4d196a79a093a9f9ac745f5298a4faa2133c0163d82fd547299720"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/east_java/esri-2025-3297c811291e7824e1cb5645a91a80980746c70d89712d3a2e4ee22b5b969701.png",
+      "bytes": 108244,
+      "sha256": "3297c811291e7824e1cb5645a91a80980746c70d89712d3a2e4ee22b5b969701"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/east_java/index.json",
+      "bytes": 7286,
+      "sha256": "b7964776ee5dd862c3fb50a7b9cdb7f9bba37b1241a7f3e8d8eb3453e1f6d314"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/gorontalo/esri-2020-8649b801a2908d433418ee33f3ae38791d7fd2b1984c89ac92634593426fb9e8.png",
+      "bytes": 56212,
+      "sha256": "8649b801a2908d433418ee33f3ae38791d7fd2b1984c89ac92634593426fb9e8"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/gorontalo/esri-2021-d835455e16e36eb7eb03d532708bc06ba2ce14276256314caea58533cc87dd2d.png",
+      "bytes": 55950,
+      "sha256": "d835455e16e36eb7eb03d532708bc06ba2ce14276256314caea58533cc87dd2d"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/gorontalo/esri-2022-2cd509b9d539621cc2f7fd5b8260857fee2b55916ed6242807ce36fb981bb230.png",
+      "bytes": 55682,
+      "sha256": "2cd509b9d539621cc2f7fd5b8260857fee2b55916ed6242807ce36fb981bb230"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/gorontalo/esri-2023-2f9008a709f716b5bce373ba9cf1c6c9f526d1ee578e24b87a8591f5f3adddf2.png",
+      "bytes": 58967,
+      "sha256": "2f9008a709f716b5bce373ba9cf1c6c9f526d1ee578e24b87a8591f5f3adddf2"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/gorontalo/esri-2024-85a213a2a87178685b8f12d5cc28cf24a9e840c293482652d9317638dfd1881a.png",
+      "bytes": 58116,
+      "sha256": "85a213a2a87178685b8f12d5cc28cf24a9e840c293482652d9317638dfd1881a"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/gorontalo/esri-2025-794447168392dbd779bf0cfab4cd8588255d84a0cf9b6861979f94d97aed23dc.png",
+      "bytes": 56338,
+      "sha256": "794447168392dbd779bf0cfab4cd8588255d84a0cf9b6861979f94d97aed23dc"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/gorontalo/index.json",
+      "bytes": 2779,
+      "sha256": "7f7d299e9ffd79ca670caa11447c1611ec3bf313b51eb5b6875a51be22e5fec0"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/south_sulawesi/esri-2020-6a65ce05449356a5cd50ab5172e04d083442f7127b3ca3f65e4b7882f032e914.png",
+      "bytes": 85369,
+      "sha256": "6a65ce05449356a5cd50ab5172e04d083442f7127b3ca3f65e4b7882f032e914"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/south_sulawesi/esri-2021-e55e4e528afa06544547cfd2863769d1b6c955bcdb50c581e220c8331ac6aa54.png",
+      "bytes": 83606,
+      "sha256": "e55e4e528afa06544547cfd2863769d1b6c955bcdb50c581e220c8331ac6aa54"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/south_sulawesi/esri-2022-57d96970b828e8f8e43f82b7960441d002d7d91e85571f921c730b0189a76a5b.png",
+      "bytes": 82166,
+      "sha256": "57d96970b828e8f8e43f82b7960441d002d7d91e85571f921c730b0189a76a5b"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/south_sulawesi/esri-2023-032dfc1c22f3526f3ef31f81dcb4393f9b4f4b37aa1c943ac734eea6719b8584.png",
+      "bytes": 88901,
+      "sha256": "032dfc1c22f3526f3ef31f81dcb4393f9b4f4b37aa1c943ac734eea6719b8584"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/south_sulawesi/esri-2024-5fc52c562c19c41106c3d015fa76e5b8e48723b7c36d36a9642aea1f7467d212.png",
+      "bytes": 85660,
+      "sha256": "5fc52c562c19c41106c3d015fa76e5b8e48723b7c36d36a9642aea1f7467d212"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/south_sulawesi/esri-2025-22cb0e63710a6eeacb5ce330b1a6bffcd9708cdd4ef8b24e18b22db1620c0652.png",
+      "bytes": 84652,
+      "sha256": "22cb0e63710a6eeacb5ce330b1a6bffcd9708cdd4ef8b24e18b22db1620c0652"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/south_sulawesi/index.json",
+      "bytes": 4286,
+      "sha256": "abd31625a835329f3ab2d9f336b7df15f71b5c1ae3870d193424c22da43184b7"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/southeast_sulawesi/esri-2020-ea10a858b481a8d7cdbdfdb21849f278d4635454d513ac5288aa58b72d125db9.png",
+      "bytes": 94791,
+      "sha256": "ea10a858b481a8d7cdbdfdb21849f278d4635454d513ac5288aa58b72d125db9"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/southeast_sulawesi/esri-2021-ad8aa7d292b9dc979e922d0dd782b167b78149cc6117ee7f8f8e5ce651f46488.png",
+      "bytes": 90423,
+      "sha256": "ad8aa7d292b9dc979e922d0dd782b167b78149cc6117ee7f8f8e5ce651f46488"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/southeast_sulawesi/esri-2022-8277bd6038c7bba83abaad5fb64b6ca55f33bcb01bde6dac7233bd2b8f6347e7.png",
+      "bytes": 88090,
+      "sha256": "8277bd6038c7bba83abaad5fb64b6ca55f33bcb01bde6dac7233bd2b8f6347e7"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/southeast_sulawesi/esri-2023-9dedb9e9aeb4f1620cf4d69b91bd7a7ced87d5ee46a25d67db4569def03ed223.png",
+      "bytes": 100468,
+      "sha256": "9dedb9e9aeb4f1620cf4d69b91bd7a7ced87d5ee46a25d67db4569def03ed223"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/southeast_sulawesi/esri-2024-398a0025e7c208e8090f54d883a5eb93fba4ec8c8fb4805c382c7ba7f8ea3c5f.png",
+      "bytes": 95355,
+      "sha256": "398a0025e7c208e8090f54d883a5eb93fba4ec8c8fb4805c382c7ba7f8ea3c5f"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/southeast_sulawesi/esri-2025-afc99d8b61246d5ceef20f6742e9274e66c4a10407512b51c38e3285fd11d565.png",
+      "bytes": 94160,
+      "sha256": "afc99d8b61246d5ceef20f6742e9274e66c4a10407512b51c38e3285fd11d565"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/southeast_sulawesi/index.json",
+      "bytes": 2791,
+      "sha256": "d73bd4809835848bd6e448bbfa5994afc0eaa3ab94b578619b0c514f6470897e"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/west_java/esri-2020-f509fda8ac991e591984e34dba4c7cf8441e0d616e792f42f3b1969d55da5c7e.png",
+      "bytes": 264717,
+      "sha256": "f509fda8ac991e591984e34dba4c7cf8441e0d616e792f42f3b1969d55da5c7e"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/west_java/esri-2021-6ddee57cc2eb582becce78029cbd38bc5cb98d019dc741842bed9e68d5e25c5b.png",
+      "bytes": 263907,
+      "sha256": "6ddee57cc2eb582becce78029cbd38bc5cb98d019dc741842bed9e68d5e25c5b"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/west_java/esri-2022-5946f2594c29ade3e0b9ec9febe0008112ec4b4d58103fe5ec138471e172c57f.png",
+      "bytes": 258573,
+      "sha256": "5946f2594c29ade3e0b9ec9febe0008112ec4b4d58103fe5ec138471e172c57f"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/west_java/esri-2023-3cc623a0db6eb26b26fa62c349d96e6007aaa24bf5a0fc23e96c599b924c6a38.png",
+      "bytes": 277976,
+      "sha256": "3cc623a0db6eb26b26fa62c349d96e6007aaa24bf5a0fc23e96c599b924c6a38"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/west_java/esri-2024-9cdafaad8453cadf923fd964b121be2583798bb7dd641324d8384bd149298e7e.png",
+      "bytes": 266251,
+      "sha256": "9cdafaad8453cadf923fd964b121be2583798bb7dd641324d8384bd149298e7e"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/west_java/esri-2025-13e6ebe8069681a4fcffe6608322ed714c331fb96adcc18e98440a0b4b620f41.png",
+      "bytes": 260903,
+      "sha256": "13e6ebe8069681a4fcffe6608322ed714c331fb96adcc18e98440a0b4b620f41"
+    },
+    {
+      "path": "data/curated/explorer/province-esri-preview/west_java/index.json",
+      "bytes": 4285,
+      "sha256": "ae4add40816494ce5a609f48f290e1f52beb7904f9230371abe31f1f1dd96a8c"
+    },
+    {
+      "path": "data/curated/explorer/sentinel-2-2020.png",
+      "bytes": 112017,
+      "sha256": "03f21867fc1d4374d2988de9febcad77088db06a1042d73fd08689adc7ef15c3"
+    },
+    {
+      "path": "data/curated/explorer/sentinel-2-2020.zip",
+      "bytes": 444707,
+      "sha256": "097ac6434c2d4d18ba9c550f64b260bd69bccb56f37ecb84686c1b1a82492ebb"
+    },
+    {
+      "path": "data/curated/explorer/sentinel-2-2025.png",
+      "bytes": 128993,
+      "sha256": "069b8d33b08f92a9f4a8ece28060ea61356ac4e5861714ba0322042c40f4a32b"
+    },
+    {
+      "path": "data/curated/explorer/sentinel-2-2025.zip",
+      "bytes": 502431,
+      "sha256": "23cc139cb5303b946a02903a89e2739cf5043bd51b2fe391d328ed5ebece5082"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/index.json",
+      "bytes": 45492,
+      "sha256": "7473310f89fad5ff7957dc0f05acb7be84ea65a79664a28ed8863d9882c5a976"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2020-2021-change-0794d1c52b11645987d0e2e8240ea08e51c3f95c79808e09d44515a210997908.png",
+      "bytes": 5954,
+      "sha256": "0794d1c52b11645987d0e2e8240ea08e51c3f95c79808e09d44515a210997908"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2020-2022-change-1e26f2ad6ed7c32fe66795619caab1ea8e8dd7f7d09ab60f9571425406dfe5b2.png",
+      "bytes": 6092,
+      "sha256": "1e26f2ad6ed7c32fe66795619caab1ea8e8dd7f7d09ab60f9571425406dfe5b2"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2020-2023-change-8119b348a25664a0124b70ed9c65bd239bcb547a9668a259b9dbebc2e0e7e855.png",
+      "bytes": 6043,
+      "sha256": "8119b348a25664a0124b70ed9c65bd239bcb547a9668a259b9dbebc2e0e7e855"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2020-2024-change-f2ce76125429814a1bb4cc5651da8006ebb723fcae521ce60d68f992cb999801.png",
+      "bytes": 5993,
+      "sha256": "f2ce76125429814a1bb4cc5651da8006ebb723fcae521ce60d68f992cb999801"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2020-2025-change-80aee5b48e3328444228be926a4fcf763da8e35bf6fec6aef9fafe04bb3cf450.png",
+      "bytes": 6044,
+      "sha256": "80aee5b48e3328444228be926a4fcf763da8e35bf6fec6aef9fafe04bb3cf450"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2020-cir-232712a50d1c2d33a73df5a13e242ac1022bb9567cd5c7f26f75c71562c281e5.png",
+      "bytes": 11774,
+      "sha256": "232712a50d1c2d33a73df5a13e242ac1022bb9567cd5c7f26f75c71562c281e5"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2020-natural-602533a204f568f2c9f7adfc68e4d14a5f4ff725100d25343d79705d19ade4d9.png",
+      "bytes": 11736,
+      "sha256": "602533a204f568f2c9f7adfc68e4d14a5f4ff725100d25343d79705d19ade4d9"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2020-nbr-c047d60553e5f5dc82d4eda4c4155fa829c7b467ca09010155ad61d8b69e080e.png",
+      "bytes": 14722,
+      "sha256": "c047d60553e5f5dc82d4eda4c4155fa829c7b467ca09010155ad61d8b69e080e"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2020-ndvi-d5420c40223100f3821bf76fd841d16f1fedd4679682163e8f79511ba2ed915d.png",
+      "bytes": 14639,
+      "sha256": "d5420c40223100f3821bf76fd841d16f1fedd4679682163e8f79511ba2ed915d"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2020-ndwi-e268fde695c007917b0cc00d03676f35e1232d0114ae7211ee58a318e054d71a.png",
+      "bytes": 14556,
+      "sha256": "e268fde695c007917b0cc00d03676f35e1232d0114ae7211ee58a318e054d71a"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2020-quality-40210b1de3eb1bee73575e27bdcd956fbb415878f465cd2b3a46ef89171c7cb9.png",
+      "bytes": 15810,
+      "sha256": "40210b1de3eb1bee73575e27bdcd956fbb415878f465cd2b3a46ef89171c7cb9"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2021-2022-change-e751358d3488a5899d8392f8efe1086536fe7a0ec0d67a19c33fdec3f259c45d.png",
+      "bytes": 5980,
+      "sha256": "e751358d3488a5899d8392f8efe1086536fe7a0ec0d67a19c33fdec3f259c45d"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2021-2023-change-3314e983dd14d48512c5962681f6589e462dafa0b960422db483d29560f82662.png",
+      "bytes": 6048,
+      "sha256": "3314e983dd14d48512c5962681f6589e462dafa0b960422db483d29560f82662"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2021-2024-change-65e6d5805afc83d3e0dcf6ae9da2e954fbfbdecab7fa7bb2715fae9a299b879c.png",
+      "bytes": 5964,
+      "sha256": "65e6d5805afc83d3e0dcf6ae9da2e954fbfbdecab7fa7bb2715fae9a299b879c"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2021-2025-change-6cce3bb533b6350480de7e2b3b1f89eb42b189edfab5b71e5363a006b0c65624.png",
+      "bytes": 5987,
+      "sha256": "6cce3bb533b6350480de7e2b3b1f89eb42b189edfab5b71e5363a006b0c65624"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2021-cir-29775d540951926e6c3f56306f24f760de02d708858a9210d56acd3948350d4e.png",
+      "bytes": 10307,
+      "sha256": "29775d540951926e6c3f56306f24f760de02d708858a9210d56acd3948350d4e"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2021-natural-6d5ad7123c747ff4c656b819b1b2da226e5a00109bd431dc738fb505e321bf43.png",
+      "bytes": 10349,
+      "sha256": "6d5ad7123c747ff4c656b819b1b2da226e5a00109bd431dc738fb505e321bf43"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2021-nbr-e8fe2a3d45dbc32109208e352f1a67fbf263b6b8312541e2cd2b7eb9528f450f.png",
+      "bytes": 13455,
+      "sha256": "e8fe2a3d45dbc32109208e352f1a67fbf263b6b8312541e2cd2b7eb9528f450f"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2021-ndvi-5ec7ad41abee1d33de79d73d02741cac4693953a817e032ca65702aeaed5b0a6.png",
+      "bytes": 13528,
+      "sha256": "5ec7ad41abee1d33de79d73d02741cac4693953a817e032ca65702aeaed5b0a6"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2021-ndwi-50e44c3d2896fb7314380285b1113cba615b1dd17e4b1180d5465242025f30ed.png",
+      "bytes": 13359,
+      "sha256": "50e44c3d2896fb7314380285b1113cba615b1dd17e4b1180d5465242025f30ed"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2021-quality-2166a86d3be504bb500d22d247be5c252d04b7662eb67caec07d990046cb9254.png",
+      "bytes": 16035,
+      "sha256": "2166a86d3be504bb500d22d247be5c252d04b7662eb67caec07d990046cb9254"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2022-2023-change-401be04cdf01d12c6eb88f0817820ec89a49451c8a8714186e49b12275fac4f3.png",
+      "bytes": 6039,
+      "sha256": "401be04cdf01d12c6eb88f0817820ec89a49451c8a8714186e49b12275fac4f3"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2022-2024-change-331478820f37ab1706c2ed0c9d8f14fff3b31c69bbea3304e1db3bea6d63e308.png",
+      "bytes": 6041,
+      "sha256": "331478820f37ab1706c2ed0c9d8f14fff3b31c69bbea3304e1db3bea6d63e308"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2022-2025-change-ccace452d82a9447da70361035323b01a31264743a2294003937de24c890c8de.png",
+      "bytes": 5999,
+      "sha256": "ccace452d82a9447da70361035323b01a31264743a2294003937de24c890c8de"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2022-cir-289d0c645905696400cc968cf1a966d546ed53095243e7bbc9c008edd2ea645a.png",
+      "bytes": 11699,
+      "sha256": "289d0c645905696400cc968cf1a966d546ed53095243e7bbc9c008edd2ea645a"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2022-natural-5c02302b23b2e1a6e8135408a6fb0cb60cdd0af6acba68ae0b9a92d0c7d24792.png",
+      "bytes": 11764,
+      "sha256": "5c02302b23b2e1a6e8135408a6fb0cb60cdd0af6acba68ae0b9a92d0c7d24792"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2022-nbr-51627a18dbc6317d4e1a9320ce63f1960bb8cddd839301bafa9301d8afc82d45.png",
+      "bytes": 14822,
+      "sha256": "51627a18dbc6317d4e1a9320ce63f1960bb8cddd839301bafa9301d8afc82d45"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2022-ndvi-84227292d78307ad4291d2e6dfcac1ddd858def03077f07040c3d3dfea3e03c4.png",
+      "bytes": 14720,
+      "sha256": "84227292d78307ad4291d2e6dfcac1ddd858def03077f07040c3d3dfea3e03c4"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2022-ndwi-7fdfb0d10365145ab0745357a54a4a570cf93441a97bf82c04666c7c59aa1291.png",
+      "bytes": 14619,
+      "sha256": "7fdfb0d10365145ab0745357a54a4a570cf93441a97bf82c04666c7c59aa1291"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2022-quality-6da92ff517db06cc69e1087a492e1c26e5bf8759a17e4692aab04f109d49efd7.png",
+      "bytes": 16450,
+      "sha256": "6da92ff517db06cc69e1087a492e1c26e5bf8759a17e4692aab04f109d49efd7"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2023-2024-change-4466aa3dadaef554b25bed3309eb28a654df2b079161e85d4109f2968150c98c.png",
+      "bytes": 6026,
+      "sha256": "4466aa3dadaef554b25bed3309eb28a654df2b079161e85d4109f2968150c98c"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2023-2025-change-89e9414713b7a778a93130867b4031488fbe317ffbbdcf78df421943ca0e78cb.png",
+      "bytes": 6021,
+      "sha256": "89e9414713b7a778a93130867b4031488fbe317ffbbdcf78df421943ca0e78cb"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2023-cir-bead3bb203c8fd60c848fc7af090f0517eb981a4f77ec9bba248c80578c019f7.png",
+      "bytes": 10506,
+      "sha256": "bead3bb203c8fd60c848fc7af090f0517eb981a4f77ec9bba248c80578c019f7"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2023-natural-4930798d3a69e2e408f718d3bddcf5a5f83da0e09d18ffc83a7d774aede9e1b1.png",
+      "bytes": 10531,
+      "sha256": "4930798d3a69e2e408f718d3bddcf5a5f83da0e09d18ffc83a7d774aede9e1b1"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2023-nbr-24183085796fc8472e09ad872024b9f41c0e932822fe594c31e7348628f8dba2.png",
+      "bytes": 13718,
+      "sha256": "24183085796fc8472e09ad872024b9f41c0e932822fe594c31e7348628f8dba2"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2023-ndvi-25353973b526e2d22092147b04d41a1d3512bf2a76e2e0bcc043e865ebb7af70.png",
+      "bytes": 13612,
+      "sha256": "25353973b526e2d22092147b04d41a1d3512bf2a76e2e0bcc043e865ebb7af70"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2023-ndwi-5514b5b7a16f2a431e3d807c7d1ad0573e546e0288b720cfe178fa634b66ea32.png",
+      "bytes": 13415,
+      "sha256": "5514b5b7a16f2a431e3d807c7d1ad0573e546e0288b720cfe178fa634b66ea32"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2023-quality-8dbd91b836f37f418f0851be85ed7db72587cb9500864d9a4f50eaf419e651e3.png",
+      "bytes": 15655,
+      "sha256": "8dbd91b836f37f418f0851be85ed7db72587cb9500864d9a4f50eaf419e651e3"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2024-2025-change-b312847e537a3f752cc55d7bb9e762d89d5088a3118c60ea2393727caa05f288.png",
+      "bytes": 5961,
+      "sha256": "b312847e537a3f752cc55d7bb9e762d89d5088a3118c60ea2393727caa05f288"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2024-cir-9de34181bdeaed7f18e8d908d71ed2874c3870af682623e9de5b9fa7acd36e33.png",
+      "bytes": 10445,
+      "sha256": "9de34181bdeaed7f18e8d908d71ed2874c3870af682623e9de5b9fa7acd36e33"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2024-natural-f027398e0e9591c44c2e24abbfa31e5e369617f485d47937588787cf7254020f.png",
+      "bytes": 10493,
+      "sha256": "f027398e0e9591c44c2e24abbfa31e5e369617f485d47937588787cf7254020f"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2024-nbr-39b69f9fc5fbe5b6d6d8fd76e12290bf6ac85669ce06bb353f713b5cd64d9486.png",
+      "bytes": 13672,
+      "sha256": "39b69f9fc5fbe5b6d6d8fd76e12290bf6ac85669ce06bb353f713b5cd64d9486"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2024-ndvi-7986dc86fff23ce0c498032b46034f79b6aa691da62465bb720feb97244efd44.png",
+      "bytes": 13681,
+      "sha256": "7986dc86fff23ce0c498032b46034f79b6aa691da62465bb720feb97244efd44"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2024-ndwi-6364e5638c91e1e7cb728a3b335839f06e10bbe716c2780e3168067cd0751adb.png",
+      "bytes": 13460,
+      "sha256": "6364e5638c91e1e7cb728a3b335839f06e10bbe716c2780e3168067cd0751adb"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2024-quality-e14631e679c9b0a5545c1d8457b5e76da274d953395a0e9671e0c8676d3bc029.png",
+      "bytes": 15706,
+      "sha256": "e14631e679c9b0a5545c1d8457b5e76da274d953395a0e9671e0c8676d3bc029"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2025-cir-7d68a2ea34820f5f76bde47ce1b2b30bd3df99ad7e876f444eac33024f031453.png",
+      "bytes": 10357,
+      "sha256": "7d68a2ea34820f5f76bde47ce1b2b30bd3df99ad7e876f444eac33024f031453"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2025-natural-9869dedaa775cd905e67430cd6df7da703c2f8ceff94bb51cdb17c32d2203a29.png",
+      "bytes": 10417,
+      "sha256": "9869dedaa775cd905e67430cd6df7da703c2f8ceff94bb51cdb17c32d2203a29"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2025-nbr-e60b96ccea5008ff58e69968b692393fce3648728d46cdfbca794c5def97587c.png",
+      "bytes": 13531,
+      "sha256": "e60b96ccea5008ff58e69968b692393fce3648728d46cdfbca794c5def97587c"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2025-ndvi-3f35ecf047ad760ca8221a28c3cda18b03e37a5c512018e6f46498f264f556ad.png",
+      "bytes": 13576,
+      "sha256": "3f35ecf047ad760ca8221a28c3cda18b03e37a5c512018e6f46498f264f556ad"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2025-ndwi-ad0a54dd92738e4ba4320b54c27e63d0cbe44b70c29c4ff479ff1ae0fc09c48d.png",
+      "bytes": 13394,
+      "sha256": "ad0a54dd92738e4ba4320b54c27e63d0cbe44b70c29c4ff479ff1ae0fc09c48d"
+    },
+    {
+      "path": "data/curated/explorer/south-sulawesi-province/optical/sentinel-2-2025-quality-041c1bc8706b58a6fdf9f0f4afdf8b667f53bc1b3426919236c039bd730bb809.png",
+      "bytes": 16012,
+      "sha256": "041c1bc8706b58a6fdf9f0f4afdf8b667f53bc1b3426919236c039bd730bb809"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/index.json",
+      "bytes": 52628,
+      "sha256": "b76aa15235eaa6fb86d4077f282795c5f931cc8097bee7d60b682879d4c19d9b"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2020-2021-change-e911bb5ce07534dfbfe3bac334203c890cd27a15d1b86b0c19cf66369299aa44.png",
+      "bytes": 6031,
+      "sha256": "e911bb5ce07534dfbfe3bac334203c890cd27a15d1b86b0c19cf66369299aa44"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2020-2022-change-110e04dd083a4a1f932a43f36198d9421468dd638df17bca18846053873971ae.png",
+      "bytes": 6062,
+      "sha256": "110e04dd083a4a1f932a43f36198d9421468dd638df17bca18846053873971ae"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2020-2023-change-2f50ad80cb84d47dea187891a413d23d060f152a02f9af754f6420ac3474c6c0.png",
+      "bytes": 6042,
+      "sha256": "2f50ad80cb84d47dea187891a413d23d060f152a02f9af754f6420ac3474c6c0"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2020-2024-change-0feeebd41e394e13cc5ee6f6b71d067e519fff1c8429ab66d0eb12ccb8df1193.png",
+      "bytes": 5989,
+      "sha256": "0feeebd41e394e13cc5ee6f6b71d067e519fff1c8429ab66d0eb12ccb8df1193"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2020-2025-change-787d8186f53d2ee08510dcc3500eb32fe7f40bca8f4402642c3534e133237cc0.png",
+      "bytes": 6126,
+      "sha256": "787d8186f53d2ee08510dcc3500eb32fe7f40bca8f4402642c3534e133237cc0"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2020-cir-69b26a50be49fd5a9870cc71a1f3f43efcc703c1a072fda70500e036561a34cc.png",
+      "bytes": 14596,
+      "sha256": "69b26a50be49fd5a9870cc71a1f3f43efcc703c1a072fda70500e036561a34cc"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2020-natural-d6ba90268001b4404f2aa8d25dd3f3ff9a682980fea75611568159df7a484aa2.png",
+      "bytes": 14651,
+      "sha256": "d6ba90268001b4404f2aa8d25dd3f3ff9a682980fea75611568159df7a484aa2"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2020-nbr-e7247984465b9059c20fe65bc32a582d519f530b2c54d65e6954b0e4871dd868.png",
+      "bytes": 16646,
+      "sha256": "e7247984465b9059c20fe65bc32a582d519f530b2c54d65e6954b0e4871dd868"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2020-ndvi-a5ac27273dc3b3ffd14c3d47ca1a562c63c600c32319dd96ad920d2d71dbba6c.png",
+      "bytes": 16150,
+      "sha256": "a5ac27273dc3b3ffd14c3d47ca1a562c63c600c32319dd96ad920d2d71dbba6c"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2020-ndwi-15b3c3d1a165ac39be607120021b80b0688955c8cbcde6880a878f6c4393baba.png",
+      "bytes": 16237,
+      "sha256": "15b3c3d1a165ac39be607120021b80b0688955c8cbcde6880a878f6c4393baba"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2020-quality-52655bd2677dd2281889f7bbf42e3464334a088667be23c7ad2dd6a36c360d2c.png",
+      "bytes": 22776,
+      "sha256": "52655bd2677dd2281889f7bbf42e3464334a088667be23c7ad2dd6a36c360d2c"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2021-2022-change-1eda9d8ac23878be015cd3f3c2e774f94a16b69f34c54f321f3f03b89dd9ede2.png",
+      "bytes": 5997,
+      "sha256": "1eda9d8ac23878be015cd3f3c2e774f94a16b69f34c54f321f3f03b89dd9ede2"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2021-2023-change-4b166b8cabf20d2973c995883c28f7e31e9d6f15b8099bea08c37504b7c39a73.png",
+      "bytes": 6056,
+      "sha256": "4b166b8cabf20d2973c995883c28f7e31e9d6f15b8099bea08c37504b7c39a73"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2021-2024-change-aa9af1375509554b5c04b271915c90421bacb7b4bb287e73b924d666d580aab4.png",
+      "bytes": 5939,
+      "sha256": "aa9af1375509554b5c04b271915c90421bacb7b4bb287e73b924d666d580aab4"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2021-2025-change-a58c2ec5f8c87aa0c07b0b9468d8bedca2c74267caaf62bcc99ac5c557bfcb11.png",
+      "bytes": 6035,
+      "sha256": "a58c2ec5f8c87aa0c07b0b9468d8bedca2c74267caaf62bcc99ac5c557bfcb11"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2021-cir-8d3516f6429b1d9ffb16bb7bca0a49871bf65c162c5c939619b2e9ccc21428f3.png",
+      "bytes": 17929,
+      "sha256": "8d3516f6429b1d9ffb16bb7bca0a49871bf65c162c5c939619b2e9ccc21428f3"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2021-natural-8140f0d613a545f81b6730515b10e9bbd1c643ffe63c6b810b4ef17329e4478f.png",
+      "bytes": 18257,
+      "sha256": "8140f0d613a545f81b6730515b10e9bbd1c643ffe63c6b810b4ef17329e4478f"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2021-nbr-1046c1ef189c06b813a4c517acc5703198fd61e153ce445072334e450cb4ec30.png",
+      "bytes": 20042,
+      "sha256": "1046c1ef189c06b813a4c517acc5703198fd61e153ce445072334e450cb4ec30"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2021-ndvi-da93eb44e06d36fdd4e1fc9a711522a613e71e13172e689669ba91ec38eb6a3a.png",
+      "bytes": 19492,
+      "sha256": "da93eb44e06d36fdd4e1fc9a711522a613e71e13172e689669ba91ec38eb6a3a"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2021-ndwi-f1a7bafe931dacb938b4929c793c015d35a297fac40327df2fc114ffdb6acbb5.png",
+      "bytes": 19528,
+      "sha256": "f1a7bafe931dacb938b4929c793c015d35a297fac40327df2fc114ffdb6acbb5"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2021-quality-186e96e823a767beb3562058c045b1ec495a10202a7577ec0d71a3ce3d22e7b7.png",
+      "bytes": 23643,
+      "sha256": "186e96e823a767beb3562058c045b1ec495a10202a7577ec0d71a3ce3d22e7b7"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2022-2023-change-286a8efe28b791ca4959bd7bab2864e2e6349a1cadbe406a0c2e434c9785afb2.png",
+      "bytes": 6041,
+      "sha256": "286a8efe28b791ca4959bd7bab2864e2e6349a1cadbe406a0c2e434c9785afb2"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2022-2024-change-65c4156304b720a4fa3e30c3a74607e4d3ba7d8f6911ba563277ec12346d22c9.png",
+      "bytes": 5918,
+      "sha256": "65c4156304b720a4fa3e30c3a74607e4d3ba7d8f6911ba563277ec12346d22c9"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2022-2025-change-3f2786fb37e7ea5ec086383572022601bfd1247ce5e67ad040fb62417edfcf7d.png",
+      "bytes": 6047,
+      "sha256": "3f2786fb37e7ea5ec086383572022601bfd1247ce5e67ad040fb62417edfcf7d"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2022-cir-ac069e9b4c2be4359ff32a2c05e5c019a67b66b284160f6a0fd231c739309731.png",
+      "bytes": 14054,
+      "sha256": "ac069e9b4c2be4359ff32a2c05e5c019a67b66b284160f6a0fd231c739309731"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2022-natural-135a3a41093d9856836d89099903c3ac63262a1cada632b6eaa8501905ba28ee.png",
+      "bytes": 14267,
+      "sha256": "135a3a41093d9856836d89099903c3ac63262a1cada632b6eaa8501905ba28ee"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2022-nbr-f1f9f905d499cf81b1af2177c46611fea6ad4d76a5b4fb1197f8887977429948.png",
+      "bytes": 16284,
+      "sha256": "f1f9f905d499cf81b1af2177c46611fea6ad4d76a5b4fb1197f8887977429948"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2022-ndvi-c8a39ce478fdaf82d7b98ca6268089230c15ae15dd23c74595c38bb4969ce1e4.png",
+      "bytes": 15830,
+      "sha256": "c8a39ce478fdaf82d7b98ca6268089230c15ae15dd23c74595c38bb4969ce1e4"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2022-ndwi-115b3e9d32a1f74f40840412c6c5034498037fad91bb29e0c598fb25e8215329.png",
+      "bytes": 15980,
+      "sha256": "115b3e9d32a1f74f40840412c6c5034498037fad91bb29e0c598fb25e8215329"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2022-quality-91c38af5289b65266548973b008c13e17ae4772a2dfe673683e51bfb821725ff.png",
+      "bytes": 22767,
+      "sha256": "91c38af5289b65266548973b008c13e17ae4772a2dfe673683e51bfb821725ff"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2023-2024-change-ac8a1a2da32a67780faa88e2aabef1a160867a28d5a9c330543198106a57ce55.png",
+      "bytes": 6013,
+      "sha256": "ac8a1a2da32a67780faa88e2aabef1a160867a28d5a9c330543198106a57ce55"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2023-2025-change-8c6adbf863f30052079abf926c3dcde8b78b7c8b0cadad56eb486c4147b0c016.png",
+      "bytes": 6089,
+      "sha256": "8c6adbf863f30052079abf926c3dcde8b78b7c8b0cadad56eb486c4147b0c016"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2023-cir-1f6ef3dcf1e070051e1244f4cb34ff8cdf214214bf5d9c3449295490b4e1ba0a.png",
+      "bytes": 13745,
+      "sha256": "1f6ef3dcf1e070051e1244f4cb34ff8cdf214214bf5d9c3449295490b4e1ba0a"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2023-natural-b265f26b17f4cc19034faaf679f50f9d58a27b4fc23b3ea950da71f839ab5160.png",
+      "bytes": 13893,
+      "sha256": "b265f26b17f4cc19034faaf679f50f9d58a27b4fc23b3ea950da71f839ab5160"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2023-nbr-c9e90840529f09156f61049feac4a02cfa096133c70ee24f246093e084b1a18e.png",
+      "bytes": 16166,
+      "sha256": "c9e90840529f09156f61049feac4a02cfa096133c70ee24f246093e084b1a18e"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2023-ndvi-87d28bbf695cf4f7d1863c9c6a2aea2f7d5b0a0db601d595c1983dc29c94f3de.png",
+      "bytes": 15542,
+      "sha256": "87d28bbf695cf4f7d1863c9c6a2aea2f7d5b0a0db601d595c1983dc29c94f3de"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2023-ndwi-e21f1ad99eb248b07b9071008d91a0504d16a32181cbaed2aa5c05dbb0db29cd.png",
+      "bytes": 15670,
+      "sha256": "e21f1ad99eb248b07b9071008d91a0504d16a32181cbaed2aa5c05dbb0db29cd"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2023-quality-dfa23b629dffc05c089f224f63e96bc3d1377b24f1a774ac9ae8f66ac6044442.png",
+      "bytes": 22966,
+      "sha256": "dfa23b629dffc05c089f224f63e96bc3d1377b24f1a774ac9ae8f66ac6044442"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2024-2025-change-05fcccea56153bee2bfd4c0878d04706dcad7a9da2e32ab8cba21a10446940a6.png",
+      "bytes": 5944,
+      "sha256": "05fcccea56153bee2bfd4c0878d04706dcad7a9da2e32ab8cba21a10446940a6"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2024-cir-a746133053b3173712c7fb76aa2e245032574aaac4039b22dcd09a6105da2c15.png",
+      "bytes": 17371,
+      "sha256": "a746133053b3173712c7fb76aa2e245032574aaac4039b22dcd09a6105da2c15"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2024-natural-3a994d28a42581b87926d46af6befb02a324c4eb7dee6812b0bedba09f0a2e56.png",
+      "bytes": 18119,
+      "sha256": "3a994d28a42581b87926d46af6befb02a324c4eb7dee6812b0bedba09f0a2e56"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2024-nbr-4d9ccc599495f4ebc6583687cdd93f14077757adb01c761fc54d45d94ce8d1df.png",
+      "bytes": 20013,
+      "sha256": "4d9ccc599495f4ebc6583687cdd93f14077757adb01c761fc54d45d94ce8d1df"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2024-ndvi-100b344dbf75d730d783d7b67cae7dae0522ace65b2e453fde9f03390156d6bc.png",
+      "bytes": 19667,
+      "sha256": "100b344dbf75d730d783d7b67cae7dae0522ace65b2e453fde9f03390156d6bc"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2024-ndwi-1ab81e318247d4eefd6fe197eea078ccde83b2d656fd805e754ce307ee50f3c2.png",
+      "bytes": 19541,
+      "sha256": "1ab81e318247d4eefd6fe197eea078ccde83b2d656fd805e754ce307ee50f3c2"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2024-quality-62c338e8a3b4682d8f0076b4861adf4576b9c1513a172b40860bd3c85c6c4fed.png",
+      "bytes": 24270,
+      "sha256": "62c338e8a3b4682d8f0076b4861adf4576b9c1513a172b40860bd3c85c6c4fed"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2025-cir-599ea8d80deea517cf2a8c4d4b23683dd920ef70a86fb34cde1a37219bf2a296.png",
+      "bytes": 14367,
+      "sha256": "599ea8d80deea517cf2a8c4d4b23683dd920ef70a86fb34cde1a37219bf2a296"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2025-natural-57c31c5c021a70e410de7c30e9d1c9cb4bd5039437dad6c7dcaa477e31629d35.png",
+      "bytes": 14386,
+      "sha256": "57c31c5c021a70e410de7c30e9d1c9cb4bd5039437dad6c7dcaa477e31629d35"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2025-nbr-eab37de8ee8551893f7a68831aafe62f8195c127b390b62893c01a3c8e9e92b9.png",
+      "bytes": 16420,
+      "sha256": "eab37de8ee8551893f7a68831aafe62f8195c127b390b62893c01a3c8e9e92b9"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2025-ndvi-1ab7fbbc2efd70e39a8473260d46961d57a7c10d03bb28a0befb1beb0a54c68c.png",
+      "bytes": 15868,
+      "sha256": "1ab7fbbc2efd70e39a8473260d46961d57a7c10d03bb28a0befb1beb0a54c68c"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2025-ndwi-e55bbd8ee7bcf97972dd627cbc4eaf1faf342232590b2a7428a1fe1b13bfffc6.png",
+      "bytes": 16011,
+      "sha256": "e55bbd8ee7bcf97972dd627cbc4eaf1faf342232590b2a7428a1fe1b13bfffc6"
+    },
+    {
+      "path": "data/curated/explorer/southeast-sulawesi-province/optical/sentinel-2-2025-quality-a027ba9fef8428963e8b2b14e6d2b717475b0f4048bf44d993c7ad0f61b9dc37.png",
+      "bytes": 22781,
+      "sha256": "a027ba9fef8428963e8b2b14e6d2b717475b0f4048bf44d993c7ad0f61b9dc37"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/change-2020-2021-614693460d7d36bb046634f81151211323d40a2cccc7ec7abd222260b0bdda12.png",
+      "bytes": 52691,
+      "sha256": "614693460d7d36bb046634f81151211323d40a2cccc7ec7abd222260b0bdda12"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/change-2020-2022-99576c7bcabce2e0075fce266275dbcdab61826feef8c515f3a2998dccdac67d.png",
+      "bytes": 56776,
+      "sha256": "99576c7bcabce2e0075fce266275dbcdab61826feef8c515f3a2998dccdac67d"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/change-2020-2023-ca466e87ca85510fd9c5b8ad1bcdce18247b5dfbfe8159b6985cf9cf16997494.png",
+      "bytes": 58125,
+      "sha256": "ca466e87ca85510fd9c5b8ad1bcdce18247b5dfbfe8159b6985cf9cf16997494"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/change-2020-2024-4f970bce0b8a8896d3b71b1fabab9ea1832aacf1aae04b187302aebe6166a38d.png",
+      "bytes": 57198,
+      "sha256": "4f970bce0b8a8896d3b71b1fabab9ea1832aacf1aae04b187302aebe6166a38d"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/change-2020-2025-6b7b8bf6dd1ca72a46f8c675649096a897ebd9ce1938cde5c481e5bf8d003e50.png",
+      "bytes": 58379,
+      "sha256": "6b7b8bf6dd1ca72a46f8c675649096a897ebd9ce1938cde5c481e5bf8d003e50"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/change-2021-2022-2299c698854502fe6c62d6a6168421e953744a17d9d0125ccab460f3e2b4ae1b.png",
+      "bytes": 52185,
+      "sha256": "2299c698854502fe6c62d6a6168421e953744a17d9d0125ccab460f3e2b4ae1b"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/change-2021-2023-54ab2edaa12edf14e72c1444828020c96b83f58ed53b5c0c274f96f5f8695cf4.png",
+      "bytes": 56592,
+      "sha256": "54ab2edaa12edf14e72c1444828020c96b83f58ed53b5c0c274f96f5f8695cf4"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/change-2021-2024-7a87dbe2548b4e2fc2b45c477553b1dce681a9972259b31c4d3d71f74c5ffc8a.png",
+      "bytes": 55882,
+      "sha256": "7a87dbe2548b4e2fc2b45c477553b1dce681a9972259b31c4d3d71f74c5ffc8a"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/change-2021-2025-c2add198e32b9ca8fa6830bd3565a14fc7007f68cee45441d9c37e3a74ed3c43.png",
+      "bytes": 56012,
+      "sha256": "c2add198e32b9ca8fa6830bd3565a14fc7007f68cee45441d9c37e3a74ed3c43"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/change-2022-2023-b8c38dcdfb1d591628ff4848b337d305d2547b4b6c677dcdca0ae30b3f0b4399.png",
+      "bytes": 57049,
+      "sha256": "b8c38dcdfb1d591628ff4848b337d305d2547b4b6c677dcdca0ae30b3f0b4399"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/change-2022-2024-69c026a585a1f5eb4fa8d1aa1e1f34c189e0e53140d94300633d66428f844559.png",
+      "bytes": 56019,
+      "sha256": "69c026a585a1f5eb4fa8d1aa1e1f34c189e0e53140d94300633d66428f844559"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/change-2022-2025-b85e956c3c7a0c74bc696d148b02454aa5ad00f195bce492f8d853dd4c116147.png",
+      "bytes": 54731,
+      "sha256": "b85e956c3c7a0c74bc696d148b02454aa5ad00f195bce492f8d853dd4c116147"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/change-2023-2024-a1e7829562f7e5dd0de5e81d0c0e7492d65e9d0f2eb20e98b2ecdb9c7a797929.png",
+      "bytes": 52921,
+      "sha256": "a1e7829562f7e5dd0de5e81d0c0e7492d65e9d0f2eb20e98b2ecdb9c7a797929"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/change-2023-2025-70c5513663e09ea984b5fc243e57b752e7988ab91d2957a3843c584416b509a3.png",
+      "bytes": 56271,
+      "sha256": "70c5513663e09ea984b5fc243e57b752e7988ab91d2957a3843c584416b509a3"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/change-2024-2025-cc4e0eb8c2387c698d19f6517b0a9e6a6d06712c1c89e20810a853493c3dc9d6.png",
+      "bytes": 50658,
+      "sha256": "cc4e0eb8c2387c698d19f6517b0a9e6a6d06712c1c89e20810a853493c3dc9d6"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/esri-coverage-and-change.json",
+      "bytes": 351794,
+      "sha256": "075b4beb039d476ceecf65c3225742dd1fedb2253b31ec6eb41c0bf26c8e5af6"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/mapbiomas-4.1-transitions.json",
+      "bytes": 154607,
+      "sha256": "49fb3bb3fd3b26d9af8d78d99b59c0237dd4e590a934e9054536a1a92d33cab1"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/mapbiomas-4.1-trend.json",
+      "bytes": 12574,
+      "sha256": "02a538f6f76ea0d2ada0fa86b8be7652d21c50b082644a19460bf3d256a5d49f"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/index.json",
+      "bytes": 87348,
+      "sha256": "429207c25aa9684aa765e9d53be4aba0848af1962183085d8cc16937cc5209d1"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2020-2021-change-f7af40dc2293c22079f887056f88da22c12201745c844eaf048b72fbe7abc5c4.png",
+      "bytes": 111744,
+      "sha256": "f7af40dc2293c22079f887056f88da22c12201745c844eaf048b72fbe7abc5c4"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2020-2022-change-458adb2662e9050ab2c201c79fa434c2bb723f38c20be25c19193cd9565078be.png",
+      "bytes": 119668,
+      "sha256": "458adb2662e9050ab2c201c79fa434c2bb723f38c20be25c19193cd9565078be"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2020-2023-change-8ce260dca62d399bfc10e78b1deacbe06a8a0b45e67ede92dfe10bff0389cde8.png",
+      "bytes": 150237,
+      "sha256": "8ce260dca62d399bfc10e78b1deacbe06a8a0b45e67ede92dfe10bff0389cde8"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2020-2024-change-9effbe08697b1c42768d8451e3fc06a4e5603d6cbf70e40350dcd5d35ed0c93c.png",
+      "bytes": 124486,
+      "sha256": "9effbe08697b1c42768d8451e3fc06a4e5603d6cbf70e40350dcd5d35ed0c93c"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2020-2025-change-f236c9812d18400d430c31d713c47475f39f1cbf08ad398539b9f674f3df6597.png",
+      "bytes": 146744,
+      "sha256": "f236c9812d18400d430c31d713c47475f39f1cbf08ad398539b9f674f3df6597"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2020-agriculture-bc2fcf593779402b376b4674ed042ff89d3d8995c2d9bbc7f187b17c876e9932.png",
+      "bytes": 2199542,
+      "sha256": "bc2fcf593779402b376b4674ed042ff89d3d8995c2d9bbc7f187b17c876e9932"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2020-mndwi-7e087f41a3afcc8a0b56964c7722a54325edf85710a736f6c0b81a90caacf978.png",
+      "bytes": 1453093,
+      "sha256": "7e087f41a3afcc8a0b56964c7722a54325edf85710a736f6c0b81a90caacf978"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2020-natural-20372d46192c8481c96ddc85c2a3b2c6f294c8acd61f232f9255b7a4facf0d3f.png",
+      "bytes": 2129643,
+      "sha256": "20372d46192c8481c96ddc85c2a3b2c6f294c8acd61f232f9255b7a4facf0d3f"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2020-ndmi-43198b0dc3d033a3ac283529b22d6891a4362a18b7848e003905b5e7d6828409.png",
+      "bytes": 1548018,
+      "sha256": "43198b0dc3d033a3ac283529b22d6891a4362a18b7848e003905b5e7d6828409"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2020-ndvi-9a29386c97cb0a621f67818f393b4294dbcfc01a7b9443ea4e13710cb03b59dd.png",
+      "bytes": 1482648,
+      "sha256": "9a29386c97cb0a621f67818f393b4294dbcfc01a7b9443ea4e13710cb03b59dd"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2020-quality-0f69b512db7e022a46967b9e5b3bdeb3725f62382a93c06174a055050cb14329.png",
+      "bytes": 49195,
+      "sha256": "0f69b512db7e022a46967b9e5b3bdeb3725f62382a93c06174a055050cb14329"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2020-swir-1c99985f15d89d94895d879a46385a7ee3fcd61a4c6280eae347245f939ec4e7.png",
+      "bytes": 2241379,
+      "sha256": "1c99985f15d89d94895d879a46385a7ee3fcd61a4c6280eae347245f939ec4e7"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2020-urban-e1ee2a4677713e4f46376717d9e48b0e8be2fb52396cea0b6cba4edfc10b3768.png",
+      "bytes": 2281068,
+      "sha256": "e1ee2a4677713e4f46376717d9e48b0e8be2fb52396cea0b6cba4edfc10b3768"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2021-2022-change-669c82f65c09230cc9a8d31523ad0eccfeaa02986a39b6a2c83e896a9f9517a7.png",
+      "bytes": 112730,
+      "sha256": "669c82f65c09230cc9a8d31523ad0eccfeaa02986a39b6a2c83e896a9f9517a7"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2021-2023-change-311475072ec318f13cb74c64049748df6f63f75b8df1b33abc511be1a687a964.png",
+      "bytes": 136431,
+      "sha256": "311475072ec318f13cb74c64049748df6f63f75b8df1b33abc511be1a687a964"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2021-2024-change-ce17178008e22b941b7dc1cdb530dc23ba90248ecc98c4385a6108bc90049437.png",
+      "bytes": 111120,
+      "sha256": "ce17178008e22b941b7dc1cdb530dc23ba90248ecc98c4385a6108bc90049437"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2021-2025-change-2784a362601f581357a10d996dee95154319c7ef57283f4ecbfd720060e1ea62.png",
+      "bytes": 135510,
+      "sha256": "2784a362601f581357a10d996dee95154319c7ef57283f4ecbfd720060e1ea62"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2021-agriculture-b859ffa744e4699ec6ae67ed98930eee73f973c5e9fbe4047a6fa84a75bc9d40.png",
+      "bytes": 2067313,
+      "sha256": "b859ffa744e4699ec6ae67ed98930eee73f973c5e9fbe4047a6fa84a75bc9d40"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2021-mndwi-0397890d5f93962c31ef3a37eea66b81ae13b7a8a219eef4b310b44f3146d97b.png",
+      "bytes": 1392667,
+      "sha256": "0397890d5f93962c31ef3a37eea66b81ae13b7a8a219eef4b310b44f3146d97b"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2021-natural-feb5d8a4e008f808553b6466c6c606a89d3cc16d6738309b63190155bee85f35.png",
+      "bytes": 2024104,
+      "sha256": "feb5d8a4e008f808553b6466c6c606a89d3cc16d6738309b63190155bee85f35"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2021-ndmi-f34e9124c19f286fcaaabc142c8dd7cc056cc4b6134cc80b24dbd13fd9baf8b7.png",
+      "bytes": 1478084,
+      "sha256": "f34e9124c19f286fcaaabc142c8dd7cc056cc4b6134cc80b24dbd13fd9baf8b7"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2021-ndvi-3a48999ecc02d873342fdb3c19476e8862cd065fc4ea25b7747b9b4258476a57.png",
+      "bytes": 1406422,
+      "sha256": "3a48999ecc02d873342fdb3c19476e8862cd065fc4ea25b7747b9b4258476a57"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2021-quality-d916a145bde90c05b6a29cc197fae590fbc89aa067b10b87a3ff839deb81c2db.png",
+      "bytes": 66267,
+      "sha256": "d916a145bde90c05b6a29cc197fae590fbc89aa067b10b87a3ff839deb81c2db"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2021-swir-bd3d08770b59680e224e8f1b9c6415c96ba50a4bcdc7396b1f5fbb7fd09cf831.png",
+      "bytes": 2101734,
+      "sha256": "bd3d08770b59680e224e8f1b9c6415c96ba50a4bcdc7396b1f5fbb7fd09cf831"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2021-urban-77479cc28ab25dec8bb742fa8b77e61cf2e100a7efa474aed6ccc00e0d76fa64.png",
+      "bytes": 2166212,
+      "sha256": "77479cc28ab25dec8bb742fa8b77e61cf2e100a7efa474aed6ccc00e0d76fa64"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2022-2023-change-6faa78a3ca9f260374a51f64a4437f24aef26da9684f707ad4f33c0609f20de3.png",
+      "bytes": 109871,
+      "sha256": "6faa78a3ca9f260374a51f64a4437f24aef26da9684f707ad4f33c0609f20de3"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2022-2024-change-1a4290ee2e4c5f4191cb86030c1a738f8dd1d664389ab246bae5e09f1e258616.png",
+      "bytes": 124731,
+      "sha256": "1a4290ee2e4c5f4191cb86030c1a738f8dd1d664389ab246bae5e09f1e258616"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2022-2025-change-b0073dd59866a5e33b5ba024b0d52865fa23df3ae8fde35bd085081a99523aa0.png",
+      "bytes": 107822,
+      "sha256": "b0073dd59866a5e33b5ba024b0d52865fa23df3ae8fde35bd085081a99523aa0"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2022-agriculture-a96cb018557b556b97068ad1327dd06945fdc94261b4c6a1d9a1d949196e819d.png",
+      "bytes": 1970651,
+      "sha256": "a96cb018557b556b97068ad1327dd06945fdc94261b4c6a1d9a1d949196e819d"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2022-mndwi-df964d49dd02efcc9e07d98038bcd03f0670ed18c83b7c46217af20131329491.png",
+      "bytes": 1357011,
+      "sha256": "df964d49dd02efcc9e07d98038bcd03f0670ed18c83b7c46217af20131329491"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2022-natural-36d4deb53ed6871212ba86637e325d7af6c0e9bd6b6bbdd12e48b3858cb22ce0.png",
+      "bytes": 1893666,
+      "sha256": "36d4deb53ed6871212ba86637e325d7af6c0e9bd6b6bbdd12e48b3858cb22ce0"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2022-ndmi-f47778ed6b4e0130ea4ea31d87825d5ec9e954e535667930b946f809a5879335.png",
+      "bytes": 1369249,
+      "sha256": "f47778ed6b4e0130ea4ea31d87825d5ec9e954e535667930b946f809a5879335"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2022-ndvi-f2750f1ac8f1643b195c2ae275bdb00ff7cb80cd814494b53b8b2712163ba98e.png",
+      "bytes": 1339067,
+      "sha256": "f2750f1ac8f1643b195c2ae275bdb00ff7cb80cd814494b53b8b2712163ba98e"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2022-quality-1dbec415fc1feec93d53a43eba2b7f7ab38fca3f6c269d3952eb29d0e764a54f.png",
+      "bytes": 68170,
+      "sha256": "1dbec415fc1feec93d53a43eba2b7f7ab38fca3f6c269d3952eb29d0e764a54f"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2022-swir-0fb5d19b6d59d859cdc879205e14035ce52d4ac068a3638138faafb76b57ff76.png",
+      "bytes": 1991816,
+      "sha256": "0fb5d19b6d59d859cdc879205e14035ce52d4ac068a3638138faafb76b57ff76"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2022-urban-b5aaddb6f5aded8e2aef25f21586711e9d2c8e0f8aeb21651b388001f18dd565.png",
+      "bytes": 2042720,
+      "sha256": "b5aaddb6f5aded8e2aef25f21586711e9d2c8e0f8aeb21651b388001f18dd565"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2023-2024-change-b08c48663e99cffa3a0b994da2cb62df1b327c4c03bf94d11da55a27364c5407.png",
+      "bytes": 124116,
+      "sha256": "b08c48663e99cffa3a0b994da2cb62df1b327c4c03bf94d11da55a27364c5407"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2023-2025-change-db06ae622156e2d9cf1bec520c8049e750dd84f6841f8f8bdc3fa203178bd5ad.png",
+      "bytes": 132837,
+      "sha256": "db06ae622156e2d9cf1bec520c8049e750dd84f6841f8f8bdc3fa203178bd5ad"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2023-agriculture-e878cd3efe24790d2ac47bbf7f1531a689df8c040f9e0e8a5a5607769336a2e5.png",
+      "bytes": 2140427,
+      "sha256": "e878cd3efe24790d2ac47bbf7f1531a689df8c040f9e0e8a5a5607769336a2e5"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2023-mndwi-8e76f54865ec94b02b24b8c5bd21aed78384df6cf323da8fdfff8a480b5a2a11.png",
+      "bytes": 1386696,
+      "sha256": "8e76f54865ec94b02b24b8c5bd21aed78384df6cf323da8fdfff8a480b5a2a11"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2023-natural-ccf904ab34c3fd3933ea84e2699d02e1456048dd3baa9b1d50528fc2f4d202b2.png",
+      "bytes": 2028489,
+      "sha256": "ccf904ab34c3fd3933ea84e2699d02e1456048dd3baa9b1d50528fc2f4d202b2"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2023-ndmi-ce2efd7be0adf7e1a322953b904c1731cc997edb747ee622b56fce826ab92dc6.png",
+      "bytes": 1540256,
+      "sha256": "ce2efd7be0adf7e1a322953b904c1731cc997edb747ee622b56fce826ab92dc6"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2023-ndvi-387d3c3367df87f18e10cb46bf0bb5a2ed9e5fb2e3aaa34175ae4bcdbd40a51c.png",
+      "bytes": 1430217,
+      "sha256": "387d3c3367df87f18e10cb46bf0bb5a2ed9e5fb2e3aaa34175ae4bcdbd40a51c"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2023-quality-56515f23d11f1eb576bc4ee08782a07a7e5ad155a9eb580f4556ac2dd3c91dfa.png",
+      "bytes": 49203,
+      "sha256": "56515f23d11f1eb576bc4ee08782a07a7e5ad155a9eb580f4556ac2dd3c91dfa"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2023-swir-4b99b9a858cf01a484be6b149d875c7b6fc4264b7cb23f3b6e28943c9a3396eb.png",
+      "bytes": 2181305,
+      "sha256": "4b99b9a858cf01a484be6b149d875c7b6fc4264b7cb23f3b6e28943c9a3396eb"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2023-urban-a888042ed26e0e3a675f66b5990f1e6a500f54651dac1cee2446cb3c89e4ab14.png",
+      "bytes": 2216618,
+      "sha256": "a888042ed26e0e3a675f66b5990f1e6a500f54651dac1cee2446cb3c89e4ab14"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2024-2025-change-8a8570b0f9a1a52a41d5163829d08e2ca38214ea36565fc1deb1c7bd5fa23889.png",
+      "bytes": 141268,
+      "sha256": "8a8570b0f9a1a52a41d5163829d08e2ca38214ea36565fc1deb1c7bd5fa23889"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2024-agriculture-efe6bdda91674c131bd4997ada78273c45c6a635ae542dd733bceb0d14c7ecc2.png",
+      "bytes": 2142244,
+      "sha256": "efe6bdda91674c131bd4997ada78273c45c6a635ae542dd733bceb0d14c7ecc2"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2024-mndwi-9c02614d3c75c388075afae0244fca72d50f08b9e8c16190fde9c2163335bf2b.png",
+      "bytes": 1368044,
+      "sha256": "9c02614d3c75c388075afae0244fca72d50f08b9e8c16190fde9c2163335bf2b"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2024-natural-4bc8863293c4f169f186658365193013ef1275df8753d773a613f729e1494849.png",
+      "bytes": 2072868,
+      "sha256": "4bc8863293c4f169f186658365193013ef1275df8753d773a613f729e1494849"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2024-ndmi-40b4f4edc1c7e94207cf64025375cd33ba450ad5639313cd21f91191ef4ac099.png",
+      "bytes": 1556877,
+      "sha256": "40b4f4edc1c7e94207cf64025375cd33ba450ad5639313cd21f91191ef4ac099"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2024-ndvi-61c805e5b19707b5ebdaa4927d99a844a435398ae20b56e82feba76cf68241bb.png",
+      "bytes": 1439979,
+      "sha256": "61c805e5b19707b5ebdaa4927d99a844a435398ae20b56e82feba76cf68241bb"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2024-quality-50d21bfd3aa921f9c7957c02b53a23ef8617c73e5974666f9b4f1d3ceac7c6d5.png",
+      "bytes": 43359,
+      "sha256": "50d21bfd3aa921f9c7957c02b53a23ef8617c73e5974666f9b4f1d3ceac7c6d5"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2024-swir-1c4d2da0cb2708cc5a5ac58418d67817954387678ea798acda5c2c071bf17ba8.png",
+      "bytes": 2194324,
+      "sha256": "1c4d2da0cb2708cc5a5ac58418d67817954387678ea798acda5c2c071bf17ba8"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2024-urban-67682bc76cf443afb82eff14c30d444a88542b3405f8b637d997867a67a3e6d6.png",
+      "bytes": 2235452,
+      "sha256": "67682bc76cf443afb82eff14c30d444a88542b3405f8b637d997867a67a3e6d6"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2025-agriculture-42928ed50b28aa7d9754a121128a14cb3f8207ad6ec22449402d7b16ba4c1cd3.png",
+      "bytes": 2311972,
+      "sha256": "42928ed50b28aa7d9754a121128a14cb3f8207ad6ec22449402d7b16ba4c1cd3"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2025-mndwi-d35e51c3891e9859d9d7f0deb39e503c0c1d4ef98c199dfaa92f91516fb2e00a.png",
+      "bytes": 1551071,
+      "sha256": "d35e51c3891e9859d9d7f0deb39e503c0c1d4ef98c199dfaa92f91516fb2e00a"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2025-natural-a6bb66db9d21b22678378812164bb7c4e4205122ff397e1248502acb9dfddc8e.png",
+      "bytes": 2160785,
+      "sha256": "a6bb66db9d21b22678378812164bb7c4e4205122ff397e1248502acb9dfddc8e"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2025-ndmi-2c8e546754852bb6132a84c2e48cc3e3730f12309251208464f0646c61b97fae.png",
+      "bytes": 1579879,
+      "sha256": "2c8e546754852bb6132a84c2e48cc3e3730f12309251208464f0646c61b97fae"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2025-ndvi-8c9908d61402860cced6683e4e0cb7b046dee2c56387de9b976f18476baa7fb9.png",
+      "bytes": 1507732,
+      "sha256": "8c9908d61402860cced6683e4e0cb7b046dee2c56387de9b976f18476baa7fb9"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2025-quality-c0c75e1166b7e85a837aca2e44ec191061233ef35c540ffb66444b21c2e83508.png",
+      "bytes": 24529,
+      "sha256": "c0c75e1166b7e85a837aca2e44ec191061233ef35c540ffb66444b21c2e83508"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2025-swir-b96dbc215963d48c5e8a688bb244a02c40e3fb2ae409d8f707e0bd1afeac0d17.png",
+      "bytes": 2335569,
+      "sha256": "b96dbc215963d48c5e8a688bb244a02c40e3fb2ae409d8f707e0bd1afeac0d17"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/landsat-2025-urban-7f7b46e86e2bde11468fd940d89fd6ea63bf864f085e521358f930b13ad81067.png",
+      "bytes": 2365215,
+      "sha256": "7f7b46e86e2bde11468fd940d89fd6ea63bf864f085e521358f930b13ad81067"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2020-2021-change-72b42ca2a9cbfa990ecc084ca7ebb93905f117f4f65ae623ae7d6d53cd3010b0.png",
+      "bytes": 90244,
+      "sha256": "72b42ca2a9cbfa990ecc084ca7ebb93905f117f4f65ae623ae7d6d53cd3010b0"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2020-2022-change-e0ea47e01043bcee8f6e877bdb4c4946d02d1772f3178943c2b2fd6d32ca7401.png",
+      "bytes": 103041,
+      "sha256": "e0ea47e01043bcee8f6e877bdb4c4946d02d1772f3178943c2b2fd6d32ca7401"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2020-2023-change-fceeea14062e236cf17a6a41f657a426cc410ca7db7c8ef0a227bb6578a7ec2a.png",
+      "bytes": 118522,
+      "sha256": "fceeea14062e236cf17a6a41f657a426cc410ca7db7c8ef0a227bb6578a7ec2a"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2020-2024-change-b4af3adcdcab9138004bf9a7a50d8b81fdb381b580ec21e17c817fcf6e05259f.png",
+      "bytes": 108924,
+      "sha256": "b4af3adcdcab9138004bf9a7a50d8b81fdb381b580ec21e17c817fcf6e05259f"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2020-2025-change-10604c021db0196331836e8f59cf317712ec0f7879d4dc15ef5090fe1d12310c.png",
+      "bytes": 112019,
+      "sha256": "10604c021db0196331836e8f59cf317712ec0f7879d4dc15ef5090fe1d12310c"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2020-cir-507b0232e835434a456f76f6e240f790fd08d48a02e1b914477fbf326b582518.png",
+      "bytes": 2304987,
+      "sha256": "507b0232e835434a456f76f6e240f790fd08d48a02e1b914477fbf326b582518"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2020-natural-e6e903a450e64e9476ccef77cb999b1b37711849e64a69270110e3319e9313e7.png",
+      "bytes": 2287225,
+      "sha256": "e6e903a450e64e9476ccef77cb999b1b37711849e64a69270110e3319e9313e7"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2020-nbr-112ade86f9509e0d6e0216954bc3b7b5d32d6e7a4cd063f6cc39c92949881700.png",
+      "bytes": 1653546,
+      "sha256": "112ade86f9509e0d6e0216954bc3b7b5d32d6e7a4cd063f6cc39c92949881700"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2020-ndvi-1a8627b5ccbe8145d1d44063019ab6fd3fbb799a53a338954d398207ec868dc4.png",
+      "bytes": 1568509,
+      "sha256": "1a8627b5ccbe8145d1d44063019ab6fd3fbb799a53a338954d398207ec868dc4"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2020-ndwi-1cf12a1900be26c84fccd2ba9c039269d8d58cd6c8db59797356c84651f44d50.png",
+      "bytes": 1553086,
+      "sha256": "1cf12a1900be26c84fccd2ba9c039269d8d58cd6c8db59797356c84651f44d50"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2020-quality-2269d36cc8c7bc3a33e4fce7014a63fd4040a1976df6203e45284144fbfc6656.png",
+      "bytes": 110135,
+      "sha256": "2269d36cc8c7bc3a33e4fce7014a63fd4040a1976df6203e45284144fbfc6656"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2021-2022-change-b6ed3a0afd46ccf91db2b3e4195683369efcab4bdeecf6577dda10c237479e16.png",
+      "bytes": 92675,
+      "sha256": "b6ed3a0afd46ccf91db2b3e4195683369efcab4bdeecf6577dda10c237479e16"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2021-2023-change-ce6dfa51fd3bd1c96da45635b44ef0116d1b070d7cf07b72f7cee97d13e89068.png",
+      "bytes": 113979,
+      "sha256": "ce6dfa51fd3bd1c96da45635b44ef0116d1b070d7cf07b72f7cee97d13e89068"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2021-2024-change-97baed36261e5100fe73045beed90f3c086cef83bfaa9d6573157e33addc825a.png",
+      "bytes": 103040,
+      "sha256": "97baed36261e5100fe73045beed90f3c086cef83bfaa9d6573157e33addc825a"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2021-2025-change-60a58ce4f3ab1e15e4e236447edd8139492759ce92ec46a71d00c9a744614175.png",
+      "bytes": 106026,
+      "sha256": "60a58ce4f3ab1e15e4e236447edd8139492759ce92ec46a71d00c9a744614175"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2021-cir-882df0f35864c6a44ca7f4c61a11af53f659be8001525ccb028d83f2879f7de3.png",
+      "bytes": 2326576,
+      "sha256": "882df0f35864c6a44ca7f4c61a11af53f659be8001525ccb028d83f2879f7de3"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2021-natural-31b84bf49447c29b622929f38d8ff4d3b5e867d7af6e1eddc27f70914e9dde83.png",
+      "bytes": 2313401,
+      "sha256": "31b84bf49447c29b622929f38d8ff4d3b5e867d7af6e1eddc27f70914e9dde83"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2021-nbr-b850c7ddacfd2ff56b52253362cda70345d0e78929b8e40b6d50123c1f636f24.png",
+      "bytes": 1656269,
+      "sha256": "b850c7ddacfd2ff56b52253362cda70345d0e78929b8e40b6d50123c1f636f24"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2021-ndvi-b56c6b520a7b35cbbbc0f2be1465c4daade65341c8e4d02c8942eb28909b99bd.png",
+      "bytes": 1574361,
+      "sha256": "b56c6b520a7b35cbbbc0f2be1465c4daade65341c8e4d02c8942eb28909b99bd"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2021-ndwi-7b49bf065406ea93522ddc0649e72efa42c3c4f623e2c46d8d916aeb94fed57c.png",
+      "bytes": 1561869,
+      "sha256": "7b49bf065406ea93522ddc0649e72efa42c3c4f623e2c46d8d916aeb94fed57c"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2021-quality-bf2f554495db52db5940e9b071fa34c1b85f758761dac895dfaf6c64383f401c.png",
+      "bytes": 107549,
+      "sha256": "bf2f554495db52db5940e9b071fa34c1b85f758761dac895dfaf6c64383f401c"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2022-2023-change-08321f2e5a675cd69a7989353b6ea60ebe511ef96d9ac2215f73521bb123baf1.png",
+      "bytes": 113209,
+      "sha256": "08321f2e5a675cd69a7989353b6ea60ebe511ef96d9ac2215f73521bb123baf1"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2022-2024-change-ed9a6d76e1c3c6fd490fe140ef6e46a4cc9c54f706e557b61f14d5637c392b90.png",
+      "bytes": 101635,
+      "sha256": "ed9a6d76e1c3c6fd490fe140ef6e46a4cc9c54f706e557b61f14d5637c392b90"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2022-2025-change-31b0e134a56bb60ecd63fd072bf52b2d866e03a714783bc0c45a5796c3ea5eff.png",
+      "bytes": 99100,
+      "sha256": "31b0e134a56bb60ecd63fd072bf52b2d866e03a714783bc0c45a5796c3ea5eff"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2022-cir-197def495a9eedd973d34a791c1947760925ae79f10df9b4b993dfb6a560520c.png",
+      "bytes": 2236422,
+      "sha256": "197def495a9eedd973d34a791c1947760925ae79f10df9b4b993dfb6a560520c"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2022-natural-7bfb0825a25372d8afff3eb29754eced51a8f5226a7badf4d044f7bff6529ef0.png",
+      "bytes": 2164055,
+      "sha256": "7bfb0825a25372d8afff3eb29754eced51a8f5226a7badf4d044f7bff6529ef0"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2022-nbr-3122eeb3f0f04eff0d2319efd2ff4ab6633badb9d3ef6cea6ce2d914fd853dac.png",
+      "bytes": 1623962,
+      "sha256": "3122eeb3f0f04eff0d2319efd2ff4ab6633badb9d3ef6cea6ce2d914fd853dac"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2022-ndvi-98e2483bf51a438ee08f11bad19dba23fd78d9f0f2e2298e1344a2bf96aa1bff.png",
+      "bytes": 1514174,
+      "sha256": "98e2483bf51a438ee08f11bad19dba23fd78d9f0f2e2298e1344a2bf96aa1bff"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2022-ndwi-466e9afd70b36be5802f0e99b8376bdadce9d9de5629750114a26aa281aa525c.png",
+      "bytes": 1515640,
+      "sha256": "466e9afd70b36be5802f0e99b8376bdadce9d9de5629750114a26aa281aa525c"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2022-quality-8e6d3d7d53be93924dcc69f86505f3979287a32f58741750462d9f9e607c659b.png",
+      "bytes": 103866,
+      "sha256": "8e6d3d7d53be93924dcc69f86505f3979287a32f58741750462d9f9e607c659b"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2023-2024-change-d6e519e650efd5c7d88b709c291740f17b0463c21491c5a76322283a4bedf903.png",
+      "bytes": 100040,
+      "sha256": "d6e519e650efd5c7d88b709c291740f17b0463c21491c5a76322283a4bedf903"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2023-2025-change-f9b9ae69af1c4c0d310e80f4f13b951b79fb4ed1b833e2907fb66b5498e643b7.png",
+      "bytes": 109866,
+      "sha256": "f9b9ae69af1c4c0d310e80f4f13b951b79fb4ed1b833e2907fb66b5498e643b7"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2023-cir-79006b64e66838a7ef665a041ab82be40ddd24b9bdbc5898b76bc93847cf4943.png",
+      "bytes": 2326869,
+      "sha256": "79006b64e66838a7ef665a041ab82be40ddd24b9bdbc5898b76bc93847cf4943"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2023-natural-6bccdb369dd467ff13599897665d9348e57970940b4ac3c411cf6045b9e83ca7.png",
+      "bytes": 2197440,
+      "sha256": "6bccdb369dd467ff13599897665d9348e57970940b4ac3c411cf6045b9e83ca7"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2023-nbr-fa331140fe7a655449b760202a90b04a872d43fefb578ac23c9f74955d2a6b26.png",
+      "bytes": 1711493,
+      "sha256": "fa331140fe7a655449b760202a90b04a872d43fefb578ac23c9f74955d2a6b26"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2023-ndvi-0a27346d06de27295709b0f96bb1d06cbf88b57352509cebe388ac366a3c7607.png",
+      "bytes": 1525518,
+      "sha256": "0a27346d06de27295709b0f96bb1d06cbf88b57352509cebe388ac366a3c7607"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2023-ndwi-2382f2bd836d721fc5ef7c623d22741a8b74c80afe66508fe7975e5a29f01bb0.png",
+      "bytes": 1508807,
+      "sha256": "2382f2bd836d721fc5ef7c623d22741a8b74c80afe66508fe7975e5a29f01bb0"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2023-quality-78aea53ddd20d0e8f38e481d242c9634da0ff2645a01eb62a8b510849be7751b.png",
+      "bytes": 49666,
+      "sha256": "78aea53ddd20d0e8f38e481d242c9634da0ff2645a01eb62a8b510849be7751b"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2024-2025-change-03f43c22f8d82875f4bc1699958e0ca37488b74855aa2cf8d8b810e75c438a41.png",
+      "bytes": 86418,
+      "sha256": "03f43c22f8d82875f4bc1699958e0ca37488b74855aa2cf8d8b810e75c438a41"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2024-cir-0b0923de56561fa38ac672c96a83f21a90851055508cff982f032b5d3487aed8.png",
+      "bytes": 2275103,
+      "sha256": "0b0923de56561fa38ac672c96a83f21a90851055508cff982f032b5d3487aed8"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2024-natural-21d2f16716ad33bfe459ae304e7b03efc8bfbaf1848ce3185e8e639205b6e5bb.png",
+      "bytes": 2145775,
+      "sha256": "21d2f16716ad33bfe459ae304e7b03efc8bfbaf1848ce3185e8e639205b6e5bb"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2024-nbr-5220e76d8cf54cbbdce846184dd2018046cfc715202e06c1cfaae25ac53ff77a.png",
+      "bytes": 1702317,
+      "sha256": "5220e76d8cf54cbbdce846184dd2018046cfc715202e06c1cfaae25ac53ff77a"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2024-ndvi-2a2c581afbcb29bd40631ee4999dde2a15a733b204fa3a928609afb57264b358.png",
+      "bytes": 1501155,
+      "sha256": "2a2c581afbcb29bd40631ee4999dde2a15a733b204fa3a928609afb57264b358"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2024-ndwi-98df344ee2279dc3d846503d9b7988ec03e4c13a56c29ab6df051068084610c6.png",
+      "bytes": 1487816,
+      "sha256": "98df344ee2279dc3d846503d9b7988ec03e4c13a56c29ab6df051068084610c6"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2024-quality-e4ee0372f9dedc8fe06bc543123b85c55657f52cd8f22a8a9f9fdc8002b2e94b.png",
+      "bytes": 52124,
+      "sha256": "e4ee0372f9dedc8fe06bc543123b85c55657f52cd8f22a8a9f9fdc8002b2e94b"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2025-cir-8313b3351e02b62a786cee95e93dd99e7cc10430ac80a9dbd3c553a875ac5b20.png",
+      "bytes": 2307527,
+      "sha256": "8313b3351e02b62a786cee95e93dd99e7cc10430ac80a9dbd3c553a875ac5b20"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2025-natural-8f22a7333e42d561df46f01b44f76f2f23b790f8cde57bf7e9121c3462d1b843.png",
+      "bytes": 2177449,
+      "sha256": "8f22a7333e42d561df46f01b44f76f2f23b790f8cde57bf7e9121c3462d1b843"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2025-nbr-bfcff4019465002c8f6ca0dd03dce7d2aae0e9df071e22c393970cf2d2df9c89.png",
+      "bytes": 1680533,
+      "sha256": "bfcff4019465002c8f6ca0dd03dce7d2aae0e9df071e22c393970cf2d2df9c89"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2025-ndvi-e8167649e1693322dc4500c0a37f7b48aad420b541916563d93d06aae6cb31ba.png",
+      "bytes": 1529517,
+      "sha256": "e8167649e1693322dc4500c0a37f7b48aad420b541916563d93d06aae6cb31ba"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2025-ndwi-1b7a69b652a785629a9a616c6a5b2cd21aaeed72054dfc0c94b0e82e62a2354b.png",
+      "bytes": 1522999,
+      "sha256": "1b7a69b652a785629a9a616c6a5b2cd21aaeed72054dfc0c94b0e82e62a2354b"
+    },
+    {
+      "path": "data/curated/explorer/west-java-province/optical/sentinel-2-2025-quality-57debd7713b236f083323b8ebb12efccd6f0ec72dc21efc1eda52521f5e06fb9.png",
+      "bytes": 73469,
+      "sha256": "57debd7713b236f083323b8ebb12efccd6f0ec72dc21efc1eda52521f5e06fb9"
+    },
+    {
+      "path": "data/raw/explorer/palu-2018/palu_oli_2018266_lrg.jpg",
+      "bytes": 1043070,
+      "sha256": "73c1458485a2505b3cf8c1f5d416e7627786f4c46b8c9958aebe1d1b25559d3a"
+    },
+    {
+      "path": "data/raw/explorer/palu-2018/palu_oli_2018275_lrg.jpg",
+      "bytes": 1062809,
+      "sha256": "b286cd6666b01b9374a23e52a909b5aeba632b5e3ea1b15a797f32b6db37b1b7"
+    },
+    {
+      "path": "data/raw/explorer/province/esri-v003/2020/48M_20200101-20210101.receipt.json",
+      "bytes": 938,
+      "sha256": "12b2756257a226269b0cdaaff5cc6c625feb2b8d6fea0073b0c2586e82ebdbe8"
+    },
+    {
+      "path": "data/raw/explorer/province/esri-v003/2020/48M_20200101-20210101.tif",
+      "bytes": 139102310,
+      "sha256": "fe37bab86252e8520097146d3b04476cc92153f88cce9b724c50455302fa6d6d"
+    },
+    {
+      "path": "data/raw/explorer/province/esri-v003/2021/48M_20210101-20220101.receipt.json",
+      "bytes": 938,
+      "sha256": "b32fe5232060d2e04949c9bbb42581402f63e62478ee7a318cb2e734beba1fd0"
+    },
+    {
+      "path": "data/raw/explorer/province/esri-v003/2021/48M_20210101-20220101.tif",
+      "bytes": 137540759,
+      "sha256": "436ccfbec48e7530d68ea58c1f813ad6df6258a7323f5d6d480ef06153637564"
+    },
+    {
+      "path": "data/raw/explorer/province/esri-v003/2022/48M_20220101-20230101.receipt.json",
+      "bytes": 938,
+      "sha256": "22b43506e970289cb8ceb47726cc0f62f55fd2a785111115990ad5f2b11d9152"
+    },
+    {
+      "path": "data/raw/explorer/province/esri-v003/2022/48M_20220101-20230101.tif",
+      "bytes": 139474410,
+      "sha256": "60583194822b8d1736d14369bdc2823064d69c9f6e3ac7958832d41048174c5f"
+    },
+    {
+      "path": "data/raw/explorer/province/esri-v003/2023/48M_20230101-20240101.receipt.json",
+      "bytes": 938,
+      "sha256": "df0d7683bf8d4b2dbcd07a5f71fb945b99142250baf05481177fc42ae6cbfe95"
+    },
+    {
+      "path": "data/raw/explorer/province/esri-v003/2023/48M_20230101-20240101.tif",
+      "bytes": 120936446,
+      "sha256": "7d33e3c8e792356155673c9aba4cbd7ca3bdf0a2eedbc19a2c23d0cacde64bd2"
+    },
+    {
+      "path": "data/raw/explorer/province/esri-v003/2024/48M_20240101-20241231.receipt.json",
+      "bytes": 938,
+      "sha256": "d2ed3d96ba4807182ae8123ebb1b06062ab642cd16fe53e079818e1fcfd36987"
+    },
+    {
+      "path": "data/raw/explorer/province/esri-v003/2024/48M_20240101-20241231.tif",
+      "bytes": 121643198,
+      "sha256": "234554863f5077404aa95d44dd2a1598e0b2515ce918f0248a6dec1c7e7c2579"
+    },
+    {
+      "path": "data/raw/explorer/province/esri-v003/2025/48M_20250101-20251231.receipt.json",
+      "bytes": 938,
+      "sha256": "30ca92144f1ba4e5e18ed8fc40c7dcd354daeab1d755b7afbab554608539ec93"
+    },
+    {
+      "path": "data/raw/explorer/province/esri-v003/2025/48M_20250101-20251231.tif",
+      "bytes": 123008438,
+      "sha256": "72e7c053f7c7b9fcfd84dc4151e97e372869dd7984b2f872999a5893ecc5ee28"
+    },
+    {
+      "path": "evidence/onemap_sentinel/audit-20261124/boundary/banten.geojson",
+      "bytes": 505051,
+      "sha256": "2573e07ddc7cd5c371d4268dc11cd6290edffe17faf98819b4f56b17a2cfb41e"
+    },
+    {
+      "path": "evidence/onemap_sentinel/audit-20261124/boundary/big-layer-metadata.json",
+      "bytes": 23423,
+      "sha256": "cc778199a0cd21148551667cbfda3bf515c4bafae931589c31679fc365fa85ab"
+    },
+    {
+      "path": "evidence/onemap_sentinel/audit-20261124/boundary/boundary.geojson",
+      "bytes": 5255501,
+      "sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423"
+    },
+    {
+      "path": "evidence/onemap_sentinel/audit-20261124/boundary/east_java.geojson",
+      "bytes": 2543433,
+      "sha256": "937762c4db03c62ec7ce06c045971dd077fb1eea2916f4e12c899dd33853578e"
+    },
+    {
+      "path": "evidence/onemap_sentinel/audit-20261124/boundary/gorontalo.geojson",
+      "bytes": 524808,
+      "sha256": "d18073eb12fdb54a129b36ff2a356da2edef24547cb96a8158cc9ae6de9a4bdb"
+    },
+    {
+      "path": "evidence/onemap_sentinel/audit-20261124/boundary/receipt.json",
+      "bytes": 2833,
+      "sha256": "913d2938718fe60efc62b7379ba05e776ae5407a554bd4191a384ce4538535f4"
+    },
+    {
+      "path": "evidence/onemap_sentinel/audit-20261124/boundary/south_sulawesi.geojson",
+      "bytes": 1931460,
+      "sha256": "bcb349b311f570cbcfd8e47239c8a228644e0008435083a6d14bf72509f84d10"
+    },
+    {
+      "path": "evidence/onemap_sentinel/audit-20261124/boundary/southeast_sulawesi.geojson",
+      "bytes": 2086259,
+      "sha256": "c356c57b3ab6d55112d5b51f8f8e6bb1c3714ca77a65b0abff08a204c8de9668"
+    },
+    {
+      "path": "evidence/onemap_sentinel/audit-20261124/boundary/west_java.geojson",
+      "bytes": 1503977,
+      "sha256": "903d34de4ab7959d01557d5a76c5429b0817232ea6a128067094f9ac7a2afbfd"
+    },
+    {
+      "path": "evidence/westjava/annual-coverage-20261129.json",
+      "bytes": 9722,
+      "sha256": "56b18d6d8f78d9357cd36ac40249e984f5f94e4a92537b6b7541dd1f8d8d6477"
+    }
+  ]
+}

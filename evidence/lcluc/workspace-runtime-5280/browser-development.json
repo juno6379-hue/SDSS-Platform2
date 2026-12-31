@@ -1,0 +1,63 @@
+{
+  "checked_at": "2026-12-31T04:55:01.539346+00:00",
+  "origin": "http://127.0.0.1:5314",
+  "api_origin": "http://127.0.0.1:5280",
+  "regions": {
+    "banten": {
+      "selected_years": [
+        2020,
+        2025
+      ],
+      "png_http": [
+        200,
+        200
+      ]
+    },
+    "west_java": {
+      "selected_years": [
+        2020,
+        2025
+      ],
+      "png_http": [
+        200,
+        200
+      ]
+    }
+  },
+  "six_region_swipe_control_check": "VERIFIED_REAL",
+  "regions_map_order": [
+    "banten",
+    "west_java",
+    "east_java",
+    "south_sulawesi",
+    "gorontalo",
+    "southeast_sulawesi"
+  ],
+  "two_panel_swipe": {
+    "regions": [
+      "banten",
+      "west_java"
+    ],
+    "split_keyboard_percent": 51,
+    "reset_percent": 50,
+    "single_view": true
+  },
+  "top_filter_controls": {
+    "data_type": "transition-matrix, eight rows",
+    "presentation_modes": [
+      "single",
+      "swipe"
+    ]
+  },
+  "image_failure_injection": {
+    "case": "West Java comparison PNG",
+    "forced_http": 409,
+    "webgl_canvas_count": 2,
+    "autoplay_disabled": true,
+    "visible_error": true,
+    "retry_http_real": 200
+  },
+  "injected_error_status": "TESTED_SYNTHETIC",
+  "preview_and_ui_status": "VERIFIED_REAL",
+  "separate_scope": "local development bundle uses the existing 5280 API and real imagery"
+}

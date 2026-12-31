@@ -1,0 +1,243 @@
+{
+  "checked_at": "2026-12-31T04:45:15.066509+00:00",
+  "origin": "http://127.0.0.1:5280",
+  "regions": {
+    "banten": {
+      "esri": [
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "published_optical_observation_years": {
+        "sentinel-2": [
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "landsat": [
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      }
+    },
+    "west_java": {
+      "esri": [
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "published_optical_observation_years": {
+        "sentinel-2": [
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "landsat": [
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      }
+    },
+    "east_java": {
+      "esri": [
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "published_optical_observation_years": {
+        "sentinel-2": [
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      }
+    },
+    "south_sulawesi": {
+      "esri": [
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "published_optical_observation_years": {
+        "sentinel-2": [
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      }
+    },
+    "gorontalo": {
+      "esri": [
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "published_optical_observation_years": {
+        "sentinel-2": [
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      }
+    },
+    "southeast_sulawesi": {
+      "esri": [
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "published_optical_observation_years": {
+        "sentinel-2": [
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      }
+    }
+  },
+  "analyses": {
+    "/api/lcluc/banten-province-comparison?from_year=2020&to_year=2025": {
+      "status": 200,
+      "keys": [
+        "schema_version",
+        "boundary_sha256",
+        "boundary_approval",
+        "region",
+        "scope",
+        "source",
+        "grid_crs",
+        "grid_resolution_m",
+        "boundary_area_ha",
+        "independent_accuracy_measured",
+        "classes",
+        "annual_area",
+        "spatial",
+        "annual",
+        "from_year",
+        "to_year",
+        "common_valid_area_ha",
+        "changed_area_ha",
+        "change_rate_pct",
+        "transition_matrix_ha"
+      ],
+      "type": "dict"
+    },
+    "/api/lcluc/west-java-province/comparison?from_year=2020&to_year=2025": {
+      "status": 200,
+      "keys": [
+        "schema_version",
+        "region",
+        "region_name",
+        "scope",
+        "boundary_sha256",
+        "grid_crs",
+        "grid_resolution_m",
+        "source",
+        "boundary_area_ha",
+        "boundary_approval",
+        "independent_accuracy_measured",
+        "classes",
+        "annual_area",
+        "from_year",
+        "to_year",
+        "common_valid_area_ha",
+        "changed_area_ha",
+        "change_rate_pct",
+        "transition_matrix_ha",
+        "spatial",
+        "annual"
+      ],
+      "type": "dict"
+    },
+    "/api/lcluc/banten-sentinel-explorer": {
+      "status": 200,
+      "keys": [
+        "region",
+        "spectral_years",
+        "cover_years",
+        "change_pairs"
+      ],
+      "type": "dict"
+    },
+    "/api/lcluc/banten-landsat": {
+      "status": 200,
+      "keys": [
+        "region",
+        "annual",
+        "periods",
+        "archive_checks",
+        "band_profiles"
+      ],
+      "type": "dict"
+    },
+    "/api/lcluc/banten-province-collection": {
+      "status": 200,
+      "keys": [
+        "esri_years",
+        "sentinel_assets",
+        "sentinel_scenes",
+        "sentinel_status",
+        "sentinel_verified_bytes",
+        "landsat_assets",
+        "landsat_scenes",
+        "optical_qa"
+      ],
+      "type": "dict"
+    },
+    "/api/lcluc/west-java-province/collection": {
+      "status": 200,
+      "keys": [
+        "esri_years",
+        "sentinel_scenes",
+        "landsat_scenes",
+        "optical_qa"
+      ],
+      "type": "dict"
+    }
+  },
+  "verified_image_responses": 84
+}

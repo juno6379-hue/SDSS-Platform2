@@ -14,7 +14,7 @@ import CommonResultReview from './CommonResultReview';
 import TemporalCompare from './TemporalCompare';
 import AgentCenter from './AgentCenter';
 import GeoQuery from './GeoQuery';
-import DashboardReference from './DashboardReference';
+import DashboardReference, {DashboardCollectionEvidence} from './DashboardReference';
 import DataCatalogReference from './DataCatalogReference';
 import CatalogInsights from './CatalogInsights';
 import {COMMON_RESULT_STEP,LCLUC_POSTPROCESS_STEP,parseRoute,routeHash,appHistoryDepth,appHistoryState,navigationResponseCurrent,insightDatasetId,readCatalogSession} from './catalogNavigation';
@@ -200,7 +200,14 @@ export default function App() {
   const datasets = rows(resources.datasets), models = rows(resources.models), analyses = rows(resources.analyses);
   useEffect(()=>{if(step!==1&&route.dataset&&resources.datasets!==undefined&&!errors.datasets&&!datasets.some(row=>String(row.id||row.dataset_id||'')===route.dataset)){const value={...route,dataset:''};history.replaceState(appHistoryState(appHistoryDepth(history.state)),'',routeHash(value));setRoute(value);}},[resources.datasets,errors.datasets,route,step]);
   const connected = resources.health !== undefined && !errors.health;
-  if (step === 0) return <DashboardReference resources={resources} errors={errors} connected={connected} loading={loading} onRefresh={()=>void refresh()} onNavigate={navigate} onOpenModel={id=>{setWorkspaceAgent(id);setWorkspaceTab('input');navigate(24);}}/>;
+  if (step === 0) return <DashboardReference onNavigate={navigate} onOpenModel={id=>{setWorkspaceAgent(id);setWorkspaceTab('input');navigate(24);}}
+    onOpenProvince={id=>{
+      const province=firstGroupProvinces.find(item=>item.id===id);
+      if (!province) return;
+      const bounds=province.provinceBbox as Bbox;
+      setGeometry(undefined);setProvinceGeometry(undefined);setBbox(bounds);setBboxText(bounds.join(','));setMapBounds(bounds);
+      navigate(14);
+    }}/>;
   if(step>=26&&step<=30)return <CatalogInsights step={step} datasetId={route.dataset} datasets={resources.datasets===undefined?undefined:datasets} error={errors.datasets} onNavigate={navigate} onDataset={id=>go(step,id,true)} onBack={previous} onOpenModel={id=>{setWorkspaceAgent(id);setWorkspaceTab('input');navigate(24);}}/>;
   if (step === 1) return <DataCatalogReference datasetId={route.dataset} onDataset={id=>go(1,id)} datasets={resources.datasets===undefined?undefined:datasets} error={errors.datasets} loading={loading} onRefresh={()=>void refresh()} onNavigate={navigate}/>;
   return <div className={currentMenu === 5 ? "app mlops-page" : step===24?"app reference-workspace":step===12||step===13?"app toolbox-page":"app"}><SDSSHeader onSearch={query=>{setCatalogSearch(query);navigate(11);}} onNavigate={navigate} onRefresh={()=>void refresh()} loading={loading} connected={connected}/><PlatformSidebar step={step===25?1:step} connected={connected} onNavigate={navigate}/><main><div className="content">{currentMenu !== 5 && <PlatformContext step={step} agent={workspaceAgent} tab={workspaceTab}/>}{currentMenu !== 5 && import.meta.env.VITE_FIXTURE_MODE === 'true' && <div className="readiness-warning" role="status"><strong>합성 통합시험 전용 · 실제 정확도 아님</strong><span>운영 API·카탈로그와 분리된 임시 시험 화면입니다.</span></div>}{currentMenu !== 5 && <div className="page-heading"><div><span className="eyebrow">SPATIAL DECISION SUPPORT SYSTEM</span><h1>{step === 24 ? 'Model Analysis Workspace' : step===25?'관측자료 검색·다운로드':titleForStep(step)}</h1><p>인도네시아 기후행동을 위한 데이터, 분석, 검증과 의사결정.</p></div><span className="region-badge">◎ INDONESIA</span></div>}
@@ -212,7 +219,7 @@ export default function App() {
         {workspaceTab === 'evidence' && <AgentCenter tools={rows(resources.tools)} models={models} jobs={rows(resources.jobs)} onNavigate={navigate} onStandardLayer={(geo,bounds)=>{setGeometry(geo);setProvinceGeometry(undefined);if(bounds){setBbox(bounds);setMapBounds(bounds);}navigate(14);}}/>}
         {workspaceTab === 'history' && <ResourceList title="실제 서버 Job·Trace" data={resources.jobs} error={errors.jobs}/>}
       </ModelWorkspace>}
-      {step === 10 && <CollectionStatus/>}
+      {step === 10 && <><DashboardCollectionEvidence/><details className="panel"><summary>기존 표본별 수집 재고</summary><CollectionStatus/></details></>}
       {step === 11 && <><section className="panel"><label>등록 데이터 검색<input value={catalogSearch} onChange={e=>setCatalogSearch(e.target.value)} placeholder="ID, 지역, 출처, 메타데이터 검색"/></label><p className="help">서버에서 조회한 등록 데이터의 메타데이터를 검색합니다.</p></section><ResourceList title="데이터 메타데이터·출처" data={resources.datasets===undefined?undefined:datasets.filter(row=>JSON.stringify(row).toLocaleLowerCase().includes(catalogSearch.toLocaleLowerCase()))} error={errors.datasets}/></>}
       {step === 14 && <><MapView bbox={bbox} geometry={geometry} boundary={provinceGeometry} viewBounds={mapBounds}/><AnalysisReview initialSelected={activeAnalysis} analyses={analyses} onView={(geo,bounds)=>{setGeometry(geo);setProvinceGeometry(undefined);if(bounds){setBbox(bounds);setMapBounds(bounds);}}}/></>}
       {(step === 15 || step === 16) && <GeoQuery initialKind={step === 15 ? 'execution' : 'evidence'} analyses={analyses} onAgentCenter={()=>navigate(9)} onReviewResult={id=>{setActiveAnalysis(id);navigate(14);}}/>}

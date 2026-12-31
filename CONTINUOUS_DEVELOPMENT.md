@@ -1,5 +1,9 @@
 # SDSS-Platform2 지속 개발 원장
 
+## First Group 통합 현황판과 LCLUC Workspace 복구
+
+- `VERIFIED_REAL` 5280에서 6개 주 지도, One Map 군·시 129개, 기관 등록부 22건, 반텐·서자바 7개 분석 탭과 반텐 보고서·CSV를 확인했다. [통합 화면 증거](docs/ui/WORKSPACES_5280.md)
+
 ## 2026-12-30 인증 카탈로그 5280 반영
 
 - `VERIFIED_REAL` 5292에서 검증한 카탈로그 API·웹을 기존 5280 작업 원장 및 역할에 연결했다. 실제 6개 KPI·검색·CSV·상세·계보·수집 영수증을 클릭 대조했고 데스크톱·모바일 9개 화면 조건 및 기존 메뉴를 확인했다. [운영·검증 문서](docs/data/CATALOG_DATASET_REGISTRY.md) · [재검증 기록](evidence/datahub/catalog-kpi-5280-release.json)

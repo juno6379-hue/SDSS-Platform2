@@ -961,7 +961,7 @@ function provinceThumbnail(url?: string) {
 }
 
 function LclucSwipeResearchMap({ bounds, region, startYear, endYear, detail, imagery, status, provinceView, onProvinceView,
-  explorer, landsat, opticalPublication, yearOptions, layer, setLayer, downloadsId, onShowMap, onYearChange }: {
+  explorer, landsat, opticalPublication, yearOptions, layer, setLayer, presentation, downloadsId, onShowMap, onYearChange }: {
   bounds: Bounds;
   region: string;
   startYear: number;
@@ -977,6 +977,7 @@ function LclucSwipeResearchMap({ bounds, region, startYear, endYear, detail, ima
   yearOptions: string[];
   layer: string;
   setLayer: (layer: string) => void;
+  presentation?: string;
   downloadsId: string;
   onShowMap: () => void;
   onYearChange: (side: 'start' | 'end', value: string) => void;
@@ -987,12 +988,19 @@ function LclucSwipeResearchMap({ bounds, region, startYear, endYear, detail, ima
   const leftMap = useRef<maplibregl.Map | null>(null);
   const rightMap = useRef<maplibregl.Map | null>(null);
   const [position, setPosition] = useState(50);
-  const [mode, setMode] = useState<'swipe' | 'animate' | 'single'>('swipe');
+  const [mode, setMode] = useState<'swipe' | 'animate' | 'single'>(presentation === '단일 지도' ? 'single' : 'swipe');
   const [play, setPlay] = useState(false);
   const [swipePlayback, setSwipePlayback] = useState<SwipePlayback>();
   const [swipeSeconds, setSwipeSeconds] = useState(SWIPE_AUTO_PLAY_MS / 1000);
   const [laterFrame, setLaterFrame] = useState(false);
   const [archiveFrame, setArchiveFrame] = useState<number>();
+  useEffect(() => {
+    setMode(presentation === '단일 지도' ? 'single' : 'swipe');
+    setPlay(false);
+    setSwipePlayback(undefined);
+    setLaterFrame(false);
+    setArchiveFrame(undefined);
+  }, [presentation]);
   const [speed, setSpeed] = useState(1500);
   const [opacity, setOpacity] = useState(1);
   const [showBoundary, setShowBoundary] = useState(true);
@@ -1000,6 +1008,7 @@ function LclucSwipeResearchMap({ bounds, region, startYear, endYear, detail, ima
   useEffect(() => setProvinceSelected(provinceView), [provinceView]);
   const [provinceData, setProvinceData] = useState<ProvinceLandCover>();
   const [provinceDataError, setProvinceDataError] = useState(false);
+  const [previewRetry, setPreviewRetry] = useState(0);
   const [regionalSpectral, setRegionalSpectral] = useState<SpectralLayer>('natural');
   const [regionalLandsatLayer, setRegionalLandsatLayer] = useState<LandsatLayer>('natural');
   const [regionalCover, setRegionalCover] = useState(false);
@@ -1018,13 +1027,14 @@ function LclucSwipeResearchMap({ bounds, region, startYear, endYear, detail, ima
   }, [startYear, endYear]);
   const [classFilter, setClassFilter] = useState<string[]>();
   const [mapFallback, setMapFallback] = useState(false);
-  const [filtered, setFiltered] = useState<{ key: string; urls: [string | undefined, string | undefined] }>();
+  const [filtered, setFiltered] = useState<{ key: string; urls: [string | undefined, string | undefined]; failed: boolean }>();
   const reg = LCLUC_PROVINCE_REGISTRY[sanitizeLclucProvince(region)];
   const boundary = heldBoundary;
   const provinceName = boundary?.geojson.features.find(feature => feature.properties.level === 'province'
     && feature.properties.province_id === reg?.id)?.properties.name;
   const fullBanten = reg?.id === 'banten' && provinceSelected;
   const publishedSensors = provinceSelected ? opticalPublication?.sensors : undefined;
+  const partialOptical = opticalPublication?.coverage_scope === 'partial_windows';
   const options = imagery.filter(series => series.id === 'disaster' || (!fullBanten && detail &&
     !publishedSensors?.[series.id] &&
     series.region === reg?.id && Number(series.earlier.observed_on.slice(0, 4)) === startYear
@@ -1070,17 +1080,17 @@ function LclucSwipeResearchMap({ bounds, region, startYear, endYear, detail, ima
   const cloudColor = colors?.[10];
   const first = provinceMode ? provinceFirst : source?.earlier.preview ?? esri?.earlier ?? detail?.previews['earlier-preview'];
   const last = provinceMode ? provinceLast : source?.later.preview ?? esri?.later ?? detail?.previews['later-preview'];
-  const hasData = Boolean(first && last);
   const sample = detail?.report.grid.bounds_crs84;
-  const camera = provinceMode && provinceSelected ? provinceData?.bounds ?? reg.provinceBbox
+  const [west, south, east, north] = provinceMode && provinceSelected ? provinceData?.bounds ?? reg.provinceBbox
     : provinceView ? bounds : sample ?? bounds;
+  const camera = useMemo<Bounds>(() => [west, south, east, north], [west, south, east, north]);
   const overlayBounds = provinceMode ? provinceData?.bounds ?? camera : sample ?? bounds;
   const missingYears = [!provinceFirst ? startYear : null, !provinceLast ? endYear : null].filter(year => year !== null);
   const provinceLabel = provinceName ?? region;
   const layerStatus = regionalSensor ? `${provinceLabel} ${missingYears.join(', ')}년 위성영상 준비 중`
     : provinceMode
     ? provinceDataError ? `${provinceLabel} 연차 지도 조회 실패`
-      : provinceData ? `${provinceLabel} ${missingYears.join(', ')}년 지도 준비 중`
+      : provinceData ? `${provinceLabel} ${missingYears.join(', ')}년 지도 미발행`
         : `${provinceLabel} 연차 지도 조회 중`
     : status;
   useEffect(() => {
@@ -1098,7 +1108,7 @@ function LclucSwipeResearchMap({ bounds, region, startYear, endYear, detail, ima
     reload();
     const timer = window.setInterval(reload, 60000);
     return () => { window.clearInterval(timer); abort.abort(); };
-  }, [provinceMode, reg.id]);
+  }, [provinceMode, reg.id, previewRetry]);
   const maskColors = source || opticalSensor ? undefined : classFilter;
   const maskKey = (maskColors || cloudColor || showQualityMask) && (first || last) && !isDisaster && !opticalSensor
     ? `${maskColors?.join(',') ?? '*'}|${showQualityMask}|${first}|${last}` : '';
@@ -1114,6 +1124,8 @@ function LclucSwipeResearchMap({ bounds, region, startYear, endYear, detail, ima
     : legendClasses;
   const leftSource = maskKey ? filtered?.key === maskKey ? filtered.urls[0] : undefined : first;
   const rightSource = maskKey ? filtered?.key === maskKey ? filtered.urls[1] : undefined : last;
+  const imageFailed = Boolean(maskKey && filtered?.key === maskKey && filtered.failed);
+  const hasData = Boolean(leftSource && rightSource);
   const archivePlaying = mode === 'animate' && enhancedLandsat;
   const visibleArchiveYear = archiveFrame != null && archiveYears.includes(archiveFrame) ? archiveFrame : startYear;
   const shownOnLeft = archivePlaying ? landsatAsset(visibleArchiveYear, landsat.layer)
@@ -1163,9 +1175,13 @@ function LclucSwipeResearchMap({ bounds, region, startYear, endYear, detail, ima
       ctx.putImageData(pixels, 0, 0);
       return canvas.toDataURL('image/png');
     }
-    Promise.all([mask(first), mask(last)]).then(urls => { if (alive) setFiltered({ key: maskKey, urls }); }).catch(() => {});
+    Promise.allSettled([mask(first), mask(last)]).then(([left, right]) => {
+      if (!alive) return;
+      setFiltered({ key: maskKey, urls: [left.status === 'fulfilled' ? left.value : undefined,
+        right.status === 'fulfilled' ? right.value : undefined], failed: left.status === 'rejected' || right.status === 'rejected' });
+    });
     return () => { alive = false; };
-  }, [maskKey, first, last, maskColors, cloudColor, showQualityMask]);
+  }, [maskKey, first, last, maskColors, cloudColor, showQualityMask, previewRetry]);
 
   useEffect(() => {
     if (!play || !hasData || mode !== 'animate') return;
@@ -1439,9 +1455,16 @@ function LclucSwipeResearchMap({ bounds, region, startYear, endYear, detail, ima
     <span className="mw-swipe-badge mw-swipe-badge-left">{mode === 'animate' ? `📅 Play: ${playLabel}` : `◀ T1 Baseline: ${labels[0]}`}</span>
     {showRight && <span className="mw-swipe-badge mw-swipe-badge-right">T2 Comparison: {labels[1]} ▶</span>}
     <div className="mw-collection-status-badge" style={{ position: 'absolute', bottom: 70, left: 10, zIndex: 8 }}>
-      <span>{source?.attribution ?? (provinceMode ? `${opticalSensor ? opticalTitles[opticalSensor] : 'Esri / Impact Observatory v003'} · ${provinceLabel} ${landsatDisplay ? '유효 관측' : provinceSelected ? '전역' : '연구 구역 보기'}` : detail?.taxonomy_id === 'esri-io-v003' ? 'Esri / Impact Observatory v003 · 연차 참조' : '연차 토지피복')}{!isDisaster && (landsatDisplay ? ' · 짙은 남색 관측 공백' : ' · 배경 Tiles © Esri')}</span>
+      <span>{source?.attribution ?? (provinceMode ? `${opticalSensor ? opticalTitles[opticalSensor] : 'Esri / Impact Observatory v003'} · ${provinceLabel} ${opticalSensor && partialOptical ? '부분 관측' : landsatDisplay ? '유효 관측' : provinceSelected ? '전역' : '연구 구역 보기'}` : detail?.taxonomy_id === 'esri-io-v003' ? 'Esri / Impact Observatory v003 · 연차 참조' : '연차 토지피복')}{!isDisaster && (landsatDisplay ? ' · 짙은 남색 관측 공백' : ' · 배경 Tiles © Esri')}</span>
     </div>
-    {!hasData && <div className={`mw-nodata-overlay${showBoundary && boundary && !rasterFallback ? ' mw-boundary-backed' : ''}`}><span>{layerStatus}</span></div>}
+    {(!hasData || provinceDataError) && <div className={`mw-nodata-overlay${!rasterFallback ? ' mw-boundary-backed' : ''}`} role="status">
+      <span>{imageFailed ? `${provinceLabel} 연차 지도 이미지 조회 실패`
+        : first && last && maskKey && filtered?.key !== maskKey ? `${provinceLabel} 지도 이미지 불러오는 중` : layerStatus}</span>
+      {(imageFailed || provinceDataError) && <button type="button" className="mw-small-button" onClick={() => {
+        setFiltered(undefined);
+        setPreviewRetry(value => value + 1);
+      }}>지도 다시 조회</button>}
+    </div>}
     {showRight && <div className="mw-swipe-divider" style={{ left: `${position}%` }}>
       <button type="button" className="mw-swipe-handle" aria-label="Swipe 분할선 드래그"
         onPointerDown={event => { setSwipePlayback(undefined); event.currentTarget.setPointerCapture(event.pointerId); }}
@@ -1537,7 +1560,7 @@ function LclucSwipeResearchMap({ bounds, region, startYear, endYear, detail, ima
       }}>
         <option value="land-cover">연차 토지피복도</option>
         {(['sentinel-2', 'landsat'] as const).map(sensor => (fullBanten || publishedSensors?.[sensor]) &&
-          <option key={sensor} value={sensor}>{opticalTitles[sensor]} · {fullBanten ? '반텐' : provinceLabel} 전역</option>)}
+          <option key={sensor} value={sensor}>{opticalTitles[sensor]} · {fullBanten ? '반텐' : provinceLabel} {partialOptical ? '부분 관측' : '전역'}</option>)}
         {options.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
       </select>}
       {opticalSensor === 'sentinel-2' && <SentinelLayerControls explorer={sentinel} start={startYear} end={endYear}
@@ -1571,7 +1594,7 @@ function LclucSwipeResearchMap({ bounds, region, startYear, endYear, detail, ima
         {sentinel.transition ? <>
           {ESRI_CLASS_NAMES[sentinel.transition.from]} → {ESRI_CLASS_NAMES[sentinel.transition.to]}
           <button type="button" className="mw-sentinel-clear-filter" onClick={sentinel.clearTransition}>전체 전이 표시</button>
-        </> : 'Esri 분류 변화 · 비교 화면'}
+        </> : partialOptical ? 'Esri 분류 변화 · 두 해 공통 유효 관측 구역' : 'Esri 분류 변화 · 비교 화면'}
       </small>}
       {opticalSensor === 'sentinel-2' && qualityActive && <small>연한 노랑 구름 · 보라 그림자 · 회색 관측 공백</small>}
       {!source && legendRows.length > 0 && <>
@@ -1596,13 +1619,13 @@ function LclucSwipeResearchMap({ bounds, region, startYear, endYear, detail, ima
         <summary>자료 및 사용처</summary>
         {regionalSensor ? <>
           <p>{regionalSensor === 'sentinel-2' ? imageryUse['sentinel-2'].files : 'Landsat 표면반사율 6밴드 + QA_PIXEL·QA_RADSAT'} · {provinceLabel} One Map 경계</p>
-          <p>연내 승인 장면의 QA 적격 픽셀 합성 · 화면 격자 약 {opticalPublication?.preview_resolution_map_m ?? '—'}m</p>
+          <p>{partialOptical ? '보유 원본 창의 QA 적격 픽셀 합성 · 관측 공백에는 Esri 배경 타일을 표시' : (regionalYears?.[startYear]?.quality_policy ? '승인·보유 동년 영상의 QA 적격 픽셀 합성' : '연내 승인 장면의 QA 적격 픽셀 합성')} · 화면 격자 약 {opticalPublication?.preview_resolution_map_m ?? '—'}m</p>
           {hasData && <p><a href={provinceFirst} download>기준 영상 PNG</a>{' · '}<a href={provinceLast} download>비교 영상 PNG</a></p>}
           {[startYear, endYear].map(year => {
             const observation = regionalYears?.[year];
             return observation ? <details key={year}>
-              <summary>{year}년 {observation.scene_count}장면 · 표시 유효 {ha.format(observation.display_clear_pct)}%</summary>
-              <ul>{observation.scenes.map(scene => <li key={scene.id} title={scene.receipt_sha256}>
+              <summary>{year}년 {observation.scene_count}장면{observation.held_scene_count ? ` (기존 보유 ${observation.held_scene_count}장면)` : ''} · 표시 유효 {ha.format(observation.display_clear_pct)}%</summary>
+              <ul>{observation.scenes.map(scene => <li key={scene.id} title={scene.receipt_sha256 ?? scene.stac_sha256}>
                 {scene.date} · {scene.id}
               </li>)}</ul>
             </details> : <p key={year}>{year}년 영상 미발행</p>;
@@ -2305,8 +2328,16 @@ export default function ModelAnalysisWorkspace({
                 : label === '종료 연도' && landsat.active ? mapEnd
                 : draft[label] || options[label.includes('종료') || label.includes('비교') ? options.length - 1 : 0]}
               onChange={e => {
-                if (label === '시작 연도' || label === '종료 연도') updateMapYear(label === '시작 연도' ? 'start' : 'end', e.target.value);
-                else update(label, e.target.value);
+                const value = e.target.value;
+                if (label === '시작 연도' || label === '종료 연도') updateMapYear(label === '시작 연도' ? 'start' : 'end', value);
+                else {
+                  update(label, value);
+                  if (isLcluc && label === '표시 모드') choose(0);
+                  if (isLcluc && label === '데이터 유형') {
+                    setMapLayer('land-cover');
+                    choose(value === '변화 지도' ? 2 : value === '전이행렬' ? 3 : 0);
+                  }
+                }
               }}
             >
               {(landsat.active && (label === '시작 연도' || label === '종료 연도') ? mapYears : options).map(option => (
@@ -2436,6 +2467,7 @@ export default function ModelAnalysisWorkspace({
           {isLcluc ? (
             active === 0 ? <LclucSwipeResearchMap key={region} bounds={bounds} region={region} startYear={mapStart} endYear={mapEnd} detail={detail} imagery={imagery} status={status} provinceView={aoiSelection === '주 전체 참조'}
               explorer={sentinel} landsat={landsat} opticalPublication={opticalPublication} yearOptions={mapYears} layer={mapLayer}
+              presentation={draft['표시 모드']}
               downloadsId={sentinelSectionId('downloads')} onShowMap={() => goToSentinel('map')}
               onYearChange={updateMapYear}
               setLayer={setMapLayer} onProvinceView={whole => {
@@ -2503,18 +2535,19 @@ export default function ModelAnalysisWorkspace({
               {regionalOpticalSensor === 'sentinel-2' ? 'Copernicus · 6밴드+SCL · 원본 10m·20m'
                 : 'USGS · 6밴드+QA_PIXEL·QA_RADSAT · 원본 30m'}
             </p>
-            <table className="mw-table"><thead><tr><th>연도</th><th>장면</th><th>표시 유효</th><th>6밴드 피복</th><th>피복 감사 QA</th></tr></thead>
+            <table className="mw-table"><thead><tr><th>연도</th><th>장면</th><th>표시 유효</th><th>{opticalPublication?.coverage_scope === 'partial_windows' ? '표시 6밴드 피복' : '6밴드 피복'}</th><th>피복 감사 QA</th></tr></thead>
               <tbody>{[startYear, endYear].map(year => {
                 const observation = opticalPublication?.sensors[regionalOpticalSensor]?.[year];
                 const audit = province.collection?.optical_qa?.[regionalOpticalSensor]?.find(row => row.year === year);
                 const auditPct = audit?.eligible_pct ?? observation?.coverage_audit_valid_pct;
+                const physicalPct = audit?.six_band_present_pct ?? observation?.display_present_pct;
                 return <tr key={year}><th scope="row">{year}</th><td>{observation?.scene_count ?? '—'}</td>
                   <td>{observation ? `${ha.format(observation.display_clear_pct)}%` : '—'}</td>
-                  <td>{audit ? `${ha.format(audit.six_band_present_pct)}%` : '—'}</td>
+                  <td>{physicalPct == null ? '—' : `${ha.format(physicalPct)}%`}</td>
                   <td>{auditPct == null ? '—' : `${ha.format(auditPct)}%`}</td></tr>;
               })}</tbody>
             </table>
-            <p>One Map 경계 · 표시 격자 {opticalPublication?.preview_resolution_map_m ?? '—'}m · {province.collection?.optical_qa?.[regionalOpticalSensor] ? '100m 동일면적 피복 감사' : '별도 유효 피복 감사'}</p>
+            <p>One Map 경계 · 표시 격자 {opticalPublication?.preview_resolution_map_m ?? '—'}m · {opticalPublication?.coverage_scope === 'partial_windows' ? '부분 관측 · 피복 감사 QA는 기존 원본 창 기준' : province.collection?.optical_qa?.[regionalOpticalSensor] ? '100m 동일면적 피복 감사' : '별도 유효 피복 감사'}</p>
           </Card>
         </div> : <div className="mw-indicator-column">
           {/* ADM2 지자체 세부정보 카드 (지도 핫스팟/지역 클릭 시 연동) */}
