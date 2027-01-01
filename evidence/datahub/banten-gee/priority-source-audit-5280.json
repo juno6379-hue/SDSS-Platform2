@@ -1,0 +1,53 @@
+{
+  "port": 5280,
+  "products": [
+    {
+      "id": "gee-firms",
+      "provider_status": "VERIFIED_REAL",
+      "collector_ui_selectable": true,
+      "registered_count": 0
+    },
+    {
+      "id": "gee-modis-burned-area",
+      "provider_status": "VERIFIED_REAL",
+      "collector_ui_selectable": true,
+      "registered_count": 1
+    },
+    {
+      "id": "gee-jrc-surface-water",
+      "provider_status": "VERIFIED_REAL",
+      "collector_ui_selectable": true,
+      "registered_count": 1
+    },
+    {
+      "id": "gee-jrc-monthly-water",
+      "provider_status": "VERIFIED_REAL",
+      "collector_ui_selectable": true,
+      "registered_count": 0
+    },
+    {
+      "id": "gee-chirps",
+      "provider_status": "VERIFIED_REAL",
+      "collector_ui_selectable": true,
+      "registered_count": 1
+    },
+    {
+      "id": "gee-cmip6-historical",
+      "provider_status": "VERIFIED_REAL",
+      "collector_ui_selectable": true,
+      "registered_count": 0
+    },
+    {
+      "id": "gee-cmip6-ssp245",
+      "provider_status": "VERIFIED_REAL",
+      "collector_ui_selectable": true,
+      "registered_count": 1
+    },
+    {
+      "id": "gee-cmip6-ssp585",
+      "provider_status": "VERIFIED_REAL",
+      "collector_ui_selectable": true,
+      "registered_count": 0
+    }
+  ]
+}

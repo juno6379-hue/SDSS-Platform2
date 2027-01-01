@@ -115,7 +115,7 @@ export function DashboardCollectionEvidence() {
     <CollectionRows state={state}/></section>;
 }
 
-type DashboardProps = {registry:CatalogRegistry;onNavigate:(step:number)=>void;onOpenModel:(id:string)=>void;onOpenProvince:(id:string)=>void};
+type DashboardProps = {collectorHandoff?:ReactNode;registry:CatalogRegistry;onNavigate:(step:number)=>void;onOpenModel:(id:string)=>void;onOpenProvince:(id:string)=>void};
 type OpticalState = {state:'ready'|'unavailable'|'error';value?:OpticalOverview};
 
 async function dashboardOptical(region:string, signal:AbortSignal):Promise<OpticalOverview | undefined> {
@@ -124,7 +124,7 @@ async function dashboardOptical(region:string, signal:AbortSignal):Promise<Optic
   return annual.optical && Object.keys(annual.optical).length ? {sensors:annual.optical} : undefined;
 }
 
-export default function DashboardReference({registry,onNavigate,onOpenModel,onOpenProvince}:DashboardProps) {
+export default function DashboardReference({registry,onNavigate,onOpenModel,onOpenProvince,collectorHandoff}:DashboardProps) {
   const [revision,setRevision]=useState(0);
   const [sources,setSources]=useState(initialSources);
   const [optical,setOptical]=useState<Record<string,OpticalState>>({});
@@ -231,6 +231,7 @@ export default function DashboardReference({registry,onNavigate,onOpenModel,onOp
         key={kpi.key} data-dashboard-kpi={kpi.key} onClick={kpi.action}><span className="db-kpi-icon"><DashboardIcon name={kpi.icon} size={36}/></span>
         <div><h3>{kpi.title}</h3><strong>{count(kpi.value)}<small>{kpi.unit}</small></strong><p>{kpi.note}</p></div>
       </button>)}</div>
+      {collectorHandoff}
       <div className="db-top-grid">
         <div id="db-first-group-map"><Panel title="인도네시아 대상 지역 (First Group 6개 주)" icon="location"><div className="db-map-layout">
           <DashboardMap key={revision} selected={selected} onSelect={setSelected} onReset={()=>setSelected('')}/>

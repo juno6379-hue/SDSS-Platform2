@@ -15,6 +15,67 @@ from services.lcluc.banten_optical_intake import landsat_qa
 DATES = date(2025, 7, 1), date(2025, 9, 30)
 
 
+def test_earth_engine_catalog_profiles_and_refresh_are_bounded(tmp_path):
+    from services.datahub.earth_engine_collector import profile_for
+    from services.datahub.earth_engine_profiles import PROFILES, refresh_window
+
+    app = FastAPI()
+    mount_collection(app, SimpleNamespace(root=tmp_path))
+    client = TestClient(app, base_url="http://localhost", client=("127.0.0.1", 12345))
+    base = "/api/v1/datahub/collection"
+    response = client.get(base + "/earth-engine-catalog").json()
+    assert response["region"] == "banten"
+    assert not response["recurring_jobs_started"]
+    assert len(response["products"]) == len(PROFILES) + 1
+    assert response["products"][-1]["blocker"] == "EARTH_ENGINE_CUSTOM_PROFILE_REQUIRED"
+    assert refresh_window("gee-era5-hourly", date(2027, 1, 2))["start"] == "2027-01-01"
+    assert refresh_window("gee-worldcover-2021", date(2027, 1, 2))["end"] == "2021-12-31"
+    assert profile_for("gee-mapbiomas-4-1", 2020).bands == ("classification_2020",)
+    assert client.get(base + "/earth-engine-refresh", params={"source": "gee-srtm"}).json()["execution_started"] is False
+    assert client.get(base + "/earth-engine-refresh", params={"source": "not-a-source"}).status_code == 404
+
+
+def test_earth_engine_mixed_resolution_worldcover_and_masked_zero(tmp_path):
+    import numpy as np
+    import rasterio
+    from affine import Affine
+    from rasterio.crs import CRS
+
+    from services.datahub.earth_engine_collector import band_arrays, native_windows, normalize_bands
+    from services.datahub.earth_engine_profiles import PROFILES
+
+    grid = {"crsCode": "SR-ORG:6974", "dimensions": {"width": 2, "height": 2},
+            "affineTransform": {"scaleX": 250, "shearX": 0, "translateX": 11732000,
+                                "shearY": 0, "scaleY": -250, "translateY": -685000}}
+    raw, validity = tmp_path / "source.tif", tmp_path / "validity.tif"
+    for path, values in ((raw, [[0, 5], [3, 10]]), (validity, [[1, 0], [1, 1]])):
+        with rasterio.open(path, "w", driver="GTiff", count=1, dtype="uint16", width=2, height=2,
+                           crs=CRS.from_string("+proj=sinu +datum=WGS84 +units=m +no_defs"),
+                           transform=Affine(250, 0, 11732000, 0, -250, -685000)) as target:
+            target.write(np.array(values, dtype="uint16"), 1)
+    group = {"bands": ["NDVI"], "precisions": ["INT"], "grid": grid}
+    profile, values, masks = band_arrays(raw, validity, group)
+    stats, outputs = normalize_bands(tmp_path, tmp_path, "example", group, profile, values, masks)
+    assert stats[0]["valid_pixels"] == 3
+    with rasterio.open(tmp_path / outputs["example-ndvi"]["path"]) as reader:
+        masked = reader.read(1, masked=True)
+        assert not masked.mask[0, 0] and masked[0, 0] == 0
+        assert masked.mask[0, 1]
+        assert "+R=6371007.181" in reader.crs.to_proj4()
+
+    requested = []
+    for role in PROFILES["gee-sentinel-2-l2a"].bands:
+        resolution = 20 if role in {"B11", "B12", "SCL"} else 10
+        requested.append({"id": role, "dataType": {"precision": "INT"}, "grid": {
+            "crsCode": "EPSG:32748", "dimensions": {"width": 30000, "height": 20000},
+            "affineTransform": {"scaleX": resolution, "scaleY": -resolution,
+                                "translateX": 600000, "translateY": 9400000},
+        }})
+    groups = native_windows({"bands": requested}, PROFILES["gee-sentinel-2-l2a"], (106.133, -6.147, 106.143, -6.137))
+    assert [g["grid"]["affineTransform"]["scaleX"] for g in groups] == [10, 20]
+    assert groups[1]["bands"] == ["B11", "B12", "SCL"]
+
+
 def test_vector_run_replay_and_scope(tmp_path, monkeypatch):
     source = sources.SOURCES["big-admin-district"]
     aoi = box(106, -7, 107, -6)
@@ -68,7 +129,7 @@ def test_vector_run_replay_and_scope(tmp_path, monkeypatch):
 def test_landsat_thermal_product_and_exact_footprint(monkeypatch):
     full = box(106, -7, 107, -6)
     collection = "landsat-c2-l2"
-    assets = dict.fromkeys(("lwir11", "qa", "qa_pixel", "qa_radsat"), {"href": "fixture"})
+    assets = dict.fromkeys(("lwir11", "qa", "qa_pixel", "qa_radsat", "cdist"), {"href": "fixture"})
     south = {"id": "outside_L2SP_1", "collection": collection, "geometry": mapping(box(106, -7.5, 107, -7)),
              "properties": {"datetime": "2025-07-02T00:00:00Z", "platform": "landsat-8"}, "assets": assets}
     invalid = south | {"id": "inside_L2SR_1", "geometry": mapping(full)}

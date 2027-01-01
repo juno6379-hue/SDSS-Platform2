@@ -6,6 +6,8 @@ from urllib.parse import urlencode
 
 import httpx
 
+from .earth_engine_profiles import CUSTOM, PROFILES, custom_profile
+
 PC = "https://planetarycomputer.microsoft.com/api/stac/v1"
 CDSE = "https://stac.dataspace.copernicus.eu/v1"
 BIG = "https://geoservices.big.go.id/rbi/rest/services"
@@ -28,6 +30,25 @@ class Source:
 
 
 SOURCES = {
+    "earth-engine-mapbiomas-4-1": Source(
+        "MapBiomas 4.1 · 반텐 2024", "Earth Engine", "https://github.com/mapbiomas/user-toolkit",
+        model="lcluc-product-comparison",
+    ),
+    "earth-engine-sentinel-2-gaps": Source(
+        "Sentinel-2 · 반텐 연차 공백", "Earth Engine",
+        "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED",
+        model="regional-optical-mosaic",
+    ),
+    "earth-engine-landsat-gaps": Source(
+        "Landsat · 반텐 연차 공백", "Earth Engine",
+        "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2",
+        model="regional-optical-mosaic",
+    ),
+    "earth-engine-sentinel-1-flood": Source(
+        "Sentinel-1 · 반텐 침수 후보", "Earth Engine",
+        "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S1_GRD",
+        model="flood-observation",
+    ),
     "big-admin-province": Source("BIG 주 경계", "ArcGIS REST", f"{ADMIN}/12", model="lcluc-aoi"),
     "big-admin-district": Source("BIG 군·시 경계", "ArcGIS REST", f"{ADMIN}/13", model="lcluc-aoi"),
     "big-admin-subdistrict": Source("BIG 읍·면 경계", "ArcGIS REST", f"{ADMIN}/14"),
@@ -49,6 +70,12 @@ SOURCES = {
     "ogc-features": Source("OGC API Features 벡터", "OGC API Features", blocker="OFFICIAL_OGC_COLLECTION_NOT_CONFIGURED"),
     "map-preview": Source("지도 미리보기", "WMS/WMTS", blocker="PREVIEW_ONLY"),
 }
+
+SOURCES.update({
+    key: Source(product.label, "Earth Engine", product.docs, model="GEE_PRIVATE_NATIVE_SAMPLE_ONLY")
+    for key, product in PROFILES.items()
+})
+SOURCES[CUSTOM] = Source("기관 승인 Earth Engine 자산", "Earth Engine")
 
 SR = ("blue", "green", "red", "nir08", "swir16", "swir22", "qa_pixel", "qa_radsat")
 S2 = ("B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B8A", "B09", "B11", "B12", "SCL", "product-metadata")
@@ -104,17 +131,41 @@ def source_info(key):
             blocker = ""
     if source.protocol == "STAC":
         endpoint = f"{endpoint}/collections/{source.collection}" if source.collection else ""
+    name = source.name
+    product = PROFILES.get(key)
+    if key == CUSTOM:
+        try:
+            product = custom_profile()
+        except CollectionBlocked as error:
+            blocker = str(error)
+        if product:
+            name, endpoint = product.label, product.docs
+        elif not blocker:
+            blocker = "EARTH_ENGINE_CUSTOM_PROFILE_REQUIRED"
     return {
-        "id": key, "name": source.name, "protocol": source.protocol, "endpoint": endpoint or None,
+        "id": key, "name": name, "protocol": source.protocol, "endpoint": endpoint or None,
         "model": source.model or None, "blocker": blocker or None,
+        **({"profile": product.summary()} if product else {"profile": {
+            "group": "기관 자산", "cadence": "기관 승인 버전별", "usage": "승인된 전용 자산",
+            "asset": None, "bands": [], "units": "기관 계약에 따름",
+            "suggested_start": "2024-01-01", "suggested_end": "2024-12-31",
+        }} if key == CUSTOM else {}),
     }
 
 
 def inspect(key):
     info = source_info(key)
     endpoint = info["endpoint"]
+    if key in PROFILES or key == CUSTOM:
+        from .earth_engine_collector import inventory
+
+        return inventory(key, info)
     if not endpoint:
         return info | {"status": "BLOCKED"}
+    if info["protocol"] == "Earth Engine":
+        from .earth_engine_banten import inspect as inspect_earth_engine
+
+        return inspect_earth_engine(key, info)
     if info["protocol"] in {"WFS", "OGC API Features"}:
         from .collection_vector_protocols import metadata
 

@@ -12,6 +12,7 @@ import CatalogDrawer from './CatalogDrawer';
 import AuthenticatedDatasetLineage from './AuthenticatedDatasetLineage';
 import DatasetLineageDiagnostics from './DatasetLineageDiagnostics';
 import DataHubCollectionPanel from './DataHubCollectionPanel';
+import {bantenCollectorDataset} from './BantenDataHandoff';
 import './data-catalog-reference.css';
 
 const labels: Record<string, string> = {
@@ -29,6 +30,7 @@ const detailLabels: Record<string, string> = {
   product: '제품 ID',
   qualityCheckStatus: '원본 품질 상태', assetCount: '파일 수', featureCount: '객체 수',
   qaPolicy: 'QA 규칙', clearCoverage: 'QA 유효 피복', receiptSha256: '영수증 SHA-256',
+  gapEligible: '공백 보완 적격 셀', gapGridM: '공백 검증 격자 (m)',
 };
 const colors = ['#087bff', '#3299f0', '#23b59f', '#ffad53', '#ff4a65', '#ffc659', '#b5bec9'];
 const pageSize = 15;
@@ -54,6 +56,7 @@ type CatalogProps = {
   onNavigate: (step: number) => void;
   onRefresh: () => void;
   onOpenInsight: (step: number, datasetId?: string) => void;
+  onCollectorDataset: (step: number, datasetId: string) => void;
 };
 
 function known(value: unknown) {
@@ -61,7 +64,7 @@ function known(value: unknown) {
   return labels[String(value)] ?? String(value);
 }
 
-export default function DataCatalogReference({registry, privateCatalog, loading, onNavigate, onOpenInsight, onRefresh, datasetId, onDataset}: CatalogProps) {
+export default function DataCatalogReference({registry, privateCatalog, loading, onNavigate, onOpenInsight, onRefresh, datasetId, onDataset, onCollectorDataset}: CatalogProps) {
   const {rows, error} = registry;
   const organization = registry.scope === 'organization';
   const unknown = !registry.registered;
@@ -340,11 +343,15 @@ export default function DataCatalogReference({registry, privateCatalog, loading,
       </CatalogDrawer>}
       {drawer === 'collection' && <CatalogDrawer title="수집 관리" onClose={closeDrawer}><DataHubCollectionPanel initialPlanId={receiptPlan} onRegistered={refresh} readAuthorization={registry.authorization}/></CatalogDrawer>}
       {!drawer && detail && <CatalogDrawer title="등록 데이터 상세" onClose={() => selectDataset('')} presentation="detail">
-        <div className="dc-detail-dialog"><h3>{detail.name}</h3><dl>{Object.entries(detail).map(([key, value]) => <div key={key}><dt>{detailLabels[key] || key}</dt><dd>{Array.isArray(value) ? value.join(' · ') || '미확인' : key === 'registeredAt' && value && Number.isFinite(Date.parse(String(value))) ? new Date(String(value)).toLocaleString('ko-KR', {timeZone: 'Asia/Seoul', hour12: false}) + ' KST' : known(value)}</dd></div>)}</dl>
+        <div className="dc-detail-dialog"><h3>{detail.name}</h3><dl>{Object.entries(detail).filter(([key, value]) => value !== '' || (key !== 'gapEligible' && key !== 'gapGridM')).map(([key, value]) => <div key={key}><dt>{detailLabels[key] || key}</dt><dd>{Array.isArray(value) ? value.join(' · ') || '미확인' : key === 'registeredAt' && value && Number.isFinite(Date.parse(String(value))) ? new Date(String(value)).toLocaleString('ko-KR', {timeZone: 'Asia/Seoul', hour12: false}) + ' KST' : known(value)}</dd></div>)}</dl>
           {organization ? <AuthenticatedDatasetLineage key={detail.id} readLineage={registry.readLineage} datasetId={detail.id}/>
             : <DatasetLineageDiagnostics key={`${detail.id}:${detail.version}:${detail.sha256}`}/>}
           <p>Registry의 읽기 전용 메타데이터입니다.</p>
           {/^[a-f0-9]{64}$/.test(detail.receiptId) && <button onClick={() => openCollection(detail.receiptId)}>수집 영수증 열기</button>}
+          {organization && bantenCollectorDataset(detail) && <>
+            <button type="button" onClick={() => onCollectorDataset(12,detail.id)}>GeoAI 입력 검토</button>
+            <button type="button" onClick={() => onCollectorDataset(6,detail.id)}>MLOps 입력 게이트</button>
+          </>}
           <button onClick={() => onOpenInsight(28,detail.id)}>이 데이터 메타데이터·품질 검토 →</button>
           <button onClick={() => onOpenInsight(30,detail.id)}>이 데이터 WebGIS 공간범위 검토 →</button>
         </div>

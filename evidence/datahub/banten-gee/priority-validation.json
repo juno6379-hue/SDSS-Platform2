@@ -1,0 +1,56 @@
+{
+  "registered": [
+    {
+      "source": "gee-sentinel-2-l2a",
+      "date": "2022-07-03",
+      "status": "REGISTERED_PRIVATE",
+      "bytes": 7000665,
+      "native_crs": "EPSG:32748",
+      "technical_qc": "PASS",
+      "eligible_recovery_pixels_100m": 8752
+    },
+    {
+      "source": "gee-landsat-8-sr",
+      "date": "2022-09-03",
+      "status": "REGISTERED_PRIVATE",
+      "bytes": 1429693,
+      "native_crs": "EPSG:32748",
+      "technical_qc": "PASS",
+      "eligible_recovery_pixels_100m": 349
+    },
+    {
+      "source": "gee-modis-lst",
+      "date": "2024-08-14",
+      "status": "REGISTERED_PRIVATE",
+      "bytes": 9346,
+      "native_crs": "SR-ORG:6974",
+      "technical_qc": "PASS",
+      "eligible_recovery_pixels_100m": null
+    },
+    {
+      "source": "gee-s5p-no2",
+      "date": "2024-08-04",
+      "status": "REGISTERED_PRIVATE",
+      "bytes": 8528,
+      "native_crs": "EPSG:4326",
+      "technical_qc": "PASS",
+      "eligible_recovery_pixels_100m": null
+    },
+    {
+      "source": "gee-modis-burned-area",
+      "date": "2023-10-01",
+      "status": "REGISTERED_PRIVATE",
+      "bytes": 5839,
+      "native_crs": "SR-ORG:6974",
+      "technical_qc": "PASS",
+      "eligible_recovery_pixels_100m": null,
+      "estimated_burn_date_range": [
+        "2023-10-19",
+        "2023-10-26"
+      ]
+    }
+  ],
+  "private_storage_readback_verified": true,
+  "browser_port": 5280,
+  "automatic_schedules_created": 0
+}

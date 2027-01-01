@@ -17,6 +17,7 @@ import GeoQuery from './GeoQuery';
 import WebGISWorkspace, {SpatialHandoff} from './WebGISWorkspace';
 import DashboardReference, {DashboardCollectionEvidence} from './DashboardReference';
 import DataCatalogReference from './DataCatalogReference';
+import BantenDataHandoff, { bantenCollectorDataset } from './BantenDataHandoff';
 import CatalogInsights from './CatalogInsights';
 import {useCatalogRegistry} from './catalogRegistry';
 import {emptyCatalogFilters} from './catalogReferenceAdapter';
@@ -145,9 +146,17 @@ export default function App() {
   const [privateFilters,setPrivateFilters]=useState<CatalogFilters>(emptyCatalogFilters);
   const [privateSelected,setPrivateSelected]=useState<string[]>([]);
   const [privateDatasetId,setPrivateDatasetId]=useState('');
+  const [collectorDatasetId,setCollectorDatasetId]=useState('');
+  function openCollectorDataset(next:number,id:string) {
+    const authorized=catalogRegistry.scope==='organization'&&catalogRegistry.registered;
+    if (id&&(!authorized||!catalogRegistry.rows.some(row=>row.id===id&&bantenCollectorDataset(row)))) return;
+    setCollectorDatasetId(id);
+    if (next===1&&authorized&&id) setPrivateDatasetId(id);
+    go(next,'');
+  }
   function clearPrivateCatalog() {
     setPrivateDraft(emptyCatalogFilters);setPrivateFilters(emptyCatalogFilters);
-    setPrivateSelected([]);setPrivateDatasetId('');
+    setPrivateSelected([]);setPrivateDatasetId('');setCollectorDatasetId('');
   }
   const catalogRegistry={
     ...registry,
@@ -251,8 +260,10 @@ export default function App() {
     setPrivateDatasetId('');setPrivateSelected([]);
     go(1,'');
   }
+  const collectorHandoff=<BantenDataHandoff registry={catalogRegistry} active={step}
+    selectedId={collectorDatasetId} onSelect={setCollectorDatasetId} onOpen={openCollectorDataset}/>;
   if (step === 0) return <DashboardReference registry={catalogRegistry} onNavigate={navigate} onOpenModel={openModel}
-    onOpenProvince={openProvince}/>;
+    onOpenProvince={openProvince} collectorHandoff={collectorHandoff}/>;
   if(step>=26&&step<=30)return <CatalogInsights step={step} registry={catalogRegistry}
     loading={loading} datasetId={organization?privateDatasetId:route.dataset}
     selected={organization?privateSelected:readCatalogSession().selected}
@@ -260,9 +271,10 @@ export default function App() {
     onBack={previous} onOpenModel={openModel} onOpenProvince={openProvince}/>;
   if (step === 1) return <DataCatalogReference registry={catalogRegistry} privateCatalog={privateCatalog}
     datasetId={route.dataset} onDataset={id=>go(1,id)} loading={loading} onRefresh={()=>void refresh()}
-    onNavigate={navigate} onOpenInsight={openCatalogInsight}/>;
+    onNavigate={navigate} onOpenInsight={openCatalogInsight} onCollectorDataset={openCollectorDataset}/>;
   return <div className={currentMenu === 5 ? "app mlops-page" : step===24?"app reference-workspace":step===12||step===13?"app toolbox-page":"app"}><SDSSHeader onSearch={searchFromHeader} onNavigate={navigate} onRefresh={()=>void refresh()} loading={loading} connected={connected}/><PlatformSidebar step={step===25?1:step} connected={connected} onNavigate={navigate}/><main><div className="content">{currentMenu !== 5 && <PlatformContext step={step} agent={workspaceAgent} tab={workspaceTab}/>}{currentMenu !== 5 && import.meta.env.VITE_FIXTURE_MODE === 'true' && <div className="readiness-warning" role="status"><strong>합성 통합시험 전용 · 실제 정확도 아님</strong><span>운영 API·카탈로그와 분리된 임시 시험 화면입니다.</span></div>}{currentMenu !== 5 && <div className="page-heading"><div><span className="eyebrow">SPATIAL DECISION SUPPORT SYSTEM</span><h1>{step === 24 ? 'Model Analysis Workspace' : step===25?'관측자료 검색·다운로드':titleForStep(step)}</h1><p>인도네시아 기후행동을 위한 데이터, 분석, 검증과 의사결정.</p></div><span className="region-badge">◎ INDONESIA</span></div>}
       {currentMenu !== 5 && <nav className="local-tabs" aria-label="현재 메뉴의 세부 기능">{menuSections[currentMenu].map(([id, label]) => <button key={id} aria-current={step === id ? 'page' : undefined} className={step === id ? 'active' : ''} onClick={() => navigate(id)}>{label}</button>)}</nav>}
+      {([3,6,7,12,13,14,17,18,19,20,24].includes(step)) && collectorHandoff}
       {(step === 12 || step === 13) && <ToolboxHub tools={resources.tools===undefined?undefined:rows(resources.tools)} datasets={resources.datasets===undefined?undefined:datasets} models={resources.models===undefined?undefined:models} jobs={resources.jobs===undefined?undefined:rows(resources.jobs)} errors={errors} loading={loading} connected={connected} onNavigate={navigate} onRefresh={()=>void refresh()} onOpen={id => {setWorkspaceAgent(id);setWorkspaceTab('input');navigate(24);}}/>}
       {step === 24 && <ModelWorkspace agentId={workspaceAgent} tab={workspaceTab} onTab={setWorkspaceTab} onBack={() => navigate(12)} onNavigate={navigate} tools={rows(resources.tools)}>
         {workspaceAgent === 'lcluc' && workspaceTab === 'input' && <details className="panel"><summary>Expert · 기존 공간 추론 API 입력</summary><Workflow index={2} onJob={addJob} initialModelId={activeModel}/></details>}

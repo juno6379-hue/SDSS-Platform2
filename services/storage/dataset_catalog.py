@@ -5,6 +5,8 @@ from datetime import datetime, timezone
 from math import isfinite
 from urllib.parse import urlsplit
 
+from services.datahub.earth_engine_profiles import CUSTOM, PROFILES
+
 from .store import DIGEST, StorageError
 
 MAX_DATASETS = 2000
@@ -22,7 +24,8 @@ SOURCE_HOSTS = {
     **dict.fromkeys(("big-admin-province", "big-admin-district", "big-admin-subdistrict", "big-admin-village",
                     "big-rbi", "big-rbi-toponym-25k", "big-coastline", "big-demnas"), "geoservices.big.go.id"),
     **dict.fromkeys(("landsat-sr", "landsat-st", "sentinel-2-l2a"), "planetarycomputer.microsoft.com"),
-    **dict.fromkeys(("sentinel-1-grd", "sentinel-3-lst", "sentinel-3-sst", "sentinel-3-olci", "sentinel-3-frp"),
+    **dict.fromkeys(("sentinel-1-grd", "sentinel-3-lst", "sentinel-3-sst", "sentinel-3-olci", "sentinel-3-frp",
+                     "sentinel-3-olci-water"),
                     "stac.dataspace.copernicus.eu"),
 }
 PROVINCES = {"banten": "Banten", "west_java": "West Java", "east_java": "East Java",
@@ -42,7 +45,17 @@ def official_source(source):
     """Identify providers through the sealed source profile ID and its service hostname."""
     endpoint = source.get("endpoint")
     source_id = text(source.get("id"))
-    if not source_id or not isinstance(endpoint, str):
+    if not source_id:
+        return None, None
+    if source.get("protocol") == "Earth Engine":
+        profile = PROFILES.get(source_id)
+        if ((profile and endpoint == profile.docs and record(source.get("profile")).get("asset") == profile.asset)
+                or (source_id == CUSTOM and record(source.get("profile")).get("asset"))
+                or (source_id == "earth-engine-mapbiomas-4-1-province"
+                    and source.get("asset") == PROFILES["gee-mapbiomas-4-1"].asset)
+                or (source_id == "earth-engine-mapbiomas-4-1" and endpoint == "https://github.com/mapbiomas/user-toolkit")):
+            return "google-earth-engine", "Google Earth Engine"
+    if not isinstance(endpoint, str):
         return None, None
     try:
         url = urlsplit(endpoint)
@@ -54,8 +67,8 @@ def official_source(source):
     return None, None
 
 
-def observed_on(qc):
-    value = text(qc.get("acquired"))
+def observed_on(qc, field="acquired"):
+    value = text(qc.get(field))
     if not value:
         return None
     try:
@@ -90,6 +103,7 @@ def project_dataset(row):
     receipt_sha256 = None
     qa_policy = None
     qa_valid_fraction = None
+    gap_pixels, gap_grid = None, None
     publication = text(doc.get("publication_state"))
     if schema == "sdss-datahub-dataset/1":
         product_id = text(source.get("id")) if provider_id else None
@@ -97,10 +111,34 @@ def project_dataset(row):
             file_format, data_type, crs = "GeoJSON", "벡터", "OGC:CRS84"
         elif source.get("protocol") == "STAC":
             data_type = "위성영상"
+        elif provider_id == "google-earth-engine":
+            profile = record(source.get("profile"))
+            data_type, file_format = "위성·공간 래스터", "GeoTIFF"
+            theme = text(profile.get("group")) or "토지피복"
+            crs = text(qc.get("crs"))
+            from_date = observed_on(qc)
+            to_date = observed_on(qc, "acquired_end") or from_date
+            if qc.get("technical_profile") == "earth-engine-optical-gap-priority/1":
+                data_type, theme = "광학 공백 보완", "광학영상"
+                assets = record(doc.get("assets"))
+                evidence = (record(assets.get(f"standard-{role}")) for role in ("recoverable-gap-100m", "optic-gap-quality"))
+                count = qc.get("eligible_recovery_pixels")
+                if (qc.get("status") == "PASS" and model.get("status") == "GAP_COMPOSITE_INPUT_READY"
+                        and type(count) is int and count > 0 and qc.get("grid_m") == 100
+                        and all(DIGEST.fullmatch(str(item.get("sha256", ""))) for item in evidence)):
+                    gap_pixels, gap_grid = count, 100
+            elif not from_date and type(source.get("year")) is int:
+                from_date = to_date = str(source["year"])
         thermal = record(record(doc.get("assets")).get("standard-surface-temperature"))
         if (product_id == "landsat-st" and qc.get("technical_profile") == "landsat-c2-l2sp-st-window/1"
                 and qc.get("status") == "PASS" and DIGEST.fullmatch(str(thermal.get("sha256", "")))):
             data_type, theme, file_format = "위성영상", "지표온도", "GeoTIFF"
+            crs = text(qc.get("crs"))
+            from_date = to_date = observed_on(qc)
+        sar = record(record(doc.get("assets")).get("standard-sigma0-vv-vh"))
+        if (product_id == "sentinel-1-grd" and qc.get("technical_profile") == "sentinel1-grd-sigma0-30m/1"
+                and qc.get("status") == "PASS" and DIGEST.fullmatch(str(sar.get("sha256", "")))):
+            data_type, theme, file_format = "위성영상", "SAR 후방산란", "GeoTIFF"
             crs = text(qc.get("crs"))
             from_date = to_date = observed_on(qc)
         if key.startswith("datahub-") and len(key) == 72:
@@ -119,11 +157,24 @@ def project_dataset(row):
                 and doc.get("qa_policy") == "native-mask-before-resampling-v2"
                 and type(fraction) in (int, float) and 0 <= fraction <= 1 and isfinite(fraction)):
             receipt_sha256, qa_policy, qa_valid_fraction = bound_receipt, doc["qa_policy"], fraction
+    if schema == "sdss-regional-optical-annual/1":
+        product_id = {"sentinel-2": "sentinel-2-l2a", "landsat": "landsat-sr"}.get(text(doc.get("sensor")))
+        data_type, theme, file_format = "광학 합성", "표면반사도", "GeoTIFF"
+        crs = text(record(doc.get("grid")).get("crs"))
+        if type(year) is int:
+            from_date = to_date = str(year)
+        bound_receipt = row.get("receipt_sha256")
+        total, valid = doc.get("inside_pixels"), doc.get("valid_pixels")
+        if (type(total) is type(valid) is int and 0 < valid <= total and doc.get("qc") == "PASS"
+                and doc.get("qa_policy") == "native-mask-before-resampling-v2"
+                and isinstance(bound_receipt, str) and DIGEST.fullmatch(bound_receipt)
+                and key.endswith(bound_receipt[:20])):
+            receipt_sha256, qa_policy, qa_valid_fraction = bound_receipt, doc["qa_policy"], valid/total
     access = text(doc.get("access_class")) or text(doc.get("access"))
     qc_status = text(qc.get("status")) or text(doc.get("quality_status"))
     if qa_policy:
         qc_status = "QA_COVERAGE_MEASURED"
-    version = doc.get("version") or source.get("provider_version")
+    version = doc.get("version") or source.get("provider_version") or source.get("revision")
     if type(version) in (int, float):
         version = str(version)
     feature_count = qc.get("inside_aoi_features")
@@ -136,9 +187,10 @@ def project_dataset(row):
         "quality_status": "MEASURED" if qa_policy else QC_RESULTS.get(qc_status), "quality_check_status": qc_status,
         "publication_state": publication, "model_input_status": text(model.get("status")),
         "file_format": file_format, "crs": crs, "version": text(version), "sha256": row["sha256"],
-        "license": text(doc.get("license")) or text(source.get("license")),
+        "license": text(doc.get("license")) or text(source.get("license")) or text(record(source.get("profile")).get("license")),
         "registered_at": row["created_at"].astimezone(timezone.utc).isoformat(), "receipt_id": receipt_id,
         "receipt_sha256": receipt_sha256, "qa_policy": qa_policy, "qa_valid_fraction": qa_valid_fraction,
+        "gap_eligible_pixels": gap_pixels, "gap_grid_m": gap_grid,
         "asset_count": row["asset_count"],
         "feature_count": feature_count if type(feature_count) is int and feature_count >= 0 else None,
     }

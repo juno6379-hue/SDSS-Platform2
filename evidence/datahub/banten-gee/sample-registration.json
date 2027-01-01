@@ -1,0 +1,102 @@
+{
+  "registered": [
+    {
+      "source": "gee-srtm",
+      "status": "REGISTERED_PRIVATE",
+      "bands": 1,
+      "scenes": 1,
+      "bytes": 21079
+    },
+    {
+      "source": "gee-chirps",
+      "status": "REGISTERED_PRIVATE",
+      "bands": 1,
+      "scenes": 1,
+      "bytes": 2293
+    },
+    {
+      "source": "gee-worldcover-2021",
+      "status": "REGISTERED_PRIVATE",
+      "bands": 1,
+      "scenes": 1,
+      "bytes": 4483
+    },
+    {
+      "source": "gee-modis-vegetation",
+      "status": "REGISTERED_PRIVATE",
+      "bands": 4,
+      "scenes": 1,
+      "bytes": 12826
+    },
+    {
+      "source": "gee-modis-lai-fpar",
+      "status": "REGISTERED_PRIVATE",
+      "bands": 4,
+      "scenes": 1,
+      "bytes": 6043
+    },
+    {
+      "source": "gee-jrc-surface-water",
+      "status": "REGISTERED_PRIVATE",
+      "bands": 5,
+      "scenes": 1,
+      "bytes": 16475
+    },
+    {
+      "source": "gee-soil-ph",
+      "status": "REGISTERED_PRIVATE",
+      "bands": 6,
+      "scenes": 1,
+      "bytes": 6632
+    },
+    {
+      "source": "gee-glo30",
+      "status": "REGISTERED_PRIVATE",
+      "bands": 5,
+      "scenes": 1,
+      "bytes": 147160
+    },
+    {
+      "source": "gee-cmip6-ssp245",
+      "status": "REGISTERED_PRIVATE",
+      "bands": 4,
+      "scenes": 1,
+      "bytes": 6375
+    },
+    {
+      "source": "gee-sentinel-2-l2a",
+      "status": "REGISTERED_PRIVATE",
+      "bands": 7,
+      "scenes": 1,
+      "bytes": 104031
+    },
+    {
+      "source": "gee-landsat-7-sr",
+      "status": "REGISTERED_PRIVATE",
+      "bands": 8,
+      "scenes": 1,
+      "bytes": 190585
+    },
+    {
+      "source": "gee-sentinel-1-grd",
+      "status": "REGISTERED_PRIVATE",
+      "bands": 6,
+      "scenes": 2,
+      "bytes": 400841
+    },
+    {
+      "source": "gee-landsat-8-st",
+      "status": "REGISTERED_PRIVATE",
+      "bands": 8,
+      "scenes": 2,
+      "bytes": 191073
+    },
+    {
+      "source": "gee-era5-daily",
+      "status": "REGISTERED_PRIVATE",
+      "bands": 5,
+      "scenes": 1,
+      "bytes": 70932
+    }
+  ]
+}

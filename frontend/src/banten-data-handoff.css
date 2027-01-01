@@ -1,0 +1,11 @@
+.banten-handoff{background:#fff;border:1px solid #c6deeb;border-radius:.75rem;color:#152d45;margin:0 0 1rem;padding:1rem;min-width:0}
+.banten-handoff h2{font-size:1rem;margin:0 0 .55rem}.banten-handoff h3{font-size:.92rem;margin:.85rem 0 .5rem}
+.banten-handoff p,.banten-handoff select,.banten-handoff button,.banten-handoff dl{font-size:.86rem}
+.bh-summary,.bh-unavailable,.bh-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1rem}
+.bh-summary p,.bh-unavailable p,.bh-gate{margin:.3rem 0}.bh-summary label{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;min-width:0}
+.bh-summary select{max-width:min(100%,29rem);border:1px solid #9fbece;border-radius:.4rem;background:white;color:inherit;padding:.4rem}
+.bh-actions button,.bh-unavailable button{border:1px solid #9fbece;border-radius:.4rem;background:#f1f8fc;color:#163c59;padding:.38rem .65rem}
+.bh-evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:.45rem;margin:0}
+.bh-evidence div{background:#f2f8fc;border-radius:.4rem;padding:.4rem .6rem;min-width:0}
+.bh-evidence dt{font-size:.75rem;color:#31566c}.bh-evidence dd{margin:.15rem 0 0;overflow-wrap:anywhere}
+.bh-gate{color:#4e4c32}.bh-actions{margin-top:.6rem}

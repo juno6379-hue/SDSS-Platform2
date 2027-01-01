@@ -1,0 +1,1555 @@
+{
+  "checked_at": "2027-01-01T15:48:38.352126+00:00",
+  "products": [
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED",
+      "id": "gee-sentinel-2-l2a",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Sentinel-2 L2A Harmonized",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "B2",
+          "B3",
+          "B4",
+          "B8",
+          "B11",
+          "B12",
+          "SCL"
+        ],
+        "cadence": "신규 장면 · 월별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "광학영상",
+        "handoff": "earth-engine-sentinel-2-gaps",
+        "license": "Copernicus Sentinel Data Terms and Conditions",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "반사도 DN × 0.0001 · SCL 코드 · 원천 10/20m",
+        "usage": "표면반사도·식생·토지피복 분류 입력"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2027-01-01T15:20:32.397392Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED",
+      "id": "gee-sentinel-2-cloud-score",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Cloud Score+ Sentinel-2",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "cs",
+          "cs_cdf"
+        ],
+        "cadence": "신규 장면 · 월별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "광학영상",
+        "handoff": null,
+        "license": "CC BY 4.0",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "단위 없는 0~1 품질 점수",
+        "usage": "구름 QA 보조 · 장면 ID로만 연결"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2027-01-01T15:16:04.606664Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S1_GRD",
+      "id": "gee-sentinel-1-grd",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Sentinel-1 GRD IW VV/VH",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/COPERNICUS/S1_GRD",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "VV",
+          "VH",
+          "angle"
+        ],
+        "cadence": "신규 장면",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "레이더",
+        "handoff": "earth-engine-sentinel-1-flood",
+        "license": "Copernicus Sentinel Data Terms and Conditions",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "보정 후방산란 dB · 입사각 degree",
+        "usage": "침수·습지·농경지 분석"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/COPERNICUS/S1_GRD",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2027-01-01T15:20:32.060825Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MOD11A1",
+      "id": "gee-modis-lst",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Terra MODIS 일별 LST",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/MODIS/061/MOD11A1",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "LST_Day_1km",
+          "QC_Day",
+          "LST_Night_1km",
+          "QC_Night"
+        ],
+        "cadence": "일별 · 월별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "열적외선",
+        "handoff": null,
+        "license": "NASA Earthdata unrestricted use with appropriate attribution",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "LST DN × 0.02 K · 주야간 QC 비트",
+        "usage": "열환경 및 일교차"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/MODIS/061/MOD11A1",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-12-05T07:36:00.410424Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MOD13Q1",
+      "id": "gee-modis-vegetation",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "MODIS NDVI/EVI",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/MODIS/061/MOD13Q1",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "NDVI",
+          "EVI",
+          "DetailedQA",
+          "SummaryQA"
+        ],
+        "cadence": "16일 제품",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "식생",
+        "handoff": null,
+        "license": "NASA Earthdata unrestricted use with appropriate attribution",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "지수 DN × 0.0001 · QA 비트",
+        "usage": "식생 활력"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/MODIS/061/MOD13Q1",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-12-08T20:12:54.688517Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MCD15A3H",
+      "id": "gee-modis-lai-fpar",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "MODIS LAI/FPAR",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/MODIS/061/MCD15A3H",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "Lai",
+          "Fpar",
+          "FparLai_QC",
+          "FparExtra_QC"
+        ],
+        "cadence": "4일 제품",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "식생",
+        "handoff": null,
+        "license": "NASA Earthdata unrestricted use with appropriate attribution",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "LAI DN × 0.1 · FPAR DN × 0.01 · QA 비트",
+        "usage": "식생 면적·생산성"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/MODIS/061/MCD15A3H",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-12-31T06:08:33.358034Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1",
+      "id": "gee-dynamic-world",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Dynamic World 10m",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/GOOGLE/DYNAMICWORLD/V1",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "label",
+          "water",
+          "trees",
+          "grass",
+          "flooded_vegetation",
+          "crops",
+          "shrub_and_scrub",
+          "built",
+          "bare",
+          "snow_and_ice"
+        ],
+        "cadence": "장면 · 월별 · 연차",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "토지피복",
+        "handoff": null,
+        "license": "CC BY 4.0",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "9개 분류 코드와 클래스 확률 · Sentinel-2 기반 약한 참조",
+        "usage": "동년 제품 비교와 변화 후보"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/GOOGLE/DYNAMICWORLD/V1",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2027-01-01T15:16:04.836898Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/ESA_WorldCover_v100",
+      "id": "gee-worldcover-2020",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "ESA WorldCover 2020 v100",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/ESA/WorldCover/v100",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "Map"
+        ],
+        "cadence": "2020 버전 고정",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "토지피복",
+        "handoff": null,
+        "license": "CC BY 4.0",
+        "reference_year": 2020,
+        "suggested_end": "2020-12-31",
+        "suggested_start": "2020-01-01",
+        "units": "ESA 분류 코드 · 2020년 약한 참조",
+        "usage": "2020년 제품 간 비교"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/ESA/WorldCover/v100",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2024-10-08T13:55:31.666431Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/ESA_WorldCover_v200",
+      "id": "gee-worldcover-2021",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "ESA WorldCover 2021 v200",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/ESA/WorldCover/v200",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "Map"
+        ],
+        "cadence": "2021 버전 고정",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "토지피복",
+        "handoff": null,
+        "license": "CC BY 4.0",
+        "reference_year": 2021,
+        "suggested_end": "2021-12-31",
+        "suggested_start": "2021-01-01",
+        "units": "ESA 분류 코드 · 2021년 약한 참조",
+        "usage": "2021년 제품 간 비교"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/ESA/WorldCover/v200",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2025-05-09T13:52:48.585711Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://landy.mapbiomas.id/en/termsofuse",
+      "id": "gee-mapbiomas-4-1",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "MapBiomas Indonesia 4.1",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/mapbiomas-public/assets/indonesia/lulc/collection4_1/mapbiomas_indonesia_collection41_coverage_v1",
+        "asset_kind": "IMAGE",
+        "bands": [
+          "classification_2024"
+        ],
+        "cadence": "컬렉션 · 연차",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "토지피복",
+        "handoff": "earth-engine-mapbiomas-4-1",
+        "license": "https://landy.mapbiomas.id/en/termsofuse",
+        "reference_year": 2024,
+        "suggested_end": "2024-12-31",
+        "suggested_start": "2024-01-01",
+        "units": "MapBiomas 4.1 코드 · 27 미관측",
+        "usage": "2024년 반텐 전역 교차 비교 · 장기변화"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "PLANNED"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/USGS_SRTMGL1_003",
+      "id": "gee-srtm",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "NASA SRTM GL1 v3",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/USGS/SRTMGL1_003",
+        "asset_kind": "IMAGE",
+        "bands": [
+          "elevation"
+        ],
+        "cadence": "버전별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "지형",
+        "handoff": null,
+        "license": "NASA/JPL open data",
+        "reference_year": null,
+        "suggested_end": "2024-12-31",
+        "suggested_start": "2024-01-01",
+        "units": "표고 m · SRTM 고정 버전",
+        "usage": "표고와 경사 · 홍수 지형 보조"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/USGS/SRTMGL1_003",
+          "start_at": null,
+          "type": "IMAGE",
+          "updated_at": "2022-01-12T12:32:47.055141Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_DEM_GLO30_2024_1",
+      "id": "gee-glo30",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Copernicus GLO-30 2024_1",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/COPERNICUS/DEM/GLO30_2024_1",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "DEM",
+          "EDM",
+          "FLM",
+          "HEM",
+          "WBM"
+        ],
+        "cadence": "버전별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "지형",
+        "handoff": null,
+        "license": "https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model",
+        "reference_year": null,
+        "suggested_end": "2024-12-31",
+        "suggested_start": "2024-01-01",
+        "units": "DSM m · 편집·채움·오차·수면 마스크",
+        "usage": "표면고도·지형 품질"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/COPERNICUS/DEM/GLO30_2024_1",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-10-26T02:53:16.665298Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY",
+      "id": "gee-chirps",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "CHIRPS Daily v2",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/UCSB-CHG/CHIRPS/DAILY",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "precipitation"
+        ],
+        "cadence": "일별 · 월별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "기후·기상",
+        "handoff": null,
+        "license": "CHIRPS public domain",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "mm/day · 0.05° 원천 격자",
+        "usage": "반텐 강수·가뭄·홍수 입력"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/UCSB-CHG/CHIRPS/DAILY",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-12-18T01:01:06.850149Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_HOURLY",
+      "id": "gee-era5-hourly",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "ERA5-Land Hourly",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/ECMWF/ERA5_LAND/HOURLY",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "temperature_2m",
+          "u_component_of_wind_10m",
+          "v_component_of_wind_10m",
+          "volumetric_soil_water_layer_1",
+          "total_precipitation_hourly"
+        ],
+        "cadence": "시간별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "기후·기상",
+        "handoff": null,
+        "license": "Copernicus Climate Change Service",
+        "reference_year": null,
+        "suggested_end": "2024-07-01",
+        "suggested_start": "2024-07-01",
+        "units": "K · m/s · m³/m³ · 시간 증분 m",
+        "usage": "재분석 기온·바람·토양수분·강수"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/ECMWF/ERA5_LAND/HOURLY",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2027-01-01T06:22:36.596869Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_DAILY_AGGR",
+      "id": "gee-era5-daily",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "ERA5-Land Daily Aggregated",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/ECMWF/ERA5_LAND/DAILY_AGGR",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "temperature_2m",
+          "u_component_of_wind_10m",
+          "v_component_of_wind_10m",
+          "volumetric_soil_water_layer_1",
+          "total_precipitation_sum"
+        ],
+        "cadence": "일별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "기후·기상",
+        "handoff": null,
+        "license": "Copernicus Climate Change Service",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "K · m/s · m³/m³ · 일 누적 m",
+        "usage": "일 기온·바람·토양수분·강수"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/ECMWF/ERA5_LAND/DAILY_AGGR",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-12-31T07:14:51.199444Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/FIRMS",
+      "id": "gee-firms",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "NASA FIRMS 활성 화재 탐지",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/FIRMS",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "T21",
+          "confidence",
+          "line_number"
+        ],
+        "cadence": "일별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "산불·재해",
+        "handoff": null,
+        "license": "NASA LANCE FIRMS terms",
+        "reference_year": null,
+        "suggested_end": "2020-07-31",
+        "suggested_start": "2020-07-01",
+        "units": "밝기온도 K · 신뢰도 % · 탐지점 표본",
+        "usage": "활성 화재 후보 및 판독 우선순위"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/FIRMS",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-12-31T23:41:33.799430Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MCD64A1",
+      "id": "gee-modis-burned-area",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "MODIS Burned Area v061",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/MODIS/061/MCD64A1",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "BurnDate",
+          "Uncertainty",
+          "QA",
+          "FirstDay",
+          "LastDay"
+        ],
+        "cadence": "월별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "산불·재해",
+        "handoff": null,
+        "license": "NASA Earthdata unrestricted use with appropriate attribution",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "연중 일 번호 · 날짜 오차 일수 · QA 비트",
+        "usage": "화재 소실면적 및 관측 품질"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/MODIS/061/MCD64A1",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-12-13T06:29:47.290006Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/JRC_GSW1_4_GlobalSurfaceWater",
+      "id": "gee-jrc-surface-water",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "JRC Global Surface Water v1.4",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/JRC/GSW1_4/GlobalSurfaceWater",
+        "asset_kind": "IMAGE",
+        "bands": [
+          "occurrence",
+          "seasonality",
+          "recurrence",
+          "transition",
+          "max_extent"
+        ],
+        "cadence": "버전별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "수자원",
+        "handoff": null,
+        "license": "Copernicus Programme",
+        "reference_year": null,
+        "suggested_end": "2024-12-31",
+        "suggested_start": "2024-01-01",
+        "units": "발생·반복 % · 계절 개월 · 전이 코드 · 1984~2021",
+        "usage": "상시·계절수역과 장기 변화"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": "2022-01-01T00:00:00Z",
+          "id": "projects/earthengine-public/assets/JRC/GSW1_4/GlobalSurfaceWater",
+          "start_at": "1984-03-16T00:00:00Z",
+          "type": "IMAGE",
+          "updated_at": "2025-06-05T20:36:52.798175Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/JRC_GSW1_4_MonthlyHistory",
+      "id": "gee-jrc-monthly-water",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "JRC Monthly Water History v1.4",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/JRC/GSW1_4/MonthlyHistory",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "water"
+        ],
+        "cadence": "월별 기록",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "수자원",
+        "handoff": null,
+        "license": "Copernicus Programme",
+        "reference_year": null,
+        "suggested_end": "2020-07-31",
+        "suggested_start": "2020-07-01",
+        "units": "0 NoData · 1 비수역 · 2 수역 · 1984~2021",
+        "usage": "동년 수체 변화와 침수 해석"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/JRC/GSW1_4/MonthlyHistory",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-11-19T20:01:49.792383Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/OpenLandMap_SOL_SOL_PH-H2O_USDA-4C1A2A_M_v02",
+      "id": "gee-soil-ph",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "OpenLandMap 토양 pH v02",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/OpenLandMap/SOL/SOL_PH-H2O_USDA-4C1A2A_M/v02",
+        "asset_kind": "IMAGE",
+        "bands": [
+          "b0",
+          "b10",
+          "b30",
+          "b60",
+          "b100",
+          "b200"
+        ],
+        "cadence": "버전별 · 토심",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "토양·산림",
+        "handoff": null,
+        "license": "CC BY-SA 4.0",
+        "reference_year": null,
+        "suggested_end": "2024-12-31",
+        "suggested_start": "2024-01-01",
+        "units": "pH × 10 입력 · 토심 cm",
+        "usage": "토지적성·토심별 토성 분석"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": "2017-12-31T00:00:00Z",
+          "id": "projects/earthengine-public/assets/OpenLandMap/SOL/SOL_PH-H2O_USDA-4C1A2A_M/v02",
+          "start_at": "1950-01-01T00:00:00Z",
+          "type": "IMAGE",
+          "updated_at": "2022-05-04T13:46:15.694367Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/OpenLandMap_SOL_SOL_ORGANIC-CARBON_USDA-6A1C_M_v02",
+      "id": "gee-soil-carbon",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "OpenLandMap 토양 유기탄소 v02",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/OpenLandMap/SOL/SOL_ORGANIC-CARBON_USDA-6A1C_M/v02",
+        "asset_kind": "IMAGE",
+        "bands": [
+          "b0",
+          "b10",
+          "b30",
+          "b60",
+          "b100",
+          "b200"
+        ],
+        "cadence": "버전별 · 토심",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "토양·산림",
+        "handoff": null,
+        "license": "CC BY-SA 4.0",
+        "reference_year": null,
+        "suggested_end": "2024-12-31",
+        "suggested_start": "2024-01-01",
+        "units": "g/kg × 5 입력 · 토심 cm",
+        "usage": "토양 유기탄소와 토지적성"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": "2017-12-31T00:00:00Z",
+          "id": "projects/earthengine-public/assets/OpenLandMap/SOL/SOL_ORGANIC-CARBON_USDA-6A1C_M/v02",
+          "start_at": "1950-01-01T00:00:00Z",
+          "type": "IMAGE",
+          "updated_at": "2022-05-04T13:46:15.629711Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/LARSE_GEDI_GEDI02_A_002_MONTHLY",
+      "id": "gee-gedi-canopy",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "GEDI L2A 수관고 v2",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/LARSE/GEDI/GEDI02_A_002_MONTHLY",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "rh98",
+          "quality_flag",
+          "degrade_flag"
+        ],
+        "cadence": "월별 표본",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "토양·산림",
+        "handoff": null,
+        "license": "NASA GEDI public domain",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "RH98 m · 관측 발자국과 QA 플래그",
+        "usage": "수관고와 수직 구조"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/LARSE/GEDI/GEDI02_A_002_MONTHLY",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-05-23T20:18:59.074809Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/LARSE_GEDI_GEDI04_A_002_MONTHLY",
+      "id": "gee-gedi-biomass",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "GEDI L4A 지상부 바이오매스 v2.1",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/LARSE/GEDI/GEDI04_A_002_MONTHLY",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "agbd",
+          "agbd_se",
+          "l4_quality_flag",
+          "degrade_flag"
+        ],
+        "cadence": "월별 표본",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "토양·산림",
+        "handoff": null,
+        "license": "NASA GEDI public domain",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "Mg/ha와 표준오차 · 관측 발자국에 한정",
+        "usage": "탄소량 표본·불확실성"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/LARSE/GEDI/GEDI04_A_002_MONTHLY",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-04-28T22:57:19.308666Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LT05_C02_T1_L2",
+      "id": "gee-landsat-5-sr",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Landsat 5 Collection 2 Level-2 SR",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/LANDSAT/LT05/C02/T1_L2",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "SR_B1",
+          "SR_B2",
+          "SR_B3",
+          "SR_B4",
+          "SR_B5",
+          "SR_B7",
+          "QA_PIXEL",
+          "QA_RADSAT"
+        ],
+        "cadence": "신규 장면 · 연차",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "광학영상",
+        "handoff": null,
+        "license": "USGS Landsat public domain",
+        "reference_year": null,
+        "suggested_end": "2010-07-31",
+        "suggested_start": "2010-07-01",
+        "units": "SR DN × 0.0000275 − 0.2 · 구름·포화 QA",
+        "usage": "장기 토지피복과 식생 시계열"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/LANDSAT/LT05/C02/T1_L2",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-12-27T01:08:36.544425Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LT05_C02_T1_L2",
+      "id": "gee-landsat-5-st",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Landsat 5 Collection 2 Level-2 ST",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/LANDSAT/LT05/C02/T1_L2",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "ST_B6",
+          "ST_QA",
+          "QA_PIXEL",
+          "QA_RADSAT"
+        ],
+        "cadence": "관측일 · 월별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "열적외선",
+        "handoff": null,
+        "license": "USGS Landsat public domain",
+        "reference_year": null,
+        "suggested_end": "2010-07-31",
+        "suggested_start": "2010-07-01",
+        "units": "온도 DN × 0.00341802 + 149 K · ST_QA DN × 0.01 K",
+        "usage": "지표온도 및 불확실성"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/LANDSAT/LT05/C02/T1_L2",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-12-27T01:08:36.544425Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LE07_C02_T1_L2",
+      "id": "gee-landsat-7-sr",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Landsat 7 Collection 2 Level-2 SR",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/LANDSAT/LE07/C02/T1_L2",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "SR_B1",
+          "SR_B2",
+          "SR_B3",
+          "SR_B4",
+          "SR_B5",
+          "SR_B7",
+          "QA_PIXEL",
+          "QA_RADSAT"
+        ],
+        "cadence": "신규 장면 · 연차",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "광학영상",
+        "handoff": null,
+        "license": "USGS Landsat public domain",
+        "reference_year": null,
+        "suggested_end": "2010-07-31",
+        "suggested_start": "2010-07-01",
+        "units": "SR DN × 0.0000275 − 0.2 · 구름·포화 QA",
+        "usage": "장기 토지피복과 식생 시계열"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/LANDSAT/LE07/C02/T1_L2",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-11-30T22:58:26.181840Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LE07_C02_T1_L2",
+      "id": "gee-landsat-7-st",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Landsat 7 Collection 2 Level-2 ST",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/LANDSAT/LE07/C02/T1_L2",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "ST_B6",
+          "ST_QA",
+          "QA_PIXEL",
+          "QA_RADSAT"
+        ],
+        "cadence": "관측일 · 월별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "열적외선",
+        "handoff": null,
+        "license": "USGS Landsat public domain",
+        "reference_year": null,
+        "suggested_end": "2010-07-31",
+        "suggested_start": "2010-07-01",
+        "units": "온도 DN × 0.00341802 + 149 K · ST_QA DN × 0.01 K",
+        "usage": "지표온도 및 불확실성"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/LANDSAT/LE07/C02/T1_L2",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-11-30T22:58:26.181840Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2",
+      "id": "gee-landsat-8-sr",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Landsat 8 Collection 2 Level-2 SR",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "SR_B2",
+          "SR_B3",
+          "SR_B4",
+          "SR_B5",
+          "SR_B6",
+          "SR_B7",
+          "QA_PIXEL",
+          "QA_RADSAT"
+        ],
+        "cadence": "신규 장면 · 연차",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "광학영상",
+        "handoff": null,
+        "license": "USGS Landsat public domain",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "SR DN × 0.0000275 − 0.2 · 구름·포화 QA",
+        "usage": "장기 토지피복과 식생 시계열"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2027-01-01T15:47:43.122897Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2",
+      "id": "gee-landsat-8-st",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Landsat 8 Collection 2 Level-2 ST",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "ST_B10",
+          "ST_QA",
+          "QA_PIXEL",
+          "QA_RADSAT"
+        ],
+        "cadence": "관측일 · 월별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "열적외선",
+        "handoff": null,
+        "license": "USGS Landsat public domain",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "온도 DN × 0.00341802 + 149 K · ST_QA DN × 0.01 K",
+        "usage": "지표온도 및 불확실성"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2027-01-01T15:47:43.122897Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC09_C02_T1_L2",
+      "id": "gee-landsat-9-sr",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Landsat 9 Collection 2 Level-2 SR",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "SR_B2",
+          "SR_B3",
+          "SR_B4",
+          "SR_B5",
+          "SR_B6",
+          "SR_B7",
+          "QA_PIXEL",
+          "QA_RADSAT"
+        ],
+        "cadence": "신규 장면 · 연차",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "광학영상",
+        "handoff": null,
+        "license": "USGS Landsat public domain",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "SR DN × 0.0000275 − 0.2 · 구름·포화 QA",
+        "usage": "장기 토지피복과 식생 시계열"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2027-01-01T15:47:35.449093Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC09_C02_T1_L2",
+      "id": "gee-landsat-9-st",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Landsat 9 Collection 2 Level-2 ST",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "ST_B10",
+          "ST_QA",
+          "QA_PIXEL",
+          "QA_RADSAT"
+        ],
+        "cadence": "관측일 · 월별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "열적외선",
+        "handoff": null,
+        "license": "USGS Landsat public domain",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "온도 DN × 0.00341802 + 149 K · ST_QA DN × 0.01 K",
+        "usage": "지표온도 및 불확실성"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2027-01-01T15:47:35.449093Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/NASA_GDDP-CMIP6",
+      "id": "gee-cmip6-historical",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "NASA NEX-GDDP-CMIP6 · historical",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/NASA/GDDP-CMIP6",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "tas",
+          "tasmax",
+          "tasmin",
+          "pr"
+        ],
+        "cadence": "모델 · 시나리오 · 버전별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "기후·기상",
+        "handoff": null,
+        "license": "CC BY 4.0",
+        "reference_year": null,
+        "suggested_end": "2010-07-31",
+        "suggested_start": "2010-07-01",
+        "units": "기온 K · 강수 kg/m²/s · MIROC6 · 약 0.25°",
+        "usage": "미래 기후 영향평가 · 고정 모델 표본"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/NASA/GDDP-CMIP6",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-11-30T19:35:52.837501Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/NASA_GDDP-CMIP6",
+      "id": "gee-cmip6-ssp245",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "NASA NEX-GDDP-CMIP6 · ssp245",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/NASA/GDDP-CMIP6",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "tas",
+          "tasmax",
+          "tasmin",
+          "pr"
+        ],
+        "cadence": "모델 · 시나리오 · 버전별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "기후·기상",
+        "handoff": null,
+        "license": "CC BY 4.0",
+        "reference_year": null,
+        "suggested_end": "2030-07-31",
+        "suggested_start": "2030-07-01",
+        "units": "기온 K · 강수 kg/m²/s · MIROC6 · 약 0.25°",
+        "usage": "미래 기후 영향평가 · 고정 모델 표본"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/NASA/GDDP-CMIP6",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-11-30T19:35:52.837501Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/NASA_GDDP-CMIP6",
+      "id": "gee-cmip6-ssp585",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "NASA NEX-GDDP-CMIP6 · ssp585",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/NASA/GDDP-CMIP6",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "tas",
+          "tasmax",
+          "tasmin",
+          "pr"
+        ],
+        "cadence": "모델 · 시나리오 · 버전별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "기후·기상",
+        "handoff": null,
+        "license": "CC BY 4.0",
+        "reference_year": null,
+        "suggested_end": "2030-07-31",
+        "suggested_start": "2030-07-01",
+        "units": "기온 K · 강수 kg/m²/s · MIROC6 · 약 0.25°",
+        "usage": "미래 기후 영향평가 · 고정 모델 표본"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/NASA/GDDP-CMIP6",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-11-30T19:35:52.837501Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S5P_OFFL_L3_NO2",
+      "id": "gee-s5p-no2",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Sentinel-5P OFFL NO2",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/COPERNICUS/S5P/OFFL/L3_NO2",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "tropospheric_NO2_column_number_density"
+        ],
+        "cadence": "일별 · 월별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "대기환경",
+        "handoff": null,
+        "license": "Copernicus Sentinel Data Terms and Conditions",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "mol/m² · 대기 기둥량 또는 지수",
+        "usage": "대기 성분·환경 모니터링"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/COPERNICUS/S5P/OFFL/L3_NO2",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-12-31T19:10:21.813442Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S5P_OFFL_L3_SO2",
+      "id": "gee-s5p-so2",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Sentinel-5P OFFL SO2",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/COPERNICUS/S5P/OFFL/L3_SO2",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "SO2_column_number_density"
+        ],
+        "cadence": "일별 · 월별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "대기환경",
+        "handoff": null,
+        "license": "Copernicus Sentinel Data Terms and Conditions",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "mol/m² · 대기 기둥량 또는 지수",
+        "usage": "대기 성분·환경 모니터링"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/COPERNICUS/S5P/OFFL/L3_SO2",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-12-31T18:22:55.869688Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S5P_OFFL_L3_CO",
+      "id": "gee-s5p-co",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Sentinel-5P OFFL CO",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/COPERNICUS/S5P/OFFL/L3_CO",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "CO_column_number_density"
+        ],
+        "cadence": "일별 · 월별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "대기환경",
+        "handoff": null,
+        "license": "Copernicus Sentinel Data Terms and Conditions",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "mol/m² · 대기 기둥량 또는 지수",
+        "usage": "대기 성분·환경 모니터링"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/COPERNICUS/S5P/OFFL/L3_CO",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-12-31T18:32:43.112188Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S5P_OFFL_L3_O3",
+      "id": "gee-s5p-o3",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Sentinel-5P OFFL O3",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/COPERNICUS/S5P/OFFL/L3_O3",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "O3_column_number_density"
+        ],
+        "cadence": "일별 · 월별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "대기환경",
+        "handoff": null,
+        "license": "Copernicus Sentinel Data Terms and Conditions",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "mol/m² · 대기 기둥량 또는 지수",
+        "usage": "대기 성분·환경 모니터링"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/COPERNICUS/S5P/OFFL/L3_O3",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-12-31T18:58:51.980080Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    },
+    {
+      "blocker": null,
+      "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S5P_OFFL_L3_AER_AI",
+      "id": "gee-s5p-aer-ai",
+      "model": "GEE_PRIVATE_NATIVE_SAMPLE_ONLY",
+      "name": "Sentinel-5P OFFL AER_AI",
+      "profile": {
+        "access": "PRIVATE",
+        "asset": "projects/earthengine-public/assets/COPERNICUS/S5P/OFFL/L3_AER_AI",
+        "asset_kind": "IMAGE_COLLECTION",
+        "bands": [
+          "absorbing_aerosol_index"
+        ],
+        "cadence": "일별 · 월별",
+        "dispatch": "OPERATOR_APPROVAL",
+        "group": "대기환경",
+        "handoff": null,
+        "license": "Copernicus Sentinel Data Terms and Conditions",
+        "reference_year": null,
+        "suggested_end": "2024-07-31",
+        "suggested_start": "2024-07-01",
+        "units": "무차원 · 대기 기둥량 또는 지수",
+        "usage": "대기 성분·환경 모니터링"
+      },
+      "protocol": "Earth Engine",
+      "provider_assets": [
+        {
+          "end_at": null,
+          "id": "projects/earthengine-public/assets/COPERNICUS/S5P/OFFL/L3_AER_AI",
+          "start_at": null,
+          "type": "IMAGE_COLLECTION",
+          "updated_at": "2026-12-31T18:36:11.165209Z"
+        }
+      ],
+      "scope": "PROVIDER_METADATA_RESPONSE",
+      "status": "VERIFIED_REAL"
+    }
+  ],
+  "region": "banten",
+  "schema": "sdss-gee-banten-catalog/1"
+}

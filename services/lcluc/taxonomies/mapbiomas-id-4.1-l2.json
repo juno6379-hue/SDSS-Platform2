@@ -1,0 +1,34 @@
+{
+  "schema_version": "land-cover-taxonomy/1",
+  "id": "mapbiomas-id-4.1-l2",
+  "version": "MapBiomas-Indonesia-Collection-4.1-level-2",
+  "evidence_status": "VERIFIED_REAL",
+  "approval_status": "BLOCKED",
+  "nodata": 65535,
+  "source": {
+    "uri": "https://landy.mapbiomas.id/assets/files/ATBD%20Mapbiomas%20ID%20Col%204.1%20EN.pdf",
+    "verification_uri": "https://landy.mapbiomas.id/assets/files/Col%204.1%20-%20Legend%20Description%20EN.pdf",
+    "authority": "MapBiomas Indonesia LANDY",
+    "checked_on": "2027-01-01",
+    "license": "CC-BY-SA (publisher terms); dataset use subject to separate approval",
+    "raw_metadata_sha256": "3f20e45951e154639b87eefdae120bb8a1df6c45348515b448d85ccf0630d074",
+    "raw_metadata_bytes": 7025035
+  },
+  "analysis_groups": {},
+  "classes": [
+    {"code": 3, "label": "Forest Formation", "name_ko": "산림군락", "role": "land_cover"},
+    {"code": 5, "label": "Mangrove", "name_ko": "맹그로브", "role": "land_cover"},
+    {"code": 9, "label": "Pulpwood Plantation", "name_ko": "펄프용 목재조림지", "role": "land_cover"},
+    {"code": 13, "label": "Other Natural Vegetation", "name_ko": "기타 자연식생", "role": "land_cover"},
+    {"code": 21, "label": "Other Agriculture", "name_ko": "기타 농업지", "role": "land_cover"},
+    {"code": 24, "label": "Urban Area", "name_ko": "시가지", "role": "land_cover"},
+    {"code": 25, "label": "Other Non-Vegetation", "name_ko": "기타 비식생지", "role": "land_cover"},
+    {"code": 27, "label": "Not Observed", "name_ko": "미관측", "role": "quality_mask"},
+    {"code": 30, "label": "Mining Pit", "name_ko": "노천광산", "role": "land_cover"},
+    {"code": 31, "label": "Aquaculture", "name_ko": "양식장", "role": "land_cover"},
+    {"code": 33, "label": "River, Lake, Ocean", "name_ko": "하천·호수·바다", "role": "land_cover"},
+    {"code": 35, "label": "Oil Palm", "name_ko": "팜유 재배지", "role": "land_cover"},
+    {"code": 40, "label": "Rice Paddy", "name_ko": "논", "role": "land_cover"},
+    {"code": 76, "label": "Peat Swamp Forest", "name_ko": "이탄습지림", "role": "land_cover"}
+  ]
+}

@@ -65,6 +65,41 @@ def test_landsat_st_catalog_uses_the_verified_temperature_observation():
     assert project_dataset(row)["start_date"] is None
 
 
+def test_earth_engine_pass_preserves_observation_metadata_and_receipt():
+    key = "datahub-" + "d" * 64
+    asset = "projects/earthengine-public/assets/MODIS/061/MOD11A1"
+    record = node(key, schema="sdss-datahub-dataset/1", access="PRIVATE", region="banten",
+                  source={"id": "gee-modis-lst", "protocol": "Earth Engine", "profile": {"asset": asset},
+                          "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MOD11A1",
+                          "provider_version": "061"}, assets={"standard-quality": {"sha256": "b" * 64}},
+                  qc={"technical_profile": "earth-engine-native-sample/1", "status": "PASS",
+                      "source_masks_verified": True, "acquired": "2024-08-14T00:00:00Z", "crs": "SR-ORG:6974"})
+    projected = project_dataset(record)
+    assert projected["provider_institution_id"] == "google-earth-engine"
+    assert projected["product_id"] == "gee-modis-lst" and projected["receipt_id"] == "d" * 64
+    assert projected["start_date"] == projected["end_date"] == "2024-08-14"
+    assert projected["version"] == "061" and projected["file_format"] == "GeoTIFF"
+    record["document"]["source"]["profile"]["asset"] = "projects/example/assets/unknown"
+    assert project_dataset(record)["provider_institution_id"] is None
+
+
+def test_earth_engine_gap_ready_requires_both_pinned_qc_assets():
+    record = node("datahub-" + "d" * 64, schema="sdss-datahub-dataset/1", access="PRIVATE", region="banten",
+                  source={"id": "gee-sentinel-2-l2a", "protocol": "Earth Engine",
+                          "profile": {"asset": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED"},
+                          "endpoint": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED"},
+                  qc={"technical_profile": "earth-engine-optical-gap-priority/1", "status": "PASS",
+                      "source_masks_verified": True, "eligible_recovery_pixels": 8752, "grid_m": 100},
+                  model={"status": "GAP_COMPOSITE_INPUT_READY"},
+                  assets={"standard-recoverable-gap-100m": {"sha256": "b" * 64},
+                          "standard-optic-gap-quality": {"sha256": "c" * 64}})
+    projected = project_dataset(record)
+    assert projected["quality_status"] == "PASS"
+    assert (projected["gap_eligible_pixels"], projected["gap_grid_m"]) == (8752, 100)
+    record["document"]["assets"].pop("standard-optic-gap-quality")
+    assert project_dataset(record)["gap_eligible_pixels"] is None
+
+
 class CatalogConnection:
     def __init__(self, rows):
         self.rows = rows

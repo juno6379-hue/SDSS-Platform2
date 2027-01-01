@@ -6,7 +6,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 COPY pyproject.toml README.md ./
 COPY services ./services
-RUN python -m pip install --no-cache-dir ".[geo,climate,storage,inference,lcluc-annual]" \
+RUN python -m pip install --no-cache-dir ".[geo,climate,storage,inference,lcluc-annual,earth-engine]" \
     && groupadd --gid 10001 sdss \
     && useradd --uid 10001 --gid 10001 --no-create-home sdss \
     && mkdir -p evidence data/curated data/datahub-collection \

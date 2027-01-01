@@ -1,0 +1,4056 @@
+{
+  "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+  "checked_at": "2027-01-01T15:28:58.783435+00:00",
+  "downloaded_image_bytes": 0,
+  "estimation": "Native-grid windows covering gaps, 16-bit unpacked bands",
+  "results": [
+    {
+      "candidate_count": 10,
+      "candidates": [
+        {
+          "acquired": "2021-07-03T03:19:45.787Z",
+          "bands": {
+            "B11": {
+              "bytes": 32913968,
+              "grid_crs": "EPSG:32748",
+              "height": 3389,
+              "native_pixel_size": 20.0,
+              "width": 4856
+            },
+            "B12": {
+              "bytes": 32913968,
+              "grid_crs": "EPSG:32748",
+              "height": 3389,
+              "native_pixel_size": 20.0,
+              "width": 4856
+            },
+            "B2": {
+              "bytes": 131589920,
+              "grid_crs": "EPSG:32748",
+              "height": 6776,
+              "native_pixel_size": 10.0,
+              "width": 9710
+            },
+            "B3": {
+              "bytes": 131589920,
+              "grid_crs": "EPSG:32748",
+              "height": 6776,
+              "native_pixel_size": 10.0,
+              "width": 9710
+            },
+            "B4": {
+              "bytes": 131589920,
+              "grid_crs": "EPSG:32748",
+              "height": 6776,
+              "native_pixel_size": 10.0,
+              "width": 9710
+            },
+            "B8": {
+              "bytes": 131589920,
+              "grid_crs": "EPSG:32748",
+              "height": 6776,
+              "native_pixel_size": 10.0,
+              "width": 9710
+            },
+            "SCL": {
+              "bytes": 32913968,
+              "grid_crs": "EPSG:32748",
+              "height": 3389,
+              "native_pixel_size": 20.0,
+              "width": 4856
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20210703T025551_20210703T030950_T48MXU",
+          "potential_gap_pixels": 114003,
+          "uncompressed_bytes": 625101584,
+          "window_epsg6933": [
+            10218200.0,
+            -817400.0,
+            10302800.0,
+            -739700.0
+          ]
+        },
+        {
+          "acquired": "2021-07-08T03:19:45.245Z",
+          "bands": {
+            "B11": {
+              "bytes": 32913968,
+              "grid_crs": "EPSG:32748",
+              "height": 3389,
+              "native_pixel_size": 20.0,
+              "width": 4856
+            },
+            "B12": {
+              "bytes": 32913968,
+              "grid_crs": "EPSG:32748",
+              "height": 3389,
+              "native_pixel_size": 20.0,
+              "width": 4856
+            },
+            "B2": {
+              "bytes": 131589920,
+              "grid_crs": "EPSG:32748",
+              "height": 6776,
+              "native_pixel_size": 10.0,
+              "width": 9710
+            },
+            "B3": {
+              "bytes": 131589920,
+              "grid_crs": "EPSG:32748",
+              "height": 6776,
+              "native_pixel_size": 10.0,
+              "width": 9710
+            },
+            "B4": {
+              "bytes": 131589920,
+              "grid_crs": "EPSG:32748",
+              "height": 6776,
+              "native_pixel_size": 10.0,
+              "width": 9710
+            },
+            "B8": {
+              "bytes": 131589920,
+              "grid_crs": "EPSG:32748",
+              "height": 6776,
+              "native_pixel_size": 10.0,
+              "width": 9710
+            },
+            "SCL": {
+              "bytes": 32913968,
+              "grid_crs": "EPSG:32748",
+              "height": 3389,
+              "native_pixel_size": 20.0,
+              "width": 4856
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20210708T025549_20210708T031504_T48MXU",
+          "potential_gap_pixels": 114003,
+          "uncompressed_bytes": 625101584,
+          "window_epsg6933": [
+            10218200.0,
+            -817400.0,
+            10302800.0,
+            -739700.0
+          ]
+        },
+        {
+          "acquired": "2021-07-03T03:20:00.175Z",
+          "bands": {
+            "B11": {
+              "bytes": 35676652,
+              "grid_crs": "EPSG:32748",
+              "height": 3694,
+              "native_pixel_size": 20.0,
+              "width": 4829
+            },
+            "B12": {
+              "bytes": 35676652,
+              "grid_crs": "EPSG:32748",
+              "height": 3694,
+              "native_pixel_size": 20.0,
+              "width": 4829
+            },
+            "B2": {
+              "bytes": 142672518,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9657
+            },
+            "B3": {
+              "bytes": 142672518,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9657
+            },
+            "B4": {
+              "bytes": 142672518,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9657
+            },
+            "B8": {
+              "bytes": 142672518,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9657
+            },
+            "SCL": {
+              "bytes": 35676652,
+              "grid_crs": "EPSG:32748",
+              "height": 3694,
+              "native_pixel_size": 20.0,
+              "width": 4829
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20210703T025551_20210703T030950_T48MXT",
+          "potential_gap_pixels": 90289,
+          "uncompressed_bytes": 677720028,
+          "window_epsg6933": [
+            10218300.0,
+            -890500.0,
+            10302500.0,
+            -805900.0
+          ]
+        },
+        {
+          "acquired": "2021-07-08T03:19:59.639Z",
+          "bands": {
+            "B11": {
+              "bytes": 35676652,
+              "grid_crs": "EPSG:32748",
+              "height": 3694,
+              "native_pixel_size": 20.0,
+              "width": 4829
+            },
+            "B12": {
+              "bytes": 35676652,
+              "grid_crs": "EPSG:32748",
+              "height": 3694,
+              "native_pixel_size": 20.0,
+              "width": 4829
+            },
+            "B2": {
+              "bytes": 142672518,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9657
+            },
+            "B3": {
+              "bytes": 142672518,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9657
+            },
+            "B4": {
+              "bytes": 142672518,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9657
+            },
+            "B8": {
+              "bytes": 142672518,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9657
+            },
+            "SCL": {
+              "bytes": 35676652,
+              "grid_crs": "EPSG:32748",
+              "height": 3694,
+              "native_pixel_size": 20.0,
+              "width": 4829
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20210708T025549_20210708T031504_T48MXT",
+          "potential_gap_pixels": 90289,
+          "uncompressed_bytes": 677720028,
+          "window_epsg6933": [
+            10218300.0,
+            -890500.0,
+            10302500.0,
+            -805900.0
+          ]
+        },
+        {
+          "acquired": "2021-07-08T03:20:02.930Z",
+          "bands": {
+            "B11": {
+              "bytes": 34058856,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4498
+            },
+            "B12": {
+              "bytes": 34058856,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4498
+            },
+            "B2": {
+              "bytes": 136202290,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 8995
+            },
+            "B3": {
+              "bytes": 136202290,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 8995
+            },
+            "B4": {
+              "bytes": 136202290,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 8995
+            },
+            "B8": {
+              "bytes": 136202290,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 8995
+            },
+            "SCL": {
+              "bytes": 34058856,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4498
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20210708T025549_20210708T031504_T48MWT",
+          "potential_gap_pixels": 35373,
+          "uncompressed_bytes": 646985728,
+          "window_epsg6933": [
+            10148400.0,
+            -892900.0,
+            10226900.0,
+            -806100.0
+          ]
+        },
+        {
+          "acquired": "2021-07-03T03:20:03.472Z",
+          "bands": {
+            "B11": {
+              "bytes": 34058856,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4498
+            },
+            "B12": {
+              "bytes": 34058856,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4498
+            },
+            "B2": {
+              "bytes": 136202290,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 8995
+            },
+            "B3": {
+              "bytes": 136202290,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 8995
+            },
+            "B4": {
+              "bytes": 136202290,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 8995
+            },
+            "B8": {
+              "bytes": 136202290,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 8995
+            },
+            "SCL": {
+              "bytes": 34058856,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4498
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20210703T025551_20210703T030950_T48MWT",
+          "potential_gap_pixels": 35372,
+          "uncompressed_bytes": 646985728,
+          "window_epsg6933": [
+            10148400.0,
+            -892900.0,
+            10226900.0,
+            -806100.0
+          ]
+        },
+        {
+          "acquired": "2021-07-03T03:19:48.800Z",
+          "bands": {
+            "B11": {
+              "bytes": 5066392,
+              "grid_crs": "EPSG:32748",
+              "height": 2636,
+              "native_pixel_size": 20.0,
+              "width": 961
+            },
+            "B12": {
+              "bytes": 5066392,
+              "grid_crs": "EPSG:32748",
+              "height": 2636,
+              "native_pixel_size": 20.0,
+              "width": 961
+            },
+            "B2": {
+              "bytes": 20236800,
+              "grid_crs": "EPSG:32748",
+              "height": 5270,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "B3": {
+              "bytes": 20236800,
+              "grid_crs": "EPSG:32748",
+              "height": 5270,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "B4": {
+              "bytes": 20236800,
+              "grid_crs": "EPSG:32748",
+              "height": 5270,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "B8": {
+              "bytes": 20236800,
+              "grid_crs": "EPSG:32748",
+              "height": 5270,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "SCL": {
+              "bytes": 5066392,
+              "grid_crs": "EPSG:32748",
+              "height": 2636,
+              "native_pixel_size": 20.0,
+              "width": 961
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20210703T025551_20210703T030950_T48MWU",
+          "potential_gap_pixels": 27574,
+          "uncompressed_bytes": 96146376,
+          "window_epsg6933": [
+            10210100.0,
+            -817400.0,
+            10226800.0,
+            -757000.0
+          ]
+        },
+        {
+          "acquired": "2021-07-08T03:19:48.270Z",
+          "bands": {
+            "B11": {
+              "bytes": 5066392,
+              "grid_crs": "EPSG:32748",
+              "height": 2636,
+              "native_pixel_size": 20.0,
+              "width": 961
+            },
+            "B12": {
+              "bytes": 5066392,
+              "grid_crs": "EPSG:32748",
+              "height": 2636,
+              "native_pixel_size": 20.0,
+              "width": 961
+            },
+            "B2": {
+              "bytes": 20236800,
+              "grid_crs": "EPSG:32748",
+              "height": 5270,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "B3": {
+              "bytes": 20236800,
+              "grid_crs": "EPSG:32748",
+              "height": 5270,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "B4": {
+              "bytes": 20236800,
+              "grid_crs": "EPSG:32748",
+              "height": 5270,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "B8": {
+              "bytes": 20236800,
+              "grid_crs": "EPSG:32748",
+              "height": 5270,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "SCL": {
+              "bytes": 5066392,
+              "grid_crs": "EPSG:32748",
+              "height": 2636,
+              "native_pixel_size": 20.0,
+              "width": 961
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20210708T025549_20210708T031504_T48MWU",
+          "potential_gap_pixels": 27574,
+          "uncompressed_bytes": 96146376,
+          "window_epsg6933": [
+            10210100.0,
+            -817400.0,
+            10226800.0,
+            -757000.0
+          ]
+        },
+        {
+          "acquired": "2021-07-06T03:29:58.622Z",
+          "bands": {
+            "B11": {
+              "bytes": 5776592,
+              "grid_crs": "EPSG:32748",
+              "height": 1784,
+              "native_pixel_size": 20.0,
+              "width": 1619
+            },
+            "B12": {
+              "bytes": 5776592,
+              "grid_crs": "EPSG:32748",
+              "height": 1784,
+              "native_pixel_size": 20.0,
+              "width": 1619
+            },
+            "B2": {
+              "bytes": 23059080,
+              "grid_crs": "EPSG:32748",
+              "height": 3564,
+              "native_pixel_size": 10.0,
+              "width": 3235
+            },
+            "B3": {
+              "bytes": 23059080,
+              "grid_crs": "EPSG:32748",
+              "height": 3564,
+              "native_pixel_size": 10.0,
+              "width": 3235
+            },
+            "B4": {
+              "bytes": 23059080,
+              "grid_crs": "EPSG:32748",
+              "height": 3564,
+              "native_pixel_size": 10.0,
+              "width": 3235
+            },
+            "B8": {
+              "bytes": 23059080,
+              "grid_crs": "EPSG:32748",
+              "height": 3564,
+              "native_pixel_size": 10.0,
+              "width": 3235
+            },
+            "SCL": {
+              "bytes": 5776592,
+              "grid_crs": "EPSG:32748",
+              "height": 1784,
+              "native_pixel_size": 20.0,
+              "width": 1619
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20210706T030551_20210706T031302_T48MWT",
+          "potential_gap_pixels": 1531,
+          "uncompressed_bytes": 109566096,
+          "window_epsg6933": [
+            10140800.0,
+            -871300.0,
+            10169000.0,
+            -830500.0
+          ]
+        },
+        {
+          "acquired": "2021-07-01T03:29:57.211Z",
+          "bands": {
+            "B11": {
+              "bytes": 5469744,
+              "grid_crs": "EPSG:32748",
+              "height": 1784,
+              "native_pixel_size": 20.0,
+              "width": 1533
+            },
+            "B12": {
+              "bytes": 5469744,
+              "grid_crs": "EPSG:32748",
+              "height": 1784,
+              "native_pixel_size": 20.0,
+              "width": 1533
+            },
+            "B2": {
+              "bytes": 21833064,
+              "grid_crs": "EPSG:32748",
+              "height": 3564,
+              "native_pixel_size": 10.0,
+              "width": 3063
+            },
+            "B3": {
+              "bytes": 21833064,
+              "grid_crs": "EPSG:32748",
+              "height": 3564,
+              "native_pixel_size": 10.0,
+              "width": 3063
+            },
+            "B4": {
+              "bytes": 21833064,
+              "grid_crs": "EPSG:32748",
+              "height": 3564,
+              "native_pixel_size": 10.0,
+              "width": 3063
+            },
+            "B8": {
+              "bytes": 21833064,
+              "grid_crs": "EPSG:32748",
+              "height": 3564,
+              "native_pixel_size": 10.0,
+              "width": 3063
+            },
+            "SCL": {
+              "bytes": 5469744,
+              "grid_crs": "EPSG:32748",
+              "height": 1784,
+              "native_pixel_size": 20.0,
+              "width": 1533
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20210701T030549_20210701T032414_T48MWT",
+          "potential_gap_pixels": 1512,
+          "uncompressed_bytes": 103741488,
+          "window_epsg6933": [
+            10140800.0,
+            -871300.0,
+            10167500.0,
+            -830500.0
+          ]
+        }
+      ],
+      "coverage_is_footprint_only": true,
+      "estimated_count": 10,
+      "first_ranked_candidate": {
+        "acquired": "2021-07-03T03:19:45.787Z",
+        "bands": {
+          "B11": {
+            "bytes": 32913968,
+            "grid_crs": "EPSG:32748",
+            "height": 3389,
+            "native_pixel_size": 20.0,
+            "width": 4856
+          },
+          "B12": {
+            "bytes": 32913968,
+            "grid_crs": "EPSG:32748",
+            "height": 3389,
+            "native_pixel_size": 20.0,
+            "width": 4856
+          },
+          "B2": {
+            "bytes": 131589920,
+            "grid_crs": "EPSG:32748",
+            "height": 6776,
+            "native_pixel_size": 10.0,
+            "width": 9710
+          },
+          "B3": {
+            "bytes": 131589920,
+            "grid_crs": "EPSG:32748",
+            "height": 6776,
+            "native_pixel_size": 10.0,
+            "width": 9710
+          },
+          "B4": {
+            "bytes": 131589920,
+            "grid_crs": "EPSG:32748",
+            "height": 6776,
+            "native_pixel_size": 10.0,
+            "width": 9710
+          },
+          "B8": {
+            "bytes": 131589920,
+            "grid_crs": "EPSG:32748",
+            "height": 6776,
+            "native_pixel_size": 10.0,
+            "width": 9710
+          },
+          "SCL": {
+            "bytes": 32913968,
+            "grid_crs": "EPSG:32748",
+            "height": 3389,
+            "native_pixel_size": 20.0,
+            "width": 4856
+          }
+        },
+        "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20210703T025551_20210703T030950_T48MXU",
+        "potential_gap_pixels": 114003,
+        "uncompressed_bytes": 625101584,
+        "window_epsg6933": [
+          10218200.0,
+          -817400.0,
+          10302800.0,
+          -739700.0
+        ]
+      },
+      "gap_pixels_100m": 234418,
+      "overlapping_estimates_are_summed": true,
+      "period": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "plan_id": "642c28b4ac478477ed6b52c51b683aa017e99d254d480008f1dab6f0cfac0350",
+      "sensor": "sentinel-2",
+      "uncompressed_bytes_estimated_candidates": 4305215016,
+      "year": 2021
+    },
+    {
+      "candidate_count": 10,
+      "candidates": [
+        {
+          "acquired": "2022-07-03T03:19:48.635Z",
+          "bands": {
+            "B11": {
+              "bytes": 32913968,
+              "grid_crs": "EPSG:32748",
+              "height": 3389,
+              "native_pixel_size": 20.0,
+              "width": 4856
+            },
+            "B12": {
+              "bytes": 32913968,
+              "grid_crs": "EPSG:32748",
+              "height": 3389,
+              "native_pixel_size": 20.0,
+              "width": 4856
+            },
+            "B2": {
+              "bytes": 131589920,
+              "grid_crs": "EPSG:32748",
+              "height": 6776,
+              "native_pixel_size": 10.0,
+              "width": 9710
+            },
+            "B3": {
+              "bytes": 131589920,
+              "grid_crs": "EPSG:32748",
+              "height": 6776,
+              "native_pixel_size": 10.0,
+              "width": 9710
+            },
+            "B4": {
+              "bytes": 131589920,
+              "grid_crs": "EPSG:32748",
+              "height": 6776,
+              "native_pixel_size": 10.0,
+              "width": 9710
+            },
+            "B8": {
+              "bytes": 131589920,
+              "grid_crs": "EPSG:32748",
+              "height": 6776,
+              "native_pixel_size": 10.0,
+              "width": 9710
+            },
+            "SCL": {
+              "bytes": 32913968,
+              "grid_crs": "EPSG:32748",
+              "height": 3389,
+              "native_pixel_size": 20.0,
+              "width": 4856
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20220703T025529_20220703T031001_T48MXU",
+          "potential_gap_pixels": 184251,
+          "uncompressed_bytes": 625101584,
+          "window_epsg6933": [
+            10218200.0,
+            -817400.0,
+            10302800.0,
+            -739700.0
+          ]
+        },
+        {
+          "acquired": "2022-07-08T03:19:56.563Z",
+          "bands": {
+            "B11": {
+              "bytes": 32913968,
+              "grid_crs": "EPSG:32748",
+              "height": 3389,
+              "native_pixel_size": 20.0,
+              "width": 4856
+            },
+            "B12": {
+              "bytes": 32913968,
+              "grid_crs": "EPSG:32748",
+              "height": 3389,
+              "native_pixel_size": 20.0,
+              "width": 4856
+            },
+            "B2": {
+              "bytes": 131589920,
+              "grid_crs": "EPSG:32748",
+              "height": 6776,
+              "native_pixel_size": 10.0,
+              "width": 9710
+            },
+            "B3": {
+              "bytes": 131589920,
+              "grid_crs": "EPSG:32748",
+              "height": 6776,
+              "native_pixel_size": 10.0,
+              "width": 9710
+            },
+            "B4": {
+              "bytes": 131589920,
+              "grid_crs": "EPSG:32748",
+              "height": 6776,
+              "native_pixel_size": 10.0,
+              "width": 9710
+            },
+            "B8": {
+              "bytes": 131589920,
+              "grid_crs": "EPSG:32748",
+              "height": 6776,
+              "native_pixel_size": 10.0,
+              "width": 9710
+            },
+            "SCL": {
+              "bytes": 32913968,
+              "grid_crs": "EPSG:32748",
+              "height": 3389,
+              "native_pixel_size": 20.0,
+              "width": 4856
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20220708T025541_20220708T031928_T48MXU",
+          "potential_gap_pixels": 184251,
+          "uncompressed_bytes": 625101584,
+          "window_epsg6933": [
+            10218200.0,
+            -817400.0,
+            10302800.0,
+            -739700.0
+          ]
+        },
+        {
+          "acquired": "2022-07-03T03:20:03.037Z",
+          "bands": {
+            "B11": {
+              "bytes": 35676652,
+              "grid_crs": "EPSG:32748",
+              "height": 3694,
+              "native_pixel_size": 20.0,
+              "width": 4829
+            },
+            "B12": {
+              "bytes": 35676652,
+              "grid_crs": "EPSG:32748",
+              "height": 3694,
+              "native_pixel_size": 20.0,
+              "width": 4829
+            },
+            "B2": {
+              "bytes": 142672518,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9657
+            },
+            "B3": {
+              "bytes": 142672518,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9657
+            },
+            "B4": {
+              "bytes": 142672518,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9657
+            },
+            "B8": {
+              "bytes": 142672518,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9657
+            },
+            "SCL": {
+              "bytes": 35676652,
+              "grid_crs": "EPSG:32748",
+              "height": 3694,
+              "native_pixel_size": 20.0,
+              "width": 4829
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20220703T025529_20220703T031001_T48MXT",
+          "potential_gap_pixels": 147244,
+          "uncompressed_bytes": 677720028,
+          "window_epsg6933": [
+            10218300.0,
+            -890500.0,
+            10302500.0,
+            -805900.0
+          ]
+        },
+        {
+          "acquired": "2022-07-08T03:20:10.960Z",
+          "bands": {
+            "B11": {
+              "bytes": 35676652,
+              "grid_crs": "EPSG:32748",
+              "height": 3694,
+              "native_pixel_size": 20.0,
+              "width": 4829
+            },
+            "B12": {
+              "bytes": 35676652,
+              "grid_crs": "EPSG:32748",
+              "height": 3694,
+              "native_pixel_size": 20.0,
+              "width": 4829
+            },
+            "B2": {
+              "bytes": 142672518,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9657
+            },
+            "B3": {
+              "bytes": 142672518,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9657
+            },
+            "B4": {
+              "bytes": 142672518,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9657
+            },
+            "B8": {
+              "bytes": 142672518,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9657
+            },
+            "SCL": {
+              "bytes": 35676652,
+              "grid_crs": "EPSG:32748",
+              "height": 3694,
+              "native_pixel_size": 20.0,
+              "width": 4829
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20220708T025541_20220708T031928_T48MXT",
+          "potential_gap_pixels": 147244,
+          "uncompressed_bytes": 677720028,
+          "window_epsg6933": [
+            10218300.0,
+            -890500.0,
+            10302500.0,
+            -805900.0
+          ]
+        },
+        {
+          "acquired": "2022-07-03T03:20:06.330Z",
+          "bands": {
+            "B11": {
+              "bytes": 34452600,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4550
+            },
+            "B12": {
+              "bytes": 34452600,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4550
+            },
+            "B2": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "B3": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "B4": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "B8": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "SCL": {
+              "bytes": 34452600,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4550
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20220703T025529_20220703T031001_T48MWT",
+          "potential_gap_pixels": 52572,
+          "uncompressed_bytes": 654405464,
+          "window_epsg6933": [
+            10147500.0,
+            -892900.0,
+            10226900.0,
+            -806100.0
+          ]
+        },
+        {
+          "acquired": "2022-07-08T03:20:14.259Z",
+          "bands": {
+            "B11": {
+              "bytes": 34452600,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4550
+            },
+            "B12": {
+              "bytes": 34452600,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4550
+            },
+            "B2": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "B3": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "B4": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "B8": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "SCL": {
+              "bytes": 34452600,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4550
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20220708T025541_20220708T031928_T48MWT",
+          "potential_gap_pixels": 52572,
+          "uncompressed_bytes": 654405464,
+          "window_epsg6933": [
+            10147500.0,
+            -892900.0,
+            10226900.0,
+            -806100.0
+          ]
+        },
+        {
+          "acquired": "2022-07-03T03:19:51.676Z",
+          "bands": {
+            "B11": {
+              "bytes": 5168460,
+              "grid_crs": "EPSG:32748",
+              "height": 2706,
+              "native_pixel_size": 20.0,
+              "width": 955
+            },
+            "B12": {
+              "bytes": 5168460,
+              "grid_crs": "EPSG:32748",
+              "height": 2706,
+              "native_pixel_size": 20.0,
+              "width": 955
+            },
+            "B2": {
+              "bytes": 20651562,
+              "grid_crs": "EPSG:32748",
+              "height": 5409,
+              "native_pixel_size": 10.0,
+              "width": 1909
+            },
+            "B3": {
+              "bytes": 20651562,
+              "grid_crs": "EPSG:32748",
+              "height": 5409,
+              "native_pixel_size": 10.0,
+              "width": 1909
+            },
+            "B4": {
+              "bytes": 20651562,
+              "grid_crs": "EPSG:32748",
+              "height": 5409,
+              "native_pixel_size": 10.0,
+              "width": 1909
+            },
+            "B8": {
+              "bytes": 20651562,
+              "grid_crs": "EPSG:32748",
+              "height": 5409,
+              "native_pixel_size": 10.0,
+              "width": 1909
+            },
+            "SCL": {
+              "bytes": 5168460,
+              "grid_crs": "EPSG:32748",
+              "height": 2706,
+              "native_pixel_size": 20.0,
+              "width": 955
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20220703T025529_20220703T031001_T48MWU",
+          "potential_gap_pixels": 37327,
+          "uncompressed_bytes": 98111628,
+          "window_epsg6933": [
+            10210200.0,
+            -817400.0,
+            10226800.0,
+            -755400.0
+          ]
+        },
+        {
+          "acquired": "2022-07-08T03:19:59.608Z",
+          "bands": {
+            "B11": {
+              "bytes": 5168460,
+              "grid_crs": "EPSG:32748",
+              "height": 2706,
+              "native_pixel_size": 20.0,
+              "width": 955
+            },
+            "B12": {
+              "bytes": 5168460,
+              "grid_crs": "EPSG:32748",
+              "height": 2706,
+              "native_pixel_size": 20.0,
+              "width": 955
+            },
+            "B2": {
+              "bytes": 20651562,
+              "grid_crs": "EPSG:32748",
+              "height": 5409,
+              "native_pixel_size": 10.0,
+              "width": 1909
+            },
+            "B3": {
+              "bytes": 20651562,
+              "grid_crs": "EPSG:32748",
+              "height": 5409,
+              "native_pixel_size": 10.0,
+              "width": 1909
+            },
+            "B4": {
+              "bytes": 20651562,
+              "grid_crs": "EPSG:32748",
+              "height": 5409,
+              "native_pixel_size": 10.0,
+              "width": 1909
+            },
+            "B8": {
+              "bytes": 20651562,
+              "grid_crs": "EPSG:32748",
+              "height": 5409,
+              "native_pixel_size": 10.0,
+              "width": 1909
+            },
+            "SCL": {
+              "bytes": 5168460,
+              "grid_crs": "EPSG:32748",
+              "height": 2706,
+              "native_pixel_size": 20.0,
+              "width": 955
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20220708T025541_20220708T031928_T48MWU",
+          "potential_gap_pixels": 37327,
+          "uncompressed_bytes": 98111628,
+          "window_epsg6933": [
+            10210200.0,
+            -817400.0,
+            10226800.0,
+            -755400.0
+          ]
+        },
+        {
+          "acquired": "2022-07-06T03:30:00.968Z",
+          "bands": {
+            "B11": {
+              "bytes": 4956408,
+              "grid_crs": "EPSG:32748",
+              "height": 1679,
+              "native_pixel_size": 20.0,
+              "width": 1476
+            },
+            "B12": {
+              "bytes": 4956408,
+              "grid_crs": "EPSG:32748",
+              "height": 1679,
+              "native_pixel_size": 20.0,
+              "width": 1476
+            },
+            "B2": {
+              "bytes": 19787790,
+              "grid_crs": "EPSG:32748",
+              "height": 3355,
+              "native_pixel_size": 10.0,
+              "width": 2949
+            },
+            "B3": {
+              "bytes": 19787790,
+              "grid_crs": "EPSG:32748",
+              "height": 3355,
+              "native_pixel_size": 10.0,
+              "width": 2949
+            },
+            "B4": {
+              "bytes": 19787790,
+              "grid_crs": "EPSG:32748",
+              "height": 3355,
+              "native_pixel_size": 10.0,
+              "width": 2949
+            },
+            "B8": {
+              "bytes": 19787790,
+              "grid_crs": "EPSG:32748",
+              "height": 3355,
+              "native_pixel_size": 10.0,
+              "width": 2949
+            },
+            "SCL": {
+              "bytes": 4956408,
+              "grid_crs": "EPSG:32748",
+              "height": 1679,
+              "native_pixel_size": 20.0,
+              "width": 1476
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20220706T030529_20220706T032154_T48MWT",
+          "potential_gap_pixels": 6227,
+          "uncompressed_bytes": 94020384,
+          "window_epsg6933": [
+            10141300.0,
+            -871300.0,
+            10167000.0,
+            -832900.0
+          ]
+        },
+        {
+          "acquired": "2022-07-01T03:30:08.932Z",
+          "bands": {
+            "B11": {
+              "bytes": 4936260,
+              "grid_crs": "EPSG:32748",
+              "height": 1679,
+              "native_pixel_size": 20.0,
+              "width": 1470
+            },
+            "B12": {
+              "bytes": 4936260,
+              "grid_crs": "EPSG:32748",
+              "height": 1679,
+              "native_pixel_size": 20.0,
+              "width": 1470
+            },
+            "B2": {
+              "bytes": 19707270,
+              "grid_crs": "EPSG:32748",
+              "height": 3355,
+              "native_pixel_size": 10.0,
+              "width": 2937
+            },
+            "B3": {
+              "bytes": 19707270,
+              "grid_crs": "EPSG:32748",
+              "height": 3355,
+              "native_pixel_size": 10.0,
+              "width": 2937
+            },
+            "B4": {
+              "bytes": 19707270,
+              "grid_crs": "EPSG:32748",
+              "height": 3355,
+              "native_pixel_size": 10.0,
+              "width": 2937
+            },
+            "B8": {
+              "bytes": 19707270,
+              "grid_crs": "EPSG:32748",
+              "height": 3355,
+              "native_pixel_size": 10.0,
+              "width": 2937
+            },
+            "SCL": {
+              "bytes": 4936260,
+              "grid_crs": "EPSG:32748",
+              "height": 1679,
+              "native_pixel_size": 20.0,
+              "width": 1470
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20220701T030531_20220701T031935_T48MWT",
+          "potential_gap_pixels": 6164,
+          "uncompressed_bytes": 93637860,
+          "window_epsg6933": [
+            10141300.0,
+            -871300.0,
+            10166900.0,
+            -832900.0
+          ]
+        }
+      ],
+      "coverage_is_footprint_only": true,
+      "estimated_count": 10,
+      "first_ranked_candidate": {
+        "acquired": "2022-07-03T03:19:48.635Z",
+        "bands": {
+          "B11": {
+            "bytes": 32913968,
+            "grid_crs": "EPSG:32748",
+            "height": 3389,
+            "native_pixel_size": 20.0,
+            "width": 4856
+          },
+          "B12": {
+            "bytes": 32913968,
+            "grid_crs": "EPSG:32748",
+            "height": 3389,
+            "native_pixel_size": 20.0,
+            "width": 4856
+          },
+          "B2": {
+            "bytes": 131589920,
+            "grid_crs": "EPSG:32748",
+            "height": 6776,
+            "native_pixel_size": 10.0,
+            "width": 9710
+          },
+          "B3": {
+            "bytes": 131589920,
+            "grid_crs": "EPSG:32748",
+            "height": 6776,
+            "native_pixel_size": 10.0,
+            "width": 9710
+          },
+          "B4": {
+            "bytes": 131589920,
+            "grid_crs": "EPSG:32748",
+            "height": 6776,
+            "native_pixel_size": 10.0,
+            "width": 9710
+          },
+          "B8": {
+            "bytes": 131589920,
+            "grid_crs": "EPSG:32748",
+            "height": 6776,
+            "native_pixel_size": 10.0,
+            "width": 9710
+          },
+          "SCL": {
+            "bytes": 32913968,
+            "grid_crs": "EPSG:32748",
+            "height": 3389,
+            "native_pixel_size": 20.0,
+            "width": 4856
+          }
+        },
+        "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20220703T025529_20220703T031001_T48MXU",
+        "potential_gap_pixels": 184251,
+        "uncompressed_bytes": 625101584,
+        "window_epsg6933": [
+          10218200.0,
+          -817400.0,
+          10302800.0,
+          -739700.0
+        ]
+      },
+      "gap_pixels_100m": 375886,
+      "overlapping_estimates_are_summed": true,
+      "period": [
+        "2022-07-01",
+        "2022-09-30"
+      ],
+      "plan_id": "956d4e081384ffa82bf990a6c2cafa9cc2da715bb95abf2dc8b2c07598da4cbe",
+      "sensor": "sentinel-2",
+      "uncompressed_bytes_estimated_candidates": 4298335652,
+      "year": 2022
+    },
+    {
+      "candidate_count": 11,
+      "candidates": [
+        {
+          "acquired": "2025-07-02T03:20:19.857Z",
+          "bands": {
+            "B11": {
+              "bytes": 35551056,
+              "grid_crs": "EPSG:32748",
+              "height": 3694,
+              "native_pixel_size": 20.0,
+              "width": 4812
+            },
+            "B12": {
+              "bytes": 35551056,
+              "grid_crs": "EPSG:32748",
+              "height": 3694,
+              "native_pixel_size": 20.0,
+              "width": 4812
+            },
+            "B2": {
+              "bytes": 142155428,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9622
+            },
+            "B3": {
+              "bytes": 142155428,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9622
+            },
+            "B4": {
+              "bytes": 142155428,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9622
+            },
+            "B8": {
+              "bytes": 142155428,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9622
+            },
+            "SCL": {
+              "bytes": 35551056,
+              "grid_crs": "EPSG:32748",
+              "height": 3694,
+              "native_pixel_size": 20.0,
+              "width": 4812
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20250702T025611_20250702T031216_T48MXT",
+          "potential_gap_pixels": 120509,
+          "uncompressed_bytes": 675274880,
+          "window_epsg6933": [
+            10218300.0,
+            -890500.0,
+            10302200.0,
+            -805900.0
+          ]
+        },
+        {
+          "acquired": "2025-07-04T03:20:15.897Z",
+          "bands": {
+            "B11": {
+              "bytes": 35551056,
+              "grid_crs": "EPSG:32748",
+              "height": 3694,
+              "native_pixel_size": 20.0,
+              "width": 4812
+            },
+            "B12": {
+              "bytes": 35551056,
+              "grid_crs": "EPSG:32748",
+              "height": 3694,
+              "native_pixel_size": 20.0,
+              "width": 4812
+            },
+            "B2": {
+              "bytes": 142155428,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9622
+            },
+            "B3": {
+              "bytes": 142155428,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9622
+            },
+            "B4": {
+              "bytes": 142155428,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9622
+            },
+            "B8": {
+              "bytes": 142155428,
+              "grid_crs": "EPSG:32748",
+              "height": 7387,
+              "native_pixel_size": 10.0,
+              "width": 9622
+            },
+            "SCL": {
+              "bytes": 35551056,
+              "grid_crs": "EPSG:32748",
+              "height": 3694,
+              "native_pixel_size": 20.0,
+              "width": 4812
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20250704T030151_20250704T030751_T48MXT",
+          "potential_gap_pixels": 120509,
+          "uncompressed_bytes": 675274880,
+          "window_epsg6933": [
+            10218300.0,
+            -890500.0,
+            10302200.0,
+            -805900.0
+          ]
+        },
+        {
+          "acquired": "2025-07-02T03:20:05.459Z",
+          "bands": {
+            "B11": {
+              "bytes": 32572600,
+              "grid_crs": "EPSG:32748",
+              "height": 3358,
+              "native_pixel_size": 20.0,
+              "width": 4850
+            },
+            "B12": {
+              "bytes": 32572600,
+              "grid_crs": "EPSG:32748",
+              "height": 3358,
+              "native_pixel_size": 20.0,
+              "width": 4850
+            },
+            "B2": {
+              "bytes": 130244140,
+              "grid_crs": "EPSG:32748",
+              "height": 6715,
+              "native_pixel_size": 10.0,
+              "width": 9698
+            },
+            "B3": {
+              "bytes": 130244140,
+              "grid_crs": "EPSG:32748",
+              "height": 6715,
+              "native_pixel_size": 10.0,
+              "width": 9698
+            },
+            "B4": {
+              "bytes": 130244140,
+              "grid_crs": "EPSG:32748",
+              "height": 6715,
+              "native_pixel_size": 10.0,
+              "width": 9698
+            },
+            "B8": {
+              "bytes": 130244140,
+              "grid_crs": "EPSG:32748",
+              "height": 6715,
+              "native_pixel_size": 10.0,
+              "width": 9698
+            },
+            "SCL": {
+              "bytes": 32572600,
+              "grid_crs": "EPSG:32748",
+              "height": 3358,
+              "native_pixel_size": 20.0,
+              "width": 4850
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20250702T025611_20250702T031216_T48MXU",
+          "potential_gap_pixels": 40664,
+          "uncompressed_bytes": 618694360,
+          "window_epsg6933": [
+            10218200.0,
+            -817300.0,
+            10302700.0,
+            -740400.0
+          ]
+        },
+        {
+          "acquired": "2025-07-04T03:20:01.505Z",
+          "bands": {
+            "B11": {
+              "bytes": 32572600,
+              "grid_crs": "EPSG:32748",
+              "height": 3358,
+              "native_pixel_size": 20.0,
+              "width": 4850
+            },
+            "B12": {
+              "bytes": 32572600,
+              "grid_crs": "EPSG:32748",
+              "height": 3358,
+              "native_pixel_size": 20.0,
+              "width": 4850
+            },
+            "B2": {
+              "bytes": 130244140,
+              "grid_crs": "EPSG:32748",
+              "height": 6715,
+              "native_pixel_size": 10.0,
+              "width": 9698
+            },
+            "B3": {
+              "bytes": 130244140,
+              "grid_crs": "EPSG:32748",
+              "height": 6715,
+              "native_pixel_size": 10.0,
+              "width": 9698
+            },
+            "B4": {
+              "bytes": 130244140,
+              "grid_crs": "EPSG:32748",
+              "height": 6715,
+              "native_pixel_size": 10.0,
+              "width": 9698
+            },
+            "B8": {
+              "bytes": 130244140,
+              "grid_crs": "EPSG:32748",
+              "height": 6715,
+              "native_pixel_size": 10.0,
+              "width": 9698
+            },
+            "SCL": {
+              "bytes": 32572600,
+              "grid_crs": "EPSG:32748",
+              "height": 3358,
+              "native_pixel_size": 20.0,
+              "width": 4850
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20250704T030151_20250704T030751_T48MXU",
+          "potential_gap_pixels": 40664,
+          "uncompressed_bytes": 618694360,
+          "window_epsg6933": [
+            10218200.0,
+            -817300.0,
+            10302700.0,
+            -740400.0
+          ]
+        },
+        {
+          "acquired": "2025-07-04T03:20:19.199Z",
+          "bands": {
+            "B11": {
+              "bytes": 34452600,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4550
+            },
+            "B12": {
+              "bytes": 34452600,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4550
+            },
+            "B2": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "B3": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "B4": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "B8": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "SCL": {
+              "bytes": 34452600,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4550
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20250704T030151_20250704T030751_T48MWT",
+          "potential_gap_pixels": 28289,
+          "uncompressed_bytes": 654405464,
+          "window_epsg6933": [
+            10147500.0,
+            -892900.0,
+            10226900.0,
+            -806100.0
+          ]
+        },
+        {
+          "acquired": "2025-07-07T03:20:04.746Z",
+          "bands": {
+            "B11": {
+              "bytes": 34452600,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4550
+            },
+            "B12": {
+              "bytes": 34452600,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4550
+            },
+            "B2": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "B3": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "B4": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "B8": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "SCL": {
+              "bytes": 34452600,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4550
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20250707T025529_20250707T031232_T48MWT",
+          "potential_gap_pixels": 28288,
+          "uncompressed_bytes": 654405464,
+          "window_epsg6933": [
+            10147500.0,
+            -892900.0,
+            10226900.0,
+            -806100.0
+          ]
+        },
+        {
+          "acquired": "2025-07-02T03:20:23.161Z",
+          "bands": {
+            "B11": {
+              "bytes": 34452600,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4550
+            },
+            "B12": {
+              "bytes": 34452600,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4550
+            },
+            "B2": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "B3": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "B4": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "B8": {
+              "bytes": 137761916,
+              "grid_crs": "EPSG:32748",
+              "height": 7571,
+              "native_pixel_size": 10.0,
+              "width": 9098
+            },
+            "SCL": {
+              "bytes": 34452600,
+              "grid_crs": "EPSG:32748",
+              "height": 3786,
+              "native_pixel_size": 20.0,
+              "width": 4550
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20250702T025611_20250702T031216_T48MWT",
+          "potential_gap_pixels": 28287,
+          "uncompressed_bytes": 654405464,
+          "window_epsg6933": [
+            10147500.0,
+            -892900.0,
+            10226900.0,
+            -806100.0
+          ]
+        },
+        {
+          "acquired": "2025-07-02T03:20:08.505Z",
+          "bands": {
+            "B11": {
+              "bytes": 5043328,
+              "grid_crs": "EPSG:32748",
+              "height": 2624,
+              "native_pixel_size": 20.0,
+              "width": 961
+            },
+            "B12": {
+              "bytes": 5043328,
+              "grid_crs": "EPSG:32748",
+              "height": 2624,
+              "native_pixel_size": 20.0,
+              "width": 961
+            },
+            "B2": {
+              "bytes": 20140800,
+              "grid_crs": "EPSG:32748",
+              "height": 5245,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "B3": {
+              "bytes": 20140800,
+              "grid_crs": "EPSG:32748",
+              "height": 5245,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "B4": {
+              "bytes": 20140800,
+              "grid_crs": "EPSG:32748",
+              "height": 5245,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "B8": {
+              "bytes": 20140800,
+              "grid_crs": "EPSG:32748",
+              "height": 5245,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "SCL": {
+              "bytes": 5043328,
+              "grid_crs": "EPSG:32748",
+              "height": 2624,
+              "native_pixel_size": 20.0,
+              "width": 961
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20250702T025611_20250702T031216_T48MWU",
+          "potential_gap_pixels": 26104,
+          "uncompressed_bytes": 95693184,
+          "window_epsg6933": [
+            10210100.0,
+            -817300.0,
+            10226800.0,
+            -757200.0
+          ]
+        },
+        {
+          "acquired": "2025-07-04T03:20:04.537Z",
+          "bands": {
+            "B11": {
+              "bytes": 5043328,
+              "grid_crs": "EPSG:32748",
+              "height": 2624,
+              "native_pixel_size": 20.0,
+              "width": 961
+            },
+            "B12": {
+              "bytes": 5043328,
+              "grid_crs": "EPSG:32748",
+              "height": 2624,
+              "native_pixel_size": 20.0,
+              "width": 961
+            },
+            "B2": {
+              "bytes": 20140800,
+              "grid_crs": "EPSG:32748",
+              "height": 5245,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "B3": {
+              "bytes": 20140800,
+              "grid_crs": "EPSG:32748",
+              "height": 5245,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "B4": {
+              "bytes": 20140800,
+              "grid_crs": "EPSG:32748",
+              "height": 5245,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "B8": {
+              "bytes": 20140800,
+              "grid_crs": "EPSG:32748",
+              "height": 5245,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "SCL": {
+              "bytes": 5043328,
+              "grid_crs": "EPSG:32748",
+              "height": 2624,
+              "native_pixel_size": 20.0,
+              "width": 961
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20250704T030151_20250704T030751_T48MWU",
+          "potential_gap_pixels": 26104,
+          "uncompressed_bytes": 95693184,
+          "window_epsg6933": [
+            10210100.0,
+            -817300.0,
+            10226800.0,
+            -757200.0
+          ]
+        },
+        {
+          "acquired": "2025-07-07T03:19:50.084Z",
+          "bands": {
+            "B11": {
+              "bytes": 5043328,
+              "grid_crs": "EPSG:32748",
+              "height": 2624,
+              "native_pixel_size": 20.0,
+              "width": 961
+            },
+            "B12": {
+              "bytes": 5043328,
+              "grid_crs": "EPSG:32748",
+              "height": 2624,
+              "native_pixel_size": 20.0,
+              "width": 961
+            },
+            "B2": {
+              "bytes": 20140800,
+              "grid_crs": "EPSG:32748",
+              "height": 5245,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "B3": {
+              "bytes": 20140800,
+              "grid_crs": "EPSG:32748",
+              "height": 5245,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "B4": {
+              "bytes": 20140800,
+              "grid_crs": "EPSG:32748",
+              "height": 5245,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "B8": {
+              "bytes": 20140800,
+              "grid_crs": "EPSG:32748",
+              "height": 5245,
+              "native_pixel_size": 10.0,
+              "width": 1920
+            },
+            "SCL": {
+              "bytes": 5043328,
+              "grid_crs": "EPSG:32748",
+              "height": 2624,
+              "native_pixel_size": 20.0,
+              "width": 961
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20250707T025529_20250707T031232_T48MWU",
+          "potential_gap_pixels": 26104,
+          "uncompressed_bytes": 95693184,
+          "window_epsg6933": [
+            10210100.0,
+            -817300.0,
+            10226800.0,
+            -757200.0
+          ]
+        },
+        {
+          "acquired": "2025-07-05T03:30:18.422Z",
+          "bands": {
+            "B11": {
+              "bytes": 4804364,
+              "grid_crs": "EPSG:32748",
+              "height": 1622,
+              "native_pixel_size": 20.0,
+              "width": 1481
+            },
+            "B12": {
+              "bytes": 4804364,
+              "grid_crs": "EPSG:32748",
+              "height": 1622,
+              "native_pixel_size": 20.0,
+              "width": 1481
+            },
+            "B2": {
+              "bytes": 19186720,
+              "grid_crs": "EPSG:32748",
+              "height": 3241,
+              "native_pixel_size": 10.0,
+              "width": 2960
+            },
+            "B3": {
+              "bytes": 19186720,
+              "grid_crs": "EPSG:32748",
+              "height": 3241,
+              "native_pixel_size": 10.0,
+              "width": 2960
+            },
+            "B4": {
+              "bytes": 19186720,
+              "grid_crs": "EPSG:32748",
+              "height": 3241,
+              "native_pixel_size": 10.0,
+              "width": 2960
+            },
+            "B8": {
+              "bytes": 19186720,
+              "grid_crs": "EPSG:32748",
+              "height": 3241,
+              "native_pixel_size": 10.0,
+              "width": 2960
+            },
+            "SCL": {
+              "bytes": 4804364,
+              "grid_crs": "EPSG:32748",
+              "height": 1622,
+              "native_pixel_size": 20.0,
+              "width": 1481
+            }
+          },
+          "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20250705T030601_20250705T032359_T48MWT",
+          "potential_gap_pixels": 594,
+          "uncompressed_bytes": 91159972,
+          "window_epsg6933": [
+            10141000.0,
+            -870900.0,
+            10166800.0,
+            -833800.0
+          ]
+        }
+      ],
+      "coverage_is_footprint_only": true,
+      "estimated_count": 11,
+      "first_ranked_candidate": {
+        "acquired": "2025-07-02T03:20:19.857Z",
+        "bands": {
+          "B11": {
+            "bytes": 35551056,
+            "grid_crs": "EPSG:32748",
+            "height": 3694,
+            "native_pixel_size": 20.0,
+            "width": 4812
+          },
+          "B12": {
+            "bytes": 35551056,
+            "grid_crs": "EPSG:32748",
+            "height": 3694,
+            "native_pixel_size": 20.0,
+            "width": 4812
+          },
+          "B2": {
+            "bytes": 142155428,
+            "grid_crs": "EPSG:32748",
+            "height": 7387,
+            "native_pixel_size": 10.0,
+            "width": 9622
+          },
+          "B3": {
+            "bytes": 142155428,
+            "grid_crs": "EPSG:32748",
+            "height": 7387,
+            "native_pixel_size": 10.0,
+            "width": 9622
+          },
+          "B4": {
+            "bytes": 142155428,
+            "grid_crs": "EPSG:32748",
+            "height": 7387,
+            "native_pixel_size": 10.0,
+            "width": 9622
+          },
+          "B8": {
+            "bytes": 142155428,
+            "grid_crs": "EPSG:32748",
+            "height": 7387,
+            "native_pixel_size": 10.0,
+            "width": 9622
+          },
+          "SCL": {
+            "bytes": 35551056,
+            "grid_crs": "EPSG:32748",
+            "height": 3694,
+            "native_pixel_size": 20.0,
+            "width": 4812
+          }
+        },
+        "id": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20250702T025611_20250702T031216_T48MXT",
+        "potential_gap_pixels": 120509,
+        "uncompressed_bytes": 675274880,
+        "window_epsg6933": [
+          10218300.0,
+          -890500.0,
+          10302200.0,
+          -805900.0
+        ]
+      },
+      "gap_pixels_100m": 193876,
+      "overlapping_estimates_are_summed": true,
+      "period": [
+        "2025-07-01",
+        "2025-09-30"
+      ],
+      "plan_id": "9f7d2fd1afb0d791a16c74b14c8cd379b02624fd2cab8e57ef8d2d51e5fa98d7",
+      "sensor": "sentinel-2",
+      "uncompressed_bytes_estimated_candidates": 4929394396,
+      "year": 2025
+    },
+    {
+      "candidate_count": 12,
+      "candidates": [
+        {
+          "acquired": "2022-07-17T03:00:43.427Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 7313400,
+              "grid_crs": "EPSG:32748",
+              "height": 2868,
+              "native_pixel_size": 30.0,
+              "width": 1275
+            },
+            "QA_RADSAT": {
+              "bytes": 7313400,
+              "grid_crs": "EPSG:32748",
+              "height": 2868,
+              "native_pixel_size": 30.0,
+              "width": 1275
+            },
+            "SR_B2": {
+              "bytes": 7313400,
+              "grid_crs": "EPSG:32748",
+              "height": 2868,
+              "native_pixel_size": 30.0,
+              "width": 1275
+            },
+            "SR_B3": {
+              "bytes": 7313400,
+              "grid_crs": "EPSG:32748",
+              "height": 2868,
+              "native_pixel_size": 30.0,
+              "width": 1275
+            },
+            "SR_B4": {
+              "bytes": 7313400,
+              "grid_crs": "EPSG:32748",
+              "height": 2868,
+              "native_pixel_size": 30.0,
+              "width": 1275
+            },
+            "SR_B5": {
+              "bytes": 7313400,
+              "grid_crs": "EPSG:32748",
+              "height": 2868,
+              "native_pixel_size": 30.0,
+              "width": 1275
+            },
+            "SR_B6": {
+              "bytes": 7313400,
+              "grid_crs": "EPSG:32748",
+              "height": 2868,
+              "native_pixel_size": 30.0,
+              "width": 1275
+            },
+            "SR_B7": {
+              "bytes": 7313400,
+              "grid_crs": "EPSG:32748",
+              "height": 2868,
+              "native_pixel_size": 30.0,
+              "width": 1275
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2/LC08_122065_20220717",
+          "potential_gap_pixels": 51225,
+          "uncompressed_bytes": 58507200,
+          "window_epsg6933": [
+            10246200.0,
+            -890300.0,
+            10279300.0,
+            -791900.0
+          ]
+        },
+        {
+          "acquired": "2022-09-03T03:01:00.764Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6999650,
+              "grid_crs": "EPSG:32748",
+              "height": 2857,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "QA_RADSAT": {
+              "bytes": 6999650,
+              "grid_crs": "EPSG:32748",
+              "height": 2857,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B2": {
+              "bytes": 6999650,
+              "grid_crs": "EPSG:32748",
+              "height": 2857,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B3": {
+              "bytes": 6999650,
+              "grid_crs": "EPSG:32748",
+              "height": 2857,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B4": {
+              "bytes": 6999650,
+              "grid_crs": "EPSG:32748",
+              "height": 2857,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B5": {
+              "bytes": 6999650,
+              "grid_crs": "EPSG:32748",
+              "height": 2857,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B6": {
+              "bytes": 6999650,
+              "grid_crs": "EPSG:32748",
+              "height": 2857,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B7": {
+              "bytes": 6999650,
+              "grid_crs": "EPSG:32748",
+              "height": 2857,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2/LC08_122065_20220903",
+          "potential_gap_pixels": 50994,
+          "uncompressed_bytes": 55997200,
+          "window_epsg6933": [
+            10246200.0,
+            -890300.0,
+            10278000.0,
+            -792300.0
+          ]
+        },
+        {
+          "acquired": "2022-09-11T03:00:43.986Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6999650,
+              "grid_crs": "EPSG:32748",
+              "height": 2857,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "QA_RADSAT": {
+              "bytes": 6999650,
+              "grid_crs": "EPSG:32748",
+              "height": 2857,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B2": {
+              "bytes": 6999650,
+              "grid_crs": "EPSG:32748",
+              "height": 2857,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B3": {
+              "bytes": 6999650,
+              "grid_crs": "EPSG:32748",
+              "height": 2857,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B4": {
+              "bytes": 6999650,
+              "grid_crs": "EPSG:32748",
+              "height": 2857,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B5": {
+              "bytes": 6999650,
+              "grid_crs": "EPSG:32748",
+              "height": 2857,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B6": {
+              "bytes": 6999650,
+              "grid_crs": "EPSG:32748",
+              "height": 2857,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B7": {
+              "bytes": 6999650,
+              "grid_crs": "EPSG:32748",
+              "height": 2857,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2/LC09_122065_20220911",
+          "potential_gap_pixels": 50981,
+          "uncompressed_bytes": 55997200,
+          "window_epsg6933": [
+            10246200.0,
+            -890300.0,
+            10278000.0,
+            -792300.0
+          ]
+        },
+        {
+          "acquired": "2022-09-27T03:00:50.693Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "QA_RADSAT": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B2": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B3": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B4": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B5": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B6": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B7": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2/LC09_122065_20220927",
+          "potential_gap_pixels": 50860,
+          "uncompressed_bytes": 55820800,
+          "window_epsg6933": [
+            10246200.0,
+            -890300.0,
+            10278000.0,
+            -792600.0
+          ]
+        },
+        {
+          "acquired": "2022-07-09T03:00:19.382Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "QA_RADSAT": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B2": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B3": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B4": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B5": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B6": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B7": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2/LC09_122065_20220709",
+          "potential_gap_pixels": 50851,
+          "uncompressed_bytes": 55820800,
+          "window_epsg6933": [
+            10246200.0,
+            -890300.0,
+            10278000.0,
+            -792600.0
+          ]
+        },
+        {
+          "acquired": "2022-08-02T03:00:55.222Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "QA_RADSAT": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B2": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B3": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B4": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B5": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B6": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B7": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2/LC08_122065_20220802",
+          "potential_gap_pixels": 50840,
+          "uncompressed_bytes": 55820800,
+          "window_epsg6933": [
+            10246200.0,
+            -890300.0,
+            10278000.0,
+            -792600.0
+          ]
+        },
+        {
+          "acquired": "2022-07-25T03:00:27.534Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "QA_RADSAT": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B2": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B3": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B4": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B5": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B6": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B7": {
+              "bytes": 6977600,
+              "grid_crs": "EPSG:32748",
+              "height": 2848,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2/LC09_122065_20220725",
+          "potential_gap_pixels": 50833,
+          "uncompressed_bytes": 55820800,
+          "window_epsg6933": [
+            10246200.0,
+            -890300.0,
+            10278000.0,
+            -792600.0
+          ]
+        },
+        {
+          "acquired": "2022-08-18T03:01:01.096Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6970250,
+              "grid_crs": "EPSG:32748",
+              "height": 2845,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "QA_RADSAT": {
+              "bytes": 6970250,
+              "grid_crs": "EPSG:32748",
+              "height": 2845,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B2": {
+              "bytes": 6970250,
+              "grid_crs": "EPSG:32748",
+              "height": 2845,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B3": {
+              "bytes": 6970250,
+              "grid_crs": "EPSG:32748",
+              "height": 2845,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B4": {
+              "bytes": 6970250,
+              "grid_crs": "EPSG:32748",
+              "height": 2845,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B5": {
+              "bytes": 6970250,
+              "grid_crs": "EPSG:32748",
+              "height": 2845,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B6": {
+              "bytes": 6970250,
+              "grid_crs": "EPSG:32748",
+              "height": 2845,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B7": {
+              "bytes": 6970250,
+              "grid_crs": "EPSG:32748",
+              "height": 2845,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2/LC08_122065_20220818",
+          "potential_gap_pixels": 50808,
+          "uncompressed_bytes": 55762000,
+          "window_epsg6933": [
+            10246200.0,
+            -890300.0,
+            10278000.0,
+            -792700.0
+          ]
+        },
+        {
+          "acquired": "2022-09-19T03:01:07.901Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6962900,
+              "grid_crs": "EPSG:32748",
+              "height": 2842,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "QA_RADSAT": {
+              "bytes": 6962900,
+              "grid_crs": "EPSG:32748",
+              "height": 2842,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B2": {
+              "bytes": 6962900,
+              "grid_crs": "EPSG:32748",
+              "height": 2842,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B3": {
+              "bytes": 6962900,
+              "grid_crs": "EPSG:32748",
+              "height": 2842,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B4": {
+              "bytes": 6962900,
+              "grid_crs": "EPSG:32748",
+              "height": 2842,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B5": {
+              "bytes": 6962900,
+              "grid_crs": "EPSG:32748",
+              "height": 2842,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B6": {
+              "bytes": 6962900,
+              "grid_crs": "EPSG:32748",
+              "height": 2842,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B7": {
+              "bytes": 6962900,
+              "grid_crs": "EPSG:32748",
+              "height": 2842,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2/LC08_122065_20220919",
+          "potential_gap_pixels": 50788,
+          "uncompressed_bytes": 55703200,
+          "window_epsg6933": [
+            10246200.0,
+            -890300.0,
+            10278000.0,
+            -792800.0
+          ]
+        },
+        {
+          "acquired": "2022-08-26T03:00:43.213Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6955550,
+              "grid_crs": "EPSG:32748",
+              "height": 2839,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "QA_RADSAT": {
+              "bytes": 6955550,
+              "grid_crs": "EPSG:32748",
+              "height": 2839,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B2": {
+              "bytes": 6955550,
+              "grid_crs": "EPSG:32748",
+              "height": 2839,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B3": {
+              "bytes": 6955550,
+              "grid_crs": "EPSG:32748",
+              "height": 2839,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B4": {
+              "bytes": 6955550,
+              "grid_crs": "EPSG:32748",
+              "height": 2839,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B5": {
+              "bytes": 6955550,
+              "grid_crs": "EPSG:32748",
+              "height": 2839,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B6": {
+              "bytes": 6955550,
+              "grid_crs": "EPSG:32748",
+              "height": 2839,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B7": {
+              "bytes": 6955550,
+              "grid_crs": "EPSG:32748",
+              "height": 2839,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2/LC09_122065_20220826",
+          "potential_gap_pixels": 50741,
+          "uncompressed_bytes": 55644400,
+          "window_epsg6933": [
+            10246200.0,
+            -890300.0,
+            10278000.0,
+            -792900.0
+          ]
+        },
+        {
+          "acquired": "2022-08-10T03:00:38.788Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6940850,
+              "grid_crs": "EPSG:32748",
+              "height": 2833,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "QA_RADSAT": {
+              "bytes": 6940850,
+              "grid_crs": "EPSG:32748",
+              "height": 2833,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B2": {
+              "bytes": 6940850,
+              "grid_crs": "EPSG:32748",
+              "height": 2833,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B3": {
+              "bytes": 6940850,
+              "grid_crs": "EPSG:32748",
+              "height": 2833,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B4": {
+              "bytes": 6940850,
+              "grid_crs": "EPSG:32748",
+              "height": 2833,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B5": {
+              "bytes": 6940850,
+              "grid_crs": "EPSG:32748",
+              "height": 2833,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B6": {
+              "bytes": 6940850,
+              "grid_crs": "EPSG:32748",
+              "height": 2833,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            },
+            "SR_B7": {
+              "bytes": 6940850,
+              "grid_crs": "EPSG:32748",
+              "height": 2833,
+              "native_pixel_size": 30.0,
+              "width": 1225
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2/LC09_122065_20220810",
+          "potential_gap_pixels": 50710,
+          "uncompressed_bytes": 55526800,
+          "window_epsg6933": [
+            10246200.0,
+            -890300.0,
+            10278000.0,
+            -793100.0
+          ]
+        },
+        {
+          "acquired": "2022-08-10T03:00:14.863Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 7921920,
+              "grid_crs": "EPSG:32748",
+              "height": 2063,
+              "native_pixel_size": 30.0,
+              "width": 1920
+            },
+            "QA_RADSAT": {
+              "bytes": 7921920,
+              "grid_crs": "EPSG:32748",
+              "height": 2063,
+              "native_pixel_size": 30.0,
+              "width": 1920
+            },
+            "SR_B2": {
+              "bytes": 7921920,
+              "grid_crs": "EPSG:32748",
+              "height": 2063,
+              "native_pixel_size": 30.0,
+              "width": 1920
+            },
+            "SR_B3": {
+              "bytes": 7921920,
+              "grid_crs": "EPSG:32748",
+              "height": 2063,
+              "native_pixel_size": 30.0,
+              "width": 1920
+            },
+            "SR_B4": {
+              "bytes": 7921920,
+              "grid_crs": "EPSG:32748",
+              "height": 2063,
+              "native_pixel_size": 30.0,
+              "width": 1920
+            },
+            "SR_B5": {
+              "bytes": 7921920,
+              "grid_crs": "EPSG:32748",
+              "height": 2063,
+              "native_pixel_size": 30.0,
+              "width": 1920
+            },
+            "SR_B6": {
+              "bytes": 7921920,
+              "grid_crs": "EPSG:32748",
+              "height": 2063,
+              "native_pixel_size": 30.0,
+              "width": 1920
+            },
+            "SR_B7": {
+              "bytes": 7921920,
+              "grid_crs": "EPSG:32748",
+              "height": 2063,
+              "native_pixel_size": 30.0,
+              "width": 1920
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2/LC09_122064_20220810",
+          "potential_gap_pixels": 46637,
+          "uncompressed_bytes": 63375360,
+          "window_epsg6933": [
+            10247400.0,
+            -830900.0,
+            10297400.0,
+            -760200.0
+          ]
+        }
+      ],
+      "coverage_is_footprint_only": true,
+      "estimated_count": 12,
+      "first_ranked_candidate": {
+        "acquired": "2022-07-17T03:00:43.427Z",
+        "bands": {
+          "QA_PIXEL": {
+            "bytes": 7313400,
+            "grid_crs": "EPSG:32748",
+            "height": 2868,
+            "native_pixel_size": 30.0,
+            "width": 1275
+          },
+          "QA_RADSAT": {
+            "bytes": 7313400,
+            "grid_crs": "EPSG:32748",
+            "height": 2868,
+            "native_pixel_size": 30.0,
+            "width": 1275
+          },
+          "SR_B2": {
+            "bytes": 7313400,
+            "grid_crs": "EPSG:32748",
+            "height": 2868,
+            "native_pixel_size": 30.0,
+            "width": 1275
+          },
+          "SR_B3": {
+            "bytes": 7313400,
+            "grid_crs": "EPSG:32748",
+            "height": 2868,
+            "native_pixel_size": 30.0,
+            "width": 1275
+          },
+          "SR_B4": {
+            "bytes": 7313400,
+            "grid_crs": "EPSG:32748",
+            "height": 2868,
+            "native_pixel_size": 30.0,
+            "width": 1275
+          },
+          "SR_B5": {
+            "bytes": 7313400,
+            "grid_crs": "EPSG:32748",
+            "height": 2868,
+            "native_pixel_size": 30.0,
+            "width": 1275
+          },
+          "SR_B6": {
+            "bytes": 7313400,
+            "grid_crs": "EPSG:32748",
+            "height": 2868,
+            "native_pixel_size": 30.0,
+            "width": 1275
+          },
+          "SR_B7": {
+            "bytes": 7313400,
+            "grid_crs": "EPSG:32748",
+            "height": 2868,
+            "native_pixel_size": 30.0,
+            "width": 1275
+          }
+        },
+        "id": "projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2/LC08_122065_20220717",
+        "potential_gap_pixels": 51225,
+        "uncompressed_bytes": 58507200,
+        "window_epsg6933": [
+          10246200.0,
+          -890300.0,
+          10279300.0,
+          -791900.0
+        ]
+      },
+      "gap_pixels_100m": 145766,
+      "overlapping_estimates_are_summed": true,
+      "period": [
+        "2022-07-01",
+        "2022-09-30"
+      ],
+      "plan_id": "a27434e97f28108ce65bf34056636f7e7aa78ffdfd2c39784efe7409c51e82f3",
+      "sensor": "landsat",
+      "uncompressed_bytes_estimated_candidates": 679796560,
+      "year": 2022
+    },
+    {
+      "candidate_count": 12,
+      "candidates": [
+        {
+          "acquired": "2023-07-12T02:59:40.727Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6891560,
+              "grid_crs": "EPSG:32748",
+              "height": 1828,
+              "native_pixel_size": 30.0,
+              "width": 1885
+            },
+            "QA_RADSAT": {
+              "bytes": 6891560,
+              "grid_crs": "EPSG:32748",
+              "height": 1828,
+              "native_pixel_size": 30.0,
+              "width": 1885
+            },
+            "SR_B2": {
+              "bytes": 6891560,
+              "grid_crs": "EPSG:32748",
+              "height": 1828,
+              "native_pixel_size": 30.0,
+              "width": 1885
+            },
+            "SR_B3": {
+              "bytes": 6891560,
+              "grid_crs": "EPSG:32748",
+              "height": 1828,
+              "native_pixel_size": 30.0,
+              "width": 1885
+            },
+            "SR_B4": {
+              "bytes": 6891560,
+              "grid_crs": "EPSG:32748",
+              "height": 1828,
+              "native_pixel_size": 30.0,
+              "width": 1885
+            },
+            "SR_B5": {
+              "bytes": 6891560,
+              "grid_crs": "EPSG:32748",
+              "height": 1828,
+              "native_pixel_size": 30.0,
+              "width": 1885
+            },
+            "SR_B6": {
+              "bytes": 6891560,
+              "grid_crs": "EPSG:32748",
+              "height": 1828,
+              "native_pixel_size": 30.0,
+              "width": 1885
+            },
+            "SR_B7": {
+              "bytes": 6891560,
+              "grid_crs": "EPSG:32748",
+              "height": 1828,
+              "native_pixel_size": 30.0,
+              "width": 1885
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2/LC09_122064_20230712",
+          "potential_gap_pixels": 11018,
+          "uncompressed_bytes": 55132480,
+          "window_epsg6933": [
+            10246000.0,
+            -825700.0,
+            10295100.0,
+            -763100.0
+          ]
+        },
+        {
+          "acquired": "2023-09-14T03:00:09.787Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6701316,
+              "grid_crs": "EPSG:32748",
+              "height": 1822,
+              "native_pixel_size": 30.0,
+              "width": 1839
+            },
+            "QA_RADSAT": {
+              "bytes": 6701316,
+              "grid_crs": "EPSG:32748",
+              "height": 1822,
+              "native_pixel_size": 30.0,
+              "width": 1839
+            },
+            "SR_B2": {
+              "bytes": 6701316,
+              "grid_crs": "EPSG:32748",
+              "height": 1822,
+              "native_pixel_size": 30.0,
+              "width": 1839
+            },
+            "SR_B3": {
+              "bytes": 6701316,
+              "grid_crs": "EPSG:32748",
+              "height": 1822,
+              "native_pixel_size": 30.0,
+              "width": 1839
+            },
+            "SR_B4": {
+              "bytes": 6701316,
+              "grid_crs": "EPSG:32748",
+              "height": 1822,
+              "native_pixel_size": 30.0,
+              "width": 1839
+            },
+            "SR_B5": {
+              "bytes": 6701316,
+              "grid_crs": "EPSG:32748",
+              "height": 1822,
+              "native_pixel_size": 30.0,
+              "width": 1839
+            },
+            "SR_B6": {
+              "bytes": 6701316,
+              "grid_crs": "EPSG:32748",
+              "height": 1822,
+              "native_pixel_size": 30.0,
+              "width": 1839
+            },
+            "SR_B7": {
+              "bytes": 6701316,
+              "grid_crs": "EPSG:32748",
+              "height": 1822,
+              "native_pixel_size": 30.0,
+              "width": 1839
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2/LC09_122064_20230914",
+          "potential_gap_pixels": 10070,
+          "uncompressed_bytes": 53610528,
+          "window_epsg6933": [
+            10247200.0,
+            -825600.0,
+            10295100.0,
+            -763200.0
+          ]
+        },
+        {
+          "acquired": "2023-08-29T03:00:00.658Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6530336,
+              "grid_crs": "EPSG:32748",
+              "height": 1798,
+              "native_pixel_size": 30.0,
+              "width": 1816
+            },
+            "QA_RADSAT": {
+              "bytes": 6530336,
+              "grid_crs": "EPSG:32748",
+              "height": 1798,
+              "native_pixel_size": 30.0,
+              "width": 1816
+            },
+            "SR_B2": {
+              "bytes": 6530336,
+              "grid_crs": "EPSG:32748",
+              "height": 1798,
+              "native_pixel_size": 30.0,
+              "width": 1816
+            },
+            "SR_B3": {
+              "bytes": 6530336,
+              "grid_crs": "EPSG:32748",
+              "height": 1798,
+              "native_pixel_size": 30.0,
+              "width": 1816
+            },
+            "SR_B4": {
+              "bytes": 6530336,
+              "grid_crs": "EPSG:32748",
+              "height": 1798,
+              "native_pixel_size": 30.0,
+              "width": 1816
+            },
+            "SR_B5": {
+              "bytes": 6530336,
+              "grid_crs": "EPSG:32748",
+              "height": 1798,
+              "native_pixel_size": 30.0,
+              "width": 1816
+            },
+            "SR_B6": {
+              "bytes": 6530336,
+              "grid_crs": "EPSG:32748",
+              "height": 1798,
+              "native_pixel_size": 30.0,
+              "width": 1816
+            },
+            "SR_B7": {
+              "bytes": 6530336,
+              "grid_crs": "EPSG:32748",
+              "height": 1798,
+              "native_pixel_size": 30.0,
+              "width": 1816
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2/LC09_122064_20230829",
+          "potential_gap_pixels": 8423,
+          "uncompressed_bytes": 52242688,
+          "window_epsg6933": [
+            10247800.0,
+            -825400.0,
+            10295100.0,
+            -763800.0
+          ]
+        },
+        {
+          "acquired": "2023-08-21T03:00:03.913Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6519440,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1816
+            },
+            "QA_RADSAT": {
+              "bytes": 6519440,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1816
+            },
+            "SR_B2": {
+              "bytes": 6519440,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1816
+            },
+            "SR_B3": {
+              "bytes": 6519440,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1816
+            },
+            "SR_B4": {
+              "bytes": 6519440,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1816
+            },
+            "SR_B5": {
+              "bytes": 6519440,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1816
+            },
+            "SR_B6": {
+              "bytes": 6519440,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1816
+            },
+            "SR_B7": {
+              "bytes": 6519440,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1816
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2/LC08_122064_20230821",
+          "potential_gap_pixels": 8199,
+          "uncompressed_bytes": 52155520,
+          "window_epsg6933": [
+            10247800.0,
+            -825300.0,
+            10295100.0,
+            -763800.0
+          ]
+        },
+        {
+          "acquired": "2023-07-04T02:59:43.852Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6505080,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1812
+            },
+            "QA_RADSAT": {
+              "bytes": 6505080,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1812
+            },
+            "SR_B2": {
+              "bytes": 6505080,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1812
+            },
+            "SR_B3": {
+              "bytes": 6505080,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1812
+            },
+            "SR_B4": {
+              "bytes": 6505080,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1812
+            },
+            "SR_B5": {
+              "bytes": 6505080,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1812
+            },
+            "SR_B6": {
+              "bytes": 6505080,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1812
+            },
+            "SR_B7": {
+              "bytes": 6505080,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1812
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2/LC08_122064_20230704",
+          "potential_gap_pixels": 8048,
+          "uncompressed_bytes": 52040640,
+          "window_epsg6933": [
+            10247900.0,
+            -825300.0,
+            10295100.0,
+            -763800.0
+          ]
+        },
+        {
+          "acquired": "2023-08-05T02:59:56.782Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6440400,
+              "grid_crs": "EPSG:32748",
+              "height": 1789,
+              "native_pixel_size": 30.0,
+              "width": 1800
+            },
+            "QA_RADSAT": {
+              "bytes": 6440400,
+              "grid_crs": "EPSG:32748",
+              "height": 1789,
+              "native_pixel_size": 30.0,
+              "width": 1800
+            },
+            "SR_B2": {
+              "bytes": 6440400,
+              "grid_crs": "EPSG:32748",
+              "height": 1789,
+              "native_pixel_size": 30.0,
+              "width": 1800
+            },
+            "SR_B3": {
+              "bytes": 6440400,
+              "grid_crs": "EPSG:32748",
+              "height": 1789,
+              "native_pixel_size": 30.0,
+              "width": 1800
+            },
+            "SR_B4": {
+              "bytes": 6440400,
+              "grid_crs": "EPSG:32748",
+              "height": 1789,
+              "native_pixel_size": 30.0,
+              "width": 1800
+            },
+            "SR_B5": {
+              "bytes": 6440400,
+              "grid_crs": "EPSG:32748",
+              "height": 1789,
+              "native_pixel_size": 30.0,
+              "width": 1800
+            },
+            "SR_B6": {
+              "bytes": 6440400,
+              "grid_crs": "EPSG:32748",
+              "height": 1789,
+              "native_pixel_size": 30.0,
+              "width": 1800
+            },
+            "SR_B7": {
+              "bytes": 6440400,
+              "grid_crs": "EPSG:32748",
+              "height": 1789,
+              "native_pixel_size": 30.0,
+              "width": 1800
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2/LC08_122064_20230805",
+          "potential_gap_pixels": 7728,
+          "uncompressed_bytes": 51523200,
+          "window_epsg6933": [
+            10248200.0,
+            -825100.0,
+            10295100.0,
+            -763800.0
+          ]
+        },
+        {
+          "acquired": "2023-08-13T02:59:51.694Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6426112,
+              "grid_crs": "EPSG:32748",
+              "height": 1792,
+              "native_pixel_size": 30.0,
+              "width": 1793
+            },
+            "QA_RADSAT": {
+              "bytes": 6426112,
+              "grid_crs": "EPSG:32748",
+              "height": 1792,
+              "native_pixel_size": 30.0,
+              "width": 1793
+            },
+            "SR_B2": {
+              "bytes": 6426112,
+              "grid_crs": "EPSG:32748",
+              "height": 1792,
+              "native_pixel_size": 30.0,
+              "width": 1793
+            },
+            "SR_B3": {
+              "bytes": 6426112,
+              "grid_crs": "EPSG:32748",
+              "height": 1792,
+              "native_pixel_size": 30.0,
+              "width": 1793
+            },
+            "SR_B4": {
+              "bytes": 6426112,
+              "grid_crs": "EPSG:32748",
+              "height": 1792,
+              "native_pixel_size": 30.0,
+              "width": 1793
+            },
+            "SR_B5": {
+              "bytes": 6426112,
+              "grid_crs": "EPSG:32748",
+              "height": 1792,
+              "native_pixel_size": 30.0,
+              "width": 1793
+            },
+            "SR_B6": {
+              "bytes": 6426112,
+              "grid_crs": "EPSG:32748",
+              "height": 1792,
+              "native_pixel_size": 30.0,
+              "width": 1793
+            },
+            "SR_B7": {
+              "bytes": 6426112,
+              "grid_crs": "EPSG:32748",
+              "height": 1792,
+              "native_pixel_size": 30.0,
+              "width": 1793
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2/LC09_122064_20230813",
+          "potential_gap_pixels": 7636,
+          "uncompressed_bytes": 51408896,
+          "window_epsg6933": [
+            10248400.0,
+            -825200.0,
+            10295100.0,
+            -763800.0
+          ]
+        },
+        {
+          "acquired": "2023-07-28T02:59:43.495Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6436870,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1793
+            },
+            "QA_RADSAT": {
+              "bytes": 6436870,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1793
+            },
+            "SR_B2": {
+              "bytes": 6436870,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1793
+            },
+            "SR_B3": {
+              "bytes": 6436870,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1793
+            },
+            "SR_B4": {
+              "bytes": 6436870,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1793
+            },
+            "SR_B5": {
+              "bytes": 6436870,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1793
+            },
+            "SR_B6": {
+              "bytes": 6436870,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1793
+            },
+            "SR_B7": {
+              "bytes": 6436870,
+              "grid_crs": "EPSG:32748",
+              "height": 1795,
+              "native_pixel_size": 30.0,
+              "width": 1793
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2/LC09_122064_20230728",
+          "potential_gap_pixels": 7622,
+          "uncompressed_bytes": 51494960,
+          "window_epsg6933": [
+            10248400.0,
+            -825300.0,
+            10295100.0,
+            -763800.0
+          ]
+        },
+        {
+          "acquired": "2023-09-22T03:00:09.214Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6290580,
+              "grid_crs": "EPSG:32748",
+              "height": 1777,
+              "native_pixel_size": 30.0,
+              "width": 1770
+            },
+            "QA_RADSAT": {
+              "bytes": 6290580,
+              "grid_crs": "EPSG:32748",
+              "height": 1777,
+              "native_pixel_size": 30.0,
+              "width": 1770
+            },
+            "SR_B2": {
+              "bytes": 6290580,
+              "grid_crs": "EPSG:32748",
+              "height": 1777,
+              "native_pixel_size": 30.0,
+              "width": 1770
+            },
+            "SR_B3": {
+              "bytes": 6290580,
+              "grid_crs": "EPSG:32748",
+              "height": 1777,
+              "native_pixel_size": 30.0,
+              "width": 1770
+            },
+            "SR_B4": {
+              "bytes": 6290580,
+              "grid_crs": "EPSG:32748",
+              "height": 1777,
+              "native_pixel_size": 30.0,
+              "width": 1770
+            },
+            "SR_B5": {
+              "bytes": 6290580,
+              "grid_crs": "EPSG:32748",
+              "height": 1777,
+              "native_pixel_size": 30.0,
+              "width": 1770
+            },
+            "SR_B6": {
+              "bytes": 6290580,
+              "grid_crs": "EPSG:32748",
+              "height": 1777,
+              "native_pixel_size": 30.0,
+              "width": 1770
+            },
+            "SR_B7": {
+              "bytes": 6290580,
+              "grid_crs": "EPSG:32748",
+              "height": 1777,
+              "native_pixel_size": 30.0,
+              "width": 1770
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2/LC08_122064_20230922",
+          "potential_gap_pixels": 7091,
+          "uncompressed_bytes": 50324640,
+          "window_epsg6933": [
+            10249000.0,
+            -824700.0,
+            10295100.0,
+            -763800.0
+          ]
+        },
+        {
+          "acquired": "2023-09-30T03:00:07.340Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6184532,
+              "grid_crs": "EPSG:32748",
+              "height": 1766,
+              "native_pixel_size": 30.0,
+              "width": 1751
+            },
+            "QA_RADSAT": {
+              "bytes": 6184532,
+              "grid_crs": "EPSG:32748",
+              "height": 1766,
+              "native_pixel_size": 30.0,
+              "width": 1751
+            },
+            "SR_B2": {
+              "bytes": 6184532,
+              "grid_crs": "EPSG:32748",
+              "height": 1766,
+              "native_pixel_size": 30.0,
+              "width": 1751
+            },
+            "SR_B3": {
+              "bytes": 6184532,
+              "grid_crs": "EPSG:32748",
+              "height": 1766,
+              "native_pixel_size": 30.0,
+              "width": 1751
+            },
+            "SR_B4": {
+              "bytes": 6184532,
+              "grid_crs": "EPSG:32748",
+              "height": 1766,
+              "native_pixel_size": 30.0,
+              "width": 1751
+            },
+            "SR_B5": {
+              "bytes": 6184532,
+              "grid_crs": "EPSG:32748",
+              "height": 1766,
+              "native_pixel_size": 30.0,
+              "width": 1751
+            },
+            "SR_B6": {
+              "bytes": 6184532,
+              "grid_crs": "EPSG:32748",
+              "height": 1766,
+              "native_pixel_size": 30.0,
+              "width": 1751
+            },
+            "SR_B7": {
+              "bytes": 6184532,
+              "grid_crs": "EPSG:32748",
+              "height": 1766,
+              "native_pixel_size": 30.0,
+              "width": 1751
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2/LC09_122064_20230930",
+          "potential_gap_pixels": 6587,
+          "uncompressed_bytes": 49476256,
+          "window_epsg6933": [
+            10249500.0,
+            -824300.0,
+            10295100.0,
+            -763800.0
+          ]
+        },
+        {
+          "acquired": "2023-07-20T02:59:46.964Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6184532,
+              "grid_crs": "EPSG:32748",
+              "height": 1766,
+              "native_pixel_size": 30.0,
+              "width": 1751
+            },
+            "QA_RADSAT": {
+              "bytes": 6184532,
+              "grid_crs": "EPSG:32748",
+              "height": 1766,
+              "native_pixel_size": 30.0,
+              "width": 1751
+            },
+            "SR_B2": {
+              "bytes": 6184532,
+              "grid_crs": "EPSG:32748",
+              "height": 1766,
+              "native_pixel_size": 30.0,
+              "width": 1751
+            },
+            "SR_B3": {
+              "bytes": 6184532,
+              "grid_crs": "EPSG:32748",
+              "height": 1766,
+              "native_pixel_size": 30.0,
+              "width": 1751
+            },
+            "SR_B4": {
+              "bytes": 6184532,
+              "grid_crs": "EPSG:32748",
+              "height": 1766,
+              "native_pixel_size": 30.0,
+              "width": 1751
+            },
+            "SR_B5": {
+              "bytes": 6184532,
+              "grid_crs": "EPSG:32748",
+              "height": 1766,
+              "native_pixel_size": 30.0,
+              "width": 1751
+            },
+            "SR_B6": {
+              "bytes": 6184532,
+              "grid_crs": "EPSG:32748",
+              "height": 1766,
+              "native_pixel_size": 30.0,
+              "width": 1751
+            },
+            "SR_B7": {
+              "bytes": 6184532,
+              "grid_crs": "EPSG:32748",
+              "height": 1766,
+              "native_pixel_size": 30.0,
+              "width": 1751
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2/LC08_122064_20230720",
+          "potential_gap_pixels": 6446,
+          "uncompressed_bytes": 49476256,
+          "window_epsg6933": [
+            10249500.0,
+            -824300.0,
+            10295100.0,
+            -763800.0
+          ]
+        },
+        {
+          "acquired": "2023-07-12T03:00:04.656Z",
+          "bands": {
+            "QA_PIXEL": {
+              "bytes": 6517288,
+              "grid_crs": "EPSG:32748",
+              "height": 2894,
+              "native_pixel_size": 30.0,
+              "width": 1126
+            },
+            "QA_RADSAT": {
+              "bytes": 6517288,
+              "grid_crs": "EPSG:32748",
+              "height": 2894,
+              "native_pixel_size": 30.0,
+              "width": 1126
+            },
+            "SR_B2": {
+              "bytes": 6517288,
+              "grid_crs": "EPSG:32748",
+              "height": 2894,
+              "native_pixel_size": 30.0,
+              "width": 1126
+            },
+            "SR_B3": {
+              "bytes": 6517288,
+              "grid_crs": "EPSG:32748",
+              "height": 2894,
+              "native_pixel_size": 30.0,
+              "width": 1126
+            },
+            "SR_B4": {
+              "bytes": 6517288,
+              "grid_crs": "EPSG:32748",
+              "height": 2894,
+              "native_pixel_size": 30.0,
+              "width": 1126
+            },
+            "SR_B5": {
+              "bytes": 6517288,
+              "grid_crs": "EPSG:32748",
+              "height": 2894,
+              "native_pixel_size": 30.0,
+              "width": 1126
+            },
+            "SR_B6": {
+              "bytes": 6517288,
+              "grid_crs": "EPSG:32748",
+              "height": 2894,
+              "native_pixel_size": 30.0,
+              "width": 1126
+            },
+            "SR_B7": {
+              "bytes": 6517288,
+              "grid_crs": "EPSG:32748",
+              "height": 2894,
+              "native_pixel_size": 30.0,
+              "width": 1126
+            }
+          },
+          "id": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2/LC09_122065_20230712",
+          "potential_gap_pixels": 5641,
+          "uncompressed_bytes": 52138304,
+          "window_epsg6933": [
+            10241200.0,
+            -888300.0,
+            10270400.0,
+            -789000.0
+          ]
+        }
+      ],
+      "coverage_is_footprint_only": true,
+      "estimated_count": 12,
+      "first_ranked_candidate": {
+        "acquired": "2023-07-12T02:59:40.727Z",
+        "bands": {
+          "QA_PIXEL": {
+            "bytes": 6891560,
+            "grid_crs": "EPSG:32748",
+            "height": 1828,
+            "native_pixel_size": 30.0,
+            "width": 1885
+          },
+          "QA_RADSAT": {
+            "bytes": 6891560,
+            "grid_crs": "EPSG:32748",
+            "height": 1828,
+            "native_pixel_size": 30.0,
+            "width": 1885
+          },
+          "SR_B2": {
+            "bytes": 6891560,
+            "grid_crs": "EPSG:32748",
+            "height": 1828,
+            "native_pixel_size": 30.0,
+            "width": 1885
+          },
+          "SR_B3": {
+            "bytes": 6891560,
+            "grid_crs": "EPSG:32748",
+            "height": 1828,
+            "native_pixel_size": 30.0,
+            "width": 1885
+          },
+          "SR_B4": {
+            "bytes": 6891560,
+            "grid_crs": "EPSG:32748",
+            "height": 1828,
+            "native_pixel_size": 30.0,
+            "width": 1885
+          },
+          "SR_B5": {
+            "bytes": 6891560,
+            "grid_crs": "EPSG:32748",
+            "height": 1828,
+            "native_pixel_size": 30.0,
+            "width": 1885
+          },
+          "SR_B6": {
+            "bytes": 6891560,
+            "grid_crs": "EPSG:32748",
+            "height": 1828,
+            "native_pixel_size": 30.0,
+            "width": 1885
+          },
+          "SR_B7": {
+            "bytes": 6891560,
+            "grid_crs": "EPSG:32748",
+            "height": 1828,
+            "native_pixel_size": 30.0,
+            "width": 1885
+          }
+        },
+        "id": "projects/earthengine-public/assets/LANDSAT/LC09/C02/T1_L2/LC09_122064_20230712",
+        "potential_gap_pixels": 11018,
+        "uncompressed_bytes": 55132480,
+        "window_epsg6933": [
+          10246000.0,
+          -825700.0,
+          10295100.0,
+          -763100.0
+        ]
+      },
+      "gap_pixels_100m": 121906,
+      "overlapping_estimates_are_summed": true,
+      "period": [
+        "2023-07-01",
+        "2023-09-30"
+      ],
+      "plan_id": "3044ca030628d81ecd19407f6679b44cb7d83e5728a242cbeca58bf3f228937a",
+      "sensor": "landsat",
+      "uncompressed_bytes_estimated_candidates": 621024368,
+      "year": 2023
+    }
+  ],
+  "schema": "sdss-banten-earth-engine-optical-transfer-estimate/1"
+}

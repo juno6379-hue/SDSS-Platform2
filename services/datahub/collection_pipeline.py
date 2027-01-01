@@ -22,11 +22,13 @@ from .collection_sources import (
     inspect,
     read_json,
     science_item,
+    source_info,
     stac_rows,
     time_window,
     vector_url,
 )
 from .collection_vector_protocols import features as protocol_features
+from .earth_engine_profiles import CUSTOM, PROFILES
 
 PLAN_ID = re.compile(r"[a-f0-9]{64}")
 MAX_VECTOR = 64 * 1024**2
@@ -126,10 +128,23 @@ class Collection:
         time_window(start, end)
         source = SOURCES[key]
         polygon, boundary_hash = self.polygon(region)
-        observed = inspect(key)
+        observed = source_info(key) if source.protocol == "Earth Engine" else inspect(key)
         selected = []
         more_possible = False
-        if source.protocol == "ArcGIS REST":
+        if source.protocol == "Earth Engine":
+            from .earth_engine_banten import discover
+
+            if key in PROFILES or key == CUSTOM:
+                from .earth_engine_collector import profile_discovery
+
+                selected, more_possible, observed = profile_discovery(
+                    key, polygon, region, start, end, limit, observed,
+                )
+            else:
+                selected, more_possible, observed = discover(
+                    key, self.root, polygon, boundary_hash, region, start, end, limit, observed,
+                )
+        elif source.protocol == "ArcGIS REST":
             metadata = read_json(get_bytes(source.endpoint, {"f": "json"}))
             if metadata.get("geometryType") not in ("esriGeometryPolygon", "esriGeometryPolyline", "esriGeometryPoint"):
                 raise CollectionBlocked("ARCGIS_GEOMETRY_TYPE_UNSUPPORTED")
@@ -239,6 +254,17 @@ class Collection:
                 stage("ACQUIRE", status="RUNNING")
                 if source.protocol in ("ArcGIS REST", "WFS", "OGC API Features"):
                     self.vector(directory, plan, polygon, max_bytes, stage)
+                elif source.protocol == "Earth Engine":
+                    from .earth_engine_banten import MAPBIOMAS, acquire_mapbiomas
+
+                    if key == MAPBIOMAS:
+                        acquire_mapbiomas(self.root, directory, plan, max_bytes, stage)
+                    elif key in PROFILES or key == CUSTOM:
+                        from .earth_engine_collector import acquire
+
+                        acquire(directory, plan, max_bytes, stage, check_pause, root=self.root)
+                    else:
+                        raise CollectionBlocked("EARTH_ENGINE_PRODUCT_EXECUTION_NOT_READY")
                 elif source.protocol == "ArcGIS ImageServer":
                     self.demnas(directory, plan, polygon, max_bytes, stage)
                 else:
@@ -247,7 +273,7 @@ class Collection:
                     if result["qc"]["status"] == "PASS_NUMERIC_DATUM_PENDING":
                         raise CollectionBlocked("DEMNAS_VERTICAL_DATUM_NOT_VERIFIED_FOR_REGISTRATION")
                     stage("REGISTER", status="RUNNING")
-                    dataset_id = self.register(directory, plan_id, result)
+                    dataset_id = self.register(directory, plan_id, result, plan=plan)
                     stage("MODEL_HANDOFF", status="REGISTERED_PRIVATE", dataset_id=dataset_id)
                 else:
                     stage("QC", status="STAGING_VALIDATED", blockers=["INSTITUTIONAL_REGISTRATION_NOT_REQUESTED"])
@@ -271,7 +297,7 @@ class Collection:
                     or receipt.get("source") != plan["source"]
                     or receipt.get("boundary_sha256") != plan["boundary_sha256"]):
                 raise CollectionBlocked("COLLECTION_QC_NOT_ELIGIBLE_FOR_REGISTRATION")
-            dataset_id = self.register(directory, plan_id, receipt)
+            dataset_id = self.register(directory, plan_id, receipt, plan=plan)
             receipt.update(stage="MODEL_HANDOFF", status="REGISTERED_PRIVATE", dataset_id=dataset_id,
                            checked_at=utcnow(), blockers=[])
             receipt["stages"].extend(("REGISTER", "MODEL_HANDOFF"))
@@ -605,7 +631,44 @@ class Collection:
                     "dtype": dtype, "physical_unit": units, "scale": scale, "offset": offset}
 
     @staticmethod
-    def register(directory, plan_id, result):
+    def register(directory, plan_id, result, *, plan=None):
+        authorization = directory / "authorization.json"
+        if not authorization.is_file():
+            raise CollectionBlocked("COLLECTION_APPROVAL_REFERENCE_REQUIRED")
+        approved = read_json(authorization.read_bytes())
+        expected = {"reference": result.get("approval_reference"), "plan_id": plan_id,
+                    "max_bytes": result.get("max_bytes")}
+        charged = result.get("charged_bytes", result.get("transferred_bytes"))
+        if (approved != expected or not expected["reference"] or type(charged) is not int
+                or type(expected["max_bytes"]) is not int or not 0 < charged <= expected["max_bytes"]):
+            raise CollectionBlocked("APPROVAL_SCOPE_MISMATCH")
+        source = result["source"]["id"]
+        if result["source"].get("protocol") == "Earth Engine":
+            qc = result.get("qc", {})
+            if source == "earth-engine-mapbiomas-4-1":
+                if (qc.get("qc") != "PASS_NATIVE_GRID_AND_CODE_DOMAIN"
+                        or set(result.get("raw_assets", ())) != {"raster", "provider-metadata", "provider-receipt"}
+                        or set(result.get("standard_assets", ())) != {"mapbiomas-2024"}):
+                    raise CollectionBlocked("EARTH_ENGINE_PILOT_REGISTRATION_QC_REQUIRED")
+            elif (source not in PROFILES and source != CUSTOM
+                    or qc.get("status") != "PASS"
+                    or qc.get("technical_profile") not in {"earth-engine-native-sample/1", "earth-engine-optical-gap-priority/1"}
+                    or qc.get("source_masks_verified") is not True
+                    or qc.get("mask_rule") != "provider_mask_gt_zero"
+                    or "quality" not in result.get("standard_assets", ())):
+                raise CollectionBlocked("EARTH_ENGINE_SAMPLE_REGISTRATION_QC_REQUIRED")
+            if result["source"].get("scope") == "EARTH_ENGINE_BANTEN_OPTICAL_GAP_PRIORITY" and (
+                qc.get("technical_profile") != "earth-engine-optical-gap-priority/1"
+                or type(qc.get("eligible_recovery_pixels")) is not int or qc["eligible_recovery_pixels"] <= 0
+                or not {"optic-gap-quality", "recoverable-gap-100m"} <= result["standard_assets"].keys()
+            ):
+                raise CollectionBlocked("BANTEN_GEE_PRIORITY_NATIVE_QA_REQUIRED")
+        if source == "sentinel-1-grd" or source.startswith("sentinel-3-"):
+            raise CollectionBlocked("COLLECTION_PRODUCT_QC_AND_AUTHORIZATION_REQUIRED")
+        return Collection._store_dataset(directory, plan_id, result, plan=plan)
+
+    @staticmethod
+    def _store_dataset(directory, plan_id, result, *, plan=None):
         from services.storage.objects import ObjectStore
         from services.storage.store import LineageStore
 
@@ -620,6 +683,14 @@ class Collection:
             objects.put(institution, directory / item["path"], item["sha256"], item["bytes"])
         dataset_id = f"datahub-{plan_id}"
         document = {key: result[key] for key in ("source", "region", "boundary_sha256", "qc", "model", "approval_reference")}
+        if plan and document["source"].get("protocol") == "Earth Engine":
+            selected = plan.get("selected", [])
+            revisions = {scene.get("updated_at") for scene in selected}
+            grids = {group["grid"]["crsCode"] for scene in selected for group in scene.get("window_groups", [])}
+            if not document["source"].get("provider_version") and len(revisions) == 1 and None not in revisions:
+                document["source"] = document["source"] | {"provider_version": revisions.pop()}
+            if not document["qc"].get("crs") and len(grids) == 1:
+                document["qc"] = document["qc"] | {"crs": grids.pop()}
         document.update(schema="sdss-datahub-dataset/1", access="PRIVATE", publication_state="PENDING_REVIEW", assets=assets)
         with LineageStore(dsn).transaction(institution) as transaction:
             transaction.put_node("dataset", dataset_id, canonical_digest(document), document, result["coverage"])

@@ -139,6 +139,48 @@ def mount_collection(app, store):
         check_local(request)
         return {"sources": [source_info(key) for key in SOURCES]}
 
+    @app.get("/api/v1/datahub/collection/earth-engine-catalog")
+    def earth_engine_catalog(request: Request):
+        check_local(request)
+        from services.datahub.earth_engine_profiles import CUSTOM, PROFILES
+
+        checked_at, measured = None, []
+        path = store.root / "evidence/datahub/banten-gee/catalog.json"
+        if path.is_file():
+            with path.open("rb") as stream:
+                raw = stream.read(524289)
+            if len(raw) <= 524288:
+                snapshot = read_json(raw)
+                if snapshot.get("schema") == "sdss-gee-banten-catalog/1" and snapshot.get("region") == "banten":
+                    checked_at, measured = snapshot.get("checked_at"), snapshot.get("products", [])
+        status = {row["id"]: row for row in measured}
+        products = [
+            source_info(key) | {"provider_status": status.get(key, {}).get("status", "PLANNED"),
+                                "provider_blocker": status.get(key, {}).get("blocker"),
+                                "provider_assets": status.get(key, {}).get("provider_assets", [])}
+            for key in (*PROFILES, CUSTOM)
+        ]
+        return {"region": "banten", "boundary": "pinned-one-map",
+                "dispatch": "OPERATOR_APPROVAL", "recurring_jobs_started": False,
+                "provider_checked_at": checked_at, "products": products}
+
+    @app.get("/api/v1/datahub/collection/earth-engine-refresh")
+    def earth_engine_refresh(source: str, request: Request):
+        from datetime import datetime, timezone
+
+        from services.datahub.earth_engine_profiles import CUSTOM, PROFILES, refresh_window
+
+        check_local(request)
+        if source not in PROFILES and source != CUSTOM:
+            raise HTTPException(404, detail="EARTH_ENGINE_PROFILE_NOT_FOUND")
+        try:
+            window = refresh_window(source, datetime.now(timezone.utc).date())
+        except CollectionBlocked as error:
+            raise failure(error) from error
+        if window is None:
+            raise HTTPException(409, detail="EARTH_ENGINE_CUSTOM_PROFILE_REQUIRED")
+        return {"source": source, "region": "banten", **window, "execution_started": False}
+
     @app.get("/api/v1/datahub/collection/banten-optical")
     def banten_optical(request: Request):
         check_local(request)

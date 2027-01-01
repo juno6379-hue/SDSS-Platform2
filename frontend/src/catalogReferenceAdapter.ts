@@ -1,5 +1,5 @@
 import { diagnosticRecord, diagnosticText } from './inputDiagnosticsAdapter.ts';
-export type CatalogDataset = {id:string;name:string;type:string;theme:string;provider:string;providerId:string;provinces:string[];from:string;to:string;access:string;format:string;quality:string;qualityCheckStatus:string;crs:string;version:string;sha256:string;license:string;registeredAt:string;publicationState:string;receiptId:string;sourceId:string;product:string;modelStatus:string;assetCount:number|string;featureCount:number|string;qaPolicy:string;clearCoverage:string;receiptSha256:string};
+export type CatalogDataset = {id:string;name:string;type:string;theme:string;provider:string;providerId:string;provinces:string[];from:string;to:string;access:string;format:string;quality:string;qualityCheckStatus:string;crs:string;version:string;sha256:string;license:string;registeredAt:string;publicationState:string;receiptId:string;sourceId:string;product:string;modelStatus:string;assetCount:number|string;featureCount:number|string;qaPolicy:string;clearCoverage:string;receiptSha256:string;gapEligible:number|'';gapGridM:number|''};
 export type CatalogMetric = 'total'|'latest'|'public'|'restricted'|'providers'|'quality';
 export type CatalogFilters = {text:string;provinces:string[];type:string;theme:string;provider:string;from:string;to:string;access:string;format:string;product:string;quality:string};
 export const emptyCatalogFilters:CatalogFilters={text:'',provinces:[],type:'',theme:'',provider:'',from:'',to:'',access:'',format:'',product:'',quality:''};
@@ -7,6 +7,9 @@ export const catalogProductLabels:Record<string,string> = {
   'landsat-st':'Landsat ST','landsat-sr':'Landsat SR','sentinel-2-l2a':'Sentinel-2 L2A',
   'sentinel-1-grd':'Sentinel-1 GRD','sentinel-3-lst':'Sentinel-3 LST','sentinel-3-sst':'Sentinel-3 SST',
   'sentinel-3-olci':'Sentinel-3 OLCI LFR','sentinel-3-olci-water':'Sentinel-3 OLCI WFR','sentinel-3-frp':'Sentinel-3 FRP',
+  'gee-sentinel-2-l2a':'Sentinel-2 L2A (Earth Engine)', 'gee-landsat-8-sr':'Landsat 8 SR (Earth Engine)',
+  'gee-modis-lst':'Terra MODIS 지표온도 (MOD11A1)', 'gee-s5p-no2':'Sentinel-5P 대류권 NO₂',
+  'gee-modis-burned-area':'MODIS 소실면적 (MCD64A1)',
 };
 const provinceNames:Record<string,string[]> = {
   banten:['반텐'], 'west java':['서자바','Jawa Barat'], 'east java':['동자바','Jawa Timur'],
@@ -51,6 +54,7 @@ export function projectCatalogDataset(value:unknown):CatalogDataset {
     product:string(row.product_id),
     modelStatus:string(row.model_input_status||model.status), assetCount:count(row.asset_count), featureCount:count(row.feature_count),
     qaPolicy:string(row.qa_policy), receiptSha256:string(row.receipt_sha256),
+    gapEligible:count(row.gap_eligible_pixels), gapGridM:count(row.gap_grid_m),
     clearCoverage:typeof fraction==='number'&&Number.isFinite(fraction)&&fraction>=0&&fraction<=1
       ? `${(fraction*100).toFixed(2)}%`:'',
   };

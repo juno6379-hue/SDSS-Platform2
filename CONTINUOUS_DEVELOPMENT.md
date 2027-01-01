@@ -1,5 +1,9 @@
 # SDSS-Platform2 지속 개발 원장
 
+## 반텐 수집 데이터 연계
+
+- VERIFIED_REAL. 반텐 공통 수집기의 비공개 등록 데이터를 대시보드·카탈로그·GeoAI Toolbox·Model & MLOps에서 같은 Dataset ID로 조회한다. 기존 WebGIS·GeoLLM·Reports / RDTR에서 입력자료 근거로 참조한다. 5280에서 실제 승인 세션, 계보·QC 및 비공개 상태 분리를 확인했다. [운영 계약](docs/data/BANTEN_GEE_WORKSPACE_HANDOFF.md) · [검증](evidence/datahub/banten-gee/cross-workspace-5280.json)
+
 ## 반텐 WebGIS 공간분석 실증
 
 - VERIFIED_REAL. 기존 5280 WebGIS에 기관 레이어·지도·도구·결과를 연동하고 PostGIS·GDAL/Rasterio 연산 12개를 Docker에서 시험했다. PostgreSQL과 SeaweedFS의 동일 결과 ID를 Reports·GeoLLM·RDTR 검토에서 읽는다. Esri 2020→2025 변경 면적 78,998.91ha와 기준 행렬 64셀 일치를 확인했다.
