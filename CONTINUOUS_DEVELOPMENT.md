@@ -1,5 +1,10 @@
 # SDSS-Platform2 지속 개발 원장
 
+## 반텐 2022년 B4 작업자 ADC 복구와 GCS 재검증
+
+- VERIFIED_REAL. 기존 ADC로 작업 계정 토큰 발급이 성공했다. Earth Engine 작업 목록과 승인 장면 메타데이터를 읽었으며, 현재 버전에서 기존 두 창·4작업·4,897,064바이트 범위와 One Map 경계가 일치했다.
+- BLOCKED. 실제 작업자에게 GCS 객체 생성·읽기·목록 권한이 반환되지 않았고, 지정 prefix 목록에 403이 발생했다. 기존 5280 지도와 100m 유효 568,457셀·공백 367,134셀, GeoTIFF 해시와 계보를 재확인했다. 신규 Export·QC·등록은 대기 상태다. [단계별 판정](docs/data/BANTEN_GEE_B4_2022_EXPORT_PREFLIGHT.md#작업자-토큰-복구-후-gcs-재검증)
+
 ## 반텐 2022년 B4 ADC·권한 재검증
 
 - VERIFIED_REAL. 사용자 ADC 원계정 토큰, 작업 계정 활성 상태·Earth Engine 프로젝트 역할, GCS 공개 차단·Uniform access를 확인했다. 두 창의 공급자 버전·격자를 확인해 비활성 계획을 만들었고 각 2,448,532바이트가 승인 총량과 일치했다.

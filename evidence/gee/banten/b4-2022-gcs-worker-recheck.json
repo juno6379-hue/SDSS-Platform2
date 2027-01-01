@@ -1,0 +1,128 @@
+{
+  "schema": "sdss-banten-b4-gcs-worker-recheck/1",
+  "stage": "B4/GEE-17",
+  "recorded_at": "2027-01-01T23:46:40.229712+00:00",
+  "status": "BLOCKED_WORKER_GCS_OBJECT_PERMISSIONS",
+  "approval": {
+    "state": "EXPLICIT_USER_TRANSFER_APPROVAL_RECEIVED",
+    "region": "banten",
+    "sensor": "sentinel-2",
+    "year": 2022,
+    "windows": 2,
+    "max_tasks": 4,
+    "max_transfer_bytes": 4897064,
+    "full_retry_approved": false
+  },
+  "worker_credentials": {
+    "token_refresh": "PASS",
+    "earth_engine_operations_http": 200,
+    "earth_engine_asset_metadata": "PASS"
+  },
+  "bucket_verification": {
+    "worker_bucket_iam": {
+      "http": 200,
+      "granted": [],
+      "reasons": []
+    },
+    "worker_prefix_read": {
+      "http": 403,
+      "error_mentions_storage_objects_list": true,
+      "reasons": [
+        "forbidden"
+      ]
+    },
+    "bucket_policy_readback": {
+      "http": 200,
+      "worker_storage_roles": []
+    },
+    "bucket_metadata": {
+      "http": 200,
+      "public_access_prevention": "enforced",
+      "uniform": true
+    },
+    "project_policy_readback": {
+      "http": 200,
+      "worker_direct_expected_project_roles": [
+        "roles/earthengine.writer",
+        "roles/serviceusage.serviceUsageConsumer"
+      ]
+    },
+    "worker_ee_operations_listing": {
+      "http": 200,
+      "active_first_page": 0
+    }
+  },
+  "fixed_window_review": {
+    "checked_at": "2027-01-01T23:46:04.490073+00:00",
+    "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+    "current_source_revision": "2027-01-01T23:20:16.528093Z",
+    "same_product_time_and_groups": true,
+    "window_byte_caps": [
+      2448532,
+      2448532
+    ],
+    "planned_tasks": 4,
+    "worker_scene_metadata_verified": true
+  },
+  "existing_registered_5280": {
+    "aoi_cells": 935591,
+    "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+    "grid": {
+      "crs": "EPSG:6933",
+      "shape": [
+        1534,
+        1622
+      ],
+      "meters": 100,
+      "transform": [
+        100.0,
+        0.0,
+        10140600.0,
+        0.0,
+        -100.0,
+        -739600.0
+      ]
+    },
+    "valid_cells": 568457,
+    "gap_cells": 367134,
+    "registered_geotiff_sha256_matched": true,
+    "additional_clear_cells_from_new_exports": null,
+    "browser": {
+      "checked_at": "2027-01-01T23:44:53.846657+00:00",
+      "port": 5280,
+      "scope": "PRIVATE_STAGING",
+      "catalog_six_kpis": true,
+      "unauthenticated_reads_denied": true,
+      "session_reload_cleared": true,
+      "year_switches": [
+        2021,
+        2022,
+        2025
+      ],
+      "map_before_and_after_each_year": true,
+      "existing_lcluc_sentinel2_card": true,
+      "downloads_sha256_matched": true,
+      "all_artifact_hashes_http_rechecked": true,
+      "identity_lineage_readback": true,
+      "viewports": [
+        1366,
+        390
+      ],
+      "same_scene_b3_real_report": {
+        "joint_clear_cells": 15,
+        "joint_scl_exact_cells": 16,
+        "bands": 6
+      }
+    }
+  },
+  "execution": {
+    "remote_operations_created": 0,
+    "pixel_payload_bytes": 0,
+    "new_qc_results": 0,
+    "new_data_lake_registrations": 0
+  },
+  "final_permission_recheck": {
+    "required_permissions_granted": 0,
+    "prefix_listing_http": 403
+  }
+}

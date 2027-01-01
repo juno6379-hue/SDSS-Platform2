@@ -1,5 +1,19 @@
 # 반텐 2022년 B4 승인 배치 사전검증
 
+## 작업자 토큰 복구 후 GCS 재검증
+
+| 명령서 단계 | 현재 판정 | 실측 근거 |
+|---|---|---|
+| GEE‑05 · 작업자 ADC | VERIFIED_REAL | 작업자 토큰 발급, Earth Engine 작업 목록 HTTP 200, 승인 장면의 메타데이터 조회에 성공했다. |
+| GEE‑06 · GCS 입고 권한 | BLOCKED | 작업자 자격으로 객체 생성·읽기·목록 권한을 검사했다. 세 권한이 모두 반환되지 않았고, 실제 승인 prefix 조회에서 `storage.objects.list` 부족으로 403을 받았다. 관리자 자격의 버킷 정책 조회도 해당 작업 계정의 직접 저장소 역할이 없음을 확인했다. 공개 차단과 Uniform access는 적용돼 있다. |
+| GEE‑04 · 승인 범위 | VERIFIED_REAL | 작업자 자격으로 동일 생산 장면, 두 창, One Map 경계, 원천 격자를 재대조했다. 2,448,532바이트씩 총 4,897,064바이트, 4개 작업의 범위다. |
+| GEE‑09 · 신규 입고·QC·등록 | NOT_STARTED | 신규 원격 작업과 수신은 0건이다. GCS 객체 생성·읽기·목록 권한을 확인한 뒤 승인 범위의 처음 미제출 작업에서 재개한다. |
+| B4 / GEE‑17 · 5280 | VERIFIED_REAL · 기존 기준 | 기존 One Map 100m 등록본의 유효 568,457셀·잔여 공백 367,134셀, 지도·다운로드 SHA-256·계보를 다시 검증했다. 새 Export의 추가 유효 셀은 미측정이다. |
+
+기관 관리자는 **승인된 버킷 자체의 권한 화면**에서 지정된 작업 서비스 계정을 선택해 **Storage Object Creator**와 **Storage Object Viewer**를 부여한다. 권한을 저장한 뒤 기존 작업자 ADC로 지정 prefix의 실효 권한을 재검증한다.
+
+[작업자 IAM·5280 실측 증거](../../evidence/gee/banten/b4-2022-gcs-worker-recheck.json) · [Cloud Storage 버킷 권한 검증](https://docs.cloud.google.com/storage/docs/json_api/v1/buckets/testIamPermissions)
+
 ## ADC 설정 후 재점검
 
 | 단계 | 현재 상태 | 실제 확인 |
