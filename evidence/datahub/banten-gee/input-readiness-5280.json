@@ -1,0 +1,206 @@
+{
+  "schema": "sdss-gee-toolbox-verification/1",
+  "checked_at": "2027-01-01T18:06:00.920572+00:00",
+  "evidence": "VERIFIED_REAL",
+  "scope": "READ_EXISTING_AUTHORIZED_CATALOG_THEN_EVALUATE_LOCALLY",
+  "catalog_port": 5280,
+  "catalog_items": 61,
+  "region": "banten",
+  "period": [
+    "2022-01-01",
+    "2022-12-31"
+  ],
+  "models": {
+    "lcluc": {
+      "status": "BLOCKED",
+      "required_total": 3,
+      "required_met": 0,
+      "requirements": {
+        "surface-reflectance-composite": {
+          "required": true,
+          "status": "BLOCKED"
+        },
+        "training-land-cover-label": {
+          "required": true,
+          "status": "MISSING"
+        },
+        "independent-land-cover-reference": {
+          "required": true,
+          "status": "MISSING"
+        },
+        "comparison-land-cover": {
+          "required": false,
+          "status": "BLOCKED"
+        }
+      },
+      "independent_accuracy": null,
+      "deployment_allowed": false
+    },
+    "climate": {
+      "status": "BLOCKED",
+      "required_total": 4,
+      "required_met": 0,
+      "requirements": {
+        "observed-precipitation": {
+          "required": true,
+          "status": "BLOCKED"
+        },
+        "observed-air-temperature": {
+          "required": true,
+          "status": "BLOCKED"
+        },
+        "terrain-elevation": {
+          "required": true,
+          "status": "BLOCKED"
+        },
+        "climate-station-reference": {
+          "required": true,
+          "status": "MISSING"
+        },
+        "climate-projection": {
+          "required": false,
+          "status": "BLOCKED"
+        },
+        "land-surface-temperature": {
+          "required": false,
+          "status": "BLOCKED"
+        }
+      },
+      "independent_accuracy": null,
+      "deployment_allowed": false
+    },
+    "carbon": {
+      "status": "BLOCKED",
+      "required_total": 4,
+      "required_met": 0,
+      "requirements": {
+        "land-cover-map": {
+          "required": true,
+          "status": "BLOCKED"
+        },
+        "biomass-density": {
+          "required": true,
+          "status": "MISSING"
+        },
+        "emission-factor": {
+          "required": true,
+          "status": "MISSING"
+        },
+        "carbon-inventory-reference": {
+          "required": true,
+          "status": "MISSING"
+        },
+        "soil-carbon": {
+          "required": false,
+          "status": "MISSING"
+        },
+        "burned-area": {
+          "required": false,
+          "status": "BLOCKED"
+        }
+      },
+      "independent_accuracy": null,
+      "deployment_allowed": false
+    },
+    "biodiversity": {
+      "status": "BLOCKED",
+      "required_total": 4,
+      "required_met": 0,
+      "requirements": {
+        "vegetation-phenology": {
+          "required": true,
+          "status": "BLOCKED"
+        },
+        "terrain-elevation": {
+          "required": true,
+          "status": "BLOCKED"
+        },
+        "official-protected-area": {
+          "required": true,
+          "status": "MISSING"
+        },
+        "species-occurrence-reference": {
+          "required": true,
+          "status": "MISSING"
+        },
+        "surface-water-history": {
+          "required": false,
+          "status": "BLOCKED"
+        }
+      },
+      "independent_accuracy": null,
+      "deployment_allowed": false
+    },
+    "coastal": {
+      "status": "BLOCKED",
+      "required_total": 5,
+      "required_met": 0,
+      "requirements": {
+        "official-shoreline": {
+          "required": true,
+          "status": "MISSING"
+        },
+        "tidal-datum-observation": {
+          "required": true,
+          "status": "MISSING"
+        },
+        "ground-displacement": {
+          "required": true,
+          "status": "MISSING"
+        },
+        "terrain-elevation": {
+          "required": true,
+          "status": "BLOCKED"
+        },
+        "coastal-survey-reference": {
+          "required": true,
+          "status": "MISSING"
+        },
+        "surface-water-history": {
+          "required": false,
+          "status": "BLOCKED"
+        },
+        "sar-backscatter": {
+          "required": false,
+          "status": "BLOCKED"
+        }
+      },
+      "independent_accuracy": null,
+      "deployment_allowed": false
+    },
+    "flood": {
+      "status": "BLOCKED",
+      "required_total": 5,
+      "required_met": 0,
+      "requirements": {
+        "sar-flood-pair": {
+          "required": true,
+          "status": "BLOCKED"
+        },
+        "observed-precipitation": {
+          "required": true,
+          "status": "BLOCKED"
+        },
+        "terrain-elevation": {
+          "required": true,
+          "status": "BLOCKED"
+        },
+        "hydrologic-observation": {
+          "required": true,
+          "status": "MISSING"
+        },
+        "flood-event-reference": {
+          "required": true,
+          "status": "MISSING"
+        },
+        "surface-water-history": {
+          "required": false,
+          "status": "BLOCKED"
+        }
+      },
+      "independent_accuracy": null,
+      "deployment_allowed": false
+    }
+  },
+  "new_cloud_jobs": 0
+}

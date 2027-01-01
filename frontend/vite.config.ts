@@ -26,7 +26,9 @@ export default defineConfig(({ mode }) => {
   if (opsTarget.protocol !== 'http:' || !['127.0.0.1', 'localhost', '[::1]'].includes(opsTarget.hostname) || opsTarget.href !== opsTarget.origin + '/') throw new Error('VITE_OPERATIONS_PROXY_TARGET must be a local HTTP origin');
   for (const name of ['jobs', 'model-releases', 'institution-sources', 'storage', 'lineage', 'lcluc']) proxy['^/api/' + name + '(?:/|\\?|$)'] = { target: opsTarget.origin, changeOrigin: false };
   proxy['^/api/rag/mapbiomas(?:/|\\?|$)'] = { target: opsTarget.origin, changeOrigin: false };
-  proxy['^/api/v1/datahub/collection(?:/|\\?|$)'] = { target: opsTarget.origin, changeOrigin: false };
+  for (const prefix of ['datahub/collection','datahub/gee','toolbox']) {
+    proxy['^/api/v1/' + prefix + '(?:/|\\?|$)'] = { target: opsTarget.origin, changeOrigin: false };
+  }
   if (target) for (const path of paths) proxy[path] = { target, changeOrigin: true };
   return {
     plugins: [react()],

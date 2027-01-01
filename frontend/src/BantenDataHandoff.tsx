@@ -2,6 +2,7 @@ import type {CatalogRegistry} from './catalogRegistry';
 import {catalogProductLabels} from './catalogReferenceAdapter';
 import type {CatalogDataset} from './catalogReferenceAdapter';
 import './banten-data-handoff.css';
+import GeeProcessorReview from './GeeProcessorReview';
 
 export function bantenCollectorDataset(row: CatalogDataset) {
   return row.providerId === 'google-earth-engine' && row.product.startsWith('gee-')
@@ -58,6 +59,7 @@ export default function BantenDataHandoff({registry, active, selectedId, onSelec
           <div><dt>학습·운영 게이트</dt><dd>학습과 운영 배포 승인 대기</dd></div>
         </dl>
         <p className="bh-gate">{isGap ? '연차 합성에 반영한 뒤 동년 라벨과 학습·검증 분할을 확인해야 합니다.' : '제품별 분석 입력과 과학 검증 근거를 먼저 확인해야 합니다.'} 운영 배포에는 독립 검증과 사람 승인이 필요합니다.</p>
+        {isGap && <GeeProcessorReview key={selected.id} datasetId={selected.id} readAuthorization={registry.authorization}/>}
         <div className="bh-actions">{destinations.filter(([step]) => step !== stepGroup).map(([step, label]) =>
           <button type="button" key={step} onClick={() => onOpen(step, selected.id)}>{label}</button>)}</div>
       </>}

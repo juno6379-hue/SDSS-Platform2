@@ -1,19 +1,20 @@
 """단일6밴드+SCL pilot. 기본read-only, 명시execute만 공유원장 예약과 원격IO를 수행한다."""
-from datetime import datetime, timezone
 import json
-from pathlib import Path
 import re
+from datetime import datetime, timezone
+from pathlib import Path
 
-from affine import Affine
 import numpy as np
 import rasterio
+from affine import Affine
+from rasterio.warp import Resampling, reproject
 from rasterio.windows import Window
-from rasterio.warp import reproject,Resampling
 
-from services.datahub.connectors.onemap.boundary import sha256,write_json_new
-from .completeness import BANDS,CLEAR
-from .pin_planner import canonical_sha,asset_uri
-from .remote import RemoteIO,PinnedRangeReader
+from services.datahub.connectors.onemap.boundary import sha256, write_json_new
+
+from .completeness import BANDS, CLEAR
+from .pin_planner import asset_uri, canonical_sha
+from .remote import PinnedRangeReader, RemoteIO
 from .shared_ledger import SharedLedger
 
 WORKSPACE_ROOT=Path(__file__).resolve().parents[3]
@@ -72,9 +73,9 @@ def read_asset_window(remote,asset):
                     'dtype':str(array.dtype),'crs':dataset.crs,'transform':dataset.window_transform(window),
                     'nodata':0,'compress':'deflate'}
         return array,profile
-    except Exception:
-        if reader.last_error:
-            raise reader.last_error
+    except Exception as error:
+        if reader.last_error is not None and reader.last_error is not error:
+            raise reader.last_error from error
         raise
 
 

@@ -1,6 +1,7 @@
 export class ApiError extends Error { constructor(public status: number, public data: unknown) { super(`HTTP ${status}: ${JSON.stringify(data)}`); } }
-// 개발용 proxy를 명시한 경우만 브라우저 동일 출처를 사용한다. 배포 기본 연결은 유지한다.
-export const API_BASE = (import.meta.env.DEV && import.meta.env.VITE_API_PROXY_TARGET ? '/api' : (import.meta.env.VITE_API_BASE || 'http://localhost:8000/api')).replace(/\/$/, '');
+// Staging and deployed browsers use the UI origin. Vite can still target a local developer API.
+export const API_BASE = (import.meta.env.DEV && import.meta.env.VITE_API_PROXY_TARGET ? '/api'
+  : (import.meta.env.VITE_API_BASE || (import.meta.env.DEV ? 'http://localhost:8000/api' : '/api'))).replace(/\/$/, '');
 function authHeaders(): Record<string, string> {
   const token = sessionStorage.getItem('geoai_token');
   return token ? { Authorization: `Bearer ${token}` } : {};

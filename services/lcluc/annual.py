@@ -14,6 +14,7 @@ from pydantic import ValidationError
 from services.datahub.connectors.onemap.boundary import sha256
 from services.lcluc.annual_inputs import (
     AnnualBundle,
+    Bands,
     TrainingAuthorization,
     Verification,
     receipt_bytes,
@@ -97,7 +98,7 @@ def explain(error):
     return type(error).__name__
 
 
-def evaluate_checks(bundle, folder, output, grid, taxonomy, geometry, result, verification):
+def evaluate_checks(bundle, folder, output, grid, taxonomy, geometry, result, verification, *, sensors=None):
     from services.lcluc.annual_rasters import compare
 
     errors = []
@@ -105,7 +106,8 @@ def evaluate_checks(bundle, folder, output, grid, taxonomy, geometry, result, ve
         try:
             reference = verification.weak_reference
             bundle.check_reference(reference)
-            metrics, _ = compare(output, grid, taxonomy, geometry, reference=reference.raster.local(folder))
+            metrics, _ = compare(output, grid, taxonomy, geometry, reference=reference.raster.local(folder),
+                                 sensors=sensors)
             for row in metrics.values():
                 row["overall_reference_agreement"] = row.pop("overall_accuracy")
             result["weak_reference_agreement"] = {
@@ -120,7 +122,7 @@ def evaluate_checks(bundle, folder, output, grid, taxonomy, geometry, result, ve
             verification.independent_protocol.local(folder)
             metrics, available = compare(
                 output, grid, taxonomy, geometry, reference=reference.raster.local(folder),
-                training=bundle.training.raster.local(folder),
+                training=bundle.training.raster.local(folder), sensors=sensors,
             )
             policy = MLOpsPolicy()
             if any(row["eligible_pixels"] < policy.min_independent_samples for row in metrics.values()):
@@ -141,10 +143,124 @@ def evaluate_checks(bundle, folder, output, grid, taxonomy, geometry, result, ve
     return errors
 
 
+
+def control_receipt(path):
+    if not path.resolve().is_relative_to(path.parent.resolve()):
+        raise ValueError("ANNUAL_CONTROL_PATH_INVALID")
+    return receipt_bytes(path)
+
+
+def sensor_quality_gates(qc):
+    policy = MLOpsPolicy()
+    if set(qc) != set(Bands):
+        raise ValueError("ANNUAL_SENSOR_QC_RECORD_INCOMPLETE")
+    return {
+        sensor: "QUALITY_PASSED" if (
+            1 >= values["physical_fraction"] >= policy.min_spatial_coverage
+            and 1 >= values["clear_fraction"] >= policy.min_valid_pixel_ratio
+        ) else "QUALITY_BLOCKED"
+        for sensor, values in qc.items()
+    }
+
+
+def finish_verification(bundle, folder, output, grid, taxonomy, geometry, result, analysis, *, sensor=None):
+    result.update(analysis)
+    receipt = folder / ("verification.json" if sensor is None else f"verification-{sensor}.json")
+    if not receipt.is_file():
+        return status_file(output, result, "WAITING_INDEPENDENT_REFERENCE", blocker="INDEPENDENT_REFERENCE_REQUIRED")
+    verification_raw = control_receipt(receipt)
+    verification_sha = hash_bytes(verification_raw).hexdigest()
+    verification = Verification.model_validate_json(verification_raw)
+    if verification.input_sha256 != result["run_id"] or verification.sensor != sensor:
+        raise ValueError("VERIFICATION_INPUT_MISMATCH" if sensor is None else "SINGLE_SENSOR_VERIFICATION_SCOPE_MISMATCH")
+    evaluated = load_json(output / f"verification-{verification_sha}.json")
+    if evaluated is None:
+        evaluated = {}
+        if grid is None:
+            from services.lcluc.annual_rasters import annual_grid
+
+            grid, geometry = annual_grid(bundle, folder)
+        if any(sha256(output / f"{kind}-cover.tif") != model["cover_sha256"]
+               for kind, model in analysis["models"].items()):
+            raise ValueError("CANDIDATE_RASTER_PIN_MISMATCH")
+        errors = evaluate_checks(bundle, folder, output, grid, taxonomy, geometry, evaluated, verification,
+                                 sensors=(sensor,) if sensor else None)
+        result.update(evaluated)
+        if errors:
+            return status_file(output, result, "VERIFICATION_BLOCKED", blocker="; ".join(errors))
+        store_json(output / f"verification-{verification_sha}.json", evaluated)
+    result.update(evaluated, verification_sha256=verification_sha)
+    if result.get("synthetic_holdout"):
+        return status_file(output, result, "TESTED_SYNTHETIC")
+    if result["independent_accuracy"]:
+        return status_file(output, result, "INDEPENDENT_EVALUATED")
+    return status_file(output, result, "WAITING_INDEPENDENT_REFERENCE", blocker="INDEPENDENT_REFERENCE_REQUIRED")
+
+
+def run_single_sensor(bundle, folder, root, reflectance_root, taxonomy, grid, geometry, result, sensor, auth):
+    from rasterio.errors import RasterioError
+
+    from services.lcluc.annual_rasters import annual_grid, predict_year
+
+    source_run = result["run_id"]
+    qc = result["quality"]
+    try:
+        approval_raw = control_receipt(auth)
+    except (OSError, ValueError) as error:
+        return {"status": "BLOCKED", "blocker": explain(error)}
+    approval_sha = hash_bytes(approval_raw).hexdigest()
+    reflectance_sha = qc[sensor]["reflectance_sha256"]
+    run_id = hash_bytes(f"annual-single-sensor-v1:{source_run}:{sensor}:{approval_sha}:{reflectance_sha}".encode()).hexdigest()
+    output = root / run_id
+    output.mkdir(exist_ok=True)
+    candidate = {
+        **result, "run_id": run_id, "source_run_id": source_run, "candidate_scope": "SINGLE_SENSOR",
+        "candidate_sensor": sensor, "paired_comparison": "BLOCKED_SINGLE_SENSOR_SCOPE",
+    }
+
+    try:
+        approval = TrainingAuthorization.model_validate_json(approval_raw)
+        if approval.input_sha256 != source_run or approval.sensor != sensor:
+            raise ValueError("SINGLE_SENSOR_APPROVAL_SCOPE_MISMATCH")
+        candidate["training_approval"] = approval.model_dump(mode="json")
+        candidate["training_approval_sha256"] = approval_sha
+        if result["sensor_quality_gates"][sensor] != "QUALITY_PASSED":
+            status_file(output, candidate, "QUALITY_BLOCKED", blocker="OPTICAL_COVERAGE_BELOW_MINIMUM")
+        elif sensor == "landsat" and qc[sensor]["qa_radsat_scenes"] != qc[sensor]["scene_count"]:
+            status_file(output, candidate, "QUALITY_BLOCKED", blocker="SINGLE_SENSOR_LANDSAT_QA_RADSAT_REQUIRED")
+        elif not bundle.training:
+            status_file(output, candidate, "WAITING_TRAINING_REFERENCE", blocker="SAME_YEAR_TRAINING_LABELS_REQUIRED")
+        else:
+            analysis = load_json(output / "candidate-analysis.json")
+            if analysis is None:
+                bundle.training.raster.source_path(folder)
+                status_file(output, candidate, "TRAINING_AND_INFERENCE")
+                if grid is None:
+                    grid, geometry = annual_grid(bundle, folder)
+                models = predict_year(bundle, folder, output, grid, taxonomy, qc, run_id,
+                                      sensors=(sensor,), reflectance_root=reflectance_root)
+                analysis = {"models": models, "same_year_sensor_agreement": {}}
+                store_json(output / "candidate-analysis.json", analysis)
+            finish_verification(bundle, folder, output, grid, taxonomy, geometry, candidate, analysis, sensor=sensor)
+    except FileNotFoundError:
+        status_file(output, candidate, "WAITING_INPUT", blocker="PINNED_INPUT_PENDING")
+    except (ValueError, RasterioError) as error:
+        status_file(output, candidate, "BLOCKED", blocker=explain(error))
+    except OSError as error:
+        status_file(output, candidate, "RETRYABLE_ERROR", blocker=explain(error))
+    return {"run_id": run_id}
+
+
 def run_bundle(receipt, root, *, allow_synthetic=False):
     from rasterio.errors import RasterioError
 
-    from services.lcluc.annual_rasters import annual_grid, compare, predict_year, prepare
+    from services.lcluc.annual_rasters import (
+        annual_grid,
+        compare,
+        paired_valid_cells,
+        predict_year,
+        prepare,
+    )
     from services.lcluc.taxonomy import load_taxonomy
 
     raw = receipt_bytes(receipt)
@@ -176,60 +292,52 @@ def run_bundle(receipt, root, *, allow_synthetic=False):
             qc = prepare(bundle, folder, output, grid, geometry)
             store_json(output / "quality.json", qc)
         result["quality"] = qc
-        policy = MLOpsPolicy()
-        if any(row["physical_fraction"] < policy.min_spatial_coverage
-               or row["clear_fraction"] < policy.min_valid_pixel_ratio for row in qc.values()):
+        result["candidate_scope"] = "PAIRED"
+        gates = sensor_quality_gates(qc)
+        result["sensor_quality_gates"] = gates
+        singles = {}
+        for sensor in Bands:
+            scoped_auth = folder / f"training-approval-{sensor}.json"
+            if scoped_auth.is_file():
+                singles[sensor] = run_single_sensor(bundle, folder, root, output, taxonomy, grid, geometry,
+                                                    result, sensor, scoped_auth)
+        result["single_sensor_candidates"] = singles
+        if any(gate != "QUALITY_PASSED" for gate in gates.values()):
+            result["paired_comparison"] = "BLOCKED_SENSOR_QUALITY"
             return status_file(output, result, "QUALITY_BLOCKED", blocker="OPTICAL_COVERAGE_BELOW_MINIMUM")
         if not bundle.training:
             return status_file(output, result, "WAITING_TRAINING_REFERENCE", blocker="SAME_YEAR_TRAINING_LABELS_REQUIRED")
         auth = folder / "training-approval.json"
         if not auth.is_file():
             return status_file(output, result, "WAITING_TRAINING_APPROVAL", blocker="TRAINING_APPROVAL_REQUIRED")
-        approval = TrainingAuthorization.model_validate_json(receipt_bytes(auth))
+        approval = TrainingAuthorization.model_validate_json(control_receipt(auth))
         if approval.input_sha256 != run_id:
             raise ValueError("TRAINING_APPROVAL_INPUT_MISMATCH")
-        result["training_approval"] = approval.model_dump(mode="json")
+        if approval.sensor is not None:
+            raise ValueError("SINGLE_SENSOR_APPROVAL_REQUIRES_SCOPED_FILE")
+        result["training_approval"] = approval.model_dump(mode="json", exclude_none=True)
         analysis = load_json(output / "candidate-analysis.json")
+        common = analysis.get("paired_clear_pixels") if analysis else None
+        if common is None:
+            if grid is None:
+                grid, geometry = annual_grid(bundle, folder)
+            common = paired_valid_cells(output, grid, qc)
+        if common <= 0:
+            result["paired_comparison"] = "BLOCKED_COMMON_VALID_SUPPORT"
+            return status_file(output, result, "QUALITY_BLOCKED", blocker="PAIRED_COMMON_VALID_PIXELS_REQUIRED")
+        result["paired_clear_pixels"] = common
         if analysis is None:
             bundle.training.raster.source_path(folder)
             status_file(output, result, "TRAINING_AND_INFERENCE")
-            if grid is None:
-                grid, geometry = annual_grid(bundle, folder)
             models = predict_year(bundle, folder, output, grid, taxonomy, qc, run_id)
             comparisons, _ = compare(output, grid, taxonomy, geometry)
             for row in comparisons.values():
                 row["overall_map_agreement"] = row.pop("overall_accuracy")
                 row["common_area_ha"] = row["eligible_pixels"] * 0.09
-            analysis = {"models": models, "same_year_sensor_agreement": comparisons}
+            analysis = {"models": models, "same_year_sensor_agreement": comparisons, "paired_clear_pixels": common}
             store_json(output / "candidate-analysis.json", analysis)
-        result.update(analysis)
-        receipt = folder / "verification.json"
-        if not receipt.is_file():
-            return status_file(output, result, "WAITING_INDEPENDENT_REFERENCE", blocker="INDEPENDENT_REFERENCE_REQUIRED")
-        verification_raw = receipt_bytes(receipt)
-        verification_sha = hash_bytes(verification_raw).hexdigest()
-        verification = Verification.model_validate_json(verification_raw)
-        if verification.input_sha256 != run_id:
-            raise ValueError("VERIFICATION_INPUT_MISMATCH")
-        evaluated = load_json(output / f"verification-{verification_sha}.json")
-        if evaluated is None:
-            evaluated = {}
-            if grid is None:
-                grid, geometry = annual_grid(bundle, folder)
-            if any(sha256(output / f"{sensor}-cover.tif") != model["cover_sha256"]
-                   for sensor, model in analysis["models"].items()):
-                raise ValueError("CANDIDATE_RASTER_PIN_MISMATCH")
-            errors = evaluate_checks(bundle, folder, output, grid, taxonomy, geometry, evaluated, verification)
-            result.update(evaluated)
-            if errors:
-                return status_file(output, result, "VERIFICATION_BLOCKED", blocker="; ".join(errors))
-            store_json(output / f"verification-{verification_sha}.json", evaluated)
-        result.update(evaluated, verification_sha256=verification_sha)
-        if result.get("synthetic_holdout"):
-            return status_file(output, result, "TESTED_SYNTHETIC")
-        if result["independent_accuracy"]:
-            return status_file(output, result, "INDEPENDENT_EVALUATED")
-        return status_file(output, result, "WAITING_INDEPENDENT_REFERENCE", blocker="INDEPENDENT_REFERENCE_REQUIRED")
+        result["paired_comparison"] = "AVAILABLE"
+        return finish_verification(bundle, folder, output, grid, taxonomy, geometry, result, analysis)
     except FileNotFoundError:
         status_file(output, result, "WAITING_INPUT", blocker="PINNED_INPUT_PENDING")
     except (ValueError, RasterioError) as error:

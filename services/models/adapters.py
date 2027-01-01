@@ -9,9 +9,13 @@ from typing import Literal
 import numpy as np
 from pydantic import Field
 
-from services.mlops.gates import StrictModel, REQUIRED_BANDS
 from services.datahub.climate.models import ClimateAsset
-from services.geoai.features.climate_join import BoundaryVersion, FeatureJoinRequest, plan_climate_join
+from services.geoai.features.climate_join import (
+    BoundaryVersion,
+    FeatureJoinRequest,
+    plan_climate_join,
+)
+from services.mlops.gates import REQUIRED_BANDS, StrictModel
 from services.rag.routing import canonical_tokens, route_question
 
 

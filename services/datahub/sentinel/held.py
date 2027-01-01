@@ -1,17 +1,25 @@
 """119개 parent를 기준으로 native mask를 재사용하는 재개 가능한 원본 감사."""
-from collections import defaultdict
 import json
-from pathlib import Path
 import shutil
+from collections import defaultdict
+from pathlib import Path
 
 import numpy as np
 import rasterio
-from rasterio.windows import Window
 import shapely
+from rasterio.windows import Window
 from shapely.geometry import shape
 
 from services.datahub.connectors.onemap.boundary import PROVINCES, read_pin, sha256, write_json_new
-from .completeness import BANDS, _project, simultaneous_support, grid_completeness, missing_queue_item, grid_completeness_lower_bound
+
+from .completeness import (
+    BANDS,
+    _project,
+    grid_completeness,
+    grid_completeness_lower_bound,
+    missing_queue_item,
+    simultaneous_support,
+)
 
 
 def _save_geometry(path, geometry):
@@ -69,7 +77,7 @@ def run_held_audit(reference_root, boundary_receipt, manifest, manifest_sha, led
                 if orphan.exists():
                     orphan.unlink()
             file_pins = {}
-            def checked(path, expected):
+            def checked(path, expected, *, file_pins=file_pins):
                 path = read_pin(Path(path), expected, reference_root)
                 file_pins[str(path)] = expected
                 return path

@@ -2,9 +2,15 @@
 
 from pathlib import Path
 
-from services.mlops.gates import (DataReadiness, DeploymentEvidence, evaluate_training_gate,
-                                  evaluate_deployment_gate, GateDecision)
-from .catalog import ModelManifest, verify_artifact, canonical_sha
+from services.mlops.gates import (
+    DataReadiness,
+    DeploymentEvidence,
+    GateDecision,
+    evaluate_deployment_gate,
+    evaluate_training_gate,
+)
+
+from .catalog import ModelManifest, canonical_sha, verify_artifact
 
 
 def axis(blockers: list[str]) -> dict:

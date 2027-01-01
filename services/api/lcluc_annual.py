@@ -53,6 +53,8 @@ def mount_lcluc_annual(app, store):
                 continue
             row = {key: item.get(key) for key in (
                 "run_id", "year", "region", "scope", "state", "blocker", "quality", "updated_at",
+                "candidate_scope", "candidate_sensor", "source_run_id", "sensor_quality_gates",
+                "paired_comparison", "paired_clear_pixels",
             )}
             row["artifacts"] = artifact_links(item)
             cross_sensor = item.get("same_year_sensor_agreement") or {}

@@ -30,6 +30,12 @@ SOURCE_HOSTS = {
 }
 PROVINCES = {"banten": "Banten", "west_java": "West Java", "east_java": "East Java",
              "south_sulawesi": "South Sulawesi", "gorontalo": "Gorontalo", "southeast_sulawesi": "Southeast Sulawesi"}
+EARTH_ENGINE_PRODUCERS = {
+    "COPERNICUS": "Copernicus", "LANDSAT": "USGS", "MODIS": "NASA LP DAAC",
+    "FIRMS": "NASA LANCE", "JRC": "European Commission JRC and Google", "UCSB-CHG": "UCSB Climate Hazards Center",
+    "NASA": "NASA", "ECMWF": "ECMWF Copernicus Climate Change Service", "ESA": "European Space Agency",
+    "GOOGLE": "Google", "USGS": "USGS", "OpenLandMap": "OpenLandMap",
+}
 UNREGISTERED = {"PLAN_READY", "BLOCKED", "PARTIAL", "QUEUED", "RUNNING", "STAGING_VALIDATED"}
 
 
@@ -104,6 +110,7 @@ def project_dataset(row):
     qa_policy = None
     qa_valid_fraction = None
     gap_pixels, gap_grid = None, None
+    pipeline, producer = None, None
     publication = text(doc.get("publication_state"))
     if schema == "sdss-datahub-dataset/1":
         product_id = text(source.get("id")) if provider_id else None
@@ -113,6 +120,12 @@ def project_dataset(row):
             data_type = "위성영상"
         elif provider_id == "google-earth-engine":
             profile = record(source.get("profile"))
+            pipeline = "Google Earth Engine"
+            known_profile = PROFILES.get(product_id)
+            if known_profile and not known_profile.collection.startswith("projects/"):
+                producer = EARTH_ENGINE_PRODUCERS.get(known_profile.collection.split("/", 1)[0])
+            elif product_id in {"gee-mapbiomas-4-1", "earth-engine-mapbiomas-4-1", "earth-engine-mapbiomas-4-1-province"}:
+                producer = "MapBiomas Indonesia"
             data_type, file_format = "위성·공간 래스터", "GeoTIFF"
             theme = text(profile.get("group")) or "토지피복"
             crs = text(qc.get("crs"))
@@ -181,6 +194,7 @@ def project_dataset(row):
     return {
         "id": key, "name": title, "data_type": data_type, "theme": theme,
         "provider": provider, "provider_institution_id": provider_id,
+        "acquisition_platform": pipeline, "data_producer": producer,
         "source_id": text(source.get("id")), "product_id": product_id,
         "provinces": [PROVINCES[region]] if region in PROVINCES else [],
         "start_date": from_date, "end_date": to_date, "access_class": access if access in ACCESS else None,

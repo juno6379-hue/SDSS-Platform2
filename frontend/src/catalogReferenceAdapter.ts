@@ -1,5 +1,5 @@
 import { diagnosticRecord, diagnosticText } from './inputDiagnosticsAdapter.ts';
-export type CatalogDataset = {id:string;name:string;type:string;theme:string;provider:string;providerId:string;provinces:string[];from:string;to:string;access:string;format:string;quality:string;qualityCheckStatus:string;crs:string;version:string;sha256:string;license:string;registeredAt:string;publicationState:string;receiptId:string;sourceId:string;product:string;modelStatus:string;assetCount:number|string;featureCount:number|string;qaPolicy:string;clearCoverage:string;receiptSha256:string;gapEligible:number|'';gapGridM:number|''};
+export type CatalogDataset = {id:string;name:string;type:string;theme:string;provider:string;providerId:string;platform:string;producer:string;provinces:string[];from:string;to:string;access:string;format:string;quality:string;qualityCheckStatus:string;crs:string;version:string;sha256:string;license:string;registeredAt:string;publicationState:string;receiptId:string;sourceId:string;product:string;modelStatus:string;assetCount:number|string;featureCount:number|string;qaPolicy:string;clearCoverage:string;receiptSha256:string;gapEligible:number|'';gapGridM:number|''};
 export type CatalogMetric = 'total'|'latest'|'public'|'restricted'|'providers'|'quality';
 export type CatalogFilters = {text:string;provinces:string[];type:string;theme:string;provider:string;from:string;to:string;access:string;format:string;product:string;quality:string};
 export const emptyCatalogFilters:CatalogFilters={text:'',provinces:[],type:'',theme:'',provider:'',from:'',to:'',access:'',format:'',product:'',quality:''};
@@ -43,6 +43,7 @@ export function projectCatalogDataset(value:unknown):CatalogDataset {
     type:string(row.data_type||metadata.data_type||row.kind), theme:string(row.theme||metadata.theme),
     provider:string(row.provider||metadata.provider||source.institution||source.provider),
     providerId:string(row.provider_institution_id||source.institution_id||metadata.provider_institution_id),
+    platform:string(row.acquisition_platform), producer:string(row.data_producer),
     provinces:(Array.isArray(province)?province:province?[province]:[]).map(string).filter(Boolean),
     from:string(row.start_date||metadata.start_date||time.start||row.year), to:string(row.end_date||metadata.end_date||time.end||row.year),
     access:accessClasses.has(access)?access:'', format:string(row.file_format||row.format||metadata.file_format),

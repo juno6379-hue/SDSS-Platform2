@@ -1,0 +1,14 @@
+{
+  "checked_at": "2027-01-01T18:28:56.848124+00:00",
+  "scope": "ISOLATED_KUBERNETES_STAGING",
+  "namespace": "sdss-gee-processor-staging",
+  "pod_replaced": true,
+  "identical_private_dataset_job_result": true,
+  "ground_truth_or_production_approval": false,
+  "valid_cells": 97604,
+  "storage_readback": "VERIFIED_MANIFEST_SHA256",
+  "model_readiness": "BLOCKED",
+  "listed_artifacts": 38,
+  "manifest_sha256_reverified": true,
+  "reproduction_manifest_dry_run": "PASS"
+}

@@ -1,0 +1,232 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "name": "sdss-gee-processor-staging"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "objects",
+        "namespace": "sdss-gee-processor-staging"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "s3",
+            "port": 8333,
+            "targetPort": 8333
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "sdss-gee-processor-validation",
+        "namespace": "sdss-gee-processor-staging"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app": "sdss-gee-processor-validation"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "sdss-gee-processor-validation"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "env": [
+                  {
+                    "name": "SDSS_WEBGIS_WORKER_ENABLED",
+                    "value": "1"
+                  },
+                  {
+                    "name": "SDSS_WEBGIS_EXECUTION_ENV",
+                    "value": "staging"
+                  },
+                  {
+                    "name": "SDSS_STORAGE_S3_ENDPOINT",
+                    "value": "http://objects:8333"
+                  },
+                  {
+                    "name": "SDSS_GEE_EXPORT_ENABLED",
+                    "value": "0"
+                  },
+                  {
+                    "name": "SDSS_GEE_WRITE_ENVIRONMENT",
+                    "value": "disabled"
+                  }
+                ],
+                "envFrom": [
+                  {
+                    "secretRef": {
+                      "name": "sdss-api-local"
+                    }
+                  },
+                  {
+                    "secretRef": {
+                      "name": "sdss-webgis-validation-operator"
+                    }
+                  }
+                ],
+                "image": "sdss-platform2-api:gee-processor-staging-20270102-r2",
+                "imagePullPolicy": "Never",
+                "name": "evidence-api",
+                "readinessProbe": {
+                  "exec": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "from urllib.request import urlopen; urlopen('http://127.0.0.1:8014/api/health', timeout=3)"
+                    ]
+                  },
+                  "failureThreshold": 3,
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "resources": {
+                  "limits": {
+                    "memory": "3Gi"
+                  },
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "256Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                  {
+                    "mountPath": "/tmp",
+                    "name": "api-temp"
+                  }
+                ]
+              },
+              {
+                "image": "sdss-platform2-web:gee-processor-staging-20270102-r2",
+                "imagePullPolicy": "Never",
+                "name": "react-web",
+                "ports": [
+                  {
+                    "containerPort": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "exec": {
+                    "command": [
+                      "wget",
+                      "-q",
+                      "-O",
+                      "/dev/null",
+                      "http://127.0.0.1:8080/api/health"
+                    ]
+                  },
+                  "failureThreshold": 3,
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "resources": {
+                  "limits": {
+                    "memory": "256Mi"
+                  },
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "64Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                  {
+                    "mountPath": "/tmp",
+                    "name": "web-temp"
+                  }
+                ]
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "hostAliases": [
+              {
+                "hostnames": [
+                  "objects"
+                ],
+                "ip": "10.96.231.76"
+              }
+            ],
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {
+              "fsGroup": 10001,
+              "runAsGroup": 10001,
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "terminationGracePeriodSeconds": 30,
+            "volumes": [
+              {
+                "emptyDir": {
+                  "sizeLimit": "1Gi"
+                },
+                "name": "api-temp"
+              },
+              {
+                "emptyDir": {
+                  "sizeLimit": "64Mi"
+                },
+                "name": "web-temp"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

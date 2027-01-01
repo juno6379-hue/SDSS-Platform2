@@ -1,0 +1,21 @@
+.gir-period {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+.gir-period label { display: grid; gap: .2rem; }
+.gir-period input { min-width: 0; max-width: 100%; }
+.gir-panel p { margin: .65rem 0; }
+.gir-panel .bh-actions [aria-pressed="true"] { background: #e2eefb; }
+.gir-checklist {
+  display: grid;
+  gap: .45rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  list-style: none;
+  padding: 0;
+}
+.gir-checklist > li { border: 1px solid #c6deeb; border-radius: .4rem; padding: .6rem; overflow-wrap: anywhere; }
+.gir-checklist > li > span { display: block; margin: .25rem 0; font-size: .82rem; }
+.gir-checklist ul { padding-inline-start: 1rem; }
+.gir-checklist button { max-width: 100%; overflow-wrap: anywhere; }

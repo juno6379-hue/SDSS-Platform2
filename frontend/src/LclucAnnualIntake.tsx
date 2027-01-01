@@ -5,6 +5,7 @@ type Scores = Partial<Record<Sensor, number | null>>;
 type Run = {
   run_id: string; year: number; scope: 'real' | 'synthetic'; state: string; blocker: string | null;
   quality?: Record<Sensor, { physical_fraction: number; clear_fraction: number }>;
+  candidate_scope?: 'PAIRED' | 'SINGLE_SENSOR'; candidate_sensor?: Sensor;
   sensor_agreement: number | null; weak_reference_agreement: Scores;
   independent_accuracy: Scores; synthetic_holdout: Scores;
   artifacts?: Record<string, { href: string; sha256: string }>;
@@ -58,12 +59,15 @@ export default function LclucAnnualIntake({ region, realOnly = false }: { region
   if (!shown?.length) return <tr><th>연차 자동 처리</th>
     <td colSpan={2}>{!current ? '접수 상태 조회 중' : current.error ? '접수 상태 조회 실패' : '접수된 신규 연차 자료 없음'}</td></tr>;
   return <>{shown.map(run => <tr key={run.run_id}>
-    <th>연차 자동 처리 · {run.year}{run.scope === 'synthetic' && ' (합성 시험)'}</th>
+    <th>연차 자동 처리 · {run.year}
+      {run.candidate_scope === 'SINGLE_SENSOR' && run.candidate_sensor && (' · ' + sensors[run.candidate_sensor] + ' 단독 후보')}
+      {run.scope === 'synthetic' && ' (합성 시험)'}</th>
     <td>{states[run.state] ?? run.state}
       {run.quality && (Object.keys(sensors) as Sensor[]).map(sensor => <div key={sensor}>
         {sensors[sensor]} 피복 {percent.format(run.quality![sensor].physical_fraction)}
         {' · 맑은 픽셀 '}{percent.format(run.quality![sensor].clear_fraction)}
       </div>)}
+      {run.candidate_scope === 'SINGLE_SENSOR' && <div>두 센서 교차 비교는 별도 승인과 공통 유효 영역이 필요합니다.</div>}
       <a href={`/api/lcluc/annual-runs/${run.run_id}`} target="_blank" rel="noreferrer">처리 증거·출처</a>
       {realOnly && (Object.keys(sensors) as Sensor[]).map(sensor => {
         const cover = run.artifacts?.[sensor + '-cover'];

@@ -5,11 +5,15 @@ import rasterio
 from rasterio.transform import from_origin
 from shapely.geometry import box, shape
 
-from services.datahub.sentinel.completeness import (
-    BANDS, simultaneous_support, grid_completeness, missing_queue_item, guarded_batch_preflight,
-    grid_completeness_lower_bound,
-)
 from services.datahub.connectors.onemap.boundary import read_pin, sha256
+from services.datahub.sentinel.completeness import (
+    BANDS,
+    grid_completeness,
+    grid_completeness_lower_bound,
+    guarded_batch_preflight,
+    missing_queue_item,
+    simultaneous_support,
+)
 
 
 def raster(path, values, transform, nodata=0):
@@ -85,7 +89,7 @@ def test_conservative_grid_never_promotes_a_partial_cell(edge):
     assert result['fully_present_cells']<=strict['fully_present_cells']
     assert result['grid_rule']=='CONSERVATIVE_LOWER_BOUND_REPORT_ONLY'
     assert not result['grid_used_for_collection_decision']
-    for row,col in zip(*np.nonzero(flags&2)):
+    for row,col in zip(*np.nonzero(flags&2),strict=True):
         x,y=affine@(int(col),int(row))
         assert box(x,y-1000,x+1000,y).intersection(boundary).difference(present).area<=.01
 

@@ -5,7 +5,8 @@ from pathlib import Path
 
 from shapely.geometry import shape
 
-from services.datahub.connectors.onemap.boundary import sha256, PROVINCES
+from services.datahub.connectors.onemap.boundary import PROVINCES, sha256
+
 from .completeness import BANDS, guarded_batch_preflight
 
 

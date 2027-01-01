@@ -1,0 +1,53 @@
+{
+  "grid_m": 100,
+  "scope": "ONEMAP_BANTEN_EXISTING_ANNUAL_SUPPORT",
+  "target": {
+    "physical_fraction": 0.95,
+    "clear_fraction": 0.8
+  },
+  "modified_annual_composites": false,
+  "records": [
+    {
+      "sensor": "sentinel-2",
+      "year": 2021,
+      "physical_fraction": 1.0,
+      "clear_fraction": 0.7494439343687573,
+      "meets_threshold": false
+    },
+    {
+      "sensor": "sentinel-2",
+      "year": 2022,
+      "physical_fraction": 0.9999957246275349,
+      "clear_fraction": 0.5982368363953907,
+      "meets_threshold": false
+    },
+    {
+      "sensor": "sentinel-2",
+      "year": 2025,
+      "physical_fraction": 0.9999967934706512,
+      "clear_fraction": 0.7927769719888285,
+      "meets_threshold": false
+    },
+    {
+      "sensor": "landsat",
+      "year": 2021,
+      "physical_fraction": 0.9998247097289307,
+      "clear_fraction": 0.8894623826009442,
+      "meets_threshold": true
+    },
+    {
+      "sensor": "landsat",
+      "year": 2022,
+      "physical_fraction": 0.9999326628836746,
+      "clear_fraction": 0.8441990143128781,
+      "meets_threshold": true
+    },
+    {
+      "sensor": "landsat",
+      "year": 2025,
+      "physical_fraction": 0.9999486955304188,
+      "clear_fraction": 0.9269777071391239,
+      "meets_threshold": true
+    }
+  ]
+}

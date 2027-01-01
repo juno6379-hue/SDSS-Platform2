@@ -1,0 +1,148 @@
+{
+  "checked_at": "2027-01-01T18:08:59.788367+00:00",
+  "records": [
+    {
+      "sensor": "landsat",
+      "year": 2022,
+      "observed_at": "2022-09-03T03:01:00.764000Z",
+      "grid_m": 30,
+      "tile_count": 4,
+      "distinct_scene_count": 1,
+      "review_status": "PROCESSED_PRIVATE_REVIEW",
+      "qc": {
+        "independent_accuracy": null,
+        "inside_cells": 70189,
+        "physical_cells": 70189,
+        "physical_fraction": 1.0,
+        "scope": "BANTEN_PINNED_PRIORITY_WINDOWS",
+        "status": "PASS_TILE_SCOPE",
+        "valid_cells": 7504,
+        "valid_cells_in_prior_gap": 3996,
+        "valid_fraction": 0.10691133938366411
+      },
+      "cog_readback_files": 36,
+      "cog_readback_bytes": 610540,
+      "recipe": {
+        "code_sha256": "7d1f13b9124cb449257a8bcfb8281e7cd23b79d7de9a6b4d5e111bf2b80fc20d",
+        "id": "gee-optical-gap-reflectance",
+        "pre_mask": "native_qa_and_positive_dn_before_bilinear",
+        "qa_policy": "native-mask-before-resampling-v2",
+        "sha256": "6ba60e2e4c6ec4dbc18f2ef2012fd18239f0b9c649fe6cc7e648fea4eaa246e7",
+        "spectral_offset": -0.2,
+        "spectral_scale": 2.75e-05,
+        "version": "1.0.0"
+      },
+      "training_gate": "BLOCKED_APPROVAL_AND_INDEPENDENT_VALIDATION_REQUIRED"
+    },
+    {
+      "sensor": "landsat",
+      "year": 2022,
+      "observed_at": "2022-09-03T03:01:00.764000Z",
+      "grid_m": 100,
+      "tile_count": 4,
+      "distinct_scene_count": 1,
+      "review_status": "PROCESSED_PRIVATE_REVIEW",
+      "qc": {
+        "independent_accuracy": null,
+        "inside_cells": 6318,
+        "physical_cells": 6318,
+        "physical_fraction": 1.0,
+        "scope": "BANTEN_PINNED_PRIORITY_WINDOWS",
+        "status": "PASS_TILE_SCOPE",
+        "valid_cells": 675,
+        "valid_cells_in_prior_gap": 349,
+        "valid_fraction": 0.10683760683760683
+      },
+      "cog_readback_files": 36,
+      "cog_readback_bytes": 277840,
+      "recipe": {
+        "code_sha256": "7d1f13b9124cb449257a8bcfb8281e7cd23b79d7de9a6b4d5e111bf2b80fc20d",
+        "id": "gee-optical-gap-reflectance",
+        "pre_mask": "native_qa_and_positive_dn_before_bilinear",
+        "qa_policy": "native-mask-before-resampling-v2",
+        "sha256": "6ba60e2e4c6ec4dbc18f2ef2012fd18239f0b9c649fe6cc7e648fea4eaa246e7",
+        "spectral_offset": -0.2,
+        "spectral_scale": 2.75e-05,
+        "version": "1.0.0"
+      },
+      "training_gate": "BLOCKED_APPROVAL_AND_INDEPENDENT_VALIDATION_REQUIRED"
+    },
+    {
+      "sensor": "sentinel-2",
+      "year": 2022,
+      "observed_at": "2022-07-03T03:19:48.635000Z",
+      "grid_m": 30,
+      "tile_count": 4,
+      "distinct_scene_count": 1,
+      "review_status": "PROCESSED_PRIVATE_REVIEW",
+      "qc": {
+        "independent_accuracy": null,
+        "inside_cells": 102400,
+        "physical_cells": 102330,
+        "physical_fraction": 0.99931640625,
+        "scope": "BANTEN_PINNED_PRIORITY_WINDOWS",
+        "status": "PASS_TILE_SCOPE",
+        "valid_cells": 97604,
+        "valid_cells_in_prior_gap": 97219,
+        "valid_fraction": 0.9531640625
+      },
+      "cog_readback_files": 36,
+      "cog_readback_bytes": 15334414,
+      "recipe": {
+        "code_sha256": "7d1f13b9124cb449257a8bcfb8281e7cd23b79d7de9a6b4d5e111bf2b80fc20d",
+        "id": "gee-optical-gap-reflectance",
+        "pre_mask": "native_qa_and_positive_dn_before_bilinear",
+        "qa_policy": "native-mask-before-resampling-v2",
+        "sha256": "83b072f8ec554ef71b0f3e8c0d8b4cc5c2705806e28725d738a1720b6368ff82",
+        "spectral_offset": 0.0,
+        "spectral_scale": 0.0001,
+        "version": "1.0.0"
+      },
+      "training_gate": "BLOCKED_APPROVAL_AND_INDEPENDENT_VALIDATION_REQUIRED"
+    },
+    {
+      "sensor": "sentinel-2",
+      "year": 2022,
+      "observed_at": "2022-07-03T03:19:48.635000Z",
+      "grid_m": 100,
+      "tile_count": 4,
+      "distinct_scene_count": 1,
+      "review_status": "PROCESSED_PRIVATE_REVIEW",
+      "qc": {
+        "independent_accuracy": null,
+        "inside_cells": 9216,
+        "physical_cells": 9210,
+        "physical_fraction": 0.9993489583333334,
+        "scope": "BANTEN_PINNED_PRIORITY_WINDOWS",
+        "status": "PASS_TILE_SCOPE",
+        "valid_cells": 8787,
+        "valid_cells_in_prior_gap": 8752,
+        "valid_fraction": 0.9534505208333334
+      },
+      "cog_readback_files": 36,
+      "cog_readback_bytes": 11321729,
+      "recipe": {
+        "code_sha256": "7d1f13b9124cb449257a8bcfb8281e7cd23b79d7de9a6b4d5e111bf2b80fc20d",
+        "id": "gee-optical-gap-reflectance",
+        "pre_mask": "native_qa_and_positive_dn_before_bilinear",
+        "qa_policy": "native-mask-before-resampling-v2",
+        "sha256": "83b072f8ec554ef71b0f3e8c0d8b4cc5c2705806e28725d738a1720b6368ff82",
+        "spectral_offset": 0.0,
+        "spectral_scale": 0.0001,
+        "version": "1.0.0"
+      },
+      "training_gate": "BLOCKED_APPROVAL_AND_INDEPENDENT_VALIDATION_REQUIRED"
+    }
+  ],
+  "requests": 0,
+  "published": false,
+  "dataset_registrations": 0,
+  "training_jobs": 0,
+  "stac_comparison": {
+    "same_scene_matches_in_held_2022_candidates": 0,
+    "sentinel_2_candidates": 100,
+    "landsat_candidates": 71,
+    "pixelwise_provider_comparison_status": "BLOCKED_SAME_SCENE_INPUT_UNAVAILABLE",
+    "same_100m_support_baseline_comparison": "VERIFIED_REAL"
+  }
+}

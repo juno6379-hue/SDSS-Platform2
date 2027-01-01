@@ -9,3 +9,6 @@
 .bh-evidence div{background:#f2f8fc;border-radius:.4rem;padding:.4rem .6rem;min-width:0}
 .bh-evidence dt{font-size:.75rem;color:#31566c}.bh-evidence dd{margin:.15rem 0 0;overflow-wrap:anywhere}
 .bh-gate{color:#4e4c32}.bh-actions{margin-top:.6rem}
+.bh-processor{border-top:1px solid #d4e4ee;margin-top:.6rem;padding-top:.6rem;overflow-wrap:anywhere}
+.bh-processor h4{font-size:.9rem;margin:.1rem 0 .5rem}.bh-processor label{display:inline-block;margin:0 .6rem .4rem 0}
+.bh-processor button{border:1px solid #9fbece;border-radius:.4rem;background:#f1f8fc;color:#163c59;padding:.38rem .65rem}

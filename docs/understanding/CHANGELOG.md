@@ -1,5 +1,9 @@
 # 이해자료 변경 이력
 
+## 반텐 GEE 전처리와 기관 Staging 검토
+
+- 두 센서·두 격자의 실제 결과 4건, 해시와 계보 검증, 100m 적격 공백 재현을 정리했다. 5364 브라우저 메뉴 조회·모바일·재인증과 격리 Kubernetes Pod 교체 뒤 동일 결과·manifest SHA 재조회를 기록했다. Batch Export는 합성 시험 범위다. [전처리 및 기관 검토 해설](V42_GEE_PROCESSOR_STAGING.md)
+
 ## 반텐 WebGIS 공간분석 실증
 
 - 실제 PostGIS·GDAL 계산, 반텐 전이행렬과 Landsat 표본, GeoLLM·Reports 동일 결과 근거, 차단 자료를 설명에 추가했다. [WebGIS 설명](V42_WEBGIS_SPATIAL_ANALYSIS.md)

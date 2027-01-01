@@ -1,10 +1,10 @@
-from datetime import datetime,timezone,timedelta
 import json
+from datetime import datetime, timedelta, timezone
 from unittest.mock import Mock
 
 import pytest
 
-from services.datahub.sentinel.remote import RemoteIO,PinnedRangeReader,TransferError
+from services.datahub.sentinel.remote import PinnedRangeReader, RemoteIO, TransferError
 
 URI='https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/synthetic/B02.tif'
 
@@ -87,6 +87,7 @@ def test_rasterio_reads_real_tiff_via_only_bounded_custom_transport():
     import numpy as np
     from affine import Affine
     from rasterio.io import MemoryFile
+
     from services.datahub.sentinel.pilot import read_asset_window
     affine=Affine(10,0,500000,0,-10,1000000)
     with MemoryFile() as memory:

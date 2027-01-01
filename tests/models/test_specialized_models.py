@@ -1,23 +1,33 @@
 """합성 계약 시험. 가짜 해시·수치는 실제 승인/정확도 증거가 아니다."""
 
 import json
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
 from pydantic import ValidationError
 
-from services.models.catalog import (ArtifactRef, ModelManifest, default_catalog, file_sha,
-                                     register_manifest, verify_artifact)
-from services.models.readiness import model_readiness
-from services.models.adapters import (AuthorizedDocument, climate_feature_plan,
-                                      lcluc_synthetic_smoke, rag_synthetic_smoke)
-from services.models.legacy_audit import audit_legacy_checkpoint
-from services.mlops.gates import DataReadiness, DeploymentEvidence, AccuracyEvidence, REQUIRED_BANDS
 from services.datahub.climate.models import ClimateAsset
 from services.geoai.features.climate_join import BoundaryVersion, FeatureJoinRequest
+from services.mlops.gates import REQUIRED_BANDS, AccuracyEvidence, DataReadiness, DeploymentEvidence
+from services.models.adapters import (
+    AuthorizedDocument,
+    climate_feature_plan,
+    lcluc_synthetic_smoke,
+    rag_synthetic_smoke,
+)
+from services.models.catalog import (
+    ArtifactRef,
+    ModelManifest,
+    default_catalog,
+    file_sha,
+    register_manifest,
+    verify_artifact,
+)
+from services.models.legacy_audit import audit_legacy_checkpoint
+from services.models.readiness import model_readiness
 
 
 class ModelContractTests(unittest.TestCase):

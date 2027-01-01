@@ -10,3 +10,20 @@
 
 /evidence/klhk_rag/live-20261124-1/raw/** -text whitespace=cr-at-eol
 /services/vectorstore/pgvector_schema.sql -text whitespace=cr-at-eol
+
+# Preserve the reviewed evidence-lock bytes in LF and CRLF checkouts.
+/evidence/klhk_rag/dictionary-20261124-bounded-retry/summary.json -text whitespace=cr-at-eol
+/evidence/klhk_rag/live-20261124-1/summary.json -text whitespace=cr-at-eol
+/evidence/klhk_rag/verification-20261124.json -text whitespace=cr-at-eol
+/evidence/models/legacy-checkpoint-audit.json -text whitespace=cr-at-eol
+/evidence/models/readiness.json -text whitespace=cr-at-eol
+/evidence/onemap_sentinel/audit-20261124/boundary/boundary.geojson -text whitespace=cr-at-eol
+/evidence/onemap_sentinel/handoff-summary-20261124.json -text whitespace=cr-at-eol
+/evidence/onemap_sentinel/held-audit-20261124/completeness.json -text whitespace=cr-at-eol
+/evidence/onemap_sentinel/migration-receipt-20261124.json -text whitespace=cr-at-eol
+/evidence/onemap_sentinel/pilot-unit-20261124/final-state.json -text whitespace=cr-at-eol
+/evidence/onemap_sentinel/pilot-unit-20261124/postflight-integrity.json -text whitespace=cr-at-eol
+/evidence/onemap_sentinel/pilot-unit-20261124/run-01/result.json -text whitespace=cr-at-eol
+/evidence/onemap_sentinel/post-migration-state-20261124.json -text whitespace=cr-at-eol
+/evidence/vectorstore/climate-report-index-pinned.json -text whitespace=cr-at-eol
+/services/datahub/connectors/cckp/evidence/era5-cdd-historical-listing-20261124.json -text whitespace=cr-at-eol

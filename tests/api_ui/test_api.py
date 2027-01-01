@@ -11,6 +11,9 @@ from services.api.app import create_app
 from services.api.evidence import LOCK_PATH, ROOT, EvidenceBlocked, EvidenceStore
 from services.api.pinned import LOCK_SHA256
 
+PRIVATE_INDEX = "data/curated/vector/climate_reports_pinned.sqlite3"
+MISSING_PRIVATE_INDEX = "EVIDENCE_MISSING_OR_SIZE_DRIFT:" + PRIVATE_INDEX
+
 
 def fixture_store(tmp_path, payload=b'{"status":"synthetic"}'):
     path = tmp_path / "fixture.json"
@@ -42,6 +45,26 @@ def actual_store():
     reviewed = datetime.fromisoformat(json.loads(path.read_text(encoding="utf-8"))["reviewed_at"])
     # 고정된 역사 snapshot의 무결성을 재현한다. 운영 앱의 실제 clock은 고정하지 않는다.
     return EvidenceStore(ROOT, path, LOCK_SHA256, clock=lambda: reviewed + timedelta(minutes=1))
+
+
+@pytest.fixture
+def public_store(actual_store, monkeypatch, tmp_path):
+    """Use real tracked evidence with the private SQLite artifact unavailable."""
+    safe_path = actual_store.safe_path
+
+    def without_private_index(name):
+        return tmp_path / "unavailable.sqlite3" if name == PRIVATE_INDEX else safe_path(name)
+
+    monkeypatch.setattr(actual_store, "safe_path", without_private_index)
+    return actual_store
+
+
+@pytest.fixture
+def private_store(actual_store):
+    if not actual_store.safe_path(PRIVATE_INDEX).is_file():
+        pytest.skip("Institution private staging SQLite is not in the public checkout")
+    actual_store.check("vector")
+    return actual_store
 
 
 def test_missing_hash_drift_unpinned_and_stale_are_blocked(tmp_path):
@@ -105,12 +128,12 @@ def test_collection_checks_each_source_without_inventing_counts(tmp_path):
     assert value["execution_started"] is False
 
 
-def test_collection_progress_uses_comparable_units_and_complete_details(actual_store):
-    response = TestClient(create_app(actual_store)).get("/api/collection-progress")
+def test_collection_progress_uses_comparable_units_and_complete_details(public_store):
+    response = TestClient(create_app(public_store)).get("/api/collection-progress")
     assert response.status_code == 200
     value = response.json()
     rows = {row["id"]: row for row in value["datasets"]}
-    assert value["status"] == "VERIFIED_REAL"
+    assert value["status"] == "BLOCKED"
     assert value["scope"]["years"] == list(range(2020, 2026))
     assert len(rows["sentinel"]["items"]) == 36 + 3
     coverage = rows["sentinel"]["measure"]
@@ -122,7 +145,10 @@ def test_collection_progress_uses_comparable_units_and_complete_details(actual_s
     assert rows["klhk"]["measure"]["verified"] == 0
     assert rows["klhk"]["items"][0]["measure"]["verified"] == 2
     assert rows["cckp"]["measure"]["verified"] == 1
-    assert rows["documents"]["measure"]["verified"] == 7
+    assert rows["documents"]["status"] == "BLOCKED"
+    assert rows["documents"]["evidence_error"] == MISSING_PRIVATE_INDEX
+    assert rows["documents"]["measure"]["verified"] is None
+    assert rows["documents"]["items"] == []
     for key in ("cckp", "documents"):
         assert all(
             rows[key]["measure"][field] is None for field in ("expected", "remaining", "percent")
@@ -189,20 +215,44 @@ def test_real_snapshot_and_local_numeric_reproduction(actual_store):
     assert client.post("/api/climate/query", json=bad).json()["status"] == "BLOCKED"
 
 
-def test_klhk_private_rag_vector_and_workflow_truth(actual_store):
-    client = TestClient(create_app(actual_store))
+def test_klhk_private_rag_vector_and_workflow_truth(public_store):
+    client = TestClient(create_app(public_store))
     klhk = client.get("/api/klhk").json()
     assert klhk["status"] == "BLOCKED" and klhk["institution_authority_certified"] is False
-    vector = client.get("/api/vector").json()
-    assert vector["backend"] == "SQLITE_LOCAL_PRIVATE_REVIEW" and vector["chunk_count"] == 122
-    assert vector["public_search_enabled"] is False and vector["steward_auth_implemented"] is False
+    unavailable = client.get("/api/vector")
+    assert unavailable.status_code == 409
+    vector = unavailable.json()
+    assert vector["status"] == "BLOCKED" and vector["blockers"] == [MISSING_PRIVATE_INDEX]
+    assert vector["value"] is None and "chunk_count" not in vector
     rag = client.post("/api/rag/search", json={"question": "CCKP methodology"}).json()
     assert rag["status"] == "BLOCKED" and rag["citations"] == []
-    report = client.post("/api/reports/search", json={"question": "CCKP methodology"}).json()
-    assert report["status"] == "BLOCKED" and report["citations"] == [] and report["answer"] is None
+    unavailable = client.post("/api/reports/search", json={"question": "CCKP methodology"})
+    assert unavailable.status_code == 409
+    report = unavailable.json()
+    assert report["status"] == "BLOCKED" and report["blockers"] == [MISSING_PRIVATE_INDEX]
+    assert report["value"] is None and report.get("citations", []) == [] and report.get("answer") is None
     workflow = client.get("/api/workflow").json()
     assert workflow["execution_started"] is False
     assert workflow["persisted_workflow"]["status"] == "BLOCKED"
+
+
+def test_private_staging_index_and_collection_progress_reproduce_pinned_counts(private_store):
+    client = TestClient(create_app(private_store))
+    response = client.get("/api/vector")
+    assert response.status_code == 200
+    vector = response.json()
+    assert vector["backend"] == "SQLITE_LOCAL_PRIVATE_REVIEW" and vector["chunk_count"] == 122
+    assert vector["document_count"] == 7
+    assert vector["public_search_enabled"] is False and vector["steward_auth_implemented"] is False
+    report = client.post("/api/reports/search", json={"question": "CCKP methodology"}).json()
+    assert report["status"] == "BLOCKED" and report["citations"] == [] and report["answer"] is None
+    response = client.get("/api/collection-progress")
+    assert response.status_code == 200
+    value = response.json()
+    assert value["status"] == "VERIFIED_REAL"
+    documents = next(row for row in value["datasets"] if row["id"] == "documents")
+    assert documents["measure"]["verified"] == 7
+    assert all(documents["measure"][field] is None for field in ("expected", "remaining", "percent"))
 
 
 def test_actual_model_catalog_and_checkpoint_audit_do_not_open_execution(actual_store):

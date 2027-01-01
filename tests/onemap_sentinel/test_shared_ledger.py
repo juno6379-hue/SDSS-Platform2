@@ -4,7 +4,7 @@ from unittest.mock import patch
 import pytest
 
 from services.datahub.connectors.onemap.boundary import sha256
-from services.datahub.sentinel.shared_ledger import LedgerError,SharedLedger
+from services.datahub.sentinel.shared_ledger import LedgerError, SharedLedger
 
 
 def fixture(tmp_path,writable=True,scan=lambda:[]):

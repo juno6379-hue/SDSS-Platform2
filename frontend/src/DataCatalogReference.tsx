@@ -23,7 +23,7 @@ const labels: Record<string, string> = {
 };
 const detailLabels: Record<string, string> = {
   id: '데이터 ID', name: '데이터명', type: '데이터 유형', theme: '주제 분야', provider: '제공기관',
-  providerId: '제공기관 ID', provinces: '대상 주', from: '시작 시점 / 연도', to: '종료 시점 / 연도',
+  platform: '수집 플랫폼', producer: '원천 제작기관', providerId: '제공기관 ID', provinces: '대상 주', from: '시작 시점 / 연도', to: '종료 시점 / 연도',
   access: '접근 분류', format: '파일 형식', quality: '품질 상태', crs: '좌표계 (CRS)', version: '버전',
   sha256: 'SHA-256', license: '라이선스', registeredAt: '등록 시각', publicationState: '공개 승인 상태',
   receiptId: '등록 영수증 ID', sourceId: '수집원 ID', modelStatus: '모델 입력 상태',
@@ -343,7 +343,7 @@ export default function DataCatalogReference({registry, privateCatalog, loading,
       </CatalogDrawer>}
       {drawer === 'collection' && <CatalogDrawer title="수집 관리" onClose={closeDrawer}><DataHubCollectionPanel initialPlanId={receiptPlan} onRegistered={refresh} readAuthorization={registry.authorization}/></CatalogDrawer>}
       {!drawer && detail && <CatalogDrawer title="등록 데이터 상세" onClose={() => selectDataset('')} presentation="detail">
-        <div className="dc-detail-dialog"><h3>{detail.name}</h3><dl>{Object.entries(detail).filter(([key, value]) => value !== '' || (key !== 'gapEligible' && key !== 'gapGridM')).map(([key, value]) => <div key={key}><dt>{detailLabels[key] || key}</dt><dd>{Array.isArray(value) ? value.join(' · ') || '미확인' : key === 'registeredAt' && value && Number.isFinite(Date.parse(String(value))) ? new Date(String(value)).toLocaleString('ko-KR', {timeZone: 'Asia/Seoul', hour12: false}) + ' KST' : known(value)}</dd></div>)}</dl>
+        <div className="dc-detail-dialog"><h3>{detail.name}</h3><dl>{Object.entries(detail).filter(([key, value]) => value !== '' || !['gapEligible','gapGridM','platform','producer'].includes(key)).map(([key, value]) => <div key={key}><dt>{detailLabels[key] || key}</dt><dd>{Array.isArray(value) ? value.join(' · ') || '미확인' : key === 'registeredAt' && value && Number.isFinite(Date.parse(String(value))) ? new Date(String(value)).toLocaleString('ko-KR', {timeZone: 'Asia/Seoul', hour12: false}) + ' KST' : known(value)}</dd></div>)}</dl>
           {organization ? <AuthenticatedDatasetLineage key={detail.id} readLineage={registry.readLineage} datasetId={detail.id}/>
             : <DatasetLineageDiagnostics key={`${detail.id}:${detail.version}:${detail.sha256}`}/>}
           <p>Registry의 읽기 전용 메타데이터입니다.</p>

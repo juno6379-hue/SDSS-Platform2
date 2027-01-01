@@ -1,19 +1,20 @@
 """로컬 상태 파일 생성 CLI. 네트워크/학습/실제 모델 추론/배포는 실행하지 않는다."""
 
 import argparse
-from datetime import datetime, timezone
 import importlib.metadata
 import json
-from pathlib import Path
 import platform
+from datetime import datetime, timezone
+from pathlib import Path
 
 import numpy as np
 
-from .adapters import lcluc_synthetic_smoke, rag_synthetic_smoke, AuthorizedDocument
-from .catalog import default_catalog, ModelManifest, file_sha, canonical_sha
+from services.mlops.gates import REQUIRED_BANDS
+
+from .adapters import AuthorizedDocument, lcluc_synthetic_smoke, rag_synthetic_smoke
+from .catalog import ModelManifest, canonical_sha, default_catalog, file_sha
 from .legacy_audit import audit_legacy_checkpoint
 from .readiness import model_readiness
-from services.mlops.gates import REQUIRED_BANDS
 
 
 def build(output: Path, legacy_checkpoint: Path | None) -> dict:

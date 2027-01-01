@@ -1,6 +1,5 @@
 """작은 native frame으로 parent별 재사용·재개·pixel 일치 검증을 시험한다."""
 import json
-from pathlib import Path
 
 import numpy as np
 import pytest

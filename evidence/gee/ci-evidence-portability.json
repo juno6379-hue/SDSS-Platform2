@@ -1,0 +1,32 @@
+{
+  "schema": "sdss-api-evidence-portability-check/1",
+  "baseline_ci_run": 53176538108,
+  "baseline_ci_job": 164670349074,
+  "checked_at": "2027-01-01T18:27:35.467609+00:00",
+  "check": "local isolated git archive",
+  "source_evidence_lock_sha256": "9719e2b152982130c858f08ec83b0b384303146a4aeca0ae6d693a0311970e46",
+  "existing_in_repository_bodies_restored": 13,
+  "evidence_paths_protected_from_line_ending_conversion": 14,
+  "changes_are_newlines_only": true,
+  "repository_blob_filter_preserves_exact_bytes": true,
+  "private_sqlite_committed_or_published": false,
+  "static_collection_browser": {
+    "collection_load_clicked": true,
+    "api_http_status": 200,
+    "source_rows": 6,
+    "sentinel_coverage_displayed": true,
+    "private_vector_count_unknown": true
+  },
+  "checks": {
+    "public": {
+      "passed": 14,
+      "skipped": 1,
+      "private_sqlite_available": false
+    },
+    "private": {
+      "passed": 15,
+      "skipped": 0,
+      "private_sqlite_available": true
+    }
+  }
+}

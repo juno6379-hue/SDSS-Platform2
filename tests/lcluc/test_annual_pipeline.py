@@ -156,6 +156,114 @@ def test_cross_year_and_independent_overlap_are_rejected(tmp_path):
     assert "REFERENCE_YEAR_OR_TAXONOMY_MISMATCH" in load_json(status)["blocker"]
 
 
+@pytest.mark.parametrize("passing", ["landsat", "sentinel-2"])
+def test_explicit_sensor_approval_isolates_candidates_when_other_quality_fails(tmp_path, passing):
+    failing = "sentinel-2" if passing == "landsat" else "landsat"
+    receipt, _, approvals = make_annual_fixture(tmp_path / "incoming")
+    bundle = load_json(receipt)
+    entry = bundle["sensors"][failing][0]["assets"][Quality[failing]]
+    qa_path = receipt.parent / entry["path"]
+    with rasterio.open(qa_path, "r+") as qa:
+        clouds = 9 if failing == "sentinel-2" else 8
+        qa.write(np.full((qa.height, qa.width), clouds, dtype="uint16"), 1)
+    raw = qa_path.read_bytes()
+    entry.update(bytes=len(raw), sha256=sha256(raw).hexdigest())
+    if passing == "landsat":
+        with rasterio.open(qa_path) as qa:
+            profile = qa.profile
+        saturation = receipt.parent / "landsat-saturation.tif"
+        with rasterio.open(saturation, "w", **(profile | {"nodata": None})) as qa:
+            qa.write(np.zeros((qa.height, qa.width), dtype="uint16"), 1)
+        raw = saturation.read_bytes()
+        bundle["sensors"][passing][0]["assets"]["QA_RADSAT"] = {
+            "path": saturation.name, "bytes": len(raw), "sha256": sha256(raw).hexdigest(),
+        }
+    receipt.write_text(json.dumps(bundle), encoding="utf-8")
+    run_id = sha256(receipt.read_bytes()).hexdigest()
+    parent = tmp_path / run_id
+    approval = approvals["training-approval.json"] | {"input_sha256": run_id}
+
+    run_bundle(receipt, tmp_path, allow_synthetic=True)
+    status = load_json(parent / "status.json")
+    assert status["state"] == "QUALITY_BLOCKED"
+    assert status["sensor_quality_gates"] == {passing: "QUALITY_PASSED", failing: "QUALITY_BLOCKED"}
+    assert status["single_sensor_candidates"] == {}
+    assert not list(tmp_path.glob("*/candidate-analysis.json"))
+
+    approvals["training-approval.json"] = approval
+    publish(receipt.parent, "training-approval.json", approvals)
+    run_bundle(receipt, tmp_path, allow_synthetic=True)
+    assert not list(tmp_path.glob("*/candidate-analysis.json"))
+
+    scoped = f"training-approval-{passing}.json"
+    approvals[scoped] = approval | {"sensor": passing}
+    publish(receipt.parent, scoped, approvals)
+    run_bundle(receipt, tmp_path, allow_synthetic=True)
+    parent_status = load_json(parent / "status.json")
+    assert parent_status["state"] == "QUALITY_BLOCKED"
+    assert parent_status["paired_comparison"] == "BLOCKED_SENSOR_QUALITY"
+    separate = parent_status["single_sensor_candidates"][passing]["run_id"]
+    assert separate != run_id
+    candidate = tmp_path / separate
+    status = load_json(candidate / "status.json")
+    assert status["candidate_sensor"] == passing
+    assert status["candidate_scope"] == "SINGLE_SENSOR"
+    assert status["state"] == "WAITING_INDEPENDENT_REFERENCE"
+    assert set(status["models"]) == {passing}
+    assert not status["same_year_sensor_agreement"]
+    assert not (candidate / f"{failing}-cover.tif").exists()
+    assert not (parent / f"{passing}-cover.tif").exists()
+
+    verification = f"verification-{passing}.json"
+    approvals[verification] = approvals["verification.json"] | {"input_sha256": separate, "sensor": failing}
+    publish(receipt.parent, verification, approvals)
+    run_bundle(receipt, tmp_path, allow_synthetic=True)
+    assert load_json(candidate / "status.json")["blocker"] == "SINGLE_SENSOR_VERIFICATION_SCOPE_MISMATCH"
+    approvals[verification]["sensor"] = passing
+    publish(receipt.parent, verification, approvals)
+    run_bundle(receipt, tmp_path, allow_synthetic=True)
+    result = load_json(candidate / "status.json")
+    assert result["state"] == "TESTED_SYNTHETIC"
+    assert result["independent_accuracy"] is None
+    assert set(result["synthetic_holdout"]["metrics"]) == {passing}
+
+
+def test_legacy_approval_cannot_authorize_a_single_sensor_file(tmp_path):
+    receipt, run_id, approvals = make_annual_fixture(tmp_path / "incoming")
+    scoped = "training-approval-landsat.json"
+    approvals[scoped] = approvals["training-approval.json"]
+    publish(receipt.parent, scoped, approvals)
+    run_bundle(receipt, tmp_path, allow_synthetic=True)
+    parent = load_json(tmp_path / run_id / "status.json")
+    separate = parent["single_sensor_candidates"]["landsat"]["run_id"]
+    assert parent["state"] == "WAITING_TRAINING_APPROVAL"
+    assert load_json(tmp_path / separate / "status.json")["blocker"] == "SINGLE_SENSOR_APPROVAL_SCOPE_MISMATCH"
+    assert not list(tmp_path.glob("*/candidate-analysis.json"))
+
+
+def test_landsat_single_sensor_requires_saturation_quality(tmp_path):
+    receipt, run_id, approvals = make_annual_fixture(tmp_path / "incoming")
+    scoped = "training-approval-landsat.json"
+    approvals[scoped] = approvals["training-approval.json"] | {"sensor": "landsat"}
+    publish(receipt.parent, scoped, approvals)
+    run_bundle(receipt, tmp_path, allow_synthetic=True)
+    status = load_json(tmp_path / run_id / "status.json")
+    separate = status["single_sensor_candidates"]["landsat"]["run_id"]
+    assert load_json(tmp_path / separate / "status.json")["blocker"] == "SINGLE_SENSOR_LANDSAT_QA_RADSAT_REQUIRED"
+    assert not list(tmp_path.glob("*/candidate-analysis.json"))
+
+
+def test_paired_scope_requires_common_valid_support_before_model_training(tmp_path, monkeypatch):
+    receipt, run_id, approvals = make_annual_fixture(tmp_path / "incoming")
+    publish(receipt.parent, "training-approval.json", approvals)
+    monkeypatch.setattr("services.lcluc.annual_rasters.paired_valid_cells", lambda *_: 0)
+    run_bundle(receipt, tmp_path, allow_synthetic=True)
+    status = load_json(tmp_path / run_id / "status.json")
+    assert status["state"] == "QUALITY_BLOCKED"
+    assert status["blocker"] == "PAIRED_COMMON_VALID_PIXELS_REQUIRED"
+    assert not list(tmp_path.glob("*/candidate-analysis.json"))
+
+
 if __name__ == "__main__":
     import sys
 

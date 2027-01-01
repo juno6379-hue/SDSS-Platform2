@@ -1,0 +1,47 @@
+{
+  "port": 5364,
+  "checked_at": "2027-01-01T18:24:28.353195+00:00",
+  "verified_result_not_runtime_approved": true,
+  "same_input_job_result_in_views": [
+    "GeoAI Toolbox",
+    "MLOps 입력 게이트",
+    "WebGIS",
+    "GeoLLM",
+    "Reports & RDTR"
+  ],
+  "review_scope_valid_cells_30m": 97604,
+  "readiness_required_and_met": {
+    "lcluc": {
+      "required": 3,
+      "met": 0
+    },
+    "climate": {
+      "required": 4,
+      "met": 0
+    },
+    "carbon": {
+      "required": 4,
+      "met": 0
+    },
+    "biodiversity": {
+      "required": 4,
+      "met": 0
+    },
+    "coastal": {
+      "required": 5,
+      "met": 0
+    },
+    "flood": {
+      "required": 5,
+      "met": 0
+    }
+  },
+  "viewport_widths": [
+    1920,
+    1366,
+    1280,
+    390
+  ],
+  "zoom_percent": 125,
+  "private_session_reload_cleared": true
+}

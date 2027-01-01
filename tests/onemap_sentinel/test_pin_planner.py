@@ -1,15 +1,15 @@
 import hashlib
 import json
 
+import pytest
 from affine import Affine
 from pyproj import Transformer
-from shapely.geometry import box,mapping
+from shapely.geometry import box, mapping
 from shapely.ops import transform
-import pytest
 
 from services.datahub.connectors.onemap.boundary import sha256
-from services.datahub.sentinel.completeness import BANDS,_project
-from services.datahub.sentinel.pin_planner import build_single_pilot_plan,asset_uri
+from services.datahub.sentinel.completeness import BANDS, _project
+from services.datahub.sentinel.pin_planner import asset_uri, build_single_pilot_plan
 
 
 def fixture(tmp_path):

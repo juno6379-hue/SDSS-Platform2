@@ -1,0 +1,72 @@
+{
+  "port": 5364,
+  "checked_at": "2027-01-01T18:15:34.289248+00:00",
+  "results": [
+    {
+      "sensor": "landsat",
+      "grid_m": 30,
+      "qc_status": "PASS_TILE_SCOPE",
+      "support": {
+        "inside_cells": 70189,
+        "physical_cells": 70189,
+        "valid_cells": 7504,
+        "valid_cells_in_prior_gap": 3996
+      },
+      "objects_rehashed": 38,
+      "bytes": 624590,
+      "db_lineage_depth": 2,
+      "access": "PRIVATE",
+      "publication_state": "PENDING_REVIEW"
+    },
+    {
+      "sensor": "landsat",
+      "grid_m": 100,
+      "qc_status": "PASS_TILE_SCOPE",
+      "support": {
+        "inside_cells": 6318,
+        "physical_cells": 6318,
+        "valid_cells": 675,
+        "valid_cells_in_prior_gap": 349
+      },
+      "objects_rehashed": 38,
+      "bytes": 291868,
+      "db_lineage_depth": 2,
+      "access": "PRIVATE",
+      "publication_state": "PENDING_REVIEW"
+    },
+    {
+      "sensor": "sentinel-2",
+      "grid_m": 30,
+      "qc_status": "PASS_TILE_SCOPE",
+      "support": {
+        "inside_cells": 102400,
+        "physical_cells": 102330,
+        "valid_cells": 97604,
+        "valid_cells_in_prior_gap": 97219
+      },
+      "objects_rehashed": 38,
+      "bytes": 15347693,
+      "db_lineage_depth": 2,
+      "access": "PRIVATE",
+      "publication_state": "PENDING_REVIEW"
+    },
+    {
+      "sensor": "sentinel-2",
+      "grid_m": 100,
+      "qc_status": "PASS_TILE_SCOPE",
+      "support": {
+        "inside_cells": 9216,
+        "physical_cells": 9210,
+        "valid_cells": 8787,
+        "valid_cells_in_prior_gap": 8752
+      },
+      "objects_rehashed": 38,
+      "bytes": 11334994,
+      "db_lineage_depth": 2,
+      "access": "PRIVATE",
+      "publication_state": "PENDING_REVIEW"
+    }
+  ],
+  "gcs_remote_tasks": 0,
+  "automatic_schedules_created": 0
+}

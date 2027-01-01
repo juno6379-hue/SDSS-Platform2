@@ -25,6 +25,7 @@ from services.rag.routing import route_question
 from .collection_progress import snapshot as collection_snapshot
 from .datahub_collection import mount_collection
 from .evidence import LOCK_PATH, ROOT, EvidenceBlocked, EvidenceStore
+from .gee_workbench import mount_gee_workbench
 from .geollm_storage import DataLakeGeoLLMStorage, StorageBlocked, select_geollm_storage
 from .jobs_api import mount_jobs
 from .lcluc_annual import mount_lcluc_annual
@@ -107,6 +108,7 @@ def create_app(store=None, curated_index=None, *, result_registry=None, geollm_l
     mount_operation_lineage(app)
     mount_webgis(app)
     mount_collection(app, store)
+    mount_gee_workbench(app)
 
     @app.get("/api/institution-sources")
     def institution_sources(request: Request):

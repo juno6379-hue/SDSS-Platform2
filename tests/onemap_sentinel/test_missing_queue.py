@@ -1,6 +1,7 @@
 import json
-from shapely.geometry import box, mapping
+
 import pytest
+from shapely.geometry import box, mapping
 
 from services.datahub.connectors.onemap.boundary import sha256
 from services.datahub.sentinel.completeness import BANDS

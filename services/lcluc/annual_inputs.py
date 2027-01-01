@@ -123,6 +123,7 @@ class AnnualBundle(Input):
 class TrainingAuthorization(Input):
     schema_version: Literal["lcluc-annual-training/1"]
     input_sha256: Sha
+    sensor: Sensor | None = None
     approval_id: Name
     authority: Name
 
@@ -130,6 +131,7 @@ class TrainingAuthorization(Input):
 class Verification(Input):
     schema_version: Literal["lcluc-annual-verification/1"]
     input_sha256: Sha
+    sensor: Sensor | None = None
     weak_reference: Reference | None = None
     independent_reference: Reference | None = None
     independent_protocol: Pin | None = None

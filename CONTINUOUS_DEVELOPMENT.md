@@ -1,5 +1,10 @@
 # SDSS-Platform2 지속 개발 원장
 
+## 반텐 GEE Processor와 모델 입력 검토
+
+- VERIFIED_REAL. 2022년 반텐 Sentinel‑2·Landsat의 기존 원천 표본으로 센서별 30m/100m 전처리 4건을 수행했다. 100m 공백 적격 8,752·349셀을 재현했고, Staging Data Lake 비공개 Result 4건의 산출물 152개를 해시로 확인했다. 5364의 기존 UI가 같은 Dataset·Job·Result를 읽으며 6대 모델 입력 Gate를 검증했다. [검수와 근거](docs/data/GEE_COLLECTOR_PROCESSOR_ACCEPTANCE.md)
+- TESTED_SYNTHETIC. GEE Batch Export의 제출·취소·재개, generation·CRC32C·SHA 검증과 단일 센서 별도 승인 및 paired 품질 Gate를 시험했다. BLOCKED. 실제 원격 Export 승인·GCS 정책, 일부 동일 장면 STAC 원본, 전역 연차 합성 확장, 독립 검증자료·사람 승인, 공식 D1~D21 정의 대기. [원격 전송 경계](docs/data/GEE_BATCH_EXPORT_QUARANTINE.md)
+
 ## 반텐 수집 데이터 연계
 
 - VERIFIED_REAL. 반텐 공통 수집기의 비공개 등록 데이터를 대시보드·카탈로그·GeoAI Toolbox·Model & MLOps에서 같은 Dataset ID로 조회한다. 기존 WebGIS·GeoLLM·Reports / RDTR에서 입력자료 근거로 참조한다. 5280에서 실제 승인 세션, 계보·QC 및 비공개 상태 분리를 확인했다. [운영 계약](docs/data/BANTEN_GEE_WORKSPACE_HANDOFF.md) · [검증](evidence/datahub/banten-gee/cross-workspace-5280.json)

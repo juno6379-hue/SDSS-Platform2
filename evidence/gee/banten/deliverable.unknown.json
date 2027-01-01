@@ -1,0 +1,109 @@
+{
+  "items": [
+    {
+      "deliverable_id": "D1",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D2",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D3",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D4",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D5",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D6",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D7",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D8",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D9",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D10",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D11",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D12",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D13",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D14",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D15",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D16",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D17",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D18",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D19",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D20",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    },
+    {
+      "deliverable_id": "D21",
+      "status": "BLOCKED",
+      "reason": "CONTRACT_DEFINITION_AND_ACCEPTANCE_EVIDENCE_NOT_AVAILABLE"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ from typing import Literal
 
 from pydantic import Field, model_validator
 
-from services.mlops.gates import StrictModel, REQUIRED_BANDS
+from services.mlops.gates import REQUIRED_BANDS, StrictModel
 
 
 def canonical_sha(value: dict) -> str:

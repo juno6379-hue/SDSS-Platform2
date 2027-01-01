@@ -1,10 +1,10 @@
 import json
 from pathlib import Path
 
-from affine import Affine
 import numpy as np
-
+from affine import Affine
 from test_pin_planner import fixture as planner_fixture
+
 from services.datahub.connectors.onemap.boundary import sha256
 from services.datahub.sentinel import pilot
 from services.datahub.sentinel.pin_planner import build_single_pilot_plan
@@ -65,7 +65,7 @@ def test_single_success_settles_measured_and_preserves_source_data(tmp_path,monk
     assert result['status']=='VERIFIED_REAL' and len(result['assets'])==7
     assert result['qa']['clear_fraction']==1 and not result['learning_ready']
     assert result['ledger_charge_bytes']==710 and result['subsequent_pilots_started']==0
-    state=json.loads(ledger.read_text())
+    state=json.loads(ledger.read_text(encoding="utf-8"))
     assert state['new_charged_bytes']==710
     assert not (ledger.parent/'global-ledger.execution.lock').exists()
     assert (evidence/'sealed-plan.json').exists()
@@ -94,6 +94,6 @@ def test_429_unknown_measurement_charges_reservation_and_opens_global_circuit(tm
         raise TransferError('synthetic HTTP429')
     result=pilot.run_pilot(plan,sha256(plan),ledger,evidence,raw,execute=True,
         remote_factory=FakeRemote,read_window=failing,collector_scan=lambda:[])
-    state=json.loads(ledger.read_text())
+    state=json.loads(ledger.read_text(encoding="utf-8"))
     assert result['status']=='BLOCKED' and result['ledger_charge_bytes']==32*1024**2
     assert state['rate_limit_active'] and state['last_rate_limit']['retry_after']=='120'

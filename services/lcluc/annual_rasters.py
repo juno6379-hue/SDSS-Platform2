@@ -189,14 +189,15 @@ def training_samples(image, labels, grid, taxonomy):
     return features, expected, counts
 
 
-def predict_year(bundle, folder, output, grid, taxonomy, qc, input_sha):
+def predict_year(bundle, folder, output, grid, taxonomy, qc, input_sha, *, sensors=None, reflectance_root=None):
     models = {}
     label_pin = bundle.training.raster
     label_path = label_pin.local(folder)
     domain = ClassificationDomain.from_taxonomy(taxonomy)
-    for sensor in Bands:
+    reflectance_root = reflectance_root or output
+    for sensor in (Bands if sensors is None else sensors):
         raw_sha = qc[sensor]["reflectance_sha256"]
-        reflectance_path = output / f"{sensor}-reflectance.tif"
+        reflectance_path = reflectance_root / f"{sensor}-reflectance.tif"
         if sha256(reflectance_path) != raw_sha:
             raise ValueError("NORMALIZED_REFLECTANCE_PIN_MISMATCH")
         fingerprint = hash_bytes(f"{input_sha}:{sensor}:{raw_sha}:{label_pin.sha256}".encode()).hexdigest()
@@ -230,14 +231,34 @@ def predict_year(bundle, folder, output, grid, taxonomy, qc, input_sha):
     return models
 
 
-def compare(output, grid, taxonomy, geometry, *, reference=None, training=None):
+def paired_valid_cells(output, grid, qc):
+    """Count common clear support from both QC-sealed annual reflectance rasters."""
+    total = 0
+    with ExitStack() as stack:
+        rasters = []
+        for sensor in Bands:
+            path = output / f"{sensor}-reflectance.tif"
+            if sha256(path) != qc[sensor]["reflectance_sha256"]:
+                raise ValueError("NORMALIZED_REFLECTANCE_PIN_MISMATCH")
+            rasters.append(stack.enter_context(rasterio.open(path)))
+        for window in windows(grid):
+            common = np.isfinite(rasters[0].read(window=window)).all(axis=0)
+            common &= np.isfinite(rasters[1].read(window=window)).all(axis=0)
+            total += int(common.sum())
+    return total
+
+
+def compare(output, grid, taxonomy, geometry, *, reference=None, training=None, sensors=None):
+    selected = tuple(Bands if sensors is None else sensors)
+    if reference is None and set(selected) != set(Bands):
+        raise ValueError("PAIRED_OPTICAL_SENSORS_REQUIRED")
     codes = taxonomy.thematic_codes
     encode = np.full(65536, -1, dtype=np.int32)
     encode[list(codes)] = np.arange(len(codes))
     matrices = {}
     available = 0
     with ExitStack() as stack:
-        maps = {sensor: stack.enter_context(rasterio.open(output / f"{sensor}-cover.tif")) for sensor in Bands}
+        maps = {sensor: stack.enter_context(rasterio.open(output / f"{sensor}-cover.tif")) for sensor in selected}
         if training:
             truth = stack.enter_context(rasterio.open(reference))
             if (truth.count != 1 or truth.crs != rasterio.crs.CRS.from_string(grid["crs"])
