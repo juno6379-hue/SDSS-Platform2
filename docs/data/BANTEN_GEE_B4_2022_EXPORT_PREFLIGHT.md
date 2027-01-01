@@ -1,5 +1,22 @@
 # 반텐 2022년 B4 승인 배치 사전검증
 
+## ADC 설정 후 재점검
+
+| 단계 | 현재 상태 | 실제 확인 |
+|---|---|---|
+| GEE‑05 · ADC 및 프로젝트 | VERIFIED_REAL · 로그인 및 프로젝트 역할 | Windows ADC 원계정 토큰 갱신, 정확한 작업 계정 존재와 활성 상태, 작업 계정의 Earth Engine Resource Writer 및 Service Usage Consumer 역할을 확인했다. |
+| GEE‑05 · 작업 계정 토큰 | BLOCKED · HTTP 403 | 로그인한 Google 계정의 작업 계정 대행 요청에서 `iam.serviceAccounts.getAccessToken` 권한이 거부됐다. 승인 관리자는 대상 서비스 계정에서 ADC 로그인 계정에 Service Account Token Creator를 부여한다. |
+| GEE‑06 · GCS | VERIFIED_REAL · 비공개 설정 / BLOCKED · 작업 권한 | 버킷 메타데이터 HTTP 200, 공개 액세스 방지 적용과 Uniform access를 확인했다. 버킷 정책의 작업 계정 직접 부여에 Storage Object Creator와 Storage Object Viewer가 모두 빠져 있다. 작업자 ADC 토큰이 발급된 뒤 실제 생성·목록·조회 권한을 다시 테스트한다. |
+| GEE‑04 · 계획 | VERIFIED_REAL · 비활성 계획 대조 | 원천 생산 식별자·두 창·One Map 경계·10m/20m 네 작업을 재고정했다. 각 창의 상한은 2,448,532바이트이며, 총 4,897,064바이트다. 비압축 배열은 562,208바이트다. |
+| GEE‑09 · 입고 | NOT_STARTED | 제출 0건, 신규 수신 0바이트, 신규 QC·Data Lake 등록 0건이다. |
+| B4 / GEE‑17 · 5280 | VERIFIED_REAL · 기존 기준 대조 | 100m 기준의 유효 568,457셀과 잔여 공백 367,134셀, 카탈로그·LCLUC 화면의 기존 지도 및 다운로드 해시를 다시 확인했다. 새 Export로 인한 추가 유효 셀은 미측정이다. |
+
+예약 실행이나 원격 IAM 정책 변경은 수행하지 않았다. 버킷 역할을 적용하고 작업자 토큰을 확인할 때까지 비활성으로 준비한 두 계획을 유지한다. 실제 제출 직전 공급자 자산 버전과 창·격자를 다시 대조한다.
+
+[ADC·IAM·5280 확인 증거](../../evidence/gee/banten/b4-2022-adc-iam-recheck.json) · [서비스 계정 대행 권한](https://docs.cloud.google.com/docs/authentication/use-service-account-impersonation) · [GCS IAM](https://docs.cloud.google.com/storage/docs/access-control/iam)
+
+## 최초 사전검증
+
 사용자가 Sentinel‑2 2022년 2개 창, 4개 작업, 1회 최대 4,897,064바이트의 전송을 승인했다. 전체 재전송은 승인 범위에 포함되지 않는다. 검토 단계에서 최초 공개 계획의 SHA-256과 두 창의 지문을 일치시켰다.
 
 | 명령서 기준 | 판정 | 근거 |

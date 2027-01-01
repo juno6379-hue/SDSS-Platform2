@@ -1,0 +1,124 @@
+{
+  "schema": "sdss-banten-b4-adc-iam-recheck/1",
+  "stage": "B4/GEE-17",
+  "recorded_at": "2027-01-01T23:23:14.447211+00:00",
+  "status": "BLOCKED_WORKER_IMPERSONATION_AND_BUCKET_IAM",
+  "approval": {
+    "state": "EXPLICIT_USER_TRANSFER_APPROVAL_RECEIVED",
+    "region": "banten",
+    "sensor": "sentinel-2",
+    "year": 2022,
+    "windows": 2,
+    "max_tasks": 4,
+    "max_transfer_bytes": 4897064,
+    "full_retry_approved": false
+  },
+  "adc_and_bucket": {
+    "adc_source_refresh_verified": true,
+    "worker_refresh_http": 403,
+    "worker_refresh_missing_permission": "iam.serviceAccounts.getAccessToken",
+    "worker_refresh_reason": "IAM_PERMISSION_DENIED",
+    "configured_worker_exists_and_enabled": true,
+    "bucket_public_access_prevention": "enforced",
+    "bucket_uniform_access": true,
+    "worker_project_roles_verified": [
+      "roles/earthengine.writer",
+      "roles/serviceusage.serviceUsageConsumer"
+    ],
+    "requested_direct_worker_bucket_roles": [
+      "roles/storage.objectCreator",
+      "roles/storage.objectViewer"
+    ],
+    "present_requested_direct_worker_bucket_roles": [],
+    "effective_worker_bucket_permissions": "UNVERIFIED_WORKER_TOKEN_DENIED"
+  },
+  "disabled_dry_plan": {
+    "checked_at": "2027-01-01T23:22:28.819619+00:00",
+    "stage": "B4/GEE-17",
+    "status": "TWO_WINDOWS_DISABLED_DRY_READBACK",
+    "provider_asset_updated_at": "2027-01-01T23:20:16.528093Z",
+    "provider_product_unchanged": true,
+    "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+    "audit_grid_m": 100,
+    "uncompressed_bytes": 562208,
+    "total_approved_bytes": 4897064,
+    "tasks": 4,
+    "windows": [
+      {
+        "window": 1,
+        "collection_plan_sha256": "a371639268a574435e187bfdff1cb4f14322aa44d54fe5aa8f0f77498444e8ba",
+        "disabled_export_plan_sha256": "3c8b32dfa170222490a0065d176281a4ba331c1220a86698c17ed9389c556db0",
+        "tiles": 2,
+        "array_bytes": 281104,
+        "window_transfer_cap_bytes": 2448532
+      },
+      {
+        "window": 2,
+        "collection_plan_sha256": "c94331c6a2faa82c74085f9df216e9e7fbc30598c5bd3ed1d2f5500e8cbf6076",
+        "disabled_export_plan_sha256": "c2026eb99007b605c873c92bc128401936cbcc6a0afbd577c4bd1101251ab4b2",
+        "tiles": 2,
+        "array_bytes": 281104,
+        "window_transfer_cap_bytes": 2448532
+      }
+    ],
+    "execution_enabled": false,
+    "remote_tasks_submitted": 0
+  },
+  "existing_registered_5280": {
+    "aoi_cells": 935591,
+    "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+    "grid": {
+      "crs": "EPSG:6933",
+      "shape": [
+        1534,
+        1622
+      ],
+      "meters": 100,
+      "transform": [
+        100.0,
+        0.0,
+        10140600.0,
+        0.0,
+        -100.0,
+        -739600.0
+      ]
+    },
+    "valid_cells": 568457,
+    "gap_cells": 367134,
+    "transition_sha256_matches_prior_registration": true,
+    "additional_clear_cells_from_new_exports": null,
+    "browser": {
+      "checked_at": "2027-01-01T23:21:56.779153+00:00",
+      "port": 5280,
+      "scope": "PRIVATE_STAGING",
+      "catalog_six_kpis": true,
+      "unauthenticated_reads_denied": true,
+      "session_reload_cleared": true,
+      "year_switches": [
+        2021,
+        2022,
+        2025
+      ],
+      "map_before_and_after_each_year": true,
+      "existing_lcluc_sentinel2_card": true,
+      "downloads_sha256_matched": true,
+      "all_artifact_hashes_http_rechecked": true,
+      "identity_lineage_readback": true,
+      "viewports": [
+        1366,
+        390
+      ],
+      "same_scene_b3_real_report": {
+        "joint_clear_cells": 15,
+        "joint_scl_exact_cells": 16,
+        "bands": 6
+      }
+    }
+  },
+  "execution": {
+    "remote_operations_created": 0,
+    "pixel_payload_bytes": 0,
+    "new_qc_results": 0,
+    "new_data_lake_registrations": 0
+  }
+}
