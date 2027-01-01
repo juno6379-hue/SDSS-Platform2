@@ -1,5 +1,11 @@
 # SDSS-Platform2 지속 개발 원장
 
+## 반텐 WebGIS 공간분석 실증
+
+- VERIFIED_REAL. 기존 5280 WebGIS에 기관 레이어·지도·도구·결과를 연동하고 PostGIS·GDAL/Rasterio 연산 12개를 Docker에서 시험했다. PostgreSQL과 SeaweedFS의 동일 결과 ID를 Reports·GeoLLM·RDTR 검토에서 읽는다. Esri 2020→2025 변경 면적 78,998.91ha와 기준 행렬 64셀 일치를 확인했다.
+- VERIFIED_REAL. Kubernetes Staging에서 동일 결과의 GeoJSON과 결과 해시가 Pod 교체 후 보존됐고, 브라우저 지도·수치·출처·버전·보고서의 Docker 5280 일치를 확인했다. [검증 근거](evidence/webgis/staging/kubernetes.json)
+- BLOCKED. 공식 산림·보호구역, 위험·노출 및 RDTR 자료 미확보와 독립 검증·기관 승인 대기를 기록했다. [실증·운영 인계](docs/webgis/BANTEN_PILOT_TESTS_AND_RUNBOOK.md)
+
 ## 카탈로그 기관 등록부·활용 화면 연결
 
 - `VERIFIED_REAL` 5280 인증 기관 등록부 22건을 대시보드와 카탈로그에서 조회했다. 반텐 Landsat ST 검색·CSV·상세·수집 영수증과 인증 계보를 열고, 같은 Dataset 선택으로 모델 Workspace와 WebGIS에 이동했다. 데이터 접근 권한과 작업 승인은 기존 API에서 검증한다. [사용 및 검증 기록](docs/data/CATALOG_DATASET_REGISTRY.md)

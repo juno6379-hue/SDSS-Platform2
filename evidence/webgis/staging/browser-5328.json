@@ -1,0 +1,53 @@
+{
+  "port": "5328",
+  "checked_at": "2027-01-01T05:06:17.719517+00:00",
+  "views": [
+    {
+      "viewport": 1920,
+      "doc": 1920,
+      "map": [
+        968,
+        572
+      ],
+      "container": "grid",
+      "panelsVisible": true
+    },
+    {
+      "viewport": 1366,
+      "doc": 1366,
+      "map": [
+        648,
+        407
+      ],
+      "container": "grid",
+      "panelsVisible": true
+    },
+    {
+      "viewport": 390,
+      "doc": 390,
+      "map": [
+        368,
+        370
+      ],
+      "container": "flex",
+      "panelsVisible": true
+    }
+  ],
+  "result_id": "webgis-ac370c988eb54676964be4a410f06b8f",
+  "passed": [
+    "authenticated catalogue",
+    "preview tiles",
+    "district labels",
+    "swipe and year selection",
+    "operation plan",
+    "actual job, statistics and transition matrix",
+    "quality and audit parity",
+    "CSV",
+    "Reports and GeoLLM same result",
+    "RDTR blocked",
+    "multilingual spatial plans",
+    "history after refresh",
+    "responsive panels"
+  ],
+  "page_errors": []
+}

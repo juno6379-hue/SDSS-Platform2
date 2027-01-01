@@ -1,0 +1,37 @@
+{
+  "checked_at": "2027-01-01T05:15:24.580155+00:00",
+  "namespace": "sdss-lake-staging",
+  "deployment": "sdss-webgis-validation",
+  "docker_result_id": "webgis-0f98cc2d4f214a219925ac4023ba1cdd",
+  "docker_result_sha256": "32728b48cd6076fd518d303fe7a1eb9f2715fd59e87c815bf69c2754769df874",
+  "job_id": "webgis-8b0909bdd70c4756865df9baffd23e5f",
+  "result_sha256": "b224b3f263993fe7f19b8c67b0da762c0d5e80f395b20a7bd7b9d173b9556cf9",
+  "metrics": {
+    "area_ha": 16481.043942,
+    "perimeter_m": 73488.707
+  },
+  "readback": "MATCH",
+  "postgres_and_seaweedfs": "VERIFIED_REAL",
+  "history": [
+    "QUEUED",
+    "RUNNING",
+    "SUCCEEDED"
+  ],
+  "post_rollout": {
+    "asset_verified": true,
+    "frontend_bundle": "index-Bus7_x2r.js",
+    "result_id": "webgis-8b0909bdd70c4756865df9baffd23e5f",
+    "checked_at": "2027-01-01T05:16:19.304750+00:00"
+  },
+  "browser": {
+    "result_id": "webgis-370e200ee6b448fba8cdcb3b85a81602",
+    "matches_docker": true,
+    "present": [
+      "map",
+      "metrics",
+      "provenance_and_version",
+      "reports"
+    ],
+    "page_errors": []
+  }
+}

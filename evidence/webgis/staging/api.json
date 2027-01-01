@@ -1,0 +1,467 @@
+{
+  "checked_at": "2027-01-01T05:02:37.049838+00:00",
+  "cases": [
+    {
+      "operation": "zonal-statistics",
+      "job_id": "webgis-ec0719811e1a48cc86498e2a2fc6d898",
+      "trace_id": "f34c13d311054d19a2b100b2e9211940",
+      "metrics": {
+        "max_degC": 55.665195,
+        "min_degC": 22.985506,
+        "mean_degC": 37.095078,
+        "valid_pixels": 84430,
+        "excluded_pixels": 164728,
+        "valid_grid_area_ha": 7598.7,
+        "inside_pixels_on_input_grid": 249158,
+        "mean_reported_uncertainty_K": 2.794016
+      },
+      "quality": {
+        "nodata": -9999.0,
+        "sampling": "pixel_center",
+        "preview_crs": "OGC:CRS84",
+        "resolution_m": [
+          30.0,
+          30.0
+        ],
+        "execution_crs": "EPSG:32648",
+        "source_window": "BANTEN_NATIVE_GRID_WINDOW",
+        "preview_stride": 1,
+        "excluded_classes": [],
+        "independent_accuracy": "NOT_MEASURED",
+        "reference_consistency": "REFERENCE_NOT_DEFINED_FOR_SCOPE"
+      },
+      "history": [
+        "QUEUED",
+        "RUNNING",
+        "SUCCEEDED"
+      ],
+      "exports": {
+        "csv": 235,
+        "preview": 74169
+      },
+      "wall_seconds": 4.11
+    },
+    {
+      "operation": "cross-tab",
+      "job_id": "webgis-5e7d927b8e2d49d8942fc38257f21c1d",
+      "trace_id": "435424e5f21e4556a6d13c86071086aa",
+      "metrics": {
+        "valid_pixels": 93523132,
+        "a_valid_pixels": 93527353,
+        "b_valid_pixels": 93555880,
+        "changed_pixels": 7899891,
+        "changed_area_ha": 78998.91,
+        "excluded_pixels": 37156,
+        "tree_loss_area_ha": 31334.93,
+        "built_gain_area_ha": 25714.67,
+        "valid_grid_area_ha": 935231.32,
+        "inside_pixels_on_input_grid": 93560288
+      },
+      "quality": {
+        "nodata": 0.0,
+        "sampling": "pixel_center",
+        "preview_crs": "OGC:CRS84",
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "execution_crs": "EPSG:6933",
+        "source_window": "BANTEN_ESRI_V003_EQUAL_AREA",
+        "preview_stride": 16,
+        "excluded_classes": [
+          0,
+          10
+        ],
+        "independent_accuracy": "NOT_MEASURED",
+        "reference_consistency": "MATCH",
+        "reference_audit_sha256": "495c94ec9859e9c6b26f75a7592cc41004a2163fc35a87050ab59e358c2c621c",
+        "reference_total_delta_ha": 0.0,
+        "reference_max_cell_delta_ha": 0.0
+      },
+      "history": [
+        "QUEUED",
+        "RUNNING",
+        "SUCCEEDED"
+      ],
+      "exports": {
+        "csv": 2205,
+        "preview": 55537
+      },
+      "wall_seconds": 12.52
+    },
+    {
+      "operation": "class-area",
+      "job_id": "webgis-b1a2ac8d57ee41a0b83942d69df56b27",
+      "trace_id": "baef2f8c1c974f37a185409ad3700484",
+      "metrics": {
+        "valid_pixels": 93555880,
+        "excluded_pixels": 4408,
+        "valid_grid_area_ha": 935558.8,
+        "inside_pixels_on_input_grid": 93560288
+      },
+      "quality": {
+        "nodata": 0.0,
+        "sampling": "pixel_center",
+        "preview_crs": "OGC:CRS84",
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "execution_crs": "EPSG:6933",
+        "source_window": "BANTEN_ESRI_V003_EQUAL_AREA",
+        "preview_stride": 16,
+        "excluded_classes": [
+          0,
+          10
+        ],
+        "independent_accuracy": "NOT_MEASURED",
+        "reference_consistency": "MATCH",
+        "reference_audit_sha256": "495c94ec9859e9c6b26f75a7592cc41004a2163fc35a87050ab59e358c2c621c",
+        "reference_total_delta_ha": 0.0,
+        "reference_max_cell_delta_ha": 0.0
+      },
+      "history": [
+        "QUEUED",
+        "RUNNING",
+        "SUCCEEDED"
+      ],
+      "exports": {
+        "csv": 348,
+        "preview": 114470
+      },
+      "wall_seconds": 9.05
+    },
+    {
+      "operation": "clip",
+      "job_id": "webgis-726331f07e754b95b427b7f992368324",
+      "trace_id": "a98ecdcf645c498ab4b26294c6a51a5a",
+      "metrics": {
+        "area_ha": 16481.043942,
+        "perimeter_m": 73488.707
+      },
+      "quality": {
+        "area_crs": "EPSG:6933",
+        "area_unit": "ha",
+        "attributes": "pinned input layer IDs",
+        "execution_crs": "EPSG:6933",
+        "geometry_empty": false,
+        "perimeter_method": "WGS84 spheroid",
+        "display_generalization_m": 25
+      },
+      "history": [
+        "QUEUED",
+        "RUNNING",
+        "SUCCEEDED"
+      ],
+      "exports": {
+        "csv": 71,
+        "geojson": 73391
+      },
+      "wall_seconds": 6.07
+    },
+    {
+      "operation": "intersect",
+      "job_id": "webgis-05a7d245f59648b8be8cc379acab18aa",
+      "trace_id": "975d21abbf314b5facbb639cb281f69e",
+      "metrics": {
+        "area_ha": 16481.043942,
+        "perimeter_m": 73488.707
+      },
+      "quality": {
+        "area_crs": "EPSG:6933",
+        "area_unit": "ha",
+        "attributes": "pinned input layer IDs",
+        "execution_crs": "EPSG:6933",
+        "geometry_empty": false,
+        "perimeter_method": "WGS84 spheroid",
+        "display_generalization_m": 25
+      },
+      "history": [
+        "QUEUED",
+        "RUNNING",
+        "SUCCEEDED"
+      ],
+      "exports": {
+        "csv": 71,
+        "geojson": 73391
+      },
+      "wall_seconds": 8.05
+    },
+    {
+      "operation": "union",
+      "job_id": "webgis-bcee295cab4f423fa7dda5741bba8248",
+      "trace_id": "6552707edd3b4c3a92185b84ef4b3a3b",
+      "metrics": {
+        "area_ha": 34312.562425,
+        "perimeter_m": 139783.617
+      },
+      "quality": {
+        "area_crs": "EPSG:6933",
+        "area_unit": "ha",
+        "attributes": "pinned input layer IDs",
+        "execution_crs": "EPSG:6933",
+        "geometry_empty": false,
+        "perimeter_method": "WGS84 spheroid",
+        "display_generalization_m": 25
+      },
+      "history": [
+        "QUEUED",
+        "RUNNING",
+        "SUCCEEDED"
+      ],
+      "exports": {
+        "csv": 71,
+        "geojson": 189220
+      },
+      "wall_seconds": 5.91
+    },
+    {
+      "operation": "difference",
+      "job_id": "webgis-36cf43ff5f024dcdbece95606dd5b696",
+      "trace_id": "6e041ef841fd4da8b53b4e758658f862",
+      "metrics": {
+        "area_ha": 919122.177504,
+        "perimeter_m": 1189938.543
+      },
+      "quality": {
+        "area_crs": "EPSG:6933",
+        "area_unit": "ha",
+        "attributes": "pinned input layer IDs",
+        "execution_crs": "EPSG:6933",
+        "geometry_empty": false,
+        "perimeter_method": "WGS84 spheroid",
+        "display_generalization_m": 25
+      },
+      "history": [
+        "QUEUED",
+        "RUNNING",
+        "SUCCEEDED"
+      ],
+      "exports": {
+        "csv": 74,
+        "geojson": 425012
+      },
+      "wall_seconds": 5.78
+    },
+    {
+      "operation": "buffer",
+      "job_id": "webgis-d91c16f047584ab59ca07b2518f06a7b",
+      "trace_id": "33ad5893a9b84815afd015031d52fe86",
+      "metrics": {
+        "area_ha": 16847.406893,
+        "perimeter_m": 74625.908
+      },
+      "quality": {
+        "area_crs": "EPSG:6933",
+        "area_unit": "ha",
+        "attributes": "pinned input layer IDs",
+        "execution_crs": "EPSG:32748",
+        "geometry_empty": false,
+        "perimeter_method": "WGS84 spheroid",
+        "display_generalization_m": 25
+      },
+      "history": [
+        "QUEUED",
+        "RUNNING",
+        "SUCCEEDED"
+      ],
+      "exports": {
+        "csv": 65,
+        "geojson": 41530
+      },
+      "wall_seconds": 4.01
+    },
+    {
+      "operation": "spatial-join",
+      "job_id": "webgis-822fd6683e5d4b2193a8acda0e8da419",
+      "trace_id": "094b77e85adc4b9589a6d3636e6d1220",
+      "metrics": {
+        "area_ha": 16481.043942,
+        "perimeter_m": 73488.707
+      },
+      "quality": {
+        "area_crs": "EPSG:6933",
+        "area_unit": "ha",
+        "attributes": "pinned input layer IDs",
+        "execution_crs": "EPSG:6933",
+        "geometry_empty": false,
+        "perimeter_method": "WGS84 spheroid",
+        "display_generalization_m": 25
+      },
+      "history": [
+        "QUEUED",
+        "RUNNING",
+        "SUCCEEDED"
+      ],
+      "exports": {
+        "csv": 86,
+        "geojson": 73411
+      },
+      "wall_seconds": 4.84
+    },
+    {
+      "operation": "dissolve",
+      "job_id": "webgis-d060fac617eb4f3cb72d3a0f90c036c1",
+      "trace_id": "215a151cf7ac41d4be7d5c49494faa1e",
+      "metrics": {
+        "area_ha": 935603.221446,
+        "perimeter_m": 1152672.327
+      },
+      "quality": {
+        "area_crs": "EPSG:6933",
+        "area_unit": "ha",
+        "attributes": "pinned input layer IDs",
+        "execution_crs": "EPSG:6933",
+        "geometry_empty": false,
+        "perimeter_method": "WGS84 spheroid",
+        "display_generalization_m": 25
+      },
+      "history": [
+        "QUEUED",
+        "RUNNING",
+        "SUCCEEDED"
+      ],
+      "exports": {
+        "csv": 69,
+        "geojson": 353906
+      },
+      "wall_seconds": 7.04
+    },
+    {
+      "operation": "vector-metrics",
+      "job_id": "webgis-a47986924d7e4103abddc0f963aa8434",
+      "trace_id": "add7b0b853c24f2e94e147bcd7186cba",
+      "metrics": {
+        "area_ha": 935603.221446,
+        "perimeter_m": 1152672.327
+      },
+      "quality": {
+        "area_crs": "EPSG:6933",
+        "area_unit": "ha",
+        "attributes": "pinned input layer IDs",
+        "execution_crs": "EPSG:6933",
+        "geometry_empty": false,
+        "perimeter_method": "WGS84 spheroid",
+        "display_generalization_m": 25
+      },
+      "history": [
+        "QUEUED",
+        "RUNNING",
+        "SUCCEEDED"
+      ],
+      "exports": {
+        "csv": 69,
+        "geojson": 353906
+      },
+      "wall_seconds": 4.08
+    },
+    {
+      "operation": "raster-clip",
+      "job_id": "webgis-27f5a7d034f54ac08d7ff348259ccd45",
+      "trace_id": "421fba9a288e42c0914266240245d064",
+      "metrics": {
+        "max_degC": 55.665195,
+        "min_degC": 22.985506,
+        "mean_degC": 37.095078,
+        "valid_pixels": 84430,
+        "excluded_pixels": 164728,
+        "valid_grid_area_ha": 7598.7,
+        "inside_pixels_on_input_grid": 249158,
+        "mean_reported_uncertainty_K": 2.794016
+      },
+      "quality": {
+        "nodata": -9999.0,
+        "sampling": "pixel_center",
+        "preview_crs": "OGC:CRS84",
+        "resolution_m": [
+          30.0,
+          30.0
+        ],
+        "execution_crs": "EPSG:32648",
+        "source_window": "BANTEN_NATIVE_GRID_WINDOW",
+        "preview_stride": 1,
+        "excluded_classes": [],
+        "independent_accuracy": "NOT_MEASURED",
+        "reference_consistency": "REFERENCE_NOT_DEFINED_FOR_SCOPE"
+      },
+      "history": [
+        "QUEUED",
+        "RUNNING",
+        "SUCCEEDED"
+      ],
+      "exports": {
+        "csv": 235,
+        "raster": 707153,
+        "preview": 74169
+      },
+      "wall_seconds": 4.92
+    }
+  ],
+  "negative": {
+    "unauthenticated_layers": 403,
+    "read_only_submit": 403,
+    "wrong_version": 422,
+    "reversed_years": 422,
+    "unauthenticated_result": 403,
+    "terminal_resume": 409,
+    "cancelled_result_absent": 404
+  },
+  "layers": 16,
+  "operations": 12,
+  "models": [
+    {
+      "id": "lcluc",
+      "label": "\ud1a0\uc9c0\ud53c\ubcf5 \ubcc0\ud654",
+      "status": "READY",
+      "reason": "Esri v003 \ub3d9\ub144 \uaca9\uc790 \ubc0f \ubc18\ud150 \uacbd\uacc4"
+    },
+    {
+      "id": "climate",
+      "label": "\uae30\ud6c4 \ub2e4\uc6b4\uc2a4\ucf00\uc77c\ub9c1",
+      "status": "BLOCKED",
+      "reason": "\uc2b9\uc778\ub41c \ubc18\ud150 \uc2dc\ub098\ub9ac\uc624 \uaca9\uc790\uc640 \ub2e8\uc704\u00b7\uae30\uac04 \uc99d\uac70 \ud544\uc694"
+    },
+    {
+      "id": "carbon",
+      "label": "\uc21c\ud0c4\uc18c \ubc1c\uc790\uad6d",
+      "status": "BLOCKED",
+      "reason": "\uc0b0\uc815\uacc4\uc218\u00b7\ub2e8\uc704\u00b7\uae30\uac04\uc774 \uace0\uc815\ub41c \uacb0\uacfc \ub808\uc774\uc5b4 \ud544\uc694"
+    },
+    {
+      "id": "biodiversity",
+      "label": "\uc0dd\ubb3c\ub2e4\uc591\uc131",
+      "status": "BLOCKED",
+      "reason": "\uc2b9\uc778\ub41c \ubcf4\ud638\uad6c\uc5ed\u00b7\uc11c\uc2dd\uc9c0 \ub808\uc774\uc5b4\uc640 \uacf5\uac1c \ubc94\uc704 \ud544\uc694"
+    },
+    {
+      "id": "coast",
+      "label": "\ud574\uc218\uba74 \uc0c1\uc2b9\u00b7\uc9c0\ubc18\uce68\ud558",
+      "status": "BLOCKED",
+      "reason": "\uc218\uc9c1 \uae30\uc900\uba74\uacfc \uc2dc\ub098\ub9ac\uc624\uac00 \uac80\uc99d\ub41c DEM\u00b7\uce68\ud558 \uacb0\uacfc \ud544\uc694"
+    },
+    {
+      "id": "flood",
+      "label": "\ud64d\uc218\u00b7\uac00\ubb44",
+      "status": "BLOCKED",
+      "reason": "\uc2b9\uc778\ub41c \uc704\ud5d8\ub3c4\u00b7\ub178\ucd9c \ub808\uc774\uc5b4 \ubc0f \uae30\uac04 \ud544\uc694"
+    },
+    {
+      "id": "wildfire",
+      "label": "\uc0b0\ubd88 \uc704\ud5d8",
+      "status": "BLOCKED",
+      "reason": "\uad00\uce21\u00b7\uc608\uce21\uc744 \uad6c\ubd84\ud558\ub294 \uc2b9\uc778\ub41c \uc704\ud5d8\ub3c4 \ub808\uc774\uc5b4 \ud544\uc694"
+    },
+    {
+      "id": "suitability",
+      "label": "\ud1a0\uc9c0\uc801\uc131\u00b7\uc218\uc6a9\ub825 / RDTR",
+      "status": "BLOCKED",
+      "reason": "\uc720\ud6a8\ud55c \uacf5\uc2dd RDTR/RTRW \uc6d0\ubcf8\uacfc \uac00\uc911\uce58\u00b7\uc81c\uc57d \uadfc\uac70 \ud544\uc694"
+    }
+  ],
+  "multilingual": "SAME_PINNED_PLAN",
+  "protected_overlay": {
+    "status": "BLOCKED",
+    "reason": "APPROVED_OVERLAY_LAYER_REQUIRED"
+  },
+  "cancelled_job_id": "webgis-22c72f1247ee41149cf834644f06aa33"
+}

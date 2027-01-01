@@ -15,6 +15,10 @@ RATE = compile(r"%|percent|persen|감소율|전이율|\brates?\b|\blaju\b")
 OTHER_UNIT = compile(r"\b(?:acres?|km\s*[²2]|m\s*[²2]|square kilometers?)\b|제곱킬로미터|제곱미터")
 COLLECTION = compile(r"(?:collection|koleksi|컬렉션|버전)\s*(\d(?:\.\d+)?)\b|\bv(\d\.\d+)\b")
 ESRI_VERSION = compile(r"\bv(\d{3})\b")
+OVERVIEW = compile(
+    r"토지피복\s*(?:의\s*)?(?:면적\s*)?(?:변화|추세)|(?:land[- ]cover) (?:area )?(?:change|trend)|"
+    r"(?:perubahan|tren) tutupan lahan"
+)
 DIRECTION = compile(r"(?:[- ]to[- ]|→|->|에서|에서부터|\bke\b|\bmenjadi\b|\binto\b)")
 OTHER_LOCATION = compile(r"jawa\s+(?:barat|timur|tengah)|west java|east java|central java|jakarta|serang|tangerang|cilegon|pandeglang|lebak|sumatra|sulawesi|kalimantan|자카르타|자바|수마트라|술라웨시|칼리만탄|세랑|탕에랑|\b(?:district|kabupaten|village|bbox)\b|군·시|구역별")
 REGION = compile(r"\bbanten\b|반텐|반튼")
@@ -63,7 +67,7 @@ class Intent:
     issue: str | None = None
 
 
-def parse_question(question):
+def parse_question(question, *, allow_overview=False):
     text = normalize("NFKC", question).casefold()
     years = tuple(dict.fromkeys(map(int, findall(r"(?<!\d)(?:19|20)\d{2}(?!\d)", text))))
     products = [name for name, pattern in PRODUCTS.items() if pattern.search(text)]
@@ -73,15 +77,20 @@ def parse_question(question):
     classes = tuple(dict.fromkeys(match.lastgroup for match in matches))
     directed = len(matches) == 2 and bool(DIRECTION.search(text[matches[0].end():matches[1].start()]))
     overlap, loss, transition, area = (pattern.search(text) for pattern in (OVERLAP, LOSS, TRANSITION, AREA))
+    overview = allow_overview and bool(OVERVIEW.search(text)) and not classes
     document = bool(DOC.search(text))
     amount = bool(AMOUNT.search(text))
-    if document and not (amount or (years and (overlap or loss or transition or area))):
+    if document and not (amount or (years and (overlap or loss or transition or area or overview))):
         return Intent("document", document=True)
     if overlap:
         metric = "overlap"
     elif (loss or (NET.search(text) and "forest" in classes and (area or transition))) and not directed:
         metric = "forest_net_change" if NET.search(text) else "forest_loss"
         classes = ("forest",)
+    elif overview and not directed:
+        metric = "overview"
+        if not products and region:
+            product = "esri"
     elif directed or transition:
         metric = "transition"
     elif area or amount:
@@ -98,7 +107,7 @@ def parse_question(question):
         issue = "PRODUCT_VERSION_NOT_READY"
     elif product == "esri" and any(version != "003" for version in ESRI_VERSION.findall(text)):
         issue = "PRODUCT_VERSION_NOT_READY"
-    elif RATE.search(text) or OTHER_UNIT.search(text):
+    elif (metric != "overview" and RATE.search(text)) or OTHER_UNIT.search(text):
         issue = "AREA_UNIT_REQUIRED"
     elif metric != "overlap" and product not in (None, "kemenhut", "sentinel-2", "landsat", "worldcover"):
         expected_years = 1 if metric == "area" else 2

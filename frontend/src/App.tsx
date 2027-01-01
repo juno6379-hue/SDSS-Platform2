@@ -14,6 +14,7 @@ import CommonResultReview from './CommonResultReview';
 import TemporalCompare from './TemporalCompare';
 import AgentCenter from './AgentCenter';
 import GeoQuery from './GeoQuery';
+import WebGISWorkspace, {SpatialHandoff} from './WebGISWorkspace';
 import DashboardReference, {DashboardCollectionEvidence} from './DashboardReference';
 import DataCatalogReference from './DataCatalogReference';
 import CatalogInsights from './CatalogInsights';
@@ -272,7 +273,7 @@ export default function App() {
       {step === 10 && <><DashboardCollectionEvidence/><details className="panel"><summary>기존 표본별 수집 재고</summary><CollectionStatus/></details></>}
       {step === 11 && organization && <section className="panel"><h2>기관 데이터 메타데이터·출처</h2><p>인증된 카탈로그에서 같은 등록 데이터와 계보를 조회합니다.</p><button onClick={()=>openCatalogInsight(28)}>기관 메타데이터 열기</button></section>}
       {step === 11 && !organization && <><section className="panel"><label>등록 데이터 검색<input value={catalogSearch} onChange={e=>setCatalogSearch(e.target.value)} placeholder="ID, 지역, 출처, 메타데이터 검색"/></label><p className="help">서버에서 조회한 등록 데이터의 메타데이터를 검색합니다.</p></section><ResourceList title="데이터 메타데이터·출처" data={resources.datasets===undefined?undefined:datasets.filter(row=>JSON.stringify(row).toLocaleLowerCase().includes(catalogSearch.toLocaleLowerCase()))} error={errors.datasets}/></>}
-      {step === 14 && <><MapView bbox={bbox} geometry={geometry} boundary={provinceGeometry} viewBounds={mapBounds}/><AnalysisReview initialSelected={activeAnalysis} analyses={analyses} onView={(geo,bounds)=>{setGeometry(geo);setProvinceGeometry(undefined);if(bounds){setBbox(bounds);setMapBounds(bounds);}}}/></>}
+      {step === 14 && <><WebGISWorkspace registry={catalogRegistry} resultId={route.spatial} preset={route.spatialPreset}/><details className="panel"><summary>기존 지도 및 분석 결과</summary><MapView bbox={bbox} geometry={geometry} boundary={provinceGeometry} viewBounds={mapBounds}/><AnalysisReview initialSelected={activeAnalysis} analyses={analyses} onView={(geo,bounds)=>{setGeometry(geo);setProvinceGeometry(undefined);if(bounds){setBbox(bounds);setMapBounds(bounds);}}}/></details></>}
       {(step === 15 || step === 16) && <GeoQuery initialKind={step === 15 ? 'execution' : 'evidence'} analyses={analyses} onAgentCenter={()=>navigate(9)} onReviewResult={id=>{setActiveAnalysis(id);navigate(14);}}/>}
       {currentMenu === 5 && (
         <>
@@ -308,7 +309,9 @@ export default function App() {
           )}
         </>
       )}
+      {step === 19 && route.spatial && <SpatialHandoff registry={catalogRegistry} resultId={route.spatial} mode="report"/>}
       {step === 19 && <AnalysisReview initialSelected={activeAnalysis} analyses={analyses} onView={(geo,bounds)=>{setGeometry(geo);if(bounds)setBbox(bounds);navigate(14);}}/>}
+      {step === 20 && route.spatial && <SpatialHandoff registry={catalogRegistry} resultId={route.spatial} mode="rdtr"/>}
       {step === 20 && <section className="panel"><span className="eyebrow">SPATIAL PLANNING</span><h2>RDTR 공간계획 검토</h2><p className="muted">지역 공간계획의 공식 경계·용도지역·정책 근거와 권한이 연결된 뒤 분석 결과를 중첩합니다.</p><p className="empty">공식 RDTR/RTRW 데이터와 검토·승인 API 미연결</p><div className="button-row"><button className="secondary" onClick={()=>navigate(14)}>분석 지도 보기</button><button disabled>계획 승인 API 미연결</button></div></section>}
       {step === 21 && <section className="panel"><h2>검토·승인 이력</h2><p className="empty">기관별 보고서 승인·전자서명 이력 API 미연결</p><button className="secondary" onClick={()=>navigate(17)}>모델의 실제 승인 근거 검토</button></section>}
       {step === COMMON_RESULT_STEP && <CommonResultReview/>}
@@ -323,7 +326,7 @@ export default function App() {
       {step >= 2 && step <= 5 && step !== 3 && <><Workflow key={step} index={step - 2} onJob={addJob} initialModelId={activeModel}/>{step === 2 && <ResourceList title="등록 데이터셋" data={resources.datasets} error={errors.datasets}/ >}{step === 5 && <><MapView bbox={bbox} geometry={geometry} boundary={provinceGeometry} viewBounds={mapBounds}/><AnalysisReview initialSelected={activeAnalysis} analyses={analyses} onView={(geo, bounds) => { setGeometry(geo); setProvinceGeometry(undefined); if (bounds) { setBbox(bounds); setMapBounds(bounds); } window.requestAnimationFrame(() => document.querySelector('.map-shell')?.scrollIntoView({behavior:'smooth'})); }}/></>}</>}
       {step === 9 && <AgentCenter tools={rows(resources.tools)} models={models} jobs={rows(resources.jobs)} onNavigate={navigate} onStandardLayer={(geo,bounds)=>{setGeometry(geo);setProvinceGeometry(undefined);if(bounds){setBbox(bounds);setMapBounds(bounds);}navigate(14);}}/>}
       {step === 8 && <TemporalCompare/>}
-      {step === 7 && <><GeoQuery analyses={analyses} onAgentCenter={() => navigate(9)} onReviewResult={id => {setActiveAnalysis(id);navigate(5);}}/><MapbiomasKnowledge/></>}
+      {step === 7 && <><SpatialHandoff registry={catalogRegistry} resultId={route.spatial||""} mode="geo"/><GeoQuery analyses={analyses} onAgentCenter={() => navigate(9)} onReviewResult={id => {setActiveAnalysis(id);navigate(5);}}/><MapbiomasKnowledge/></>}
       {(step === 1 || step === 25) && <section className="panel"><h2>카탈로그 제공처 및 연차별 수집</h2><label>STAC 제공처<select value={endpoint} onChange={e => setEndpoint(e.target.value)}><option value="planetary-computer">Microsoft Planetary Computer (기본)</option><option value="earth-search">Element 84 Earth Search</option></select></label><p className="muted">수집 기준: 2020~2025년, 동일 계절·동일 밴드, 첫 번째 그룹의 6개 주 × 6개 연차의 36개 셀입니다. 검색은 위의 기간 설정으로 실행하고 수집 계획과 실제 다운로드 결과를 구분해 확인하세요.</p><div className="button-row">{[2020, 2021, 2022, 2023, 2024, 2025].map(year => <button key={year} className="secondary" onClick={() => { setStartDate(`${year}-01-01`); setEndDate(`${year}-12-31`); }}>{year}년 기간 선택</button>)}</div><p className="help">연도 버튼은 조회 기간만 바꿉니다. 계절 비교 시 월·일을 동일하게 직접 조정하세요. 다운로드 진행 여부는 실제 작업 응답에서 확인합니다.</p></section>}
       {step === 5 && <JsonRequest title="2020~2025 연차별 시계열 분석" path="/timeseries" initial={{ model_id: '', images: [2020, 2021, 2022, 2023, 2024, 2025].map(year => ({ year, image_path: '', source: '', license: '', date: `${year}-01-01` })), output_id: 'indonesia-timeseries' }} help="배포 모델 ID와 6개 연차의 실제 영상 경로를 입력하세요. 동일 계절·밴드·AOI의 정렬된 영상이 필요합니다. 서버의 분류 결과와 인접 연차·2020년 기준 변화량만 표시합니다." onJob={addJob}/>}
 

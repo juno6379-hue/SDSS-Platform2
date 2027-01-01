@@ -37,6 +37,7 @@ from .model_releases import mount_model_releases
 from .operation_lineage import mount_operation_lineage
 from .pinned import LOCK_SHA256
 from .results import check_local, mount_results, registration_snapshot
+from .webgis_spatial import mount_webgis
 
 CCKP = "evidence/cckp_indonesia/"
 KLHK = "evidence/klhk_rag/"
@@ -104,6 +105,7 @@ def create_app(store=None, curated_index=None, *, result_registry=None, geollm_l
     mount_postprocess(app, store)
     mount_lcluc_annual(app, store)
     mount_operation_lineage(app)
+    mount_webgis(app)
     mount_collection(app, store)
 
     @app.get("/api/institution-sources")

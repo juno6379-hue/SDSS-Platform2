@@ -1,5 +1,9 @@
 # 이해자료 변경 이력
 
+## 반텐 WebGIS 공간분석 실증
+
+- 실제 PostGIS·GDAL 계산, 반텐 전이행렬과 Landsat 표본, GeoLLM·Reports 동일 결과 근거, 차단 자료를 설명에 추가했다. [WebGIS 설명](V42_WEBGIS_SPATIAL_ANALYSIS.md)
+
 ## 카탈로그 메뉴 연계
 
 - 대시보드와 목록·인사이트의 기관 인증 공유, 선택 자료의 계보·WebGIS 전달 범위를 반영했다. [설명과 동작](V42_BANTEN_DATAHUB_COLLECTION.md#카탈로그-메뉴-연계)

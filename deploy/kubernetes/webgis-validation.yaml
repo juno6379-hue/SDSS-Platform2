@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sdss-webgis-validation
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sdss-webgis-validation
+  template:
+    metadata:
+      labels:
+        app: sdss-webgis-validation
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: evidence-api
+          image: sdss-platform2-api:webgis-staging
+          imagePullPolicy: Never
+          envFrom:
+            - secretRef:
+                name: sdss-api-local
+            - secretRef:
+                name: sdss-webgis-validation-operator
+          env:
+            - name: SDSS_WEBGIS_EXECUTION_ENV
+              value: staging
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: api-temp
+              mountPath: /tmp
+          readinessProbe:
+            exec:
+              command: [python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8014/api/health', timeout=3)"]
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 3Gi
+        - name: react-web
+          image: sdss-platform2-web:webgis-layout
+          imagePullPolicy: Never
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: web-temp
+              mountPath: /tmp
+          readinessProbe:
+            exec:
+              command: [wget, -q, -O, /dev/null, "http://127.0.0.1:8080/api/health"]
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+      volumes:
+        - name: api-temp
+          emptyDir:
+            sizeLimit: 1Gi
+        - name: web-temp
+          emptyDir:
+            sizeLimit: 64Mi
