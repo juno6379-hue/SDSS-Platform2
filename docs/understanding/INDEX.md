@@ -1,5 +1,7 @@
 # SDSS-Platform2 v4.2 이해자료 색인
 
+[반텐 GEE 동일 장면·전역 공백 검증](V42_BANTEN_GEE_B3_B4.md) · B3 동일 장면 표본, B4 100m 전후 지도와 후속 Export 승인 조건.
+
 [반텐 WebGIS 공간분석](V42_WEBGIS_SPATIAL_ANALYSIS.md) · 실자료 지도, 동일 결과 ID, 독립 검증과 기관 공개 구분.
 
 [카탈로그 메뉴 연계](V42_BANTEN_DATAHUB_COLLECTION.md#카탈로그-메뉴-연계) · 기관 등록 목록과 동일 Dataset 검토, 검색·WebGIS 연결.

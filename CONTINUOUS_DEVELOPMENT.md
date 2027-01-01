@@ -1,5 +1,12 @@
 # SDSS-Platform2 지속 개발 원장
 
+## 반텐 B3 동일 장면과 B4 100m 전역 공백
+
+- VERIFIED_REAL. B3/GEE-12의 Sentinel‑2 2022년 동일 생산본은 공통 유효 15셀에서 6밴드 편향·RMSE 0, SCL 16/16이다. Landsat GEE-13은 동일 개정본 확인 뒤 원본 HTTP 403으로 픽셀 비교가 차단됐다.
+- VERIFIED_REAL. B4/GEE-17의 같은 One Map 100m 전역 감사에서 2021/2022/2025 유효 셀이 0/8,752/3개 증가했다. 세 연도 모두 유효 피복률 목표 80% 미달이며 기존 연차 반사도 합성 발행본은 교체하지 않았다.
+- VERIFIED_REAL. 기관 비공개 Result 4건의 자산 21개를 해시로 다시 확인했다. 5280의 카탈로그·LCLUC에서 세 연도 전후 지도·수치·GeoTIFF, B3 비교 및 기관 세션 격리를 클릭 재검증했다. [5280 검증 기록](evidence/gee/banten/b3-b4-browser-5280.json)
+- PLANNED. §4.2·§6.1의 2022년 첫 2창·4작업 1회 전송 상한은 4,897,064바이트다. GEE Export·GCS 실전 이관은 승인 대기다. [단계별 판정·API·UI 검증](docs/data/BANTEN_GEE_B3_B4_ACCEPTANCE.md)
+
 ## 반텐 GEE Processor와 모델 입력 검토
 
 - VERIFIED_REAL. 2022년 반텐 Sentinel‑2·Landsat의 기존 원천 표본으로 센서별 30m/100m 전처리 4건을 수행했다. 100m 공백 적격 8,752·349셀을 재현했고, Staging Data Lake 비공개 Result 4건의 산출물 152개를 해시로 확인했다. 5364의 기존 UI가 같은 Dataset·Job·Result를 읽으며 6대 모델 입력 Gate를 검증했다. [검수와 근거](docs/data/GEE_COLLECTOR_PROCESSOR_ACCEPTANCE.md)

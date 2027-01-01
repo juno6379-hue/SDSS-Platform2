@@ -1,0 +1,392 @@
+{
+  "schema": "sdss-banten-gee-b4-export-review/1",
+  "stage": "B4/GEE-17",
+  "status": "WAITING_APPROVAL",
+  "checked_at": "2027-01-01T18:58:58.145492+00:00",
+  "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+  "audit_grid": {
+    "crs": "EPSG:6933",
+    "affine": [
+      100,
+      0,
+      10140600,
+      0,
+      -100,
+      -739600
+    ],
+    "shape": [
+      1534,
+      1622
+    ]
+  },
+  "source_metadata_checked_at": "2027-01-01T18:54:18.929359+00:00",
+  "source_metadata_errors": [],
+  "source_shortlist_sha256": "00409e8df1b07d7dd4f5ac684f2a603f3730b1b053e30fb13798f0cb19611aea",
+  "external_tasks": 0,
+  "pixel_payload_bytes": 0,
+  "annual_composites_modified": false,
+  "scenes_exported": 0,
+  "cloud_screening_scope": "WHOLE_SCENE_METADATA_ONLY_LOCAL_PIXEL_QC_PENDING",
+  "clear_cell_prediction": null,
+  "cost_estimate": null,
+  "pilot_and_regional_plans_are_alternatives": true,
+  "approval_gates": [
+    "EXPLICIT_PLAN_REVISION_AND_EXPIRY",
+    "PROVIDER_PROJECT_QUOTA_AND_COST_APPROVED",
+    "RIGHTS_AND_ONEMAP_EXPORT_SCOPE_APPROVED",
+    "STAGING_GCS_PREFIX_AND_SERVICE_IAM_APPROVED",
+    "APPROVED_WORKER_LIMITS_VERIFIED"
+  ],
+  "rows": [
+    {
+      "year": 2022,
+      "audit": {
+        "baseline_sha256": "85ab445ca83e7a27368fc0f3ba8c4d588d7a45d4d5a4105856eb9482231ad553",
+        "baseline_clear_cells": 559705,
+        "measured_after_sha256": "65f9557349db549ed377a7708864c9acd28501ec003f64c1d8e102f36b9cf150",
+        "aoi_cells": 935591,
+        "measured_clear_cells": 568457,
+        "residual_gap_cells": 367134,
+        "minimum_additional_clear_cells_for_80pct": 180016
+      },
+      "prior_processor_manifest_sha256": "bff5d79aa63668b3396e81bfb058aa766d093d7d9a30c726d4a62acfff2b4f09",
+      "prior_same_scene_checked_cells": 9216,
+      "source_candidate_count": 10,
+      "source_selection_scope": "EXISTING_JULY_SEPTEMBER_PINNED_CANDIDATES_ONLY",
+      "pilot": {
+        "windows": 2,
+        "tasks": 4,
+        "output_pixels": 37028,
+        "uncompressed_bytes": 562208,
+        "recommended_single_attempt_byte_cap": 4897064,
+        "recommended_byte_cap_with_one_complete_retry": 9794128,
+        "potential_unique_audit_gap_cells": 288,
+        "review_window_pins": [
+          "5983e3339f9a3d7b588d5c8f9b46487cca7d3b46c1b86af333adfae0759b70b2",
+          "9ff194159dca1fcc1518d8633fbd0a6323518bb4884fcf617bc8f8321120e949"
+        ],
+        "public_assets": [
+          "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20220708T025541_20220708T031928_T48MXU"
+        ]
+      },
+      "target_at_100pct_hypothetical_clear": {
+        "windows": 220,
+        "tasks": 440,
+        "output_pixels": 25621101,
+        "uncompressed_bytes": 389349300,
+        "recommended_single_attempt_byte_cap": 948060065,
+        "recommended_byte_cap_with_one_complete_retry": 1896120130,
+        "potential_unique_audit_gap_cells": 180435,
+        "can_reach_threshold_by_footprint_only": true,
+        "regional_batch_totals": [
+          {
+            "windows": 16,
+            "tasks": 32,
+            "output_pixels": 3572164,
+            "uncompressed_bytes": 54286536,
+            "recommended_single_attempt_byte_cap": 101412602,
+            "recommended_byte_cap_with_one_complete_retry": 202825204,
+            "potential_unique_audit_gap_cells": 28266
+          },
+          {
+            "windows": 16,
+            "tasks": 32,
+            "output_pixels": 1146825,
+            "uncompressed_bytes": 17427556,
+            "recommended_single_attempt_byte_cap": 55338877,
+            "recommended_byte_cap_with_one_complete_retry": 110677754,
+            "potential_unique_audit_gap_cells": 9019
+          },
+          {
+            "windows": 16,
+            "tasks": 32,
+            "output_pixels": 932577,
+            "uncompressed_bytes": 14169620,
+            "recommended_single_attempt_byte_cap": 51266457,
+            "recommended_byte_cap_with_one_complete_retry": 102532914,
+            "potential_unique_audit_gap_cells": 7306
+          },
+          {
+            "windows": 16,
+            "tasks": 32,
+            "output_pixels": 983736,
+            "uncompressed_bytes": 14948168,
+            "recommended_single_attempt_byte_cap": 52239642,
+            "recommended_byte_cap_with_one_complete_retry": 104479284,
+            "potential_unique_audit_gap_cells": 7683
+          },
+          {
+            "windows": 16,
+            "tasks": 32,
+            "output_pixels": 380970,
+            "uncompressed_bytes": 5786760,
+            "recommended_single_attempt_byte_cap": 40787882,
+            "recommended_byte_cap_with_one_complete_retry": 81575764,
+            "potential_unique_audit_gap_cells": 2962
+          },
+          {
+            "windows": 16,
+            "tasks": 32,
+            "output_pixels": 1797495,
+            "uncompressed_bytes": 27315864,
+            "recommended_single_attempt_byte_cap": 67699262,
+            "recommended_byte_cap_with_one_complete_retry": 135398524,
+            "potential_unique_audit_gap_cells": 13817
+          },
+          {
+            "windows": 16,
+            "tasks": 32,
+            "output_pixels": 2098286,
+            "uncompressed_bytes": 31885956,
+            "recommended_single_attempt_byte_cap": 73411877,
+            "recommended_byte_cap_with_one_complete_retry": 146823754,
+            "potential_unique_audit_gap_cells": 15853
+          },
+          {
+            "windows": 16,
+            "tasks": 32,
+            "output_pixels": 2637372,
+            "uncompressed_bytes": 40080032,
+            "recommended_single_attempt_byte_cap": 83654472,
+            "recommended_byte_cap_with_one_complete_retry": 167308944,
+            "potential_unique_audit_gap_cells": 19390
+          },
+          {
+            "windows": 16,
+            "tasks": 32,
+            "output_pixels": 2804752,
+            "uncompressed_bytes": 42623636,
+            "recommended_single_attempt_byte_cap": 86833977,
+            "recommended_byte_cap_with_one_complete_retry": 173667954,
+            "potential_unique_audit_gap_cells": 19815
+          },
+          {
+            "windows": 16,
+            "tasks": 32,
+            "output_pixels": 974082,
+            "uncompressed_bytes": 14800100,
+            "recommended_single_attempt_byte_cap": 52054557,
+            "recommended_byte_cap_with_one_complete_retry": 104109114,
+            "potential_unique_audit_gap_cells": 6559
+          },
+          {
+            "windows": 16,
+            "tasks": 32,
+            "output_pixels": 1503436,
+            "uncompressed_bytes": 22847028,
+            "recommended_single_attempt_byte_cap": 62113217,
+            "recommended_byte_cap_with_one_complete_retry": 124226434,
+            "potential_unique_audit_gap_cells": 9710
+          },
+          {
+            "windows": 16,
+            "tasks": 32,
+            "output_pixels": 2564267,
+            "uncompressed_bytes": 38969100,
+            "recommended_single_attempt_byte_cap": 82265807,
+            "recommended_byte_cap_with_one_complete_retry": 164531614,
+            "potential_unique_audit_gap_cells": 15909
+          },
+          {
+            "windows": 16,
+            "tasks": 32,
+            "output_pixels": 2209904,
+            "uncompressed_bytes": 33583284,
+            "recommended_single_attempt_byte_cap": 75533537,
+            "recommended_byte_cap_with_one_complete_retry": 151067074,
+            "potential_unique_audit_gap_cells": 12775
+          },
+          {
+            "windows": 12,
+            "tasks": 24,
+            "output_pixels": 2015235,
+            "uncompressed_bytes": 30625660,
+            "recommended_single_attempt_byte_cap": 63447899,
+            "recommended_byte_cap_with_one_complete_retry": 126895798,
+            "potential_unique_audit_gap_cells": 11371
+          }
+        ]
+      },
+      "all_eligible_disjoint_windows": {
+        "windows": 815,
+        "tasks": 1630,
+        "output_pixels": 102859960,
+        "uncompressed_bytes": 1563106532,
+        "recommended_single_attempt_byte_cap": 3663062045,
+        "recommended_byte_cap_with_one_complete_retry": 7326124090,
+        "potential_unique_audit_gap_cells": 344056
+      },
+      "gap_cells_outside_eligible_disjoint_windows": 23078
+    },
+    {
+      "year": 2021,
+      "audit": {
+        "baseline_sha256": "e774b397d80b8369d9cc55498442c2683d7871e45848d8fded4f75d663ba2c8a",
+        "baseline_clear_cells": 701173,
+        "measured_after_sha256": "eb7694a02c8275b3982d60d61ce074a1fa3aac74fbef17e7b033ee9fc3d8be80",
+        "aoi_cells": 935591,
+        "measured_clear_cells": 701173,
+        "residual_gap_cells": 234418,
+        "minimum_additional_clear_cells_for_80pct": 47300
+      },
+      "prior_processor_manifest_sha256": null,
+      "prior_same_scene_checked_cells": 0,
+      "source_candidate_count": 10,
+      "source_selection_scope": "EXISTING_JULY_SEPTEMBER_PINNED_CANDIDATES_ONLY",
+      "pilot": {
+        "windows": 2,
+        "tasks": 4,
+        "output_pixels": 36922,
+        "uncompressed_bytes": 560512,
+        "recommended_single_attempt_byte_cap": 4894944,
+        "recommended_byte_cap_with_one_complete_retry": 9789888,
+        "potential_unique_audit_gap_cells": 288,
+        "review_window_pins": [
+          "0ddbdbbad094e4662736542ee284b8d78cc3aa5d2c422cc1bb14caa5b95af172",
+          "09e8d680cd7bfbeb8f55667b3fc60770a99892b0d33a0412f43012eaef46c1a6"
+        ],
+        "public_assets": [
+          "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20210703T025551_20210703T030950_T48MXU"
+        ]
+      },
+      "target_at_100pct_hypothetical_clear": {
+        "windows": 72,
+        "tasks": 144,
+        "output_pixels": 6367503,
+        "uncompressed_bytes": 96758976,
+        "recommended_single_attempt_byte_cap": 271943664,
+        "recommended_byte_cap_with_one_complete_retry": 543887328,
+        "potential_unique_audit_gap_cells": 47358,
+        "can_reach_threshold_by_footprint_only": true,
+        "regional_batch_totals": [
+          {
+            "windows": 16,
+            "tasks": 32,
+            "output_pixels": 964649,
+            "uncompressed_bytes": 14657568,
+            "recommended_single_attempt_byte_cap": 51876392,
+            "recommended_byte_cap_with_one_complete_retry": 103752784,
+            "potential_unique_audit_gap_cells": 7584
+          },
+          {
+            "windows": 16,
+            "tasks": 32,
+            "output_pixels": 1146984,
+            "uncompressed_bytes": 17428160,
+            "recommended_single_attempt_byte_cap": 55339632,
+            "recommended_byte_cap_with_one_complete_retry": 110679264,
+            "potential_unique_audit_gap_cells": 8830
+          },
+          {
+            "windows": 16,
+            "tasks": 32,
+            "output_pixels": 1634032,
+            "uncompressed_bytes": 24831920,
+            "recommended_single_attempt_byte_cap": 64594332,
+            "recommended_byte_cap_with_one_complete_retry": 129188664,
+            "potential_unique_audit_gap_cells": 12262
+          },
+          {
+            "windows": 16,
+            "tasks": 32,
+            "output_pixels": 1815466,
+            "uncompressed_bytes": 27588224,
+            "recommended_single_attempt_byte_cap": 68039712,
+            "recommended_byte_cap_with_one_complete_retry": 136079424,
+            "potential_unique_audit_gap_cells": 13048
+          },
+          {
+            "windows": 8,
+            "tasks": 16,
+            "output_pixels": 806372,
+            "uncompressed_bytes": 12253104,
+            "recommended_single_attempt_byte_cap": 32093596,
+            "recommended_byte_cap_with_one_complete_retry": 64187192,
+            "potential_unique_audit_gap_cells": 5634
+          }
+        ]
+      },
+      "all_eligible_disjoint_windows": {
+        "windows": 795,
+        "tasks": 1590,
+        "output_pixels": 102938805,
+        "uncompressed_bytes": 1564311112,
+        "recommended_single_attempt_byte_cap": 3622624730,
+        "recommended_byte_cap_with_one_complete_retry": 7245249460,
+        "potential_unique_audit_gap_cells": 220785
+      },
+      "gap_cells_outside_eligible_disjoint_windows": 13633
+    },
+    {
+      "year": 2025,
+      "audit": {
+        "baseline_sha256": "795c3aedb3c6cbe83054f9cd0d3568cdcc854cc9b52ffdb45d7de32b85ad1c3c",
+        "baseline_clear_cells": 741715,
+        "measured_after_sha256": "cc96cad8f347d341dc7fbffeb64b95c015780ede05f0df359963ed383f36e8dc",
+        "aoi_cells": 935591,
+        "measured_clear_cells": 741718,
+        "residual_gap_cells": 193873,
+        "minimum_additional_clear_cells_for_80pct": 6755
+      },
+      "prior_processor_manifest_sha256": null,
+      "prior_same_scene_checked_cells": 0,
+      "source_candidate_count": 11,
+      "source_selection_scope": "EXISTING_JULY_SEPTEMBER_PINNED_CANDIDATES_ONLY",
+      "pilot": {
+        "windows": 2,
+        "tasks": 4,
+        "output_pixels": 36819,
+        "uncompressed_bytes": 559144,
+        "recommended_single_attempt_byte_cap": 4893234,
+        "recommended_byte_cap_with_one_complete_retry": 9786468,
+        "potential_unique_audit_gap_cells": 288,
+        "review_window_pins": [
+          "da43db16c71eb05b7243a06e680c43b09c4ef9cf9b5f1f8f3232e83a81d20405",
+          "77dc653de49d45004773ccd41c40cf43a15e4b9b5dd29710abfb30acf474a8b3"
+        ],
+        "public_assets": [
+          "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20250702T025611_20250702T031216_T48MXU"
+        ]
+      },
+      "target_at_100pct_hypothetical_clear": {
+        "windows": 13,
+        "tasks": 26,
+        "output_pixels": 1032654,
+        "uncompressed_bytes": 15691560,
+        "recommended_single_attempt_byte_cap": 46877426,
+        "recommended_byte_cap_with_one_complete_retry": 93754852,
+        "potential_unique_audit_gap_cells": 8007,
+        "can_reach_threshold_by_footprint_only": true,
+        "regional_batch_totals": [
+          {
+            "windows": 13,
+            "tasks": 26,
+            "output_pixels": 1032654,
+            "uncompressed_bytes": 15691560,
+            "recommended_single_attempt_byte_cap": 46877426,
+            "recommended_byte_cap_with_one_complete_retry": 93754852,
+            "potential_unique_audit_gap_cells": 8007
+          }
+        ]
+      },
+      "all_eligible_disjoint_windows": {
+        "windows": 547,
+        "tasks": 1094,
+        "output_pixels": 81481314,
+        "uncompressed_bytes": 1238245876,
+        "recommended_single_attempt_byte_cap": 2694949489,
+        "recommended_byte_cap_with_one_complete_retry": 5389898978,
+        "potential_unique_audit_gap_cells": 183944
+      },
+      "gap_cells_outside_eligible_disjoint_windows": 9929
+    }
+  ],
+  "review_scope_sha256": "3539f92bc3f187a7e1adf00b26c2e5192c06f1f05793be2a8c4c0d4ea0daced2",
+  "source_metadata_returned": 31,
+  "exact_window_coordinates_and_pixels_published": false,
+  "existing_export_cli_dry_run": {
+    "validated_pilot_windows": 6,
+    "payload_sizes_match": true,
+    "remote_call_or_approval_performed": false
+  }
+}

@@ -1953,6 +1953,7 @@ export default function ModelAnalysisWorkspace({
   onNavigate,
   tools,
   children,
+  coverageAudit,
 }: {
   agentId: string;
   tab: string;
@@ -1961,6 +1962,7 @@ export default function ModelAnalysisWorkspace({
   onNavigate: (step: number) => void;
   tools: EvidenceRecord[];
   children: ReactNode;
+  coverageAudit?: ReactNode;
 }) {
   const cfg = configs[agentId] || configs.lcluc;
   const [drafts, setDrafts] = useState<Record<string, Record<string, string>>>(() => {
@@ -2743,6 +2745,7 @@ export default function ModelAnalysisWorkspace({
         </div>}
       </div>
 
+      {isLcluc && isBantenProvince && sentinel.active && coverageAudit}
       {/* 하단 4개 카드 그리드 */}
       {regionalOpticalSensor ? null : sentinel.active ? <div className="mw-bottom-grid mw-sentinel-results-grid">
         {sentinelCard('matrix')}

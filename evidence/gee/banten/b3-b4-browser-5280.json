@@ -1,0 +1,27 @@
+{
+  "checked_at": "2027-01-01T19:17:08.883767+00:00",
+  "port": 5280,
+  "scope": "PRIVATE_STAGING",
+  "catalog_six_kpis": true,
+  "unauthenticated_reads_denied": true,
+  "session_reload_cleared": true,
+  "year_switches": [
+    2021,
+    2022,
+    2025
+  ],
+  "map_before_and_after_each_year": true,
+  "existing_lcluc_sentinel2_card": true,
+  "downloads_sha256_matched": true,
+  "all_artifact_hashes_http_rechecked": true,
+  "identity_lineage_readback": true,
+  "viewports": [
+    1366,
+    390
+  ],
+  "same_scene_b3_real_report": {
+    "joint_clear_cells": 15,
+    "joint_scl_exact_cells": 16,
+    "bands": 6
+  }
+}

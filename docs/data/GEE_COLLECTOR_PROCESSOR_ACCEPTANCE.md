@@ -1,5 +1,7 @@
 # 반텐 GEE Collector·Processor·GeoAI 검수
 
+후속 B3 동일 장면 검증과 B4 전역 공백 전후 결과는 [반텐 GEE B3·B4 수용시험](BANTEN_GEE_B3_B4_ACCEPTANCE.md)에 기록했다. 아래는 시작 커밋 `77c912f`에서 진행한 초기 Processor 검수다.
+
 기준 브랜치는 `codex/banten-datahub-collection-v2`이며 시작 커밋은 `77c912f`다. 작업 요구사항은 `SDSS_GEE_Collector_Processor_GeoAI_Codex_Prompt.md`의 제품·처리·입고·모델·인수시험 절을 적용했다. 기존 5280은 반텐 자료의 메뉴 연동 화면을 제공한다. Processor·저장소 시험은 5364와 격리 Kubernetes에서 수행한다.
 
 ## 실제 처리와 승인 범위

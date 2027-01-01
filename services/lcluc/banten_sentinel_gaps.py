@@ -69,7 +69,7 @@ def west_supplement(root, year, polygon, grid, inside, physical, clear):
         if any(source["assets"][name]["uri"] != item["assets"][name]["href"] for name in WEST_NAMES):
             raise ValueError("WEST_JAVA_ASSET_IDENTITY_MISMATCH")
         with ExitStack() as stack:
-            _, footprint_pixels, qa = sample_stack(stack, {"assets": assets}, grid, "sentinel-2", S2)
+            _, footprint_pixels, qa = sample_stack(stack, {"assets": assets}, grid, "sentinel-2", S2, root=root)
         eligible = inside & footprint_pixels & qa
         gain = int((eligible & ~clear).sum())
         physical |= inside & footprint_pixels

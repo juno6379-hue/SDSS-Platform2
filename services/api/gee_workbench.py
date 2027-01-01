@@ -16,6 +16,7 @@ from services.datahub.gee_workflow import (
 )
 from services.storage.dataset_catalog import catalog_snapshot
 
+from .banten_gap_review import mount_banten_gap_review
 from .operation_lineage import _connection_errors, _principal
 from .results import check_local
 
@@ -52,6 +53,8 @@ def evaluate(model_id, rows, region, start, end):
 
 
 def mount_gee_workbench(app):
+    mount_banten_gap_review(app)
+
     @app.get("/api/v1/datahub/gee/recipes")
     def recipes(request: Request):
         check_local(request)

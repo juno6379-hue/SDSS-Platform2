@@ -1,0 +1,562 @@
+{
+  "boundary_pin": {
+    "bytes": 5255501,
+    "sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423"
+  },
+  "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+  "checked_at": "2027-01-01T18:58:57.800835+00:00",
+  "composite_updated": false,
+  "gee_export_tasks_submitted": 0,
+  "independent_accuracy": null,
+  "legend": {
+    "0": "OUTSIDE",
+    "1": "CLEAR_BOTH",
+    "2": "QA_GAP_RECOVERED",
+    "3": "REMAINING_QA_GAP",
+    "4": "REMAINING_NO_PHYSICAL_SUPPORT",
+    "5": "NO_SUPPORT_RECOVERED_CLEAR",
+    "6": "NO_SUPPORT_RECOVERED_PHYSICAL_ONLY"
+  },
+  "pixel_download_bytes": 0,
+  "qa_gap_definition": "Coverage exists, but no same-year eligible observation in the audit input set.",
+  "quality_definition": "Six optical bands and same-date native SCL prior to support-grid sampling.",
+  "region": "banten",
+  "schema": "sdss-banten-gee-b4-audit/1",
+  "scope": "ANNUAL_COVERAGE_SUPPORT_AUDIT",
+  "sensor": "sentinel-2",
+  "verified_against_official_boundary": true,
+  "years": [
+    {
+      "after": {
+        "gap_cells": 234418,
+        "meets_annual_coverage_gate": false,
+        "no_physical_cells": 0,
+        "physical_cells": 935591,
+        "physical_fraction": 1.0,
+        "qa_gap_cells": 234418,
+        "valid_cells": 701173,
+        "valid_fraction": 0.7494439343687573
+      },
+      "aoi_cells": 935591,
+      "baseline": {
+        "report_pin": {
+          "bytes": 11069,
+          "sha256": "d2890c38b32334b88d8c73bb683afdf9a04b0bcb161061cc1e49fa2952b79e53"
+        },
+        "support_pin": {
+          "bytes": 154759,
+          "sha256": "6d45ec71a5f0cb9ec8522ddbd962a7dc61ee79a4f9904ebe4b594a627e9f56ee"
+        },
+        "upstream_scene_count": 5,
+        "upstream_scenes": [
+          {
+            "acquired_at": "2021-10-09T03:29:56.763000Z",
+            "scene": "S2B_48MWT_20211009_0_L2A",
+            "scene_receipt_sha256": "29eaa3964279a0e77486257fc30aaea77f9eaaa39ecc4daa8d2a27152ceba504"
+          },
+          {
+            "acquired_at": "2021-10-16T03:20:02.570000Z",
+            "scene": "S2B_48MWT_20211016_0_L2A",
+            "scene_receipt_sha256": "d8f4aca1ee94971e69020fafbc11c63aecb7c63300cd1265e97ec29b62155837"
+          },
+          {
+            "acquired_at": "2021-10-16T03:19:47.912000Z",
+            "scene": "S2B_48MWU_20211016_0_L2A",
+            "scene_receipt_sha256": "4a7d32006b97b885fcc7734c1e9545dcb5e18340ca0ce3338027f8a5ee069438"
+          },
+          {
+            "acquired_at": "2021-10-16T03:19:59.274000Z",
+            "scene": "S2B_48MXT_20211016_0_L2A",
+            "scene_receipt_sha256": "abf4a00e331865067c13c75ac59a8d5c9d4b2637dc914941c6f5a9b20ec2a9b7"
+          },
+          {
+            "acquired_at": "2021-10-16T03:19:44.878000Z",
+            "scene": "S2B_48MXU_20211016_0_L2A",
+            "scene_receipt_sha256": "63cbe05f2a877cc850bc753d64adeba46c7e3e26fab624eadd6a51197c236c2e"
+          }
+        ]
+      },
+      "before": {
+        "gap_cells": 234418,
+        "meets_annual_coverage_gate": false,
+        "no_physical_cells": 0,
+        "physical_cells": 935591,
+        "physical_fraction": 1.0,
+        "qa_gap_cells": 234418,
+        "valid_cells": 701173,
+        "valid_fraction": 0.7494439343687573
+      },
+      "coverage_pin": {
+        "bytes": 83221,
+        "sha256": "eb7694a02c8275b3982d60d61ce074a1fa3aac74fbef17e7b033ee9fc3d8be80"
+      },
+      "gee_augmentation": null,
+      "grid": {
+        "affine": [
+          100.0,
+          0.0,
+          10140600.0,
+          0.0,
+          -100.0,
+          -739600.0
+        ],
+        "bounds": [
+          10140600.0,
+          -893000.0,
+          10302800.0,
+          -739600.0
+        ],
+        "crs": "EPSG:6933",
+        "height": 1534,
+        "pixel_m": 100,
+        "width": 1622
+      },
+      "held_stac_window_audit": null,
+      "needed_valid_cells_for_80_pct": 47300,
+      "new_valid_cells": 0,
+      "transition_counts": {
+        "0": 1552557,
+        "1": 701173,
+        "2": 0,
+        "3": 234418,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "west_java_held_audit": {
+        "archive_receipt_pin": {
+          "bytes": 3048,
+          "sha256": "1b84aaa5fb06da77ca1f3d3d2d40b91c4d4d0bc3735687b5400e160dd0a3544c"
+        },
+        "audited_complete_scenes": 11,
+        "overlapping_scenes": []
+      },
+      "year": 2021,
+      "coverage_asset": "2021/coverage-100m.tif"
+    },
+    {
+      "after": {
+        "gap_cells": 367134,
+        "meets_annual_coverage_gate": false,
+        "no_physical_cells": 4,
+        "physical_cells": 935587,
+        "physical_fraction": 0.9999957246275349,
+        "qa_gap_cells": 367130,
+        "valid_cells": 568457,
+        "valid_fraction": 0.6075913513490403
+      },
+      "aoi_cells": 935591,
+      "baseline": {
+        "report_pin": {
+          "bytes": 15179,
+          "sha256": "a84c7f0134114e66346bc190deec099713f4442a2caffacbf007cd8c11d8f199"
+        },
+        "support_pin": {
+          "bytes": 150435,
+          "sha256": "c6739cdbefd6a07c9e4f231012bdd8b5f539ac1664dc7ebd2afa583e8cd90030"
+        },
+        "upstream_scene_count": 7,
+        "upstream_scenes": [
+          {
+            "acquired_at": "2022-08-17T03:20:13.792000Z",
+            "scene": "S2A_48MWT_20220817_0_L2A",
+            "scene_receipt_sha256": "5faac9ff637f94f747d28bb3cdcf67d22c8a70253075aec54875bd3ccbf1b732"
+          },
+          {
+            "acquired_at": "2022-08-25T03:29:56.229000Z",
+            "scene": "S2B_48MWT_20220825_0_L2A",
+            "scene_receipt_sha256": "57fdff76afc96519b7c096a6a037fc3159a51910f999e313684c903f1d44fa37"
+          },
+          {
+            "acquired_at": "2022-10-01T03:19:44.243000Z",
+            "scene": "S2B_48MWU_20221001_0_L2A",
+            "scene_receipt_sha256": "deac3cad1dc3e12085c2eb783ad64b1312b4973febb08dbbe34a886b08c53b69"
+          },
+          {
+            "acquired_at": "2022-10-01T03:19:50.779000Z",
+            "scene": "S2B_48MWU_20221001_1_L2A",
+            "scene_receipt_sha256": "5b77743daa10d48781ee84c501e4b7708fc2a824590eca70969b539022a3321f"
+          },
+          {
+            "acquired_at": "2022-09-11T03:19:59.971000Z",
+            "scene": "S2B_48MXT_20220911_0_L2A",
+            "scene_receipt_sha256": "5cf57dd2eac80ee99d7806aa61a89e5b9054a69ed2906eb31dd148d236145bdf"
+          },
+          {
+            "acquired_at": "2022-10-01T03:19:49.243000Z",
+            "scene": "S2B_48MXU_20221001_0_L2A",
+            "scene_receipt_sha256": "159f8ff7f1d6707a1372916da03e086931e88ce33c1f41fe133a24c51b057831"
+          },
+          {
+            "acquired_at": "2022-10-01T03:19:42.485000Z",
+            "scene": "S2B_48MXU_20221001_1_L2A",
+            "scene_receipt_sha256": "61e6abb0f54370b6536e7ce47660fa56c93cb6cdb32f0f74c32d17dc122ea64e"
+          }
+        ]
+      },
+      "before": {
+        "gap_cells": 375886,
+        "meets_annual_coverage_gate": false,
+        "no_physical_cells": 4,
+        "physical_cells": 935587,
+        "physical_fraction": 0.9999957246275349,
+        "qa_gap_cells": 375882,
+        "valid_cells": 559705,
+        "valid_fraction": 0.5982368363953907
+      },
+      "coverage_pin": {
+        "bytes": 68641,
+        "sha256": "65f9557349db549ed377a7708864c9acd28501ec003f64c1d8e102f36b9cf150"
+      },
+      "gee_augmentation": {
+        "processor_manifest_pin": {
+          "bytes": 12048,
+          "sha256": "bff5d79aa63668b3396e81bfb058aa766d093d7d9a30c726d4a62acfff2b4f09"
+        },
+        "processor_receipt_pin": {
+          "bytes": 1217,
+          "sha256": "f25a67847421d51a2da9e4622dba86eb05b35a12a6f4c6501bd23b0b9a2bddf6"
+        },
+        "source_receipt_pin": {
+          "bytes": 12447,
+          "sha256": "627fb8c06da4e0563bf5e13925aa9a5244f1a646f1b532a6993fde5df0b20353"
+        },
+        "tiles": [
+          {
+            "acquired_at": "2022-07-03T03:19:48.635000+00:00",
+            "native_scl_pin": {
+              "bytes": 7066,
+              "sha256": "b75d7c18bf86b741d6c9bcc0b1927cbb07c526151d82634982275ff49be5f9f6"
+            },
+            "new_physical_cells": 0,
+            "new_valid_cells": 2252,
+            "scene": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20220703T025529_20220703T031001_T48MXU",
+            "source_revision": "2027-01-01T16:19:24.572844Z",
+            "support_pin": {
+              "bytes": 1394,
+              "sha256": "06db20b510b5971ebc49893b0f98a68771b6d2ebfe6f597d2ed751669bd68573"
+            },
+            "tile": "scene-01"
+          },
+          {
+            "acquired_at": "2022-07-03T03:19:48.635000+00:00",
+            "native_scl_pin": {
+              "bytes": 8974,
+              "sha256": "8e04c28bb02979d764bea4bc6fc36ac44e09c942f4626c0bfac61e03a79828d0"
+            },
+            "new_physical_cells": 0,
+            "new_valid_cells": 2206,
+            "scene": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20220703T025529_20220703T031001_T48MXU",
+            "source_revision": "2027-01-01T16:19:24.572844Z",
+            "support_pin": {
+              "bytes": 1469,
+              "sha256": "1f4b347de5c9b31ae40f9b5365837452373c43ec43d74203435dace0cce3cd32"
+            },
+            "tile": "scene-02"
+          },
+          {
+            "acquired_at": "2022-07-03T03:19:48.635000+00:00",
+            "native_scl_pin": {
+              "bytes": 11518,
+              "sha256": "3d57a699265c3cb58ac961862f98643dd80886e667abcce19606ddf662a0d99f"
+            },
+            "new_physical_cells": 0,
+            "new_valid_cells": 2166,
+            "scene": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20220703T025529_20220703T031001_T48MXU",
+            "source_revision": "2027-01-01T16:19:24.572844Z",
+            "support_pin": {
+              "bytes": 1423,
+              "sha256": "b387fc7fa0d0d24e2ea6a015846e34b7b3a889827be971ec3b3587f5fcae257a"
+            },
+            "tile": "scene-03"
+          },
+          {
+            "acquired_at": "2022-07-03T03:19:48.635000+00:00",
+            "native_scl_pin": {
+              "bytes": 9886,
+              "sha256": "0b8cf7c5355a96d8a2a022b788278f14332dd0ccb58b2f6c3a8c5c9deab46161"
+            },
+            "new_physical_cells": 0,
+            "new_valid_cells": 2128,
+            "scene": "projects/earthengine-public/assets/COPERNICUS/S2_SR_HARMONIZED/20220703T025529_20220703T031001_T48MXU",
+            "source_revision": "2027-01-01T16:19:24.572844Z",
+            "support_pin": {
+              "bytes": 1485,
+              "sha256": "fd465fda4aace1aba6afba1e7588d6abdf2b0cd905296628c475c549f9657bfa"
+            },
+            "tile": "scene-04"
+          }
+        ]
+      },
+      "grid": {
+        "affine": [
+          100.0,
+          0.0,
+          10140600.0,
+          0.0,
+          -100.0,
+          -739600.0
+        ],
+        "bounds": [
+          10140600.0,
+          -893000.0,
+          10302800.0,
+          -739600.0
+        ],
+        "crs": "EPSG:6933",
+        "height": 1534,
+        "pixel_m": 100,
+        "width": 1622
+      },
+      "held_stac_window_audit": null,
+      "needed_valid_cells_for_80_pct": 180016,
+      "new_valid_cells": 8752,
+      "transition_counts": {
+        "0": 1552557,
+        "1": 559705,
+        "2": 8752,
+        "3": 367130,
+        "4": 4,
+        "5": 0,
+        "6": 0
+      },
+      "west_java_held_audit": {
+        "archive_receipt_pin": {
+          "bytes": 3048,
+          "sha256": "e03cefb9806ccc46b069d0aeeed5de160a553746b06121f5b1bf73fba56ab06f"
+        },
+        "audited_complete_scenes": 11,
+        "overlapping_scenes": []
+      },
+      "year": 2022,
+      "coverage_asset": "2022/coverage-100m.tif"
+    },
+    {
+      "after": {
+        "gap_cells": 193873,
+        "meets_annual_coverage_gate": false,
+        "no_physical_cells": 3,
+        "physical_cells": 935588,
+        "physical_fraction": 0.9999967934706512,
+        "qa_gap_cells": 193870,
+        "valid_cells": 741718,
+        "valid_fraction": 0.7927801785181773
+      },
+      "aoi_cells": 935591,
+      "baseline": {
+        "report_pin": {
+          "bytes": 11114,
+          "sha256": "764ca031185c0a01034dc4a3a5d0550d171c0aae6bddf461d18fe5b743cd7c2d"
+        },
+        "support_pin": {
+          "bytes": 115076,
+          "sha256": "2b43b8643a7d4a2c31edf69055c3d4f8ca2c864170057c9ebb723f19ca92349a"
+        },
+        "upstream_scene_count": 5,
+        "upstream_scenes": [
+          {
+            "acquired_at": "2025-08-26T03:30:10.579000Z",
+            "scene": "S2A_48MWT_20250826_1_L2A",
+            "scene_receipt_sha256": "ef41e1d35e408242ecb916e1ec6b6b68248ec5adfdcfab7351e483b51d7ce1e9"
+          },
+          {
+            "acquired_at": "2025-09-15T03:19:59.406000Z",
+            "scene": "S2B_48MWT_20250915_0_L2A",
+            "scene_receipt_sha256": "01128b48898829ee3ff5f3471443769310ea6ae6b00ba76e5f9f3624d9347676"
+          },
+          {
+            "acquired_at": "2025-09-15T03:19:44.739000Z",
+            "scene": "S2B_48MWU_20250915_0_L2A",
+            "scene_receipt_sha256": "ce0d085154aa27433bd8c9d4e83d02b60479b297bb288b60d7eb0ef53e237f7a"
+          },
+          {
+            "acquired_at": "2025-09-15T03:19:41.733000Z",
+            "scene": "S2B_48MXU_20250915_0_L2A",
+            "scene_receipt_sha256": "96982e8e162db18ac5c3938f0108c7f567e2dcbb9136c1bdc0b232cd42374aaf"
+          },
+          {
+            "acquired_at": "2025-10-10T03:20:11.413000Z",
+            "scene": "S2C_48MXT_20251010_0_L2A",
+            "scene_receipt_sha256": "f18c49e6f45bb15d60f9ba1230fc85c22fc446e7386b5aa63f2fe97dfeb9dcc9"
+          }
+        ]
+      },
+      "before": {
+        "gap_cells": 193876,
+        "meets_annual_coverage_gate": false,
+        "no_physical_cells": 3,
+        "physical_cells": 935588,
+        "physical_fraction": 0.9999967934706512,
+        "qa_gap_cells": 193873,
+        "valid_cells": 741715,
+        "valid_fraction": 0.7927769719888285
+      },
+      "coverage_pin": {
+        "bytes": 53307,
+        "sha256": "cc96cad8f347d341dc7fbffeb64b95c015780ede05f0df359963ed383f36e8dc"
+      },
+      "gee_augmentation": null,
+      "grid": {
+        "affine": [
+          100.0,
+          0.0,
+          10140600.0,
+          0.0,
+          -100.0,
+          -739600.0
+        ],
+        "bounds": [
+          10140600.0,
+          -893000.0,
+          10302800.0,
+          -739600.0
+        ],
+        "crs": "EPSG:6933",
+        "height": 1534,
+        "pixel_m": 100,
+        "width": 1622
+      },
+      "held_stac_window_audit": {
+        "acquired_at": "2025-08-26T03:19:45.300000Z",
+        "asset_pins": {
+          "blue": {
+            "bytes": 108285,
+            "sha256": "bf589f93fd00a0c9cf96d34162bd4d9b397a22a7edb6e1b1991c18a2d55b3d06"
+          },
+          "green": {
+            "bytes": 106968,
+            "sha256": "2db122be771d5c752e5a6bbe3ff0238609eeac312ac3de2fd580e69427cc4471"
+          },
+          "nir": {
+            "bytes": 110212,
+            "sha256": "3e1adf13dfa790048c718b1ea506cc8e196115af8bf95d94e575bf792507ae0b"
+          },
+          "red": {
+            "bytes": 109849,
+            "sha256": "18a310e7080769749dd6c7323d7fd230298d9a6bea8f22dd39b449dc235038fd"
+          },
+          "scl": {
+            "bytes": 1946,
+            "sha256": "816a1d0c1c0069200dab8931ea91911700964842a1d086a08a392dfb8e8ac5df"
+          },
+          "swir16": {
+            "bytes": 29760,
+            "sha256": "24513ec4938e45406da483c56c0b7b1dd071f9dacc96bb09960532a952c47faa"
+          },
+          "swir22": {
+            "bytes": 30454,
+            "sha256": "3801befb4ba17103b777d8ccce2f87958b4656d9993d2ba8c6f9d7d36e0438e9"
+          }
+        },
+        "audit_support_pin": {
+          "bytes": 15116,
+          "sha256": "c3d0938e590c987b194ff726b7be70b09b3c62f36570501be338dbbc7ca8a549"
+        },
+        "new_physical_cells": 0,
+        "new_valid_cells": 3,
+        "product_uri": "S2B_MSIL2A_20250826T025529_N0511_R032_T48MXU_20250826T063629.SAFE",
+        "scene": "S2B_48MXU_20250826_0_L2A",
+        "scene_receipt_pin": {
+          "bytes": 16749,
+          "sha256": "484ba1ff786da6906c0d5e9b8cbc722378c81e462e02b312f0ee2561d82713bb"
+        },
+        "stac_pin": {
+          "bytes": 33619,
+          "sha256": "f8b84df7cfe1c4a0f5bfc78b1220346e25cb0655afe1eaf5652e807a4c459ceb"
+        },
+        "window_valid_cells": 693,
+        "audit_support_asset": "2025/held-stac-support-100m.tif"
+      },
+      "needed_valid_cells_for_80_pct": 6755,
+      "new_valid_cells": 3,
+      "transition_counts": {
+        "0": 1552557,
+        "1": 741715,
+        "2": 3,
+        "3": 193870,
+        "4": 3,
+        "5": 0,
+        "6": 0
+      },
+      "west_java_held_audit": {
+        "archive_receipt_pin": {
+          "bytes": 2800,
+          "sha256": "f866c106129614b90b4f0949e84fbe8636b748baefc7c25191e43a79eaf0c368"
+        },
+        "audited_complete_scenes": 10,
+        "overlapping_scenes": []
+      },
+      "year": 2025,
+      "coverage_asset": "2025/coverage-100m.tif",
+      "held_cdse_duplicate_support_check": {
+        "scene": "S2B_MSIL2A_20250826T025529_R032_T48MWT_20250826T063629",
+        "observed_at": "2025-08-26T02:55:29.024000Z",
+        "native_resolution_10_m_roles": [
+          "B02",
+          "B03",
+          "B04",
+          "B08"
+        ],
+        "native_resolution_20_m_roles": [
+          "B11",
+          "B12",
+          "SCL"
+        ],
+        "same_boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+        "scene_receipt_pin": {
+          "sha256": "c6e54823bafab835b4129d70c86f751e362a0f2d3a62a864febc435d4155357b",
+          "bytes": 17948
+        },
+        "sealed_plan_sha256": "7355c6dcd7d0f7b905e61011ddec75a00fd0456ab37beda62f42e20666b8918c",
+        "seven_asset_pins": {
+          "B02": {
+            "sha256": "10a2c4f48e5f1baace460f3c451d7abd6b58cf4b7dbd407f4358e02ec97db6b8",
+            "bytes": 91679
+          },
+          "B03": {
+            "sha256": "6d632af0753f9db63faf6d71c27cfc6c0bb772dc9731a65c6c30e5ec2a7f7c29",
+            "bytes": 94805
+          },
+          "B04": {
+            "sha256": "0dcb07ceee16eea95d2b85320eda5a1b59c6a28f0493d419e6c620ef4ddeac08",
+            "bytes": 95883
+          },
+          "B08": {
+            "sha256": "81e7cb5e1fcd32d79bce90b4600251ff0face45b1ed9808603e8972d3026b4d7",
+            "bytes": 100049
+          },
+          "B11": {
+            "sha256": "1efee4b2341a72aab307455c1dafb54d42cc06c7af04d7bb7506cf7b4b31ecfa",
+            "bytes": 26702
+          },
+          "B12": {
+            "sha256": "c0fe74f33b4ff4c2ceb5a73a0b49ca56221927ac329670dcc69f647e441737f1",
+            "bytes": 25555
+          },
+          "SCL": {
+            "sha256": "6adee019a5ae7fcac2fa7cbcfc48a83697bc6e131654219f7820e14507e296f6",
+            "bytes": 1125
+          }
+        },
+        "audit_valid_cells": 638,
+        "audit_physical_cells": 638,
+        "transition_counts_under_valid": {
+          "1": 638
+        },
+        "new_valid_cells": 0,
+        "new_physical_cells": 0,
+        "status": "HELD_NATIVE_MASK_REPLAY_NO_INCREMENTAL_SUPPORT"
+      }
+    }
+  ],
+  "verified_method": "OFFLINE_READBACK_SAME_100M_ONE_MAP_GRID",
+  "datasource_status": "HELD_COMPARISON_ONLY",
+  "quality_status": "ALL_REQUESTED_YEARS_BELOW_ANNUAL_80_PERCENT",
+  "execution_state": "VERIFIED_REAL_WITH_REMAINING_GAPS",
+  "limitations": [
+    "The before/after audit registers support only. No replacement reflectance composite or independent accuracy is derived.",
+    "Gap codes identify absent physical support or lack of eligible observations; individual cloud/shadow/SCL causes are not recoverable from annual masks alone.",
+    "The 2022 validated GEE and 2025 held direct STAC windows are different years/scenes and do not constitute a B3 same-scene comparison.",
+    "No new pixel payload or automated remote job was needed for this replay."
+  ]
+}

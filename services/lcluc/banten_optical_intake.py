@@ -112,30 +112,30 @@ def source_item(folder, sensor, year, item, catalog):
                        "observed_at": item["properties"]["datetime"], "scale": scale, "offset": offset}
 
 
-def open_raster(stack, asset, expected):
-    location = Pin.model_validate(asset).local(Path("."))
+def open_raster(stack, asset, expected, *, root=Path(".")):
+    location = Pin.model_validate(asset).local(root)
     raster = stack.enter_context(rasterio.open(location))
     if not raster.crs or not raster.crs.is_projected or raster.count != 1 or raster.res != (expected, expected):
         raise ValueError("ORIGINAL_GRID_MISMATCH")
     return raster
 
 
-def sample_stack(stack, source, grid, sensor, bands):
+def sample_stack(stack, source, grid, sensor, bands, *, root=Path(".")):
     qa_band = "scl" if sensor == "sentinel-2" else "qa_pixel"
     assets = source["assets"]
-    quality = open_raster(stack, assets[qa_band], 20 if sensor == "sentinel-2" else 30)
+    quality = open_raster(stack, assets[qa_band], 20 if sensor == "sentinel-2" else 30, root=root)
     qa = quality_view(stack, quality, grid, 0 if sensor == "sentinel-2" else 1).read(1)
     values = []
     for index, name in enumerate(bands):
         resolution = (10 if index < 4 else 20) if sensor == "sentinel-2" else 30
-        band = open_raster(stack, assets[name], resolution)
+        band = open_raster(stack, assets[name], resolution, root=root)
         warp = stack.enter_context(WarpedVRT(band, **grid, nodata=0, resampling=Resampling.nearest))
         values.append(warp.read(1))
     physical = np.logical_and.reduce([value > 0 for value in values])
     physical &= (qa > 0) if sensor == "sentinel-2" else ((qa & 1) == 0)
     radsat = None
     if "qa_radsat" in assets:
-        source_qa = open_raster(stack, assets["qa_radsat"], 30)
+        source_qa = open_raster(stack, assets["qa_radsat"], 30, root=root)
         radsat = quality_view(stack, source_qa, grid, RADSAT_UNKNOWN).read(1)
     return values, physical, usable_quality(sensor, qa, radsat)
 

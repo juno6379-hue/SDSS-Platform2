@@ -1,5 +1,9 @@
 # 이해자료 변경 이력
 
+## 반텐 GEE 동일 장면·전역 공백 검증
+
+- 2022년 Sentinel-2 동일 장면의 6밴드·SCL 실증과 2021·2022·2025년 반텐 전역 100m 품질 감사를 설명했다. Landsat 원천 접근, 전역 품질 기준과 실제 GEE Export의 남은 승인 조건을 분리했다. [검증 해설 및 발표 자료](V42_BANTEN_GEE_B3_B4.md)
+
 ## 반텐 GEE 전처리와 기관 Staging 검토
 
 - 두 센서·두 격자의 실제 결과 4건, 해시와 계보 검증, 100m 적격 공백 재현을 정리했다. 5364 브라우저 메뉴 조회·모바일·재인증과 격리 Kubernetes Pod 교체 뒤 동일 결과·manifest SHA 재조회를 기록했다. Batch Export는 합성 시험 범위다. [전처리 및 기관 검토 해설](V42_GEE_PROCESSOR_STAGING.md)

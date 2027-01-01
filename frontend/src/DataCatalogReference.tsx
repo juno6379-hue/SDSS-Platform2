@@ -39,6 +39,7 @@ const metricNames = {
   providers: '제공기관 기록', quality: '품질 검증 기록',
 } as const;
 type CatalogProps = {
+  coverageAudit?: import('react').ReactNode;
   datasetId: string;
   onDataset: (id: string) => void;
   registry: CatalogRegistry;
@@ -64,7 +65,7 @@ function known(value: unknown) {
   return labels[String(value)] ?? String(value);
 }
 
-export default function DataCatalogReference({registry, privateCatalog, loading, onNavigate, onOpenInsight, onRefresh, datasetId, onDataset, onCollectorDataset}: CatalogProps) {
+export default function DataCatalogReference({registry, privateCatalog, loading, onNavigate, onOpenInsight, onRefresh, datasetId, onDataset, onCollectorDataset, coverageAudit}: CatalogProps) {
   const {rows, error} = registry;
   const organization = registry.scope === 'organization';
   const unknown = !registry.registered;
@@ -243,6 +244,7 @@ export default function DataCatalogReference({registry, privateCatalog, loading,
             <DashboardIcon className="db-kpi-tail" name="bars" size={26}/>
           </button>)}</div>
       </section>
+      {coverageAudit && <details className="panel"><summary>반텐 Sentinel-2 100m 품질 감사</summary>{coverageAudit}</details>}
       {activeDatasetId && !detail && <p className="dc-help">{unknown ? '상세 자료 조회 대기 · 현재 메타데이터 미확인' : '선택한 자료가 현재 Registry에 없습니다.'}<button onClick={() => selectDataset('')}>상세 선택 해제</button></p>}
       {help && <div className="dc-help">지역·기간·데이터 유형을 선택하고 검색할 수 있습니다. 값이 없는 필드는 미확인으로 표시됩니다.<button onClick={() => onNavigate(25)}>기존 위성 검색·다운로드 도구 →</button></div>}
 

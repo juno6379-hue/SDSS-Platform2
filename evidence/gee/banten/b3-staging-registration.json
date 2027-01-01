@@ -1,0 +1,19 @@
+{
+  "evidence_level": "VERIFIED_REAL",
+  "scope": "EXACT_SENTINEL_2_SINGLE_SCENE_4X4_100M",
+  "identity": {
+    "product_id": "S2B_MSIL2A_20220703T025529_N0400_R032_T48MXU_20220703T062516",
+    "stac_item": "S2B_48MXU_20220703_0_L2A",
+    "observed_at": "2022-07-03T03:19:48.635000+00:00",
+    "gee_held_revision": "2027-01-01T16:19:24.572844Z"
+  },
+  "inside_cells": 16,
+  "joint_clear_cells": 15,
+  "joint_scl_exact_cells": 16,
+  "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+  "publication_state": "PENDING_REVIEW",
+  "independent_accuracy": null,
+  "report_sha256": "0ba3e6e63b0ee710affa5c57fdf9a1aae0a1337eac4c16cf10dab63e76896f3e",
+  "objects_rehashed": 9,
+  "lineage": "GEE dataset and STAC clip dataset \u2192 job \u2192 result"
+}

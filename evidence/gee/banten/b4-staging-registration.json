@@ -1,0 +1,141 @@
+{
+  "state": "VERIFIED_REAL",
+  "staging_port": 5368,
+  "results": [
+    {
+      "year": 2021,
+      "aoi_cells": 935591,
+      "before": {
+        "physical_cells": 935591,
+        "valid_cells": 701173,
+        "gap_cells": 234418,
+        "qa_gap_cells": 234418,
+        "no_physical_cells": 0
+      },
+      "after": {
+        "physical_cells": 935591,
+        "valid_cells": 701173,
+        "gap_cells": 234418,
+        "qa_gap_cells": 234418,
+        "no_physical_cells": 0
+      },
+      "new_clear_cells": 0,
+      "shortfall_cells": 47300,
+      "coverage_status": "BASELINE_REVERIFIED_NO_ADDITIONAL_INPUT",
+      "independent_accuracy": null,
+      "annual_mosaic_replaced": false,
+      "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+      "grid": {
+        "crs": "EPSG:6933",
+        "meters": 100,
+        "transform": [
+          100.0,
+          0.0,
+          10140600.0,
+          0.0,
+          -100.0,
+          -739600.0
+        ],
+        "shape": [
+          1534,
+          1622
+        ]
+      },
+      "publication_state": "PENDING_REVIEW",
+      "ancestors": 2,
+      "objects_rehashed": 4,
+      "transition_sha256": "eb7694a02c8275b3982d60d61ce074a1fa3aac74fbef17e7b033ee9fc3d8be80",
+      "audit_manifest_sha256": "cd227ea7eda4364a4ab3fd522990c764c1813dba70709bbdc6d2ac81a34aab4d"
+    },
+    {
+      "year": 2022,
+      "aoi_cells": 935591,
+      "before": {
+        "physical_cells": 935587,
+        "valid_cells": 559705,
+        "gap_cells": 375886,
+        "qa_gap_cells": 375882,
+        "no_physical_cells": 4
+      },
+      "after": {
+        "physical_cells": 935587,
+        "valid_cells": 568457,
+        "gap_cells": 367134,
+        "qa_gap_cells": 367130,
+        "no_physical_cells": 4
+      },
+      "new_clear_cells": 8752,
+      "shortfall_cells": 180016,
+      "coverage_status": "GAP_REDUCED_TARGET_UNMET",
+      "independent_accuracy": null,
+      "annual_mosaic_replaced": false,
+      "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+      "grid": {
+        "crs": "EPSG:6933",
+        "meters": 100,
+        "transform": [
+          100.0,
+          0.0,
+          10140600.0,
+          0.0,
+          -100.0,
+          -739600.0
+        ],
+        "shape": [
+          1534,
+          1622
+        ]
+      },
+      "publication_state": "PENDING_REVIEW",
+      "ancestors": 3,
+      "objects_rehashed": 4,
+      "transition_sha256": "65f9557349db549ed377a7708864c9acd28501ec003f64c1d8e102f36b9cf150",
+      "audit_manifest_sha256": "e4be8e2058444ba7f13630892b8925dbd2446ce8de56b0a214e94cee4458965a"
+    },
+    {
+      "year": 2025,
+      "aoi_cells": 935591,
+      "before": {
+        "physical_cells": 935588,
+        "valid_cells": 741715,
+        "gap_cells": 193876,
+        "qa_gap_cells": 193873,
+        "no_physical_cells": 3
+      },
+      "after": {
+        "physical_cells": 935588,
+        "valid_cells": 741718,
+        "gap_cells": 193873,
+        "qa_gap_cells": 193870,
+        "no_physical_cells": 3
+      },
+      "new_clear_cells": 3,
+      "shortfall_cells": 6755,
+      "coverage_status": "GAP_REDUCED_TARGET_UNMET",
+      "independent_accuracy": null,
+      "annual_mosaic_replaced": false,
+      "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+      "grid": {
+        "crs": "EPSG:6933",
+        "meters": 100,
+        "transform": [
+          100.0,
+          0.0,
+          10140600.0,
+          0.0,
+          -100.0,
+          -739600.0
+        ],
+        "shape": [
+          1534,
+          1622
+        ]
+      },
+      "publication_state": "PENDING_REVIEW",
+      "ancestors": 3,
+      "objects_rehashed": 4,
+      "transition_sha256": "cc96cad8f347d341dc7fbffeb64b95c015780ede05f0df359963ed383f36e8dc",
+      "audit_manifest_sha256": "27df163515bd6de7761d3e03deebc9efb4bc80e09d9ceae56304967cd81c10c1"
+    }
+  ]
+}
