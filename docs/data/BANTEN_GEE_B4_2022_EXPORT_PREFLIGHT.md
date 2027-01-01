@@ -1,0 +1,24 @@
+# 반텐 2022년 B4 승인 배치 사전검증
+
+사용자가 Sentinel‑2 2022년 2개 창, 4개 작업, 1회 최대 4,897,064바이트의 전송을 승인했다. 전체 재전송은 승인 범위에 포함되지 않는다. 검토 단계에서 최초 공개 계획의 SHA-256과 두 창의 지문을 일치시켰다.
+
+| 명령서 기준 | 판정 | 근거 |
+|---|---|---|
+| §4.1 · §4.2 · GEE‑02/05 | VERIFIED_REAL · 원천 조회 및 전송 승인 확인 | 승인된 두 창의 대상 장면은 Earth Engine 조회 HTTP 200이다. 6밴드와 SCL, 취득 시각과 10m·20m 원천 격자를 확인했다. |
+| §4.2 · GEE‑04 | BLOCKED · 원천 버전 재고정 | 공급자의 자산 수정 시각이 기존 승인 계획과 달랐다. 생산본 ID, 동일 좌표, One Map 포함 여부, 원천 격자, 총 4개 작업과 4,897,064바이트 상한을 재확인해 새 검토안을 작성했다. |
+| §6.1 · GEE‑05/06 | BLOCKED · 작업자 인증과 GCS 목적지 필요 | 현재 5280 작업 환경에서 ADC, 승인 GCS 버킷·prefix, 서버 정책을 확인할 수 없었다. 기존 GEE 조회 자격으로 프로젝트 IAM을 검사한 결과는 HTTP 403과 OAuth 범위 부족이다. GCS 버킷 목록도 HTTP 403이었다. 이 응답만으로 프로젝트의 실제 IAM 부여 여부나 버킷 존재 여부는 판정할 수 없다. |
+| §6.1–6.3 · GEE‑09 | NOT_STARTED · 신규 수집·QC·등록 | 원격 Export 제출 0건, 신규 픽셀 수신 0바이트다. 이를 입력으로 한 QC와 Data Lake 등록은 아직 시작하지 않았다. |
+| §10.1 B4 · §10.2 GEE‑17 | VERIFIED_REAL · 기존 기준 재조회 / 신규 개선 미측정 | 5280에서 기존 결과의 경계·유효 셀·전후 지도·GeoTIFF 해시·계보를 다시 대조했다. 새 Export 이후의 품질 변화는 자료 입고 후 측정한다. |
+
+[사전검증과 5280 증거](../../evidence/gee/banten/b4-2022-approved-export-preflight.json) · [승인 전 계획·산정 근거](BANTEN_GEE_B4_EXPORT_REVIEW.md)
+
+## 5280에서 재확인한 기준값
+
+동일 One Map 경계, EPSG:6933 100m 격자 935,591셀 중 최근 등록된 2022년 검토 결과의 물리 피복은 **935,587셀**이다. 보유 자료 보완을 반영한 유효 관측은 **568,457셀(60.76%)**, 잔여 유효 관측 공백은 **367,134셀**이다. 80%까지 180,016셀을 추가로 확보해야 한다. 같은 검토 Result의 GeoTIFF 해시는 이전 Data Lake 등록 당시와 일치했다. 이 값은 다음 Export 배치의 비교 기준으로 사용한다.
+
+## 실행을 재개할 조건
+
+- 기관 관리자가 승인한 **비공개 GCS 버킷과 prefix**를 서버 정책에 지정한다. Export 주체의 객체 생성과 입고 주체의 객체 목록·읽기 권한을 설정하고, 지정된 대상에서 확인한다. [Cloud Storage 권한 확인](https://docs.cloud.google.com/storage/docs/json_api/v1/buckets/testIamPermissions)
+- 작업자 ADC를 연결해 Earth Engine 프로젝트의 `earthengine.exports.create` 및 Service Usage 권한, GCS 목적지와 사용량 정책을 확인한다. 기존 로그인에서의 메타데이터 HTTP 200은 Export 권한 판정에 사용하지 않는다. [Earth Engine Export 권한](https://developers.google.com/earth-engine/reference/rest/v1/projects.image/export)
+- 로컬 `data/staging/banten-gee-b4-export/2022-review-cb5025cf13010a56.json`의 재고정 검토안과 승인된 목적지 정책을 검토한다. 실제 제출 직전 공급자 버전이 다시 바뀌면 지문을 다시 검증한다. [Batch 실행·중단·격리 전송](GEE_BATCH_EXPORT_QUARANTINE.md)
+- 승인된 네 작업의 파일·generation·CRC32C·SHA‑256을 확인하고, native SCL과 6밴드를 검수한 자료만 기존 Data Lake에 비공개 등록한다. 5280의 568,457셀 기준에 새 유효 셀을 중복 없이 합쳐 같은 100m 격자에서 차이를 측정한다.

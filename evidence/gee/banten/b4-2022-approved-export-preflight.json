@@ -1,0 +1,139 @@
+{
+  "schema": "sdss-banten-b4-2022-approved-export-preflight/1",
+  "stage": "B4/GEE-17",
+  "status": "BLOCKED_PROVIDER_CONFIGURATION_AND_STALE_SOURCE_REVISION",
+  "approval": {
+    "state": "EXPLICIT_USER_TRANSFER_APPROVAL_RECEIVED",
+    "region": "banten",
+    "sensor": "sentinel-2",
+    "year": 2022,
+    "windows": 2,
+    "max_tasks": 4,
+    "max_transfer_bytes": 4897064,
+    "full_retry_approved": false
+  },
+  "preflight": {
+    "worker_adc_present": false,
+    "scene_metadata": [
+      {
+        "window": 1,
+        "http": 200,
+        "acquisition_matches": true,
+        "asset_revision_matches": false,
+        "provider_native_grid_matches": true,
+        "band_count": 7
+      },
+      {
+        "window": 2,
+        "http": 200,
+        "acquisition_matches": true,
+        "asset_revision_matches": false,
+        "provider_native_grid_matches": true,
+        "band_count": 7
+      }
+    ],
+    "operation_requests_made": 0,
+    "approved_bucket_configured": false,
+    "approved_prefix_configured": false,
+    "server_policy_configured": false,
+    "cloud_permission_probe_identity": "existing_earth_engine_discovery_login",
+    "project_permission_test": {
+      "http": 403,
+      "permission_names_returned": [],
+      "reasons": [
+        "ACCESS_TOKEN_SCOPE_INSUFFICIENT"
+      ]
+    },
+    "project_bucket_inventory": {
+      "http": 403,
+      "first_page_count": null,
+      "has_additional_page": null,
+      "reasons": []
+    },
+    "checked_at": "2027-01-01T20:17:19.597476+00:00",
+    "review_scope_sha256": "3539f92bc3f187a7e1adf00b26c2e5192c06f1f05793be2a8c4c0d4ea0daced2",
+    "year": 2022,
+    "windows": 2,
+    "planned_export_tasks": 4,
+    "authorized_transfer_cap_bytes": 4897064,
+    "additional_coverage_measured": false,
+    "one_map_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+    "audit_grid_m": 100,
+    "approved_window_pins": [
+      "5983e3339f9a3d7b588d5c8f9b46487cca7d3b46c1b86af333adfae0759b70b2",
+      "9ff194159dca1fcc1518d8633fbd0a6323518bb4884fcf617bc8f8321120e949"
+    ],
+    "refreshed_draft": {
+      "status": "REVIEW_ONLY",
+      "revision_review_sha256": "cb5025cf13010a56ab00518058052ea8f5821c81674b5174e6a3110bc6208951",
+      "provider_previous_updated_at": "2027-01-01T18:21:33.891558Z",
+      "provider_current_updated_at": "2027-01-01T19:20:39.440758Z",
+      "same_producer_product_id": true,
+      "inside_one_map_and_provider_footprint": true,
+      "same_windows_grid_task_count_and_byte_cap": true,
+      "files_exported": 0
+    }
+  },
+  "baseline_5280": {
+    "checked_at": "2027-01-01T20:20:32.225618+00:00",
+    "data_class": "LAST_VERIFIED_REGISTERED_COVERAGE",
+    "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+    "grid": {
+      "crs": "EPSG:6933",
+      "shape": [
+        1534,
+        1622
+      ],
+      "meters": 100,
+      "transform": [
+        100.0,
+        0.0,
+        10140600.0,
+        0.0,
+        -100.0,
+        -739600.0
+      ]
+    },
+    "aoi_cells": 935591,
+    "valid_after_held_input_cells": 568457,
+    "physical_cells": 935587,
+    "gap_after_held_input_cells": 367134,
+    "transition_sha256_matches_prior_registration": true,
+    "transition_sha256": "65f9557349db549ed377a7708864c9acd28501ec003f64c1d8e102f36b9cf150",
+    "additional_export_clear_cells": null,
+    "browser": {
+      "checked_at": "2027-01-01T20:19:05.113239+00:00",
+      "port": 5280,
+      "scope": "PRIVATE_STAGING",
+      "catalog_six_kpis": true,
+      "unauthenticated_reads_denied": true,
+      "session_reload_cleared": true,
+      "year_switches": [
+        2021,
+        2022,
+        2025
+      ],
+      "map_before_and_after_each_year": true,
+      "existing_lcluc_sentinel2_card": true,
+      "downloads_sha256_matched": true,
+      "all_artifact_hashes_http_rechecked": true,
+      "identity_lineage_readback": true,
+      "viewports": [
+        1366,
+        390
+      ],
+      "same_scene_b3_real_report": {
+        "joint_clear_cells": 15,
+        "joint_scl_exact_cells": 16,
+        "bands": 6
+      }
+    }
+  },
+  "execution": {
+    "remote_export_submissions": 0,
+    "received_pixel_bytes": 0,
+    "new_quality_assessments": 0,
+    "new_datalake_registrations": 0,
+    "scheduled_jobs_created": 0
+  }
+}
