@@ -12,6 +12,7 @@
 - **동일 장면 대조**. GEE와 시공간 자산 카탈로그(SpatioTemporal Asset Catalog, STAC)의 촬영 시각, 타일, 생산 개정본, 원천 픽셀 격자를 맞춘다. Sentinel‑2의 10m 가시광·근적외선 밴드와 20m 단파 적외선 밴드를 원래 해상도로 비교한다. 100m 공통 격자의 반사도 비교에는 양쪽에서 품질 검사를 통과한 셀만 넣는다.
 - **좌표계와 면적**. 공백 감사의 EPSG:6933 등면적 100m 셀은 1ha다. 동년 범주형 토지피복 비교에는 30m 등면적 격자와 최근접 재표본화를 사용한다. WebGIS 표시용 지도는 EPSG:3857로 변환하며 감사 수치를 다시 계산하지 않는다.
 - **약한 참조와 과학 검증**. 제품 간 일치도는 공통 분류로 매핑 가능한 동년 면적의 비교다. 독립 정확도를 계산하려면 학습에 쓰이지 않은 동년 표본, 원본 판독 근거와 표본 설계가 필요하다. WorldCover 2021은 2021년 비교에만 사용한다.
+- **배포 경계와 공급자 인증**. 기존 One Map 6개 주 통합 GeoJSON 한 파일과 주별 원본 여섯 파일을 API 컨테이너에 포함한다. 경계 API는 기준 SHA-256과 주별 원본 해시를 대조한다. 배포 환경마다 Earth Engine 프로젝트와 해당 워크로드의 기본 애플리케이션 자격 증명(ADC)을 별도로 연결해야 새 장면을 검색할 수 있다.
 - **원격 작업의 증거**. 후보 목록과 예상 전송 한도는 공급자 메타데이터에서 정한다. 실제 작업 ID, 객체 generation·크기·해시, 품질 검사와 영수증을 확보한 뒤에 등록 결과로 판정한다. GCS 권한 검사에서 오류가 발생하면 승인 총량을 쓰기 전에 중단한다.
 
 ## 코드와 데이터 동작
@@ -19,7 +20,8 @@
 ~~~mermaid
 flowchart LR
   C["카탈로그 기관 세션"] --> W["GEE 일곱 탭"]
-  M["Earth Engine 장면 메타데이터"] --> S["소형 장면 검색과 계획 지문"]
+  O["해시로 고정한 One Map 경계"] --> S
+  M["배포별 Earth Engine ADC와 장면 메타데이터"] --> S["소형 장면 검색과 계획 지문"]
   W --> S
   S --> A["별도 운영 승인 및 GCS 권한"]
   A -->|승인과 권한 충족| X["원격 작업 → 영수증 → QC"]
@@ -34,6 +36,8 @@ flowchart LR
 | --- | --- |
 | `frontend/src/GeeCollectionWorkspace.tsx`, `#/catalog/gee` | 기관 세션으로 일곱 탭을 조회한다. Dataset 상세, 수집 승인 흐름, WebGIS, GeoAI Toolbox, GeoLLM, Model & MLOps, Reports, RDTR 진입점을 사용한다. |
 | `services/api/gee_workspace.py`, `services/datahub/gee_workspace.py` | `GET /api/v1/datahub/gee/workspace`는 등록 자료, 경계·처리 규격, 검증·작업 상태를 조회한다. `POST /api/v1/datahub/gee/workspace/search`는 반텐의 허용 제품·날짜·최대 8개 후보를 조회하고 실행 전 계획 지문을 반환한다. |
+| `Dockerfile`, `services/api/lcluc_boundaries.py` | 원본과 해시가 고정된 7개 GeoJSON을 컨테이너에 포함한다. 6개 주 지도와 반텐 AOI는 기존 경로에서 같은 경계를 읽는다. |
+| `deploy/kubernetes/gee-processor-staging.json`, `services/datahub/earth_engine_banten.py` | 선택적 ConfigMap은 Earth Engine 프로젝트를 전달한다. 워크로드 ADC가 없으면 `EARTH_ENGINE_LOCAL_AUTH_REQUIRED`를 표시한다. |
 | `services/datahub/gee_native_product_qc.py` | 보유 원본과 품질 마스크의 해시·격자·유효값을 다시 검사한다. 제품에 따라 온도·강수 단위, 레이더 후방산란, 수직 기준을 확인한다. |
 | `services/datahub/banten_gee_landsat_b3.py`, `services/datahub/banten_gee_b5.py` | Landsat 원천 30m와 공통 100m QA·반사도를 비교한다. 동년 토지피복 원천·해시와 공통 분류별 비교 면적을 확인한다. |
 | `services/api/banten_gap_review.py`, `frontend/src/GeeCoverageOverlay.ts` | 기관 등록 결과의 100m 감사 지도와 검증 TIFF를 읽는다. WebGIS에는 원본 핀을 확인한 표시용 지도와 경계를 넘긴다. |
@@ -49,13 +53,14 @@ flowchart LR
 | B3 · GEE-12 | VERIFIED_REAL | 2022년 Sentinel‑2 동일 장면의 100m 4×4 표본에서 공통 유효 15개 셀의 6밴드 RMSE가 0이고, SCL은 16/16셀이 일치했다. |
 | B3 · GEE-13 | VERIFIED_REAL | 2022년 Landsat 동일 생산 개정본의 QA_PIXEL·QA_RADSAT는 각각 1,296/1,296픽셀이 일치했다. 6개 반사도 밴드는 공통 유효 829픽셀과 공통 100m 셀 65개에서 각각 일치했다. 별도 STAC MTL JSON 주소는 404였다. 생산 개정본은 보관 GEE 메타데이터와 각 COG 경로에서 확인했다. |
 | B4 · GEE-17 | VERIFIED_REAL | 보유 영상으로 같은 반텐 경계의 100m 격자 935,591셀을 재검증했다. 연도별 결과는 아래 표에 기록했다. |
-| B4 · 2022 신규 Export | BLOCKED | 2027-01-02 09:23 KST에 기존 ADC 토큰이 갱신됐다. 작업자에게 GCS 객체 생성·읽기·목록 권한이 반환되지 않았고 승인 경로의 목록 요청은 403이었다. 2개 창·4개 작업·4,897,064바이트 승인 범위에서 제출·수신·신규 QC·등록은 0건이다. |
+| B4 · 2022 신규 Export | BLOCKED | 2027-01-02 10:37 KST에 작업자 ADC 토큰이 갱신됐다. 객체 생성·읽기·목록 실효 권한은 0개였고 승인 경로 목록 요청은 HTTP 403이었다. 10:39 KST에 버킷 정책 조회는 HTTP 200이었다. 조회된 객체 역할 바인딩 2개에 작업 계정이 없었고 프로젝트 정책 조회는 HTTP 403이었다. 2개 창·4개 작업·4,897,064바이트 승인 범위에서 제출·수신·신규 QC·등록은 0건이다. |
 | B5 · 동년 토지피복 | VERIFIED_REAL | Esri의 2020~2025 원본 6개를 대조했다. 2021년 Esri와 WorldCover 공통 분류 926,630.82ha의 약한 참조 일치도는 80.95%였다. 2024 MapBiomas 4.1과 Esri의 공통 유효 분류 면적은 935,223.48ha다. |
 | B6 · GEE-22 | VERIFIED_REAL | CHIRPS·ERA5-Land·CMIP6·JRC를 포함한 전체 재검사 범위는 8개 제품의 기존 원천 표본 10개다. 일별 강수·기온 변환과 원천 격자를 확인했다. CMIP6는 단일 모형·시나리오다. |
 | 작업공간 API | TESTED_SYNTHETIC | 검사 전용 저장소·공급자 대역으로 권한, 날짜·제품 계약, 개정본 변경과 검색 지문을 확인했다. |
 | 반텐 GEE 장면 검색 | VERIFIED_REAL | 실제 공급자에서 2022-07-03 Sentinel‑2 장면 후보 1개를 조회했다. 작업 지문이 반환됐으며 픽셀 다운로드·원격 제출은 발생하지 않았다. |
 | 새 메뉴 · 5280 브라우저 검증 | VERIFIED_REAL | 5372와 5280에서 7개 탭과 실장면 검색, 승인 패널, 전처리 계획, WebGIS 지도 중첩, GeoLLM 세 언어, 보고서·RDTR 메뉴와 화면 폭 390·1366·1920px를 검증했다. |
-| Kubernetes | PARTIAL | Pod 교체 뒤에도 같은 등록 결과와 지도·수치가 열렸다. 원천 One Map 스냅샷이 연결되지 않아 해당 Pod의 새 AOI 검색은 차단됐다. |
+| Kubernetes · One Map | VERIFIED_REAL | 10:45 KST에 읽기 전용 Pod를 교체한 후 같은 SHA-256의 6개 주·129개 군·시 경계와 기존 B4 결과 ID를 확인했다. 초기 배포의 경계 누락을 해소했다. [API·재시작 근거](../../evidence/gee/banten/gee-kubernetes-onemap.json) |
+| Kubernetes · 신규 GEE 검색 | BLOCKED | 지정 프로젝트로 반텐 AOI 검색을 시도했다. 경계를 읽었고, 배포 워크로드의 Earth Engine ADC가 없어 `EARTH_ENGINE_LOCAL_AUTH_REQUIRED`를 반환했다. 신규 작업은 0건이다. |
 | 운영 공개와 D1~D21 | BLOCKED | 독립 검증, 사람의 운영 승인, KLHK 동년 원본과 권리, 공식 사업 계약의 개별 정의가 대기 중이다. |
 
 | 연도 | 유효 피복률 전후 | 순증 유효 셀 | 남은 공백 ha |
@@ -85,11 +90,13 @@ python -m pytest -q tests/api_ui/test_gee_workspace_api.py tests/data_lake/test_
 3. 2022년 100m 공백 전후와 동년 토지피복 비교
 4. 실제 결과의 메뉴 활용과 운영 진입 조건
 
-**시연 준비와 순서.** 기관 카탈로그 세션으로 시작한다. 수집원에서 Sentinel‑2를 찾고, 검색·AOI에서 2022-07-03 후보를 확인한다. 처리 규격에서 품질 마스크와 격자를 확인한 뒤 승인·전송 한도와 작업 모니터에서 현재 권한 상태를 읽는다. 품질·영수증의 2022년 보완 전후 지도를 바꾸고, 등록·활용에서 WebGIS와 GeoLLM을 연다. GeoLLM 질문은 연도별 유효 피복률 또는 공백을 사용한다. 화면 실증 범위는 해당 실행 기록에서 확인한다.
+**시연 준비와 순서.** 기관 카탈로그 세션으로 시작한다. 수집원에서 Sentinel‑2를 찾고, 검색·AOI에서 2022-07-03 후보를 확인한다. 처리 규격에서 품질 마스크와 격자를 확인한 뒤 승인·전송 한도와 작업 모니터에서 현재 권한 상태를 읽는다. 품질·영수증의 2022년 보완 전후 지도를 바꾸고, 등록·활용에서 WebGIS와 GeoLLM을 연다. GeoLLM 질문은 연도별 유효 피복률 또는 공백을 사용한다. 시연의 실제 공급자 검색은 5280의 기존 ADC 세션을 사용한다. Kubernetes에서 재현할 때는 6개 주·129개 군·시 경계를 확인한 후, 해당 배포에 승인된 Earth Engine ADC가 연결됐는지 확인한다.
 
 ## 질의응답
 
 **검색에서 장면이 보이면 수집이 끝났나요?** 후보는 공급자의 메타데이터다. 실제 작업 완료, 파일 수신·품질 검사, 등록 영수증이 있어야 사용할 수 있다.
+
+**Kubernetes 지도가 열리는데 새 장면 검색은 왜 막히나요?** 지도 경계와 기존 결과는 고정 파일과 기관 Data Lake에서 읽는다. 새 장면을 조회하려면 해당 Pod에 Earth Engine이 허용하는 ADC가 있어야 한다. GCS Export에는 작업 계정의 별도 객체 권한도 필요하다.
 
 **2022년 8,752셀은 새 Export로 채운 값인가요?** 기존에 보유한 동년 영상으로 확인한 순증 유효 셀이다. 승인된 새 Export는 저장소 목록 요청 403으로 제출 대기 중이다.
 

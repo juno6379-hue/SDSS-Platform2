@@ -1,0 +1,15 @@
+{
+  "schema": "sdss-gee-browser-onemap-5280/1",
+  "checked_at": "2027-01-02T01:47:40.209881+00:00",
+  "port": 5280,
+  "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+  "search_candidates": 1,
+  "search_status": "PLAN_READY",
+  "workload": "BLOCKED",
+  "workload_checked_at": "2027-01-02T01:37:08.788565+00:00",
+  "permission_http": 403,
+  "approved_windows": 2,
+  "approved_tasks": 4,
+  "approved_bytes": 4897064,
+  "submitted": 0
+}

@@ -11,6 +11,10 @@
 !evidence/gee/banten/native-product-qc.json
 !evidence/gee/banten/b3-landsat-same-scene.json
 !evidence/gee/banten/b5-reference-audit.json
+!evidence/onemap_sentinel/
+!evidence/onemap_sentinel/audit-20261124/
+!evidence/onemap_sentinel/audit-20261124/boundary/
+!evidence/onemap_sentinel/audit-20261124/boundary/*.geojson
 !web/
 !web/**
 !frontend/

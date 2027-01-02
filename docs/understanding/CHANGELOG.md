@@ -1,9 +1,14 @@
 # 이해자료 변경 이력
+## 2027-01-02 GEE 배포 경계와 작업 계정 권한 재점검
+
+- Docker API 이미지에 One Map 7개 GeoJSON을 포함했다. Kubernetes Pod 교체 후 같은 해시의 6개 주·129개 군·시 경계와 등록 결과 ID를 확인했다. 신규 GEE 검색은 배포 워크로드의 Earth Engine ADC 연결 대기다.
+- 10:37 KST의 GCS 작업자 실효 권한은 0개였고 객체 목록 조회는 403이었다. 10:39 KST에 버킷 정책은 조회됐으며 객체 역할 바인딩 두 항목에 작업 계정이 없었다. [설명과 검증 근거](V42_GEE_COLLECTION_WORKSPACE.md#시험과-실제-근거)
+
 ## 2027-01-02 반텐 GEE 수집·처리 작업공간
 
 - 일곱 탭에서 기관 데이터·검색·작업 상태를 조회하고 기존 분석·보고서 메뉴로 이동하는 절차를 설명했다.
 - Landsat 동일 장면과 원천 표본 10개 검수, WorldCover 2021의 약한 참조 일치도, 2022년 신규 Export의 권한 차단을 각각 근거와 연결했다.
-- 5280 실검색·메뉴 클릭과 Kubernetes Pod 재시작의 근거를 추가했다. Kubernetes의 새 AOI 검색은 원천 경계 스냅샷 연결 대기다. [설명·발표 대본·FAQ](V42_GEE_COLLECTION_WORKSPACE.md)
+- 5280 실검색·메뉴 클릭과 Kubernetes Pod 재시작의 근거를 추가했다. 당시 Kubernetes 이미지에서 원천 경계 스냅샷 누락을 확인했다. [설명·발표 대본·FAQ](V42_GEE_COLLECTION_WORKSPACE.md)
 
 
 ## 반텐 GEE 동일 장면·전역 공백 검증

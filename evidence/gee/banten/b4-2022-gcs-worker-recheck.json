@@ -4,12 +4,21 @@
   "recorded_at": "2027-01-01T23:46:40.229712+00:00",
   "status": "BLOCKED_WORKER_GCS_OBJECT_PERMISSIONS",
   "latest_read_only_recheck": {
-    "checked_at": "2027-01-02T00:23:05.986542+00:00",
+    "checked_at": "2027-01-02T01:37:08.788565+00:00",
     "adc_refresh": "PASS",
     "bucket_iam_http": 200,
     "granted_permissions": [],
     "prefix_list_http": 403,
     "storage_list_denied": true
+  },
+  "latest_bucket_policy_readback": {
+    "checked_at": "2027-01-02T01:39:23.599545+00:00",
+    "bucket_policy_http": 200,
+    "worker_role_bindings": [],
+    "target_storage_role_bindings_without_worker": 2,
+    "project_policy_http": 403,
+    "uniform_bucket_level_access": true,
+    "public_access_prevention": "enforced"
   },
   "approval": {
     "state": "EXPLICIT_USER_TRANSFER_APPROVAL_RECEIVED",

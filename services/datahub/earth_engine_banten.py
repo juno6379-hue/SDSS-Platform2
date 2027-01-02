@@ -37,7 +37,10 @@ def session():
         raise CollectionBlocked("EARTH_ENGINE_PYTHON_SDK_REQUIRED") from error
 
     try:
-        credentials = ee.data.get_persistent_credentials().with_quota_project(project)
+        try:
+            credentials = ee.data.get_persistent_credentials().with_quota_project(project)
+        except ee.EEException as error:
+            raise CollectionBlocked("EARTH_ENGINE_LOCAL_AUTH_REQUIRED") from error
         with AuthorizedSession(credentials) as authorized:
             yield ee, project, credentials, authorized
     except GoogleAuthError as error:

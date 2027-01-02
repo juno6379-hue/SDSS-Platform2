@@ -47,7 +47,11 @@
 
 5280에서 같은 7개 탭과 메뉴 이동을 다시 클릭했다. 2022-07-03 Sentinel-2 후보 1건의 실검색, Processor 계획, 수집 관리 패널, 등록 자료 상세, WebGIS 중첩과 지도 원본 해시, 세 언어의 동일 수치·버전·경계·지도, Reports와 RDTR 근거를 확인했다. 새로고침 시 기관 조회 세션이 지워지고 미인증 API는 403을 돌려줬다. [5280 브라우저 증거](../../evidence/gee/banten/gee-workspace-browser-5280.json)
 
-격리 Kubernetes 배포에서는 Pod 교체 전후 같은 Data Lake 결과 ID, 100m GeoTIFF 해시, 10개 원천 QC 표본, 3개 언어 질의 및 검토 레이어를 읽었다. 같은 브라우저 경로에서 등록 근거는 열렸고 신규 AOI 검색은 해당 Pod의 원천 One Map 스냅샷이 연결되지 않아 ONE_MAP_BOUNDARY_UNAVAILABLE로 종료했다. 배포 환경에 해시가 고정된 One Map 원천과 GEE 조회 자격을 제공한 뒤 그 환경의 실검색을 별도 검수한다. [Kubernetes 재시작·브라우저 증거](../../evidence/gee/banten/gee-workspace-kubernetes.json)
+초기 격리 Kubernetes 배포에서는 Pod 교체 전후 같은 Data Lake 결과 ID, 100m GeoTIFF 해시, 10개 원천 QC 표본, 3개 언어 질의 및 검토 레이어를 읽었다. 당시 신규 AOI 검색은 해당 이미지에서 원천 경계가 빠져 ONE_MAP_BOUNDARY_UNAVAILABLE로 종료했다. [초기 Kubernetes 재시작·브라우저 증거](../../evidence/gee/banten/gee-workspace-kubernetes.json)
+
+후속 이미지에는 고정된 One Map 주 경계 스냅샷과 주별 군·시 원천 7개 GeoJSON을 기존 증거 경로에 포함한다. API가 기존 SHA-256 검사를 적용한다. 반텐 밖 5개 주의 경계는 지도 오버레이용이며 GEE 검색 대상의 지역 계약은 반텐이다. 동일한 이미지가 Docker와 Kubernetes에서 경계를 제공하며, 개발 환경에서 기존 증거 볼륨을 마운트하는 경우 해당 볼륨의 파일도 같은 해시를 유지해야 한다. [스테이징 배포 명세](../../deploy/kubernetes/gee-processor-staging.json)
+
+스테이징 명세의 선택적 sdss-gee-metadata ConfigMap은 project 값을 API에 전달한다. Earth Engine SDK는 배포 환경의 ADC를 사용한다. 프로젝트 값이 있어도 작업에 부여된 조회 자격이 없으면 EARTH_ENGINE_LOCAL_AUTH_REQUIRED를 반환한다. 승인된 Workload Identity 또는 해당 클러스터의 ADC를 배포 시 연결한다. Export 실행은 스테이징 명세에서 0이고 Data Lake 읽기는 기존 기관 자격을 사용한다. 2027-01-02 10:45 KST 실증에서 One Map 6개 주·129개 군·시를 조회했고, Pod 교체 전후 경계 해시와 B4 등록 Result ID가 일치했다. 검색은 경계 검사를 통과해 EARTH_ENGINE_LOCAL_AUTH_REQUIRED까지 도달했다. 10:47 KST에 Kubernetes 브라우저에서도 지도·세 언어 조회·메뉴 이동을 확인했다. 5280은 기존 ADC로 같은 날 Sentinel‑2 후보 1건을 검색했고, 승인 탭은 10:37 KST GCS 403과 원격 제출 0건을 표시했다. [Kubernetes One Map 실증 증거](../../evidence/gee/banten/gee-kubernetes-onemap.json) · [5280 재검증](../../evidence/gee/banten/gee-onemap-browser-5280.json) · [Earth Engine ADC 설정](https://developers.google.com/earth-engine/guides/service_account)
 
 데이터베이스의 기관 스코프와 Staging 객체 저장소의 등록 결과를 사용한다. 테이블과 GeoTIFF는 동일한 EPSG:6933 100m 셀에서 집계된다. WebGIS 오버레이는 등록된 검토용 PNG를 최근접으로 EPSG:3857에 투영하고 WGS84 모서리를 명시한다. 오버레이 픽셀로 면적을 재집계하지 않는다. GeoLLM은 지원 지역·연도·제품의 정량 질의를 결정적으로 처리한다. 질의가 범위를 벗어나면 명시적인 오류를 반환한다.
 

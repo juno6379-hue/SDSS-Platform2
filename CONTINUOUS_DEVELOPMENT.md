@@ -1,5 +1,10 @@
 # SDSS-Platform2 지속 개발 원장
 
+## GEE Kubernetes One Map 원천과 B4 권한 재확인
+
+- VERIFIED_REAL. Kubernetes의 GEE 검색과 지도에서 사용하던 고정 One Map GeoJSON을 런타임 이미지에 포함했다. 격리 Pod 교체 전후 동일 경계 SHA-256, 6개 주·129개 군·시, 기존 B4 Result ID를 조회했다. 배포용 프로젝트 설정을 제공한 뒤 검색은 경계 검사를 통과했으며 클러스터의 Earth Engine ADC가 필요한 상태다.
+- BLOCKED. 10:37 KST의 작업자 ADC 검사에서 GCS 객체 권한 0개, 승인 경로 목록 403을 다시 확인했다. 10:39 KST 버킷 정책에는 객체 역할 바인딩 두 항목이 있었고 그 주체에 작업 계정이 없었다. 승인 배치 원격 제출·신규 전송·QC·등록은 0건이다. [통합 검수](docs/data/GEE_WORKSPACE_INTEGRATION.md) · [권한 검사](docs/data/BANTEN_GEE_B4_2022_EXPORT_PREFLIGHT.md)
+
 ## GEE 수집·처리 작업공간과 메뉴 통합
 
 - B2/B6 기존 승인 원천 8종·10장면을 재검사했다. B3는 Landsat 동일 장면에서 6밴드·QA 픽셀 일치를 확인했다. B5의 동년 제품 차이는 약한 참조 일치도로 기록한다.

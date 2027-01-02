@@ -73,6 +73,16 @@
                     "value": "http://objects:8333"
                   },
                   {
+                    "name": "SDSS_EARTH_ENGINE_PROJECT",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "name": "sdss-gee-metadata",
+                        "key": "project",
+                        "optional": true
+                      }
+                    }
+                  },
+                  {
                     "name": "SDSS_GEE_EXPORT_ENABLED",
                     "value": "0"
                   },
@@ -107,7 +117,7 @@
                   "failureThreshold": 3,
                   "periodSeconds": 5,
                   "successThreshold": 1,
-                  "timeoutSeconds": 1
+                  "timeoutSeconds": 8
                 },
                 "resources": {
                   "limits": {
@@ -159,7 +169,7 @@
                   "failureThreshold": 3,
                   "periodSeconds": 5,
                   "successThreshold": 1,
-                  "timeoutSeconds": 1
+                  "timeoutSeconds": 8
                 },
                 "resources": {
                   "limits": {
