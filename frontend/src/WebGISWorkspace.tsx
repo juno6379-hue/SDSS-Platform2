@@ -4,6 +4,7 @@ import {API_BASE} from './api';
 import type {CatalogRegistry} from './catalogRegistry';
 import WebGISMap,{type Picture} from './WebGISMap';
 import {geeCoverageLegend, useGeeCoverageOverlay} from './GeeCoverageOverlay';
+import type {ThematicLayer} from './ThematicWorkbench';
 import './webgis-workspace.css';
 
 type Row=Record<string,string|number|boolean|null>;
@@ -221,9 +222,10 @@ export function SpatialHandoff({registry,resultId,mode}:{registry:CatalogRegistr
   </section>;
 }
 
-export default function WebGISWorkspace({registry,resultId,preset}:{registry:CatalogRegistry;resultId?:string;preset?:SpatialPreset}) {
+export default function WebGISWorkspace({registry,resultId,preset,thematic}:{registry:CatalogRegistry;resultId?:string;preset?:SpatialPreset;thematic?:ThematicLayer}) {
   const {request,authorization}=useSpatial(registry);
   const [geeCoverage, setGeeCoverage] = useState('');
+  const [showThematic, setShowThematic] = useState(true);
   const geeOverlay = useGeeCoverageOverlay(authorization, geeCoverage);
   const [layers,setLayers]=useState<Layer[]>([]),[operations,setOperations]=useState<Operation[]>([]),[models,setModels]=useState<Model[]>([]);
   const [jobs,setJobs]=useState<Job[]>([]),[active,setActive]=useState<Job>(),[result,setResult]=useState<Result>();
@@ -301,12 +303,15 @@ export default function WebGISWorkspace({registry,resultId,preset}:{registry:Cat
   const previewPrimary=useImage(request,authorization,previewLayer?.preview?'/layers/'+previewLayer.id+'/preview':'',previewLayer?.preview?.bounds);
   const previewSecond=useImage(request,authorization,swipe&&layerB?.preview?'/layers/'+layerB.id+'/preview':'',swipe?layerB?.preview?.bounds:undefined);
   const derived=useImage(request,authorization,result?.preview?'/results/'+result.result_id+'/exports/preview':'',result?.preview?.bounds);
-  const primary=geeOverlay?.picture ?? (swipe?previewPrimary:(derived||previewPrimary));
+  const theme = showThematic && !geeCoverage && !swipe ? thematic : undefined;
+  const picture = theme?.map.kind === 'image' ? {url: theme.map.url, bounds: theme.bounds} : undefined;
+  const primary=picture ?? geeOverlay?.picture ?? (swipe?previewPrimary:(derived||previewPrimary));
   const overlays=useMemo(()=>[
     ...geo.map(item=>({...item,color:item.id===aoi?'#ffa941':'#8ee8ff'})),
     ...(result?.geometry?[{id:'result',feature:result.geometry,color:'#ffdd5e'}]:[]),
+    ...(theme?.map.kind === 'line' ? [{id:'thematic',feature:theme.map.feature,color:'#efaf35'}] : []),
     ...(result&&result.plan.aoi.id!==aoi?[{id:'result-aoi',feature:result.aoi_geometry,color:'#ffdd5e'}]:[]),
-  ],[geo,aoi,result]);
+  ],[geo,aoi,result,theme]);
 
   function chooseTool(id:string) {
     const next=operations.find(item=>item.id===id);
@@ -354,7 +359,7 @@ export default function WebGISWorkspace({registry,resultId,preset}:{registry:Cat
       if(current.current===authorization){setResult(row);setSwipe(false);setTab('attributes');}
     }catch(reason){setError(message(reason));}
   }
-  const legend=geeOverlay?.picture ? geeCoverageLegend : swipe?annualLegend:derived?result?.preview?.legend:previewPrimary?annualLegend:[];
+  const legend=theme?.legend ?? (geeOverlay?.picture ? geeCoverageLegend : swipe?annualLegend:derived?result?.preview?.legend:previewPrimary?annualLegend:[]);
   const visibleLayers=layers.filter(item=>item.title.toLowerCase().includes(search.trim().toLowerCase()));
   return <section className="wg-workspace" aria-label="WebGIS 분석 워크스페이스">
     {!authorization&&<Access registry={registry}/>}
@@ -393,6 +398,9 @@ export default function WebGISWorkspace({registry,resultId,preset}:{registry:Cat
         <h2>통합 지도 워크스페이스</h2>
         <div className="wg-toolbar">
           <label><input type="checkbox" checked={boundaries} onChange={event=>setBoundaries(event.target.checked)}/>행정경계</label>
+          {thematic && <label><input type="checkbox" checked={Boolean(theme)} onChange={event => {
+            setShowThematic(event.target.checked); if(event.target.checked){setGeeCoverage('');setSwipe(false);}
+          }}/>등록 주제도</label>}
           {authorization && <label>GEE 검증 레이어 <select value={geeCoverage} onChange={event => {setGeeCoverage(event.target.value); if (event.target.value) setSwipe(false);}}>
             <option value="">선택 안 함</option>
             {[2021, 2022, 2025].flatMap(year => ['before', 'after'].map(stage => <option key={year + stage} value={year + '-' + stage}>{year}년 반텐 공백 {stage === 'before' ? '보완 전' : '보완 후'}</option>))}
@@ -403,7 +411,8 @@ export default function WebGISWorkspace({registry,resultId,preset}:{registry:Cat
           <span>{swipe?layerA?.year+' ↔ '+layerB?.year:zone?.title||'반텐 · One Map'}</span>
         </div>
         {authorization && geeCoverage && <p role="status">{geeOverlay?.error ?? (geeOverlay?.picture ? 'One Map 100m 분석 격자의 등록 증거 지도' : '검증 지도 레이어를 불러오는 중입니다.')}</p>}
-        <WebGISMap overlays={overlays} primary={primary} secondary={swipe?previewSecond:undefined} opacity={opacity}
+        {theme && <p role="status">{theme.title} · 등록 주제도 중첩</p>}
+        <WebGISMap overlays={overlays} primary={primary} secondary={swipe?previewSecond:undefined} opacity={opacity} focusBounds={theme?.bounds}
           split={split} boundaries={boundaries} onIdentify={setSelectedFeature}/>
         {!!legend?.length&&<ul className="wg-legend">{legend.map(item=><li key={item.label}>
           <i style={{background:item.color}}/>{item.label}</li>)}</ul>}

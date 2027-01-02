@@ -1,0 +1,37 @@
+{
+  "schema": "sdss-banten-thematic-browser/1",
+  "checked_at": "2027-01-02T02:14:50.983974+00:00",
+  "port": 5280,
+  "themes": 6,
+  "specialties": 10,
+  "registered_results": 14,
+  "all_asset_hashes_and_lineage_verified": true,
+  "all_themes_map_visible": true,
+  "specialty_metrics_clicked": [
+    "산불 피해면적",
+    "논·농경지 분류",
+    "맹그로브·양식장 분류",
+    "팜유·목재조림 분류",
+    "도시 확장·열환경"
+  ],
+  "linked_webgis_geollm_reports_rdtr": true,
+  "same_result_id": "thematic-result-cb08e625d728f1b3c99d6e2205119cc75c546aa963e93eab97aedd4ccee53c4f",
+  "production_deployments": 0,
+  "independent_accuracy": null,
+  "result_ids": {
+    "tree-cover": "thematic-result-036f914a8568bbbf793247bddeab37c9d834857ad362f90853f7280e50c26010",
+    "big-coastline": "thematic-result-10e3f97e44c268099786631801ed067487148960777d2ebe4228a5841db16de3",
+    "daily-rainfall": "thematic-result-11f556828be02f0c8774b57bafa54b75f871525e550e4d7acb067b2ff55f2e82",
+    "air-temperature": "thematic-result-22a83059de765b8f2e4bb060f8d38bce6eebb054e440ba10c88678421e2757ca",
+    "surface-temperature": "thematic-result-327910a8358afb0631927aa7a524b7ff281fd022dc9811d2d99dee1e128a8bad",
+    "water-occurrence": "thematic-result-37a53e74cec64496e150f695edbcdd6f2ac8b79fc97c7b797c1660e43a711959",
+    "land-cover": "thematic-result-3c3342d87aa9a15ac978f84e9999ea2d11a90d38fc6f4175af98d5fb8bc74e33",
+    "burn-date": "thematic-result-678e42284e94f7e935740b1edcff23e30009608aef984a67aa5e26454544765b",
+    "mangrove-reference": "thematic-result-6b21be6b4fdaa58c76d3f4699c90f2ede7faea6401d5f3e56366d8b8806137f3",
+    "vegetation-ndvi": "thematic-result-86377642f51e369e9fe5dc3992c686e1475d44ea002e41e82b22008fcafbac19",
+    "rice-reference": "thematic-result-b5406ed3ef19a3b2846ee1425ba970524d1edf92010a53533809e4b61bc9ca1a",
+    "land-cover-change": "thematic-result-cb08e625d728f1b3c99d6e2205119cc75c546aa963e93eab97aedd4ccee53c4f",
+    "sar-vv-change": "thematic-result-efe4c7f0c8b9c0bae9499c15059bcd143073eef086fd7ec5d8af5f9e01b01f7d",
+    "plantation-reference": "thematic-result-f8f9f486407a251026843272cc654baad7db985b7beb79fd129881c97cbb23bd"
+  }
+}

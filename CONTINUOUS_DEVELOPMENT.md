@@ -1,5 +1,11 @@
 # SDSS-Platform2 지속 개발 원장
 
+## 반텐 6대 주제도와 특화모델 검토
+
+- VERIFIED_REAL. 승인된 보유 자료로 반텐 기관 비공개 지도 14개를 계산·등록했다. Esri 연차 변화·수목, CHIRPS 강수·ERA5 기온, MODIS NDVI, BIG 해안선, JRC 수체, Sentinel-1 VV 변화, MODIS 소실일, Landsat 지표온도와 MapBiomas 클래스 참조를 포함한다.
+- VERIFIED_REAL. 기존 6개 모델 ID와 특화 카드 10개를 유지해 9개에 등록 지도를 연결했다. WebGIS·GeoLLM·Reports·RDTR은 동일한 Result ID를 사용한다. 5280 브라우저에서 6대 지도·특화 카드·보고서와 WebGIS 중첩을 확인했다. Kubernetes Pod 교체 뒤 14개 지도 자산 해시를 재검증했다. [5280 검증 기록](evidence/gee/banten/banten-thematic-browser-5280.json)
+- BLOCKED. 공식 공간계획 및 승인 분석 결과가 필요한 정책 시나리오와 각 운영 모델은 독립 검증과 기관 승인 대기다. [주제도 기능과 범위](docs/data/BANTEN_THEMATIC_TOOLBOX.md)
+
 ## GEE Kubernetes One Map 원천과 B4 권한 재확인
 
 - VERIFIED_REAL. Kubernetes의 GEE 검색과 지도에서 사용하던 고정 One Map GeoJSON을 런타임 이미지에 포함했다. 격리 Pod 교체 전후 동일 경계 SHA-256, 6개 주·129개 군·시, 기존 B4 Result ID를 조회했다. 배포용 프로젝트 설정을 제공한 뒤 검색은 경계 검사를 통과했으며 클러스터의 Earth Engine ADC가 필요한 상태다.

@@ -19,6 +19,7 @@ import DashboardReference, {DashboardCollectionEvidence} from './DashboardRefere
 import DataCatalogReference from './DataCatalogReference';
 import GeeCollectionWorkspace, {GeeWorkspaceLink} from './GeeCollectionWorkspace';
 import GeeCoverageQuestion from './GeeCoverageQuestion';
+import ThematicWorkbench, {type ThematicLayer} from './ThematicWorkbench';
 import BantenDataHandoff, { bantenCollectorDataset } from './BantenDataHandoff';
 import BantenCoverageAudit from './BantenCoverageAudit';
 import GeeInputReadiness from './GeeInputReadiness';
@@ -151,6 +152,8 @@ export default function App() {
   const [privateSelected,setPrivateSelected]=useState<string[]>([]);
   const [privateDatasetId,setPrivateDatasetId]=useState('');
   const [collectorDatasetId,setCollectorDatasetId]=useState('');
+  const [thematicResultId, setThematicResultId] = useState('');
+  const [thematicLayer, setThematicLayer] = useState<ThematicLayer>();
   function openCollectorDataset(next:number,id:string) {
     const authorized=catalogRegistry.scope==='organization'&&catalogRegistry.registered;
     if (id&&(!authorized||!catalogRegistry.rows.some(row=>row.id===id&&bantenCollectorDataset(row)))) return;
@@ -168,7 +171,7 @@ export default function App() {
   }
   function clearPrivateCatalog() {
     setPrivateDraft(emptyCatalogFilters);setPrivateFilters(emptyCatalogFilters);
-    setPrivateSelected([]);setPrivateDatasetId('');setCollectorDatasetId('');
+    setPrivateSelected([]);setPrivateDatasetId('');setCollectorDatasetId('');setThematicResultId('');
   }
   const catalogRegistry={
     ...registry,
@@ -295,6 +298,11 @@ export default function App() {
       {([3,6,7,12,13,14,17,18,19,20,24].includes(step)) && collectorHandoff}
       {[6,7,12,14,19,20,24].includes(step) && <div className="gee-crosslinks">{geeLink}</div>}
       {[14,19,20].includes(step) && coverageAudit && <details className="panel"><summary>GEE 검증 지도·결과</summary>{coverageAudit}</details>}
+      {(step === 12 || ([7,14,19,20,24].includes(step) && thematicResultId && auditAuthorization)) &&
+        <ThematicWorkbench key={step} authorization={auditAuthorization} selectedId={thematicResultId}
+          onSelect={setThematicResultId} onDataset={openReadinessDataset} compact={step !== 12}
+          onMap={step === 14 ? setThematicLayer : undefined} onOpenModel={openModel}
+          onNavigate={(next, id) => {if (id) setThematicResultId(id); navigate(next);}}/>}
       {[6,12,13,24].includes(step) && <details className="panel">
         <summary>기관 GeoAI 입력 준비도</summary>
         <GeeInputReadiness readAuthorization={catalogRegistry.authorization} datasetId={collectorDatasetId}
@@ -310,7 +318,7 @@ export default function App() {
       {step === 10 && <><DashboardCollectionEvidence/><details className="panel"><summary>기존 표본별 수집 재고</summary><CollectionStatus/></details></>}
       {step === 11 && organization && <section className="panel"><h2>기관 데이터 메타데이터·출처</h2><p>인증된 카탈로그에서 같은 등록 데이터와 계보를 조회합니다.</p><button onClick={()=>openCatalogInsight(28)}>기관 메타데이터 열기</button></section>}
       {step === 11 && !organization && <><section className="panel"><label>등록 데이터 검색<input value={catalogSearch} onChange={e=>setCatalogSearch(e.target.value)} placeholder="ID, 지역, 출처, 메타데이터 검색"/></label><p className="help">서버에서 조회한 등록 데이터의 메타데이터를 검색합니다.</p></section><ResourceList title="데이터 메타데이터·출처" data={resources.datasets===undefined?undefined:datasets.filter(row=>JSON.stringify(row).toLocaleLowerCase().includes(catalogSearch.toLocaleLowerCase()))} error={errors.datasets}/></>}
-      {step === 14 && <><WebGISWorkspace registry={catalogRegistry} resultId={route.spatial} preset={route.spatialPreset}/><details className="panel"><summary>기존 지도 및 분석 결과</summary><MapView bbox={bbox} geometry={geometry} boundary={provinceGeometry} viewBounds={mapBounds}/><AnalysisReview initialSelected={activeAnalysis} analyses={analyses} onView={(geo,bounds)=>{setGeometry(geo);setProvinceGeometry(undefined);if(bounds){setBbox(bounds);setMapBounds(bounds);}}}/></details></>}
+      {step === 14 && <><WebGISWorkspace registry={catalogRegistry} resultId={route.spatial} preset={route.spatialPreset} thematic={auditAuthorization ? thematicLayer : undefined}/><details className="panel"><summary>기존 지도 및 분석 결과</summary><MapView bbox={bbox} geometry={geometry} boundary={provinceGeometry} viewBounds={mapBounds}/><AnalysisReview initialSelected={activeAnalysis} analyses={analyses} onView={(geo,bounds)=>{setGeometry(geo);setProvinceGeometry(undefined);if(bounds){setBbox(bounds);setMapBounds(bounds);}}}/></details></>}
       {(step === 15 || step === 16) && <GeoQuery initialKind={step === 15 ? 'execution' : 'evidence'} analyses={analyses} onAgentCenter={()=>navigate(9)} onReviewResult={id=>{setActiveAnalysis(id);navigate(14);}}/>}
       {currentMenu === 5 && (
         <>

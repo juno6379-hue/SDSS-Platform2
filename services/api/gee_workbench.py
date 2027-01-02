@@ -19,6 +19,7 @@ from services.storage.dataset_catalog import catalog_snapshot
 from .banten_gap_review import mount_banten_gap_review
 from .operation_lineage import _connection_errors, _principal
 from .results import check_local
+from .thematic_workbench import mount_thematic_workbench
 
 DATASET_KEY = Annotated[str, StringConstraints(pattern=r"^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,159}$")]
 RESULT_KEY = Annotated[str, Path(pattern=r"^gee-result-[a-f0-9]{64}$")]
@@ -54,6 +55,7 @@ def evaluate(model_id, rows, region, start, end):
 
 def mount_gee_workbench(app):
     mount_banten_gap_review(app)
+    mount_thematic_workbench(app)
 
     @app.get("/api/v1/datahub/gee/recipes")
     def recipes(request: Request):

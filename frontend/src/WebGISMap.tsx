@@ -12,6 +12,7 @@ type Props = {
   opacity:number;
   split:number;
   boundaries:boolean;
+  focusBounds?: Picture['bounds'];
   onIdentify:(label:string)=>void;
 };
 
@@ -69,7 +70,7 @@ function draw(map:LibreMap, overlays:Overlay[], picture:Picture|undefined, opaci
   }
 }
 
-export default function WebGISMap({overlays,primary,secondary,opacity,split,boundaries,onIdentify}:Props) {
+export default function WebGISMap({overlays,primary,secondary,opacity,split,boundaries,onIdentify,focusBounds}:Props) {
   const left=useRef<HTMLDivElement>(null), right=useRef<HTMLDivElement>(null);
   const instances=useRef<{first:LibreMap;second:LibreMap}|null>(null);
   const current=useRef(onIdentify);
@@ -116,6 +117,13 @@ export default function WebGISMap({overlays,primary,secondary,opacity,split,boun
     return ()=>{removed=true;observer.disconnect();readyA();readyB();labels.current.forEach(label=>label.remove());
       labels.current=[];first.remove();second.remove();instances.current=null;};
   },[]);
+  useEffect(()=>{
+    const first=instances.current?.first;
+    if(!first||!focusBounds)return;
+    const fit=()=>first.fitBounds(focusBounds,{padding:28,duration:0,maxZoom:14});
+    if(first.loaded())fit();else first.once('load',fit);
+    return ()=>{first.off('load',fit);};
+  },[focusBounds]);
   const comparison=Boolean(secondary);
   useEffect(()=>{
     const maps=instances.current;

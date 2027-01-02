@@ -1,0 +1,67 @@
+{
+  "schema": "sdss-thematic-kubernetes/1",
+  "checked_at": "2027-01-02T02:11:53.031106+00:00",
+  "namespace": "sdss-gee-processor-staging",
+  "deployment": "sdss-banten-themes-validation",
+  "pod_replaced": true,
+  "read_only": true,
+  "identical_result_ids_and_map_assets": true,
+  "verified": [
+    {
+      "result_id": "thematic-result-036f914a8568bbbf793247bddeab37c9d834857ad362f90853f7280e50c26010",
+      "sha256": "34e242e28a649cbae303f27b6a5fdb5529890de524484c4a6c6f21bd84b21880"
+    },
+    {
+      "result_id": "thematic-result-10e3f97e44c268099786631801ed067487148960777d2ebe4228a5841db16de3",
+      "sha256": "c822fe5bac8d05a029e229a1776b386127ece7830618dc76239544f9b776c57e"
+    },
+    {
+      "result_id": "thematic-result-11f556828be02f0c8774b57bafa54b75f871525e550e4d7acb067b2ff55f2e82",
+      "sha256": "e97b2c21a5ac6cd12bf094ba4be85e0c90a2bb5522ef4c81a6b0641258a2666e"
+    },
+    {
+      "result_id": "thematic-result-22a83059de765b8f2e4bb060f8d38bce6eebb054e440ba10c88678421e2757ca",
+      "sha256": "d953549c70637d91da58ac3201c020cf1e3c4e24003684ece76c174d29410def"
+    },
+    {
+      "result_id": "thematic-result-327910a8358afb0631927aa7a524b7ff281fd022dc9811d2d99dee1e128a8bad",
+      "sha256": "06ab8a44d0c6e4cc35bd7d12399a24c3d083cd59b99b4f817c21a13d297e1c2c"
+    },
+    {
+      "result_id": "thematic-result-37a53e74cec64496e150f695edbcdd6f2ac8b79fc97c7b797c1660e43a711959",
+      "sha256": "ff3f8e2aff2264578a3fdd479f72b5dce406d5864d461b6fb191c73cc051721f"
+    },
+    {
+      "result_id": "thematic-result-3c3342d87aa9a15ac978f84e9999ea2d11a90d38fc6f4175af98d5fb8bc74e33",
+      "sha256": "69606fabc52890ce364ab7e5bb6421b38e7be027b540f69efa6a0e79e4b18506"
+    },
+    {
+      "result_id": "thematic-result-678e42284e94f7e935740b1edcff23e30009608aef984a67aa5e26454544765b",
+      "sha256": "6c727ddfdf85902aeb8278addbb5f9e5321cdc5430342eacb12a99ccc21ff6e2"
+    },
+    {
+      "result_id": "thematic-result-6b21be6b4fdaa58c76d3f4699c90f2ede7faea6401d5f3e56366d8b8806137f3",
+      "sha256": "6f88e3462ccaa57bb1f9a634c46b162d177958cfb88792f18fb2dcd1898df84f"
+    },
+    {
+      "result_id": "thematic-result-86377642f51e369e9fe5dc3992c686e1475d44ea002e41e82b22008fcafbac19",
+      "sha256": "73a64163e5b011bd00619a31599cbf7f45eeca8b9ca3b049346cca2f99eb705f"
+    },
+    {
+      "result_id": "thematic-result-b5406ed3ef19a3b2846ee1425ba970524d1edf92010a53533809e4b61bc9ca1a",
+      "sha256": "4269ee4ba9321902410ec7bce89c00faf16b72569a79a9edc855404e7d7b91f5"
+    },
+    {
+      "result_id": "thematic-result-cb08e625d728f1b3c99d6e2205119cc75c546aa963e93eab97aedd4ccee53c4f",
+      "sha256": "05b712bb52860a7fc92c8dbe709359cd952521f2fc24f8f35fc7d746d30118de"
+    },
+    {
+      "result_id": "thematic-result-efe4c7f0c8b9c0bae9499c15059bcd143073eef086fd7ec5d8af5f9e01b01f7d",
+      "sha256": "af6ee096fb6907b8692a7949f1d8d28953036b8a903d7e7ad4b4a124b8fb3504"
+    },
+    {
+      "result_id": "thematic-result-f8f9f486407a251026843272cc654baad7db985b7beb79fd129881c97cbb23bd",
+      "sha256": "0c985adb28b63e3341120325b8a424c6619d50da5137e949364b087dc71da4f4"
+    }
+  ]
+}

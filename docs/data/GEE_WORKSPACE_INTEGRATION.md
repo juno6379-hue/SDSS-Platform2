@@ -26,7 +26,7 @@
 | B4 | PARTIAL / BLOCKED | 보유 동년 입력으로 2022년 8,752셀 증가. 2021·2022·2025년 80% 미달. 새 2022 Export의 GCS 객체 목록 403으로 제출·수신·신규 QC·신규 등록 0건 |
 | B5 | PARTIAL | Esri 2020~2025 원천과 MapBiomas 4.1 2024 Staging을 확인. 2021 WorldCover 대 Esri 30m 약한 일치도 80.95%. WorldCover 2020·Dynamic World 연차·MapBiomas 2020~2023·KLHK 연차 원본과 독립 표본 미확보 |
 | B6 | PARTIAL | CHIRPS·ERA5-Land·CMIP6 단위·시간·시나리오, 지형과 JRC 표본 검수. 장기 통계, 모형 앙상블 및 지역 관측 자료 필요 |
-| B7 | PARTIAL / BLOCKED | 6개 모델 입력 준비도와 기존 등록 계보 연결. 실제 독립표본·사람 승인·일부 기관 원천이 필요한 과학 검증과 운영 활성화는 대기 |
+| B7 | PARTIAL / BLOCKED | 기존 6개 모델과 10개 특화 기능에서 반텐의 등록 주제도 14개를 조회한다. 운영 모델의 독립표본·사람 승인과 공식 기관 원천이 필요한 기능은 대기한다. [주제·특화 모델 검수](BANTEN_THEMATIC_TOOLBOX.md) |
 | B8 | PARTIAL | 기존 UI와 등록 결과 읽기를 연계. 실제 원격 Export 장애 복구·기관 운영 수용과 D1–D21 계약 정의 대기 |
 
 [제품별 원천 QC](GEE_BANTEN_NATIVE_PRODUCT_QC.md) · [B3 Landsat·B5 참조 대조](BANTEN_GEE_B3_LANDSAT_B5.md) · [B4 실제 권한 검증](BANTEN_GEE_B4_2022_EXPORT_PREFLIGHT.md)

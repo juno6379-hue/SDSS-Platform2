@@ -1,4 +1,7 @@
 # SDSS-Platform2 v4.2 이해자료 색인
+
+[반텐 6대 주제도와 특화모델](V42_BANTEN_THEMATIC_TOOLBOX.md) · 실제 보유자료 결과 14건, 특화 항목 10개의 참조 범위와 운영 검증 조건.
+
 [반텐 GEE 수집·처리 작업공간](V42_GEE_COLLECTION_WORKSPACE.md) · 일곱 탭과 기존 메뉴, Landsat 동일 장면, 원천 표본 QC, 동년 지도 비교와 남은 승인 조건.
 
 
