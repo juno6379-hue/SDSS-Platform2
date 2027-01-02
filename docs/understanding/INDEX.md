@@ -1,4 +1,6 @@
 # SDSS-Platform2 v4.2 이해자료 색인
+[반텐 GEE 수집·처리 작업공간](V42_GEE_COLLECTION_WORKSPACE.md) · 일곱 탭과 기존 메뉴, Landsat 동일 장면, 원천 표본 QC, 동년 지도 비교와 남은 승인 조건.
+
 
 [반텐 GEE 동일 장면·전역 공백 검증](V42_BANTEN_GEE_B3_B4.md) · B3 동일 장면 표본, B4 100m 전후 지도와 후속 Export 승인 조건.
 

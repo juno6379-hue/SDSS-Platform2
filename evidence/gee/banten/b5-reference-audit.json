@@ -1,0 +1,640 @@
+{
+  "schema": "sdss-banten-gee-b5-reference-audit/1",
+  "verified_at": "2027-01-02T00:32:17.441666+00:00",
+  "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+  "scope": "banten",
+  "independent_accuracy_measured": false,
+  "esri": [
+    {
+      "year": 2020,
+      "status": "VERIFIED_NATIVE_SOURCE_PIN",
+      "version": "Esri / Impact Observatory v003",
+      "source_sha256": "fe37bab86252e8520097146d3b04476cc92153f88cce9b724c50455302fa6d6d",
+      "thematic_valid_pct": 99.96479809895412
+    },
+    {
+      "year": 2021,
+      "status": "VERIFIED_NATIVE_SOURCE_PIN",
+      "version": "Esri / Impact Observatory v003",
+      "source_sha256": "436ccfbec48e7530d68ea58c1f813ad6df6258a7323f5d6d480ef06153637564",
+      "thematic_valid_pct": 99.99390980925583
+    },
+    {
+      "year": 2022,
+      "status": "VERIFIED_NATIVE_SOURCE_PIN",
+      "version": "Esri / Impact Observatory v003",
+      "source_sha256": "60583194822b8d1736d14369bdc2823064d69c9f6e3ac7958832d41048174c5f",
+      "thematic_valid_pct": 99.95666430612098
+    },
+    {
+      "year": 2023,
+      "status": "VERIFIED_NATIVE_SOURCE_PIN",
+      "version": "Esri / Impact Observatory v003",
+      "source_sha256": "7d33e3c8e792356155673c9aba4cbd7ca3bdf0a2eedbc19a2c23d0cacde64bd2",
+      "thematic_valid_pct": 99.99160968807621
+    },
+    {
+      "year": 2024,
+      "status": "VERIFIED_NATIVE_SOURCE_PIN",
+      "version": "Esri / Impact Observatory v003",
+      "source_sha256": "234554863f5077404aa95d44dd2a1598e0b2515ce918f0248a6dec1c7e7c2579",
+      "thematic_valid_pct": 99.95959289907273
+    },
+    {
+      "year": 2025,
+      "status": "VERIFIED_NATIVE_SOURCE_PIN",
+      "version": "Esri / Impact Observatory v003",
+      "source_sha256": "72e7c053f7c7b9fcfd84dc4151e97e372869dd7984b2f872999a5893ecc5ee28",
+      "thematic_valid_pct": 99.99528859936814
+    }
+  ],
+  "worldcover": [
+    {
+      "year": 2020,
+      "catalog": "ESA/WorldCover/v100",
+      "status": "MISSING_HELD_NATIVE_INPUT"
+    },
+    {
+      "year": 2021,
+      "catalog": "ESA/WorldCover/v200",
+      "status": "VERIFIED_REAL"
+    }
+  ],
+  "worldcover_2021_vs_esri_2021": {
+    "status": "VERIFIED_REAL",
+    "assessment_type": "WEAK_EXTERNAL_MAP_AGREEMENT",
+    "independent_accuracy_measured": false,
+    "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+    "year": 2021,
+    "grid_crs": "EPSG:6933",
+    "grid_resolution_m": 30,
+    "grid_transform": [
+      30.0,
+      0.0,
+      10140690.0,
+      0.0,
+      -30.0,
+      -739650.0
+    ],
+    "grid_shape": [
+      5109,
+      5404
+    ],
+    "resampling": "nearest",
+    "aoi_cells": 10395574,
+    "aoi_ha": 935601.66,
+    "common_thematic_pixels": 10394922,
+    "common_thematic_ha": 935542.98,
+    "esri_nodata_ha": 0.0,
+    "esri_cloud_ha": 58.68,
+    "worldcover_nodata_ha": 0.0,
+    "source_code_pixels": {
+      "esri": {
+        "1": 174185,
+        "2": 5921194,
+        "4": 47823,
+        "5": 2256194,
+        "7": 1805799,
+        "8": 3820,
+        "10": 652,
+        "11": 185907
+      },
+      "worldcover": {
+        "10": 7100572,
+        "20": 1403,
+        "30": 392122,
+        "40": 1662040,
+        "50": 991185,
+        "60": 31124,
+        "80": 157777,
+        "90": 34908,
+        "95": 24443
+      }
+    },
+    "native_code_pairs": [
+      {
+        "esri": 1,
+        "worldcover": 10,
+        "pixels": 18753
+      },
+      {
+        "esri": 1,
+        "worldcover": 20,
+        "pixels": 175
+      },
+      {
+        "esri": 1,
+        "worldcover": 30,
+        "pixels": 7211
+      },
+      {
+        "esri": 1,
+        "worldcover": 40,
+        "pixels": 14988
+      },
+      {
+        "esri": 1,
+        "worldcover": 50,
+        "pixels": 2076
+      },
+      {
+        "esri": 1,
+        "worldcover": 60,
+        "pixels": 5169
+      },
+      {
+        "esri": 1,
+        "worldcover": 80,
+        "pixels": 108904
+      },
+      {
+        "esri": 1,
+        "worldcover": 90,
+        "pixels": 16059
+      },
+      {
+        "esri": 1,
+        "worldcover": 95,
+        "pixels": 850
+      },
+      {
+        "esri": 2,
+        "worldcover": 10,
+        "pixels": 5747533
+      },
+      {
+        "esri": 2,
+        "worldcover": 20,
+        "pixels": 653
+      },
+      {
+        "esri": 2,
+        "worldcover": 30,
+        "pixels": 60787
+      },
+      {
+        "esri": 2,
+        "worldcover": 40,
+        "pixels": 85666
+      },
+      {
+        "esri": 2,
+        "worldcover": 50,
+        "pixels": 3823
+      },
+      {
+        "esri": 2,
+        "worldcover": 60,
+        "pixels": 879
+      },
+      {
+        "esri": 2,
+        "worldcover": 80,
+        "pixels": 1159
+      },
+      {
+        "esri": 2,
+        "worldcover": 90,
+        "pixels": 257
+      },
+      {
+        "esri": 2,
+        "worldcover": 95,
+        "pixels": 20437
+      },
+      {
+        "esri": 4,
+        "worldcover": 10,
+        "pixels": 3296
+      },
+      {
+        "esri": 4,
+        "worldcover": 20,
+        "pixels": 184
+      },
+      {
+        "esri": 4,
+        "worldcover": 30,
+        "pixels": 1343
+      },
+      {
+        "esri": 4,
+        "worldcover": 40,
+        "pixels": 4493
+      },
+      {
+        "esri": 4,
+        "worldcover": 50,
+        "pixels": 139
+      },
+      {
+        "esri": 4,
+        "worldcover": 60,
+        "pixels": 302
+      },
+      {
+        "esri": 4,
+        "worldcover": 80,
+        "pixels": 29916
+      },
+      {
+        "esri": 4,
+        "worldcover": 90,
+        "pixels": 5253
+      },
+      {
+        "esri": 4,
+        "worldcover": 95,
+        "pixels": 2897
+      },
+      {
+        "esri": 5,
+        "worldcover": 10,
+        "pixels": 582113
+      },
+      {
+        "esri": 5,
+        "worldcover": 20,
+        "pixels": 369
+      },
+      {
+        "esri": 5,
+        "worldcover": 30,
+        "pixels": 173108
+      },
+      {
+        "esri": 5,
+        "worldcover": 40,
+        "pixels": 1444279
+      },
+      {
+        "esri": 5,
+        "worldcover": 50,
+        "pixels": 19171
+      },
+      {
+        "esri": 5,
+        "worldcover": 60,
+        "pixels": 9340
+      },
+      {
+        "esri": 5,
+        "worldcover": 80,
+        "pixels": 15015
+      },
+      {
+        "esri": 5,
+        "worldcover": 90,
+        "pixels": 12735
+      },
+      {
+        "esri": 5,
+        "worldcover": 95,
+        "pixels": 64
+      },
+      {
+        "esri": 7,
+        "worldcover": 10,
+        "pixels": 692298
+      },
+      {
+        "esri": 7,
+        "worldcover": 20,
+        "pixels": 3
+      },
+      {
+        "esri": 7,
+        "worldcover": 30,
+        "pixels": 80774
+      },
+      {
+        "esri": 7,
+        "worldcover": 40,
+        "pixels": 55587
+      },
+      {
+        "esri": 7,
+        "worldcover": 50,
+        "pixels": 963079
+      },
+      {
+        "esri": 7,
+        "worldcover": 60,
+        "pixels": 11221
+      },
+      {
+        "esri": 7,
+        "worldcover": 80,
+        "pixels": 2432
+      },
+      {
+        "esri": 7,
+        "worldcover": 90,
+        "pixels": 391
+      },
+      {
+        "esri": 7,
+        "worldcover": 95,
+        "pixels": 14
+      },
+      {
+        "esri": 8,
+        "worldcover": 10,
+        "pixels": 64
+      },
+      {
+        "esri": 8,
+        "worldcover": 30,
+        "pixels": 320
+      },
+      {
+        "esri": 8,
+        "worldcover": 40,
+        "pixels": 76
+      },
+      {
+        "esri": 8,
+        "worldcover": 50,
+        "pixels": 534
+      },
+      {
+        "esri": 8,
+        "worldcover": 60,
+        "pixels": 2471
+      },
+      {
+        "esri": 8,
+        "worldcover": 80,
+        "pixels": 279
+      },
+      {
+        "esri": 8,
+        "worldcover": 90,
+        "pixels": 76
+      },
+      {
+        "esri": 11,
+        "worldcover": 10,
+        "pixels": 56145
+      },
+      {
+        "esri": 11,
+        "worldcover": 20,
+        "pixels": 19
+      },
+      {
+        "esri": 11,
+        "worldcover": 30,
+        "pixels": 68417
+      },
+      {
+        "esri": 11,
+        "worldcover": 40,
+        "pixels": 56891
+      },
+      {
+        "esri": 11,
+        "worldcover": 50,
+        "pixels": 2312
+      },
+      {
+        "esri": 11,
+        "worldcover": 60,
+        "pixels": 1733
+      },
+      {
+        "esri": 11,
+        "worldcover": 80,
+        "pixels": 72
+      },
+      {
+        "esri": 11,
+        "worldcover": 90,
+        "pixels": 137
+      },
+      {
+        "esri": 11,
+        "worldcover": 95,
+        "pixels": 181
+      }
+    ],
+    "esri_source_pin": {
+      "uri": "https://lulctimeseries.blob.core.windows.net/lulctimeseriesv003/lc2021/48M_20210101-20220101.tif",
+      "dataset": "Esri / Impact Observatory v003",
+      "sha256": "436ccfbec48e7530d68ea58c1f813ad6df6258a7323f5d6d480ef06153637564",
+      "retrieved_at": "2026-11-25T09:08:39.237490+00:00"
+    },
+    "worldcover_source_pins": [
+      {
+        "uri": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S06E105_Map.tif",
+        "sha256": "1e4ed09caa49f02b6888292b41e21cbf73cccaf8df77109062921c6f91de012a"
+      },
+      {
+        "uri": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S09E105_Map.tif",
+        "sha256": "2578bd221a6817c939222c5e1cc1727f994f675483d3579c057d1e4ccb642f39"
+      }
+    ],
+    "crosswalk": {
+      "semantically_mapped_pixels": 10295898,
+      "semantically_mapped_ha": 926630.82,
+      "common_thematic_excluded_pixels": 99024,
+      "common_thematic_excluded_ha": 8912.16,
+      "overall_map_agreement_pct": 80.95167609469324,
+      "classes": [
+        {
+          "name": "Water",
+          "esri_code": 1,
+          "worldcover_codes": [
+            80
+          ]
+        },
+        {
+          "name": "Tree cover",
+          "esri_code": 2,
+          "worldcover_codes": [
+            10
+          ]
+        },
+        {
+          "name": "Cropland",
+          "esri_code": 5,
+          "worldcover_codes": [
+            40
+          ]
+        },
+        {
+          "name": "Built area",
+          "esri_code": 7,
+          "worldcover_codes": [
+            50
+          ]
+        },
+        {
+          "name": "Bare ground",
+          "esri_code": 8,
+          "worldcover_codes": [
+            60
+          ]
+        },
+        {
+          "name": "Grass or shrub",
+          "esri_code": 11,
+          "worldcover_codes": [
+            20,
+            30
+          ]
+        }
+      ],
+      "matrix_pixels": [
+        [
+          108904,
+          18753,
+          14988,
+          2076,
+          5169,
+          7386
+        ],
+        [
+          1159,
+          5747533,
+          85666,
+          3823,
+          879,
+          61440
+        ],
+        [
+          15015,
+          582113,
+          1444279,
+          19171,
+          9340,
+          173477
+        ],
+        [
+          2432,
+          692298,
+          55587,
+          963079,
+          11221,
+          80777
+        ],
+        [
+          279,
+          64,
+          76,
+          534,
+          2471,
+          320
+        ],
+        [
+          72,
+          56145,
+          56891,
+          2312,
+          1733,
+          68436
+        ]
+      ],
+      "esri_unmapped_codes": [
+        4
+      ],
+      "worldcover_unmapped_codes": [
+        90,
+        95
+      ]
+    }
+  },
+  "mapbiomas_4_1": {
+    "published_statistics_only_years": [
+      1990,
+      1991,
+      1992,
+      1993,
+      1994,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "priority_years_missing_held_native_raster": [
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "2024_spatial_readback": {
+      "status": "VERIFIED_REAL_PRIVATE",
+      "year": 2024,
+      "assessment_type": "native_code_crosstab",
+      "dataset_id": "datahub-af9aa856f62f112f6ecf76d69308b8a72656e3741a034a83416149c1d15acdb5",
+      "source_revision": "4.1 / 2025-10-09T19:18:22.780015Z",
+      "source_sha256": "fef45a6c809629fc463489da7480de0b93aa76592bd44489d8e74863dbfedc16",
+      "receipt_sha256": "e4748b3f737c740e34702dfea885b8614fc795fc933c8c05b882fd94b114455d",
+      "comparison_sha256": "3271d91c2ecf59c4496158a8d64bdf070edc965b429e3327ce9c2608d480deaa",
+      "native_source_pixels": 10530813,
+      "raw_tiles": 10,
+      "area_ha": {
+        "boundary": 935601.66,
+        "common_thematic": 935223.48
+      },
+      "common_thematic_pixels": 10391372,
+      "grid": {
+        "crs": "EPSG:6933",
+        "height": 5109,
+        "id": "banten-ea30-v1",
+        "pixel_ha": 0.09,
+        "transform": [
+          30.0,
+          0.0,
+          10140690.0,
+          0.0,
+          -30.0,
+          -739650.0
+        ],
+        "width": 5404
+      },
+      "independent_accuracy_measured": false
+    },
+    "2025": "NOT_IN_COLLECTION_4_1"
+  },
+  "dynamic_world": {
+    "years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "status": "MISSING_HELD_QC_APPROVED_ANNUAL_PIXELS"
+  },
+  "klhk": {
+    "status": "BLOCKED_OFFICIAL_BANTEN_ANNUAL_RASTER_AND_SPATIAL_RIGHTS",
+    "independent_samples_verified": false
+  }
+}

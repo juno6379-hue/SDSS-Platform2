@@ -17,6 +17,8 @@ import GeoQuery from './GeoQuery';
 import WebGISWorkspace, {SpatialHandoff} from './WebGISWorkspace';
 import DashboardReference, {DashboardCollectionEvidence} from './DashboardReference';
 import DataCatalogReference from './DataCatalogReference';
+import GeeCollectionWorkspace, {GeeWorkspaceLink} from './GeeCollectionWorkspace';
+import GeeCoverageQuestion from './GeeCoverageQuestion';
 import BantenDataHandoff, { bantenCollectorDataset } from './BantenDataHandoff';
 import BantenCoverageAudit from './BantenCoverageAudit';
 import GeeInputReadiness from './GeeInputReadiness';
@@ -24,7 +26,7 @@ import CatalogInsights from './CatalogInsights';
 import {useCatalogRegistry} from './catalogRegistry';
 import {emptyCatalogFilters} from './catalogReferenceAdapter';
 import type {CatalogFilters} from './catalogReferenceAdapter';
-import {COMMON_RESULT_STEP,LCLUC_POSTPROCESS_STEP,parseRoute,routeHash,appHistoryDepth,appHistoryState,navigationResponseCurrent,insightDatasetId,readCatalogSession} from './catalogNavigation';
+import {COMMON_RESULT_STEP,GEE_WORKSPACE_STEP,LCLUC_POSTPROCESS_STEP,parseRoute,routeHash,appHistoryDepth,appHistoryState,navigationResponseCurrent,insightDatasetId,readCatalogSession} from './catalogNavigation';
 import LclucPostprocess from './LclucPostprocess';
 import MapbiomasKnowledge from './MapbiomasKnowledge';
 import { PlatformSidebar, PlatformContext, ToolboxHub, ModelWorkspace, ModelMlopsWorkspace, navigationForStep, titleForStep, menuSections } from './PlatformShell';
@@ -275,8 +277,10 @@ export default function App() {
   const auditAuthorization = catalogRegistry.scope === 'organization' && catalogRegistry.registered
     ? catalogRegistry.authorization() : '';
   const coverageAudit = auditAuthorization ? <BantenCoverageAudit authorization={auditAuthorization}/> : undefined;
+  const geeLink = <GeeWorkspaceLink onOpen={() => navigate(GEE_WORKSPACE_STEP)}/>;
+  if (step === GEE_WORKSPACE_STEP) return <GeeCollectionWorkspace registry={catalogRegistry} onNavigate={navigate} onDataset={(_, id) => openReadinessDataset(id)}/>;
   if (step === 0) return <DashboardReference registry={catalogRegistry} onNavigate={navigate} onOpenModel={openModel}
-    onOpenProvince={openProvince} collectorHandoff={collectorHandoff}/>;
+    onOpenProvince={openProvince} collectorHandoff={<>{collectorHandoff}<div className="gee-crosslinks">{geeLink}</div></>}/>;
   if(step>=26&&step<=30)return <CatalogInsights step={step} registry={catalogRegistry}
     loading={loading} datasetId={organization?privateDatasetId:route.dataset}
     selected={organization?privateSelected:readCatalogSession().selected}
@@ -289,6 +293,8 @@ export default function App() {
   return <div className={currentMenu === 5 ? "app mlops-page" : step===24?"app reference-workspace":step===12||step===13?"app toolbox-page":"app"}><SDSSHeader onSearch={searchFromHeader} onNavigate={navigate} onRefresh={()=>void refresh()} loading={loading} connected={connected}/><PlatformSidebar step={step===25?1:step} connected={connected} onNavigate={navigate}/><main><div className="content">{currentMenu !== 5 && <PlatformContext step={step} agent={workspaceAgent} tab={workspaceTab}/>}{currentMenu !== 5 && import.meta.env.VITE_FIXTURE_MODE === 'true' && <div className="readiness-warning" role="status"><strong>합성 통합시험 전용 · 실제 정확도 아님</strong><span>운영 API·카탈로그와 분리된 임시 시험 화면입니다.</span></div>}{currentMenu !== 5 && <div className="page-heading"><div><span className="eyebrow">SPATIAL DECISION SUPPORT SYSTEM</span><h1>{step === 24 ? 'Model Analysis Workspace' : step===25?'관측자료 검색·다운로드':titleForStep(step)}</h1><p>인도네시아 기후행동을 위한 데이터, 분석, 검증과 의사결정.</p></div><span className="region-badge">◎ INDONESIA</span></div>}
       {currentMenu !== 5 && <nav className="local-tabs" aria-label="현재 메뉴의 세부 기능">{menuSections[currentMenu].map(([id, label]) => <button key={id} aria-current={step === id ? 'page' : undefined} className={step === id ? 'active' : ''} onClick={() => navigate(id)}>{label}</button>)}</nav>}
       {([3,6,7,12,13,14,17,18,19,20,24].includes(step)) && collectorHandoff}
+      {[6,7,12,14,19,20,24].includes(step) && <div className="gee-crosslinks">{geeLink}</div>}
+      {[14,19,20].includes(step) && coverageAudit && <details className="panel"><summary>GEE 검증 지도·결과</summary>{coverageAudit}</details>}
       {[6,12,13,24].includes(step) && <details className="panel">
         <summary>기관 GeoAI 입력 준비도</summary>
         <GeeInputReadiness readAuthorization={catalogRegistry.authorization} datasetId={collectorDatasetId}
@@ -357,7 +363,7 @@ export default function App() {
       {step >= 2 && step <= 5 && step !== 3 && <><Workflow key={step} index={step - 2} onJob={addJob} initialModelId={activeModel}/>{step === 2 && <ResourceList title="등록 데이터셋" data={resources.datasets} error={errors.datasets}/ >}{step === 5 && <><MapView bbox={bbox} geometry={geometry} boundary={provinceGeometry} viewBounds={mapBounds}/><AnalysisReview initialSelected={activeAnalysis} analyses={analyses} onView={(geo, bounds) => { setGeometry(geo); setProvinceGeometry(undefined); if (bounds) { setBbox(bounds); setMapBounds(bounds); } window.requestAnimationFrame(() => document.querySelector('.map-shell')?.scrollIntoView({behavior:'smooth'})); }}/></>}</>}
       {step === 9 && <AgentCenter tools={rows(resources.tools)} models={models} jobs={rows(resources.jobs)} onNavigate={navigate} onStandardLayer={(geo,bounds)=>{setGeometry(geo);setProvinceGeometry(undefined);if(bounds){setBbox(bounds);setMapBounds(bounds);}navigate(14);}}/>}
       {step === 8 && <TemporalCompare/>}
-      {step === 7 && <><SpatialHandoff registry={catalogRegistry} resultId={route.spatial||""} mode="geo"/><GeoQuery analyses={analyses} onAgentCenter={() => navigate(9)} onReviewResult={id => {setActiveAnalysis(id);navigate(5);}}/><MapbiomasKnowledge/></>}
+      {step === 7 && <><SpatialHandoff registry={catalogRegistry} resultId={route.spatial||""} mode="geo"/><GeoQuery analyses={analyses} onAgentCenter={() => navigate(9)} onReviewResult={id => {setActiveAnalysis(id);navigate(5);}}/><MapbiomasKnowledge/>{auditAuthorization && <GeeCoverageQuestion key={auditAuthorization} authorization={auditAuthorization}/>}</>}
       {(step === 1 || step === 25) && <section className="panel"><h2>카탈로그 제공처 및 연차별 수집</h2><label>STAC 제공처<select value={endpoint} onChange={e => setEndpoint(e.target.value)}><option value="planetary-computer">Microsoft Planetary Computer (기본)</option><option value="earth-search">Element 84 Earth Search</option></select></label><p className="muted">수집 기준: 2020~2025년, 동일 계절·동일 밴드, 첫 번째 그룹의 6개 주 × 6개 연차의 36개 셀입니다. 검색은 위의 기간 설정으로 실행하고 수집 계획과 실제 다운로드 결과를 구분해 확인하세요.</p><div className="button-row">{[2020, 2021, 2022, 2023, 2024, 2025].map(year => <button key={year} className="secondary" onClick={() => { setStartDate(`${year}-01-01`); setEndDate(`${year}-12-31`); }}>{year}년 기간 선택</button>)}</div><p className="help">연도 버튼은 조회 기간만 바꿉니다. 계절 비교 시 월·일을 동일하게 직접 조정하세요. 다운로드 진행 여부는 실제 작업 응답에서 확인합니다.</p></section>}
       {step === 5 && <JsonRequest title="2020~2025 연차별 시계열 분석" path="/timeseries" initial={{ model_id: '', images: [2020, 2021, 2022, 2023, 2024, 2025].map(year => ({ year, image_path: '', source: '', license: '', date: `${year}-01-01` })), output_id: 'indonesia-timeseries' }} help="배포 모델 ID와 6개 연차의 실제 영상 경로를 입력하세요. 동일 계절·밴드·AOI의 정렬된 영상이 필요합니다. 서버의 분류 결과와 인접 연차·2020년 기준 변화량만 표시합니다." onJob={addJob}/>}
 

@@ -1,5 +1,11 @@
 # SDSS-Platform2 지속 개발 원장
 
+## GEE 수집·처리 작업공간과 메뉴 통합
+
+- B2/B6 기존 승인 원천 8종·10장면을 재검사했다. B3는 Landsat 동일 장면에서 6밴드·QA 픽셀 일치를 확인했다. B5의 동년 제품 차이는 약한 참조 일치도로 기록한다.
+- 기존 카탈로그에 GEE 7개 탭을 연결하고 WebGIS·GeoLLM·Reports·RDTR에서 같은 반텐 품질 결과를 조회하도록 구현했다. Dashboard·Toolbox·MLOps의 기존 기관 Dataset 인계 경로를 유지한다.
+- 반텐 B4는 09:23 KST 재확인에서도 GCS 객체 목록 403이다. 새 원격 제출·전송·QC·등록은 0건이다. 지역 확대, 독립 검증, 운영 승인·D1–D21은 해당 근거가 필요한 상태다. [명령서 검수 및 통합 상태](docs/data/GEE_WORKSPACE_INTEGRATION.md)
+
 ## 반텐 2022년 B4 작업자 ADC 복구와 GCS 재검증
 
 - VERIFIED_REAL. 기존 ADC로 작업 계정 토큰 발급이 성공했다. Earth Engine 작업 목록과 승인 장면 메타데이터를 읽었으며, 현재 버전에서 기존 두 창·4작업·4,897,064바이트 범위와 One Map 경계가 일치했다.

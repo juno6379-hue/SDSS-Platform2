@@ -33,8 +33,8 @@ function artifactPath(audit: Audit, artifact: string) {
   return root + '/audits/' + encodeURIComponent(audit.result_id) + '/artifacts/' + artifact;
 }
 
-export default function BantenCoverageAudit({authorization}: {authorization: string}) {
-  const [year, selectYear] = useState<Year>(2022);
+export default function BantenCoverageAudit({authorization, initialYear = 2022, expectedResultId}: {authorization: string; initialYear?: Year; expectedResultId?: string}) {
+  const [year, selectYear] = useState<Year>(initialYear);
   const [stage, selectStage] = useState<Stage>('before');
   const [state, setState] = useState<State>({status: 'loading'});
   const [map, setMap] = useState('');
@@ -64,11 +64,12 @@ export default function BantenCoverageAudit({authorization}: {authorization: str
         if (!response.ok) throw new Error();
         const value: Audit = await response.json();
         if (value.year !== year || value.grid.meters !== 100
+            || (expectedResultId && value.result_id !== expectedResultId)
             || !/^gee-gap-result-[a-f0-9]{64}$/.test(value.result_id)) throw new Error();
         if (!controller.signal.aborted) setState({status: 'ready', audit: value});
       }).catch(() => {if (!controller.signal.aborted) setState({status: 'error'});});
     return () => controller.abort();
-  }, [year, authorization]);
+  }, [year, authorization, expectedResultId]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -113,9 +114,9 @@ export default function BantenCoverageAudit({authorization}: {authorization: str
   return <section className="banten-coverage-audit" aria-label="반텐 Sentinel-2 전역 공백 검증">
     <div className="bca-heading">
       <h3>반텐 Sentinel-2 전역 공백 검증</h3>
-      <label>검증 연도 <select value={year} onChange={event => {
+      {expectedResultId ? <span>{year}년</span> : <label>검증 연도 <select value={year} onChange={event => {
         selectYear(Number(event.target.value) as Year); selectStage('before'); setDownloadError(false);
-      }}>{years.map(item => <option key={item}>{item}</option>)}</select></label>
+      }}>{years.map(item => <option key={item}>{item}</option>)}</select></label>}
     </div>
     {!audit && <p role="status">{state.status === 'missing' ? '이 연도에 등록된 100m 검증 결과가 없습니다.'
       : state.status === 'error' ? '기관 권한과 검증 저장소 연결을 확인하세요.' : '등록된 검증 결과를 확인하고 있습니다.'}</p>}

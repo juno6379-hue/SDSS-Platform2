@@ -3,6 +3,14 @@
   "stage": "B4/GEE-17",
   "recorded_at": "2027-01-01T23:46:40.229712+00:00",
   "status": "BLOCKED_WORKER_GCS_OBJECT_PERMISSIONS",
+  "latest_read_only_recheck": {
+    "checked_at": "2027-01-02T00:23:05.986542+00:00",
+    "adc_refresh": "PASS",
+    "bucket_iam_http": 200,
+    "granted_permissions": [],
+    "prefix_list_http": 403,
+    "storage_list_denied": true
+  },
   "approval": {
     "state": "EXPLICIT_USER_TRANSFER_APPROVAL_RECEIVED",
     "region": "banten",

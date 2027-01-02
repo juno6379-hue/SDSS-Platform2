@@ -1,0 +1,12 @@
+{
+  "schema": "sdss-gee-workspace-kubernetes/1",
+  "checked_at": "2027-01-02T00:41:04.306833+00:00",
+  "namespace": "sdss-gee-processor-staging",
+  "readonly": true,
+  "pod_replaced": true,
+  "identical_storage_readback": true,
+  "result_id": "gee-gap-result-3633b8fc6dae9981c526c90817434e7ae0433e6875eff38cdf82ee5a9424dfc1",
+  "native_samples": 10,
+  "typed_query_languages": 3,
+  "coverage_tiff_sha256": "65f9557349db549ed377a7708864c9acd28501ec003f64c1d8e102f36b9cf150"
+}

@@ -12,5 +12,10 @@ RUN python -m pip install --no-cache-dir ".[geo,climate,storage,inference,lcluc-
     && mkdir -p evidence data/curated data/datahub-collection \
     && chown -R 10001:10001 data
 COPY web ./web
+COPY evidence/gee/banten/source-probe.json \
+     evidence/gee/banten/b4-2022-gcs-worker-recheck.json \
+     evidence/gee/banten/native-product-qc.json \
+     evidence/gee/banten/b3-landsat-same-scene.json \
+     evidence/gee/banten/b5-reference-audit.json ./verified-gee-evidence/evidence/gee/banten/
 USER 10001:10001
 CMD ["python", "-m", "uvicorn", "services.api.app:app", "--host", "127.0.0.1", "--port", "8014", "--no-proxy-headers"]

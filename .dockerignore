@@ -3,6 +3,14 @@
 !README.md
 !services/
 !services/**
+!evidence/
+!evidence/gee/
+!evidence/gee/banten/
+!evidence/gee/banten/source-probe.json
+!evidence/gee/banten/b4-2022-gcs-worker-recheck.json
+!evidence/gee/banten/native-product-qc.json
+!evidence/gee/banten/b3-landsat-same-scene.json
+!evidence/gee/banten/b5-reference-audit.json
 !web/
 !web/**
 !frontend/

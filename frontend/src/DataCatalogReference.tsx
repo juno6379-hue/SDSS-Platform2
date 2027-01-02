@@ -6,7 +6,7 @@ import {catalogCsv, catalogMetrics, catalogProductLabels, catalogYearError, empt
 import type {CatalogFilters, CatalogMetric} from './catalogReferenceAdapter';
 import type {CatalogRegistry} from './catalogRegistry';
 import type {Dispatch, SetStateAction} from 'react';
-import {COMMON_RESULT_STEP} from './catalogNavigation';
+import {COMMON_RESULT_STEP, GEE_WORKSPACE_STEP} from './catalogNavigation';
 import {catalogInsights, readCatalogSession, saveCatalogSession} from './catalogNavigation';
 import CatalogDrawer from './CatalogDrawer';
 import AuthenticatedDatasetLineage from './AuthenticatedDatasetLineage';
@@ -228,6 +228,7 @@ export default function DataCatalogReference({registry, privateCatalog, loading,
         <div><h1>SDSS Data Catalog | <span>Indonesia First Group Data Hub</span></h1><p>1차 Group 6개 주 대상 데이터 카탈로그 및 품질 현황</p></div>
         <div className="dc-header-actions">
           <button aria-haspopup="dialog" onClick={() => setDrawer('institutions')}><DashboardIcon name="network" size={18}/>기관 연계 상태</button>
+          <button onClick={() => onNavigate(GEE_WORKSPACE_STEP)}><DashboardIcon name="data" size={18}/>GEE 수집·처리</button>
           <button aria-haspopup="dialog" onClick={() => openCollection()}><DashboardIcon name="data" size={18}/>신규 수집</button>
           <button onClick={refresh} disabled={refreshing}><DashboardIcon name="globe" size={18}/>갱신</button>
           <button aria-expanded={help} onClick={() => setHelp(value => !value)}><DashboardIcon name="book" size={18}/>도움말</button>
