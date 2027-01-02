@@ -283,7 +283,9 @@ export default function App() {
   const geeLink = <GeeWorkspaceLink onOpen={() => navigate(GEE_WORKSPACE_STEP)}/>;
   if (step === GEE_WORKSPACE_STEP) return <GeeCollectionWorkspace registry={catalogRegistry} onNavigate={navigate} onDataset={(_, id) => openReadinessDataset(id)}/>;
   if (step === 0) return <DashboardReference registry={catalogRegistry} onNavigate={navigate} onOpenModel={openModel}
-    onOpenProvince={openProvince} collectorHandoff={<>{collectorHandoff}<div className="gee-crosslinks">{geeLink}</div></>}/>;
+    onOpenProvince={openProvince} onOpenDataset={openReadinessDataset}
+    onOpenThematic={id=>{setThematicResultId(id);navigate(19);}}
+    collectorHandoff={<>{collectorHandoff}<div className="gee-crosslinks">{geeLink}</div></>}/>;
   if(step>=26&&step<=30)return <CatalogInsights step={step} registry={catalogRegistry}
     loading={loading} datasetId={organization?privateDatasetId:route.dataset}
     selected={organization?privateSelected:readCatalogSession().selected}

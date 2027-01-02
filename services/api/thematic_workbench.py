@@ -26,27 +26,34 @@ def read_result(tx, key):
     return result
 
 
+def latest_results(tx):
+    rows = tx.connection.execute(
+        """
+        SELECT document, created_at FROM (
+            SELECT DISTINCT ON (document->>'key') document, created_at, node_key
+              FROM sdss_storage.lineage_node
+             WHERE institution = %s AND kind = 'result' AND document->>'schema' = %s
+             ORDER BY document->>'key', created_at DESC, node_key DESC
+        ) AS current_results ORDER BY created_at DESC, node_key DESC
+        """,
+        (tx.institution, SCHEMA),
+    ).fetchall()
+    return {row["document"]["key"]: {
+        "result_id": row["document"]["result_id"],
+        "title": row["document"]["title"], "usage": row["document"]["usage"],
+        "registered_at": row["created_at"].isoformat(),
+    } for row in rows}
+
+
 def mount_thematic_workbench(app):
     @app.get("/api/v1/toolbox/thematic-workbench")
     def thematic_workspace(request: Request):
         store, owner = _principal(request)
         try:
             with store.transaction(owner) as tx:
-                rows = tx.connection.execute(
-                    """
-                    SELECT DISTINCT ON (document->>'key') document
-                      FROM sdss_storage.lineage_node
-                     WHERE institution = %s AND kind = 'result' AND document->>'schema' = %s
-                     ORDER BY document->>'key', created_at DESC, node_key DESC
-                    """,
-                    (owner, SCHEMA),
-                ).fetchall()
+                results = latest_results(tx)
         except _connection_errors():
             raise HTTPException(503, detail="THEMATIC_REGISTRY_UNAVAILABLE") from None
-        results = {row["document"]["key"]: {
-            "result_id": row["document"]["result_id"],
-            "title": row["document"]["title"], "usage": row["document"]["usage"],
-        } for row in rows}
         return JSONResponse({
             "schema": "sdss-thematic-workspace/1", "region": "banten", "registered": len(results),
             **browse_cards(results),

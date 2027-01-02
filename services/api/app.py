@@ -23,6 +23,7 @@ from services.rag.retrieval import SearchQuery
 from services.rag.routing import route_question
 
 from .collection_progress import snapshot as collection_snapshot
+from .dashboard_portfolio import mount_dashboard_portfolio
 from .datahub_collection import mount_collection
 from .evidence import LOCK_PATH, ROOT, EvidenceBlocked, EvidenceStore
 from .gee_coverage_query import mount_gee_coverage_query
@@ -36,6 +37,7 @@ from .lcluc_geollm import mount_lcluc_geollm, search_documents
 from .lcluc_landsat_explorer import mount_landsat_explorer
 from .lcluc_postprocess import mount_postprocess
 from .lcluc_sentinel_explorer import mount_sentinel_explorer
+from .mlops_lifecycle import mount_mlops_lifecycle
 from .model_releases import mount_model_releases
 from .operation_lineage import mount_operation_lineage
 from .pinned import LOCK_SHA256
@@ -100,6 +102,8 @@ def create_app(store=None, curated_index=None, *, result_registry=None, geollm_l
 
     mount_results(app, store, result_registry)
     mount_model_releases(app, store, result_registry)
+    mount_mlops_lifecycle(app, store, result_registry)
+    mount_dashboard_portfolio(app, store, result_registry)
     mount_jobs(app, store, result_registry)
     mount_lcluc_cases(app, store, result_registry)
     mount_lcluc_geollm(app, geollm_storage)

@@ -38,5 +38,15 @@
 .db-verified-rows>div>span:first-child{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .db-verified-rows small{color:#596a82;font-size:10px}
 .db-text-action{cursor:pointer;font-size:11px;padding:3px 6px}
+.db-portfolio-section{margin:.65rem 0 0;padding:.55rem .7rem;border:1px solid #cfdfef;border-radius:6px;background:#f8fbff;font-size:.79rem;min-width:0;overflow-wrap:anywhere}
+.db-portfolio-section summary{cursor:pointer;color:#164378;font-weight:650}
+.db-portfolio-section details+details{margin-top:.42rem}
+.db-portfolio-section ul{margin:.45rem 0;padding-left:1rem;max-height:17rem;overflow:auto}
+.db-portfolio-section li{margin:.42rem 0;line-height:1.45}
+.db-portfolio-section li small{display:block;color:#455d77}
+.db-portfolio-section select{max-width:100%;margin:.25rem}
+.db-portfolio-section code{font-size:.71rem}
+.db-portfolio-evidence h4{margin:.45rem 0 .18rem}
+.db-portfolio-evidence p{margin:.24rem 0}
 @media(max-width:750px){.overview-main .db-top-grid>div>.db-panel,.overview-main .db-bottom-grid>div>.db-panel{height:auto}.overview-main .db-map-layout{grid-template-columns:minmax(0,1fr) 112px}.overview-main .db-provinces{font-size:10px}}
 @media(max-width:440px){.overview-main .db-map-layout{grid-template-columns:1fr}.overview-main .db-provinces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-column:1}.overview-main .db-provinces>h3,.overview-main .db-region-legend{grid-column:1/-1}}

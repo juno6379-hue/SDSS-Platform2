@@ -1,0 +1,240 @@
+{
+  "schema": "sdss-dashboard-portfolio-browser/1",
+  "port": 5280,
+  "checked_at": "2027-01-02T08:43:34.071022+00:00",
+  "unauthorized_dashboard_access": "403",
+  "loopback_lifecycle_compatibility": true,
+  "catalog_datasets": 63,
+  "active_models": 0,
+  "lifecycle_candidates": 5,
+  "private_experiments": 9,
+  "stage_counts": {
+    "collection": 14,
+    "preprocessing": 20,
+    "training": 5
+  },
+  "stage_sources": {
+    "collection": [
+      "DATAHUB_COLLECTION_JOURNAL",
+      "NATIVE_COLLECTION_RECEIPT"
+    ],
+    "preprocessing": [
+      "REGIONAL_INTAKE_REPORT",
+      "sdss-banten-same-scene-job/1",
+      "sdss-banten-sentinel-coverage-job/1",
+      "sdss-gee-staging-process-job/1"
+    ],
+    "training": [
+      "VERIFIED_TRAINING_REPORT"
+    ]
+  },
+  "datahub_job_products": [
+    "Landsat Level-2 ST",
+    "BIG 군·시 경계"
+  ],
+  "collection_journal": "AVAILABLE",
+  "regional_intake": "AVAILABLE",
+  "tested_candidate_ids": [
+    "c-56d6c311cc8ffae9fd95cd1c3093a83720449fe42f6e3720a1d34c652b2d8e",
+    "c-6102d2dc041c8821392c6f22153558562cd053d25edf9a3a7813e99d72ce8f",
+    "c-7e89b66a33375c76aa039ceca1676fed4997987af12c4232b223222598806d",
+    "c-b72836596d822ca109f49172b3110534bd0a8f4a326faf8fcbbb359d287e0d",
+    "c-76bc00dbbc922d6d82ddc8befcfd52ddf0df65c2a3793b8a06b435c4d6ff6a",
+    "banten-optical-landsat-2024-derived-6c6e8312a558cfcde597-rf"
+  ],
+  "results": [
+    {
+      "id": "thematic-result-f8f9f486407a251026843272cc654baad7db985b7beb79fd129881c97cbb23bd",
+      "map_sha256": "0c985adb28b63e3341120325b8a424c6619d50da5137e949364b087dc71da4f4",
+      "metrics": 3,
+      "dataset_id": "datahub-af9aa856f62f112f6ecf76d69308b8a72656e3741a034a83416149c1d15acdb5",
+      "version": "4.1 2024"
+    },
+    {
+      "id": "thematic-result-6b21be6b4fdaa58c76d3f4699c90f2ede7faea6401d5f3e56366d8b8806137f3",
+      "map_sha256": "6f88e3462ccaa57bb1f9a634c46b162d177958cfb88792f18fb2dcd1898df84f",
+      "metrics": 3,
+      "dataset_id": "datahub-af9aa856f62f112f6ecf76d69308b8a72656e3741a034a83416149c1d15acdb5",
+      "version": "4.1 2024"
+    },
+    {
+      "id": "thematic-result-b5406ed3ef19a3b2846ee1425ba970524d1edf92010a53533809e4b61bc9ca1a",
+      "map_sha256": "4269ee4ba9321902410ec7bce89c00faf16b72569a79a9edc855404e7d7b91f5",
+      "metrics": 2,
+      "dataset_id": "datahub-af9aa856f62f112f6ecf76d69308b8a72656e3741a034a83416149c1d15acdb5",
+      "version": "4.1 2024"
+    },
+    {
+      "id": "thematic-result-327910a8358afb0631927aa7a524b7ff281fd022dc9811d2d99dee1e128a8bad",
+      "map_sha256": "06ab8a44d0c6e4cc35bd7d12399a24c3d083cd59b99b4f817c21a13d297e1c2c",
+      "metrics": 5,
+      "dataset_id": "datahub-45809f178c7addb6e517c9d6364d56cfee9a5424a024e49f5694f5719e9bec9c",
+      "version": "5033a5bf24f791ac"
+    },
+    {
+      "id": "thematic-result-678e42284e94f7e935740b1edcff23e30009608aef984a67aa5e26454544765b",
+      "map_sha256": "6c727ddfdf85902aeb8278addbb5f9e5321cdc5430342eacb12a99ccc21ff6e2",
+      "metrics": 4,
+      "dataset_id": "datahub-cea22e4c2d02ed4e7c08d47d84f2581da3b9402ec088603a4cb02cc6992f8331",
+      "version": "77e7b7dbd80adc3a"
+    },
+    {
+      "id": "thematic-result-efe4c7f0c8b9c0bae9499c15059bcd143073eef086fd7ec5d8af5f9e01b01f7d",
+      "map_sha256": "af6ee096fb6907b8692a7949f1d8d28953036b8a903d7e7ad4b4a124b8fb3504",
+      "metrics": 4,
+      "dataset_id": "datahub-820d0b1f3d7561bcb3f28754b1ea301f89f2041f4db9c8215dd91b9dbfa7ab16",
+      "version": "50a9be3483de8f29"
+    },
+    {
+      "id": "thematic-result-37a53e74cec64496e150f695edbcdd6f2ac8b79fc97c7b797c1660e43a711959",
+      "map_sha256": "ff3f8e2aff2264578a3fdd479f72b5dce406d5864d461b6fb191c73cc051721f",
+      "metrics": 4,
+      "dataset_id": "datahub-7cf467f8fd10efab29f04828d819eaf0b7c509b56d3e15e69dfa1c0c6ee31acc",
+      "version": "0c380b4b4bde55e4"
+    },
+    {
+      "id": "thematic-result-10e3f97e44c268099786631801ed067487148960777d2ebe4228a5841db16de3",
+      "map_sha256": "c822fe5bac8d05a029e229a1776b386127ece7830618dc76239544f9b776c57e",
+      "metrics": 2,
+      "dataset_id": "webgis-banten-big-coastline-sample-v1",
+      "version": "5fffa6cb52b642a5"
+    },
+    {
+      "id": "thematic-result-86377642f51e369e9fe5dc3992c686e1475d44ea002e41e82b22008fcafbac19",
+      "map_sha256": "73a64163e5b011bd00619a31599cbf7f45eeca8b9ca3b049346cca2f99eb705f",
+      "metrics": 4,
+      "dataset_id": "datahub-eca0db2f47b804c9e386a7d7083cc33e2d18bf0085f2cddd61970176a81e3e83",
+      "version": "f22a44af810f94d8"
+    },
+    {
+      "id": "thematic-result-22a83059de765b8f2e4bb060f8d38bce6eebb054e440ba10c88678421e2757ca",
+      "map_sha256": "d953549c70637d91da58ac3201c020cf1e3c4e24003684ece76c174d29410def",
+      "metrics": 4,
+      "dataset_id": "datahub-6f93cdc0da9ec3e79fc8f16a36c03a5c8f5e817710d32771e6254b4ffdef478c",
+      "version": "f1daa98c1c894d8f"
+    },
+    {
+      "id": "thematic-result-11f556828be02f0c8774b57bafa54b75f871525e550e4d7acb067b2ff55f2e82",
+      "map_sha256": "e97b2c21a5ac6cd12bf094ba4be85e0c90a2bb5522ef4c81a6b0641258a2666e",
+      "metrics": 4,
+      "dataset_id": "datahub-0b3efdd3f47178025b1d6a0c39f77ad5ebcfcac2e8f71d9379e98d48c14d9b87",
+      "version": "97d108ad8ae1db88"
+    },
+    {
+      "id": "thematic-result-036f914a8568bbbf793247bddeab37c9d834857ad362f90853f7280e50c26010",
+      "map_sha256": "34e242e28a649cbae303f27b6a5fdb5529890de524484c4a6c6f21bd84b21880",
+      "metrics": 2,
+      "dataset_id": "banten-geollm-20261127-v1:esri",
+      "version": "v003"
+    },
+    {
+      "id": "thematic-result-3c3342d87aa9a15ac978f84e9999ea2d11a90d38fc6f4175af98d5fb8bc74e33",
+      "map_sha256": "69606fabc52890ce364ab7e5bb6421b38e7be027b540f69efa6a0e79e4b18506",
+      "metrics": 9,
+      "dataset_id": "banten-geollm-20261127-v1:esri",
+      "version": "v003"
+    },
+    {
+      "id": "thematic-result-cb08e625d728f1b3c99d6e2205119cc75c546aa963e93eab97aedd4ccee53c4f",
+      "map_sha256": "05b712bb52860a7fc92c8dbe709359cd952521f2fc24f8f35fc7d746d30118de",
+      "metrics": 6,
+      "dataset_id": "banten-geollm-20261127-v1:esri",
+      "version": "v003"
+    }
+  ],
+  "dashboard_boundary_provinces": 6,
+  "registry_dataset_navigation": true,
+  "job_to_candidate_navigation": true,
+  "candidate_api_readback": [
+    {
+      "id": "c-56d6c311cc8ffae9fd95cd1c3093a83720449fe42f6e3720a1d34c652b2d8e",
+      "kind": "lifecycle",
+      "training_datasets": 1,
+      "validation_references": 1
+    },
+    {
+      "id": "c-6102d2dc041c8821392c6f22153558562cd053d25edf9a3a7813e99d72ce8f",
+      "kind": "lifecycle",
+      "training_datasets": 1,
+      "validation_references": 1
+    },
+    {
+      "id": "c-7e89b66a33375c76aa039ceca1676fed4997987af12c4232b223222598806d",
+      "kind": "lifecycle",
+      "training_datasets": 1,
+      "validation_references": 1
+    },
+    {
+      "id": "c-b72836596d822ca109f49172b3110534bd0a8f4a326faf8fcbbb359d287e0d",
+      "kind": "lifecycle",
+      "training_datasets": 1,
+      "validation_references": 1
+    },
+    {
+      "id": "c-76bc00dbbc922d6d82ddc8befcfd52ddf0df65c2a3793b8a06b435c4d6ff6a",
+      "kind": "lifecycle",
+      "training_datasets": 1,
+      "validation_references": 1
+    },
+    {
+      "id": "banten-optical-landsat-2024-derived-6c6e8312a558cfcde597-rf",
+      "kind": "lineage",
+      "training_datasets": 1,
+      "validation_references": 1
+    },
+    {
+      "id": "banten-optical-landsat-2020-derived-25a55358a3f0c91b1f56-rf",
+      "kind": "lineage",
+      "training_datasets": 1,
+      "validation_references": 1
+    },
+    {
+      "id": "banten-optical-sentinel-2-2020-derived-9bbe9b1301a0eed561d3-rf",
+      "kind": "lineage",
+      "training_datasets": 1,
+      "validation_references": 1
+    },
+    {
+      "id": "banten-optical-landsat-2021-derived-95049203e2d91819a933-rf",
+      "kind": "lineage",
+      "training_datasets": 1,
+      "validation_references": 1
+    },
+    {
+      "id": "banten-optical-landsat-2022-derived-ee8fff2d981a09627f95-rf",
+      "kind": "lineage",
+      "training_datasets": 1,
+      "validation_references": 1
+    },
+    {
+      "id": "banten-optical-landsat-2023-derived-e75fcba0d7413a5cc018-rf",
+      "kind": "lineage",
+      "training_datasets": 1,
+      "validation_references": 1
+    },
+    {
+      "id": "banten-optical-sentinel-2-2023-derived-27c8285219602f2ed90f-rf",
+      "kind": "lineage",
+      "training_datasets": 1,
+      "validation_references": 1
+    },
+    {
+      "id": "banten-optical-landsat-2025-native-77f63afe73913c87a076-rf",
+      "kind": "lineage",
+      "training_datasets": 1,
+      "validation_references": 1
+    },
+    {
+      "id": "banten-optical-sentinel-2-2024-derived-ef0245d3e8a7ce47fe2e-rf",
+      "kind": "lineage",
+      "training_datasets": 1,
+      "validation_references": 1
+    }
+  ],
+  "verified_result_count": 14,
+  "data_lake_asset_readback": {
+    "results": 14,
+    "total_assets": 28,
+    "browser_map_hashes_matched": true
+  }
+}

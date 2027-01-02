@@ -1,5 +1,11 @@
 # SDSS-Platform2 지속 개발 원장
 
+## 대시보드 기관 모델·Job·주제도 연동
+
+- VERIFIED_REAL. 모델 이력 API를 복구하고 PostgreSQL의 후보 5건과 기관 비공개 반텐 RF 실험 9건을 구분했다. 후보별 학습 Dataset·검증 참조·분할 근거와 기관 카탈로그 상세를 연결했다.
+- VERIFIED_REAL. DataHub와 서자바 영수증의 수집 14건, 입고·GEE 전처리 20건, Lifecycle 학습 5건을 단계별로 조회한다. Data Lake의 주제도 14건을 기존 5280 대시보드에서 결과 ID별로 열어 지도·지표·출처·버전을 확인했다. [5280 클릭 검증](evidence/ui/dashboard-overview/dashboard-portfolio-5280.json) · [조회 계약과 범위](docs/data/DASHBOARD_PORTFOLIO.md)
+- BLOCKED. 독립 정확도와 사람 승인 근거가 필요한 후보는 운영 미활성이다. 기관 실행 큐는 상태와 권한을 별도로 조회한다.
+
 ## 반텐 6대 주제도와 특화모델 검토
 
 - VERIFIED_REAL. 승인된 보유 자료로 반텐 기관 비공개 지도 14개를 계산·등록했다. Esri 연차 변화·수목, CHIRPS 강수·ERA5 기온, MODIS NDVI, BIG 해안선, JRC 수체, Sentinel-1 VV 변화, MODIS 소실일, Landsat 지표온도와 MapBiomas 클래스 참조를 포함한다.

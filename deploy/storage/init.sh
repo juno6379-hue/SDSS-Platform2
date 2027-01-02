@@ -10,6 +10,7 @@ CREATE ROLE sdss_storage_app LOGIN PASSWORD :'app_password'
     NOSUPERUSER NOREPLICATION NOBYPASSRLS NOCREATEROLE NOCREATEDB;
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 \i /storage-schema/schema.sql
+\i /storage-schema/mlops-lifecycle.sql
 GRANT USAGE ON SCHEMA sdss_storage TO sdss_storage_app;
 GRANT SELECT, INSERT ON ALL TABLES IN SCHEMA sdss_storage TO sdss_storage_app;
 SQL

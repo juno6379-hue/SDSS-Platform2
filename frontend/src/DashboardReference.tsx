@@ -5,6 +5,7 @@ import { API_BASE } from './api';
 import { firstGroupProvinces } from './provinces';
 import { diagnosticRecord } from './inputDiagnosticsAdapter';
 import DashboardMap, {regionKo} from './DashboardMap';
+import {DashboardCandidates, DashboardJobs, DashboardResults, useDashboardPortfolio} from './DashboardPortfolio';
 import {blockerLabels,dataCategories,datasetCategory,jobCounts,latestObservation,latestOptical,requiredRows} from './dashboardOverview';
 import type {OpticalOverview} from './dashboardOverview';
 import type {CatalogRegistry} from './catalogRegistry';
@@ -72,8 +73,9 @@ export function DashboardSidebar({onNavigate,active=0}:{onNavigate:(step:number)
       <span>Data for<br/>A Resilient Indonesia</span></div></aside>;
 }
 
-async function overviewSource(key:SourceKey,signal:AbortSignal) {
-  const response=await fetch(API_BASE+endpoints[key],{signal:AbortSignal.any([signal,AbortSignal.timeout(20000)]),cache:'no-store'});
+async function overviewSource(key:SourceKey,signal:AbortSignal,authorization?:string) {
+  const response=await fetch(API_BASE+endpoints[key],{signal:AbortSignal.any([signal,AbortSignal.timeout(20000)]),
+    cache:'no-store',headers:authorization?{Authorization:authorization}:undefined});
   if (!response.ok) throw new Error('조회 실패');
   const data=diagnosticRecord(await response.json());
   if (key==='collection') requiredRows(data,'datasets');
@@ -115,7 +117,8 @@ export function DashboardCollectionEvidence() {
     <CollectionRows state={state}/></section>;
 }
 
-type DashboardProps = {collectorHandoff?:ReactNode;registry:CatalogRegistry;onNavigate:(step:number)=>void;onOpenModel:(id:string)=>void;onOpenProvince:(id:string)=>void};
+type DashboardProps = {collectorHandoff?:ReactNode;registry:CatalogRegistry;onNavigate:(step:number)=>void;
+  onOpenModel:(id:string)=>void;onOpenProvince:(id:string)=>void;onOpenDataset:(id:string)=>void;onOpenThematic:(id:string)=>void};
 type OpticalState = {state:'ready'|'unavailable'|'error';value?:OpticalOverview};
 
 async function dashboardOptical(region:string, signal:AbortSignal):Promise<OpticalOverview | undefined> {
@@ -124,28 +127,46 @@ async function dashboardOptical(region:string, signal:AbortSignal):Promise<Optic
   return annual.optical && Object.keys(annual.optical).length ? {sensors:annual.optical} : undefined;
 }
 
-export default function DashboardReference({registry,onNavigate,onOpenModel,onOpenProvince,collectorHandoff}:DashboardProps) {
+export default function DashboardReference({registry,onNavigate,onOpenModel,onOpenProvince,onOpenDataset,onOpenThematic,collectorHandoff}:DashboardProps) {
   const [revision,setRevision]=useState(0);
   const [sources,setSources]=useState(initialSources);
+  const [savedModel,setModelSource]=useState<(SourceState&{authorization:string;revision:number})>();
   const [optical,setOptical]=useState<Record<string,OpticalState>>({});
   const [selected,setSelected]=useState('');
   const [preview,setPreview]=useState<ProvincePreview>();
   const [credential,setCredential]=useState('');
   const [showCatalogLogin,setShowCatalogLogin]=useState(false);
+  const [candidateSelection,setCandidateSelection]=useState<{authorization:string;id:string}>();
+  const authorization=registry.scope==='organization'&&registry.registered?registry.authorization():'';
+  const portfolio=useDashboardPortfolio(authorization,revision);
+  const portfolioData=portfolio?.data;
+  const selectedCandidate=candidateSelection?.authorization===authorization?candidateSelection.id:'';
+  const selectCandidate=(id:string)=>setCandidateSelection({authorization,id});
 
   useEffect(()=>{
     const controller=new AbortController();
     setSources(initialSources());
     setOptical({});
-    for (const key of Object.keys(endpoints) as SourceKey[]) void overviewSource(key,controller.signal).then(value=>{
-      if(!controller.signal.aborted)setSources(rows=>({...rows,[key]:{status:'ready',value,observedAt:Date.now()}}));
-    },()=>{if(!controller.signal.aborted)setSources(rows=>({...rows,[key]:{status:'error'}}));});
+    for (const key of Object.keys(endpoints) as SourceKey[]) {
+      if (key==='models') continue;
+      void overviewSource(key,controller.signal).then(value=>{
+        if(!controller.signal.aborted)setSources(rows=>({...rows,[key]:{status:'ready',value,observedAt:Date.now()}}));
+      },()=>{if(!controller.signal.aborted)setSources(rows=>({...rows,[key]:{status:'error'}}));});
+    }
     for (const {id} of firstGroupProvinces) void dashboardOptical(id,AbortSignal.any([controller.signal,AbortSignal.timeout(20000)])).then(
       value=>{if(!controller.signal.aborted)setOptical(rows=>({...rows,[id]:value?{state:'ready',value}:{state:'unavailable'}}));},
       ()=>{if(!controller.signal.aborted)setOptical(rows=>({...rows,[id]:{state:'error'}}));},
     );
     return ()=>controller.abort();
   },[revision]);
+  useEffect(()=>{
+    if(!authorization)return;
+    const controller=new AbortController();
+    void overviewSource('models',controller.signal,authorization).then(value=>{
+      if(!controller.signal.aborted)setModelSource({authorization,revision,status:'ready',value,observedAt:Date.now()});
+    },()=>{if(!controller.signal.aborted)setModelSource({authorization,revision,status:'error'});});
+    return ()=>controller.abort();
+  },[authorization,revision]);
   useEffect(()=>{
     const controller=new AbortController();
     const id=selected||'banten';
@@ -163,8 +184,9 @@ export default function DashboardReference({registry,onNavigate,onOpenModel,onOp
     return ()=>controller.abort();
   },[selected,revision]);
 
-  const statuses=Object.values(sources);
-  const loading=statuses.some(source=>source.status==='loading');
+  const model=savedModel?.authorization===authorization&&savedModel?.revision===revision?savedModel:undefined;
+  const statuses=Object.entries(sources).filter(([key])=>key!=='models').map(([,source])=>source);
+  const loading=statuses.some(source=>source.status==='loading')||Boolean(authorization&&!model);
   const stamps=statuses.flatMap(source=>source.observedAt===undefined?[]:[source.observedAt]);
   const lastUpdated=stamps.length?Math.max(...stamps):undefined;
   const checkedApi=sources.health.value?.status==='VERIFIED_REAL'&&sources.health.value.scope==='LOCAL_API_PROCESS_ONLY';
@@ -180,10 +202,11 @@ export default function DashboardReference({registry,onNavigate,onOpenModel,onOp
     return [palette[i],start+'%',angle+'%'].join(' ');
   }).join(',');
   const jobs=sources.jobs.value&&requiredRows(sources.jobs.value,'jobs');
-  const counts=jobs&&jobCounts(jobs);
+  const displayedJobs=portfolioData?.jobs??jobs;
+  const counts=displayedJobs&&jobCounts(displayedJobs);
   const jobMax=Math.max(1,...(counts??[]));
-  const candidates=sources.models.value&&requiredRows(sources.models.value,'candidates');
-  const modelCounts=diagnosticRecord(sources.models.value?.counts);
+  const candidates=model?.value&&requiredRows(model.value,'candidates');
+  const modelCounts=diagnosticRecord(model?.value?.counts);
   const results=sources.results.value&&requiredRows(sources.results.value,'results');
   const collections=sources.collection.value&&requiredRows(sources.collection.value,'datasets');
   const alerts=[
@@ -191,7 +214,8 @@ export default function DashboardReference({registry,onNavigate,onOpenModel,onOp
       detail:row.evidence_error==='EVIDENCE_REVIEW_STALE_OR_FUTURE'?'검증 기준일 경과':'검증 차단 · 수집 근거 보기',at:sources.collection.observedAt})),
     ...blockerLabels(sources.jobs.value?.blockers).map(detail=>({key:detail,title:'기관 작업',nav:22,detail,at:sources.jobs.observedAt})),
     ...(typeof modelCounts.approval_pending==='number'&&modelCounts.approval_pending>0
-      ?[{key:'model-approval',title:'모델 검토 대기',nav:6,detail:count(modelCounts.approval_pending)+'개 후보',at:sources.models.observedAt}]:[]),
+      ?[{key:'model-approval',title:'모델 검토 대기',nav:6,detail:count(modelCounts.approval_pending)+'개 후보',at:model?.observedAt}]:[]),
+    ...(model?.status==='error'?[{key:'model-read-failed',title:'모델 이력',nav:6,detail:'조회 실패',at:undefined}]:[]),
     ...(Object.entries(sources) as [SourceKey,SourceState][]).filter(([,source])=>source.status==='error')
       .map(([key])=>({key,title:sourceLabels[key],nav:key==='jobs'?22:key==='models'?6:key==='results'?COMMON_RESULT_STEP:key==='storage'?1:10,
         detail:'조회 실패',at:undefined})),
@@ -204,7 +228,7 @@ export default function DashboardReference({registry,onNavigate,onOpenModel,onOp
   const scroll=(id:string)=>document.getElementById(id)?.scrollIntoView({block:'start'});
   const kpis=[
     {key:'provinces',title:'대상 주 (First Group)',value:firstGroupProvinces.length,unit:'개 주',icon:'location',note:'6개 주 지도',action:()=>scroll('db-first-group-map')},
-    {key:'models',title:'등록 모델 후보',value:candidates?.length,unit:'개',icon:'network',note:'기관 MLOps 조회 범위',action:()=>onNavigate(6)},
+    {key:'models',title:'등록 모델 후보',value:candidates?.length,unit:'개',icon:'network',note:authorization?'기관 MLOps 이력':'기관 인증이 필요합니다',action:()=>onNavigate(6)},
     {key:'datasets',title:'등록 데이터셋',value:datasets?.length,unit:'개',icon:'data',note:datasets?'기관 카탈로그':'기관 인증이 필요합니다',action:()=>onNavigate(1)},
     {key:'jobs',title:'최근 기관 작업',value:jobs?.length,unit:'건',icon:'play',note:'최근 최대 100건',action:()=>onNavigate(22)},
     {key:'services',title:'확인된 서비스',value:checkedApi?1:undefined,unit:'개',icon:'cloud',note:'로컬 API 프로세스',action:()=>scroll('db-service-check')},
@@ -252,6 +276,9 @@ export default function DashboardReference({registry,onNavigate,onOpenModel,onOp
               <small className="db-model-note">{record?'검증 '+count(modelCounts.validated)+' · 활성 '+count(modelCounts.active):'툴박스에서 입력·검증 조건 보기'}</small>
             </button>;
           })}</div>
+          {portfolioData&&<div id="db-model-portfolio"><DashboardCandidates data={portfolioData} authorization={authorization}
+            onDataset={onOpenDataset} selected={selectedCandidate} onSelect={selectCandidate}/></div>}
+          {portfolio?.error&&<p role="alert">기관 모델·작업·결과 연결을 조회할 수 없습니다.</p>}
         </Panel>
       </div>
       <div className="db-middle-grid">
@@ -277,10 +304,14 @@ export default function DashboardReference({registry,onNavigate,onOpenModel,onOp
             <span>{counts?'0':'—'}</span></div><div className="db-job-bars">{['Queued','Running','Completed','Blocked'].map((name,i)=><div key={name}>
               <div className="db-job-bar-space"><b>{count(counts?.[i])}</b>
                 <i style={{height:(counts?.[i]??0)/jobMax*95+'%',background:['#aeb7c1','#359ff2','#27b28c','#ff5b5f'][i]}}/></div>
-              <strong>{name}</strong><small>{['대기중','실행중','완료','차단·실패'][i]}</small>
+              <strong>{name}</strong><small>{['대기중','실행중','완료','차단·중단'][i]}</small>
             </div>)}</div></div>
-          <p className="db-chart-note">{jobs?'기관 작업 '+count(jobs.length)+'건 · '+(sources.jobs.value?.status==='BLOCKED'?'실행 준비 차단':'최근 조회'):
+          {portfolioData&&<p className="db-chart-note">수집·전처리·학습 원장 {portfolioData.jobs.length}건</p>}
+          <p className="db-chart-note">{jobs?'기관 실행 큐 '+count(jobs.length)+'건 · '+(sources.jobs.value?.status==='BLOCKED'?'실행 준비 차단':'최근 조회'):
             sources.jobs.status==='loading'?'기관 작업 조회 중':'기관 작업 조회 실패'}</p>
+          {portfolioData&&<DashboardJobs data={portfolioData} onCandidate={id=>{
+            selectCandidate(id);scroll('db-model-portfolio');
+          }}/>}
         </Panel>
         <Panel title="지역별 위성영상 발행 현황" icon="bars" action="검증 기록" onClick={openValidation}>
           <div className="db-verified-rows">{(region?[region]:firstGroupProvinces).map(p=>{
@@ -310,7 +341,8 @@ export default function DashboardReference({registry,onNavigate,onOpenModel,onOp
               <small>{region?.name??'Banten'} · {preview.year} · Esri 참조 · {preview.resolution}m</small></div>:
               <div className="db-output-placeholder"><span>모델 워크스페이스 보기</span></div>}
           </button>)}</div>
-          <p className="db-chart-note">{results?'공통 결과 최근 조회 '+count(results.length)+'건':sources.results.status==='error'?'공통 결과 조회 실패':'공통 결과 조회 중'}</p>
+          <p className="db-chart-note">{results?'기존 공통 결과 '+count(results.length)+'건':sources.results.status==='error'?'공통 결과 조회 실패':'공통 결과 조회 중'}</p>
+          {portfolioData&&<DashboardResults data={portfolioData} onResult={onOpenThematic}/>}
         </Panel>
       </div>
       <div className="db-bottom-grid">
