@@ -1,0 +1,36 @@
+{
+  "schema": "sdss-gee-workspace-browser/1",
+  "checked_at": "2027-01-02T00:55:41.036972+00:00",
+  "port": 5280,
+  "sources": 40,
+  "datasets": 21,
+  "tabs": 7,
+  "stages": 9,
+  "checks": 30,
+  "catalog_kpis": 6,
+  "search_status": "PLAN_READY",
+  "search_candidates": 1,
+  "search_blocker": null,
+  "live_jobs_submitted": 0,
+  "one_map_2022_aoi_cells": 935591,
+  "before_valid_cells": 559705,
+  "after_valid_cells": 568457,
+  "result_id": "gee-gap-result-3633b8fc6dae9981c526c90817434e7ae0433e6875eff38cdf82ee5a9424dfc1",
+  "recipe": "existing-annual-support-plus-registered-100m/1",
+  "boundary_sha256": "233c034c0b6a777799b14ab5451afedc3ece9abbe836b28e59292a18f4c2a423",
+  "map_source_hash_verified": true,
+  "webgis_map_layer": true,
+  "toolbox_mlops_reports_rdtr_links": true,
+  "geo_llm_three_languages": {
+    "ko": "기존 동년 영상 보완 전후 (2022): 59.82% → 60.76%",
+    "id": "Sebelum dan sesudah penambahan citra setahun (2022): 59.82% → 60.76%",
+    "en": "Before and after adding same-year imagery (2022): 59.82% → 60.76%"
+  },
+  "widths": [
+    390,
+    1366,
+    1920
+  ],
+  "session_reload_cleared": true,
+  "unauthenticated_workspace_and_map_denied": true
+}

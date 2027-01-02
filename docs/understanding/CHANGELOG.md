@@ -2,7 +2,8 @@
 ## 2027-01-02 반텐 GEE 수집·처리 작업공간
 
 - 일곱 탭에서 기관 데이터·검색·작업 상태를 조회하고 기존 분석·보고서 메뉴로 이동하는 절차를 설명했다.
-- Landsat 동일 장면과 원천 표본 10개 검수, WorldCover 2021의 약한 참조 일치도, 2022년 신규 Export의 권한 차단을 각각 근거와 연결했다. [설명·발표 대본·FAQ](V42_GEE_COLLECTION_WORKSPACE.md)
+- Landsat 동일 장면과 원천 표본 10개 검수, WorldCover 2021의 약한 참조 일치도, 2022년 신규 Export의 권한 차단을 각각 근거와 연결했다.
+- 5280 실검색·메뉴 클릭과 Kubernetes Pod 재시작의 근거를 추가했다. Kubernetes의 새 AOI 검색은 원천 경계 스냅샷 연결 대기다. [설명·발표 대본·FAQ](V42_GEE_COLLECTION_WORKSPACE.md)
 
 
 ## 반텐 GEE 동일 장면·전역 공백 검증

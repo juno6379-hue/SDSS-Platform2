@@ -31,7 +31,23 @@
 
 [제품별 원천 QC](GEE_BANTEN_NATIVE_PRODUCT_QC.md) · [B3 Landsat·B5 참조 대조](BANTEN_GEE_B3_LANDSAT_B5.md) · [B4 실제 권한 검증](BANTEN_GEE_B4_2022_EXPORT_PREFLIGHT.md)
 
+## 반텐 One Map 100m 실측
+
+| 연도 | 보완 전 유효 피복률 | 보완 후 유효 피복률 | 신규 유효 셀 | 보완 후 공백 |
+|---|---:|---:|---:|---:|
+| 2021 | 74.94% | 74.94% | 0 | 234,418 ha |
+| 2022 | 59.82% | 60.76% | 8,752 | 367,134 ha |
+| 2025 | 79.28% | 79.28% | 3 | 193,873 ha |
+
+동일 경계의 분모는 935,591셀이다. 반텐 2022 보완분은 기보유 자료로 계산했으며, 이번 GCS 재검사 뒤 신규 반입 객체는 없다.
+
 ## 실행과 회귀 검증
+
+기본 Dockerfile 빌드에서 API 모듈, Earth Engine SDK, Rasterio와 5개 검토 JSON을 확인했다. 비공개 Staging의 5372 예행 브라우저에서 7개 탭, 카탈로그 6개 KPI, 40개 등록 소스의 메타데이터, 21개 등록 Dataset, 장면 검색 후보 1개, Processor 계획, 승인 패널, 연도별 검증 지도, 세 언어, 보고서·RDTR 연결을 확인했다. 가로 390·1366·1920px에서 화면을 검사했다. 검사 과정의 동작은 조회와 계획 미리보기이며 원격 Export 작업 수는 0건이다. Python 전체 회귀시험, Ruff, 프론트 빌드와 내비게이션 시험 13개를 통과했다.
+
+5280에서 같은 7개 탭과 메뉴 이동을 다시 클릭했다. 2022-07-03 Sentinel-2 후보 1건의 실검색, Processor 계획, 수집 관리 패널, 등록 자료 상세, WebGIS 중첩과 지도 원본 해시, 세 언어의 동일 수치·버전·경계·지도, Reports와 RDTR 근거를 확인했다. 새로고침 시 기관 조회 세션이 지워지고 미인증 API는 403을 돌려줬다. [5280 브라우저 증거](../../evidence/gee/banten/gee-workspace-browser-5280.json)
+
+격리 Kubernetes 배포에서는 Pod 교체 전후 같은 Data Lake 결과 ID, 100m GeoTIFF 해시, 10개 원천 QC 표본, 3개 언어 질의 및 검토 레이어를 읽었다. 같은 브라우저 경로에서 등록 근거는 열렸고 신규 AOI 검색은 해당 Pod의 원천 One Map 스냅샷이 연결되지 않아 ONE_MAP_BOUNDARY_UNAVAILABLE로 종료했다. 배포 환경에 해시가 고정된 One Map 원천과 GEE 조회 자격을 제공한 뒤 그 환경의 실검색을 별도 검수한다. [Kubernetes 재시작·브라우저 증거](../../evidence/gee/banten/gee-workspace-kubernetes.json)
 
 데이터베이스의 기관 스코프와 Staging 객체 저장소의 등록 결과를 사용한다. 테이블과 GeoTIFF는 동일한 EPSG:6933 100m 셀에서 집계된다. WebGIS 오버레이는 등록된 검토용 PNG를 최근접으로 EPSG:3857에 투영하고 WGS84 모서리를 명시한다. 오버레이 픽셀로 면적을 재집계하지 않는다. GeoLLM은 지원 지역·연도·제품의 정량 질의를 결정적으로 처리한다. 질의가 범위를 벗어나면 명시적인 오류를 반환한다.
 

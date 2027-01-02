@@ -3,7 +3,7 @@
 ## GEE 수집·처리 작업공간과 메뉴 통합
 
 - B2/B6 기존 승인 원천 8종·10장면을 재검사했다. B3는 Landsat 동일 장면에서 6밴드·QA 픽셀 일치를 확인했다. B5의 동년 제품 차이는 약한 참조 일치도로 기록한다.
-- 기존 카탈로그에 GEE 7개 탭을 연결하고 WebGIS·GeoLLM·Reports·RDTR에서 같은 반텐 품질 결과를 조회하도록 구현했다. Dashboard·Toolbox·MLOps의 기존 기관 Dataset 인계 경로를 유지한다.
+- 기존 카탈로그에 GEE 7개 탭을 연결했다. 화면에서 실장면 검색 1건, 검수된 입력의 Processor 계획 조회, 수집 승인 패널, WebGIS 지도 중첩, GeoLLM 3개 언어, Reports·RDTR 링크와 Dashboard·Toolbox·MLOps 기관 Dataset 인계 경로를 확인했다. 격리 Kubernetes Pod 교체 뒤 같은 Result ID와 GeoTIFF 해시를 다시 읽었다.
 - 반텐 B4는 09:23 KST 재확인에서도 GCS 객체 목록 403이다. 새 원격 제출·전송·QC·등록은 0건이다. 지역 확대, 독립 검증, 운영 승인·D1–D21은 해당 근거가 필요한 상태다. [명령서 검수 및 통합 상태](docs/data/GEE_WORKSPACE_INTEGRATION.md)
 
 ## 반텐 2022년 B4 작업자 ADC 복구와 GCS 재검증
