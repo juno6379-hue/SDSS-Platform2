@@ -20,6 +20,22 @@ test('기간은 겹치는 기록만 검색하고 기간 미확인은 제외한�
 test('초기화 필터는 실제 원본행만 반환하며 입력객체를 변경하지 않는다',()=>{
  const before=JSON.stringify(rows);assert.equal(filter({}).length,3);filter({text:'no match'});assert.equal(JSON.stringify(rows),before);
 });
+test('세부 항목은 등록된 메타데이터와 실제 피복값을 결합한다',()=>{
+ const full={id:'qualified',source_id:'gee-sentinel-2-l2a',acquisition_platform:'Google Earth Engine',
+  data_producer:'Copernicus',version:'v2',crs:'EPSG:32748',license:'CC-BY-4.0',publication_state:'PENDING_REVIEW',
+  model_input_status:'GAP_COMPOSITE_INPUT_READY',quality_check_status:'PASS',qa_policy:'native-mask-before-resampling-v2',
+  qa_valid_fraction:0.9,receipt_id:'a'.repeat(64)};
+ const close=projectCatalogDataset({...full,id:'border',qa_valid_fraction:0.899999,receipt_id:'unregistered'});
+ const matched=projectCatalogDataset(full);
+ const absent=projectCatalogDataset({id:'missing',crs:'EPSG:32748'});
+ const filters={...emptyCatalogFilters,sourceId:full.source_id,platform:full.acquisition_platform,producer:full.data_producer,
+   version:full.version,crs:full.crs,license:full.license,publicationState:full.publication_state,modelStatus:full.model_input_status,
+   qualityCheckStatus:full.quality_check_status,qaPolicy:full.qa_policy,minCoverage:'90',receipt:'present'};
+ assert.deepEqual(filterCatalog([matched,close,absent],filters).map(row=>row.id),['qualified']);
+ assert.deepEqual(filterCatalog([matched,close,absent],{...emptyCatalogFilters,minCoverage:'90'}).map(row=>row.id),['qualified']);
+ assert.deepEqual(filterCatalog([matched,close,absent],{...emptyCatalogFilters,receipt:'missing'}).map(row=>row.id),['border','missing']);
+ assert.deepEqual(filterCatalog([matched,absent],{...emptyCatalogFilters,text:full.receipt_id+' epsg:32748'}).map(row=>row.id),['qualified']);
+});
 test('CSV는 선택된 실제 행을 UTF8 BOM·표준 quoting으로 내보내고 수식 삽입을 막는다',()=>{
  const csv=catalogCsv([projectCatalogDataset({id:'r1',name:'  =HYPERLINK("bad")',provider:'A,B'})]);
  assert.ok(csv.startsWith('\uFEFF'));assert.ok(csv.includes('"\'  =HYPERLINK(""bad"")"'));assert.ok(csv.includes('"A,B"'));assert.ok(!csv.includes('missing'));assert.equal(csv.split('\r\n').length,2);

@@ -1,0 +1,65 @@
+{
+  "port": 5280,
+  "checked_at": "2027-01-02T11:05:05.711813+00:00",
+  "registry_count": 63,
+  "facets": {
+    "source_id": {
+      "options": 22,
+      "checked_filtered_count": 2,
+      "hidden_uris": 0
+    },
+    "acquisition_platform": {
+      "options": 1,
+      "checked_filtered_count": 21,
+      "hidden_uris": 0
+    },
+    "data_producer": {
+      "options": 10,
+      "checked_filtered_count": 5,
+      "hidden_uris": 0
+    },
+    "version": {
+      "options": 23,
+      "checked_filtered_count": 1,
+      "hidden_uris": 0
+    },
+    "crs": {
+      "options": 6,
+      "checked_filtered_count": 1,
+      "hidden_uris": 0
+    },
+    "license": {
+      "options": 10,
+      "checked_filtered_count": 2,
+      "hidden_uris": 2
+    },
+    "publication_state": {
+      "options": 3,
+      "checked_filtered_count": 38,
+      "hidden_uris": 0
+    },
+    "model_input_status": {
+      "options": 5,
+      "checked_filtered_count": 2,
+      "hidden_uris": 0
+    },
+    "quality_check_status": {
+      "options": 2,
+      "checked_filtered_count": 24,
+      "hidden_uris": 0
+    },
+    "qa_policy": {
+      "options": 1,
+      "checked_filtered_count": 27,
+      "hidden_uris": 0
+    }
+  },
+  "qa_threshold_90": 3,
+  "banten_and_qa_threshold_90": 3,
+  "receipt_filter_count": 24,
+  "receipt_search_csv_rows": 1,
+  "responsive_widths": [
+    1440,
+    390
+  ]
+}

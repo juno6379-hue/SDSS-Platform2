@@ -2,7 +2,7 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 import {InstitutionSources} from './InstitutionOperations';
 import {DashboardSidebar, ReferenceMap, ReferencePanel, DashboardIcon} from './DashboardReference';
 import {firstGroupProvinces} from './provinces';
-import {catalogCsv, catalogMetrics, catalogProductLabels, catalogYearError, emptyCatalogFilters, filterCatalog, filterCatalogMetric} from './catalogReferenceAdapter';
+import {catalogCoverageThresholds, catalogCsv, catalogMetadataFacets, catalogMetrics, catalogProductLabels, catalogYearError, emptyCatalogFilters, filterCatalog, filterCatalogMetric} from './catalogReferenceAdapter';
 import type {CatalogFilters, CatalogMetric} from './catalogReferenceAdapter';
 import type {CatalogRegistry} from './catalogRegistry';
 import type {Dispatch, SetStateAction} from 'react';
@@ -19,7 +19,8 @@ const labels: Record<string, string> = {
   PUBLIC: '공개', RESTRICTED: '제한 접근', CONFIDENTIAL: '기밀자료', PRIVATE: '기관 비공개',
   VALIDATED: '검증됨', REJECTED: '반려', DRAFT: '검토 전', PASS: '기술 QC 통과',
   PASS_NATIVE_FILES: '원본 파일 QC 통과', WARNING: '기술 QC 경고', FAIL: '기술 QC 실패', MEASURED: 'QA 피복 측정',
-  PENDING_REVIEW: '공개 검토 대기',
+  PENDING_REVIEW: '공개 검토 대기', NOT_APPROVED: '미승인', BLOCKED: '차단',
+  QA_COVERAGE_MEASURED: 'QA 피복 측정', GAP_COMPOSITE_INPUT_READY: '공백 보완 합성 입력 적격',
 };
 const detailLabels: Record<string, string> = {
   id: '데이터 ID', name: '데이터명', type: '데이터 유형', theme: '주제 분야', provider: '제공기관',
@@ -190,12 +191,12 @@ export default function DataCatalogReference({registry, privateCatalog, loading,
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  const option = (key: 'type' | 'theme' | 'provider' | 'access' | 'format' | 'product' | 'quality', title: string, english: string) => {
+  const option = (key: 'type' | 'theme' | 'provider' | 'access' | 'format' | 'product' | 'quality' | typeof catalogMetadataFacets[number], title: string, english: string) => {
     const values = new Map<string, string>();
     for (const row of rows) {
       const id = key === 'provider' ? row.providerId || row.provider : row[key];
       if (!id) continue;
-      const label = key === 'product' ? catalogProductLabels[id] ?? known(id) : known(row[key] || id);
+      const label = key === 'product' || key === 'sourceId' ? catalogProductLabels[id] ?? known(id) : known(row[key] || id);
       values.set(id, label);
     }
     const current = draft[key];
@@ -206,6 +207,7 @@ export default function DataCatalogReference({registry, privateCatalog, loading,
         <option key={id} value={id}>{label}</option>)}
     </select></label>;
   };
+  const advancedCount = ([...catalogMetadataFacets, 'minCoverage', 'receipt'] as const).filter(key => filters[key]).length;
   const yearError = catalogYearError(draft.from, draft.to);
   const selectedProvince = filters.provinces.length === 1 ? firstGroupProvinces.find(row => row.name === filters.provinces[0])?.id ?? '' : '';
   const number = (value: number) => unknown ? '—' : value.toLocaleString('ko-KR');
@@ -247,7 +249,7 @@ export default function DataCatalogReference({registry, privateCatalog, loading,
       </section>
       {coverageAudit && <details className="panel"><summary>반텐 Sentinel-2 100m 품질 감사</summary>{coverageAudit}</details>}
       {activeDatasetId && !detail && <p className="dc-help">{unknown ? '상세 자료 조회 대기 · 현재 메타데이터 미확인' : '선택한 자료가 현재 Registry에 없습니다.'}<button onClick={() => selectDataset('')}>상세 선택 해제</button></p>}
-      {help && <div className="dc-help">지역·기간·데이터 유형을 선택하고 검색할 수 있습니다. 값이 없는 필드는 미확인으로 표시됩니다.<button onClick={() => onNavigate(25)}>기존 위성 검색·다운로드 도구 →</button></div>}
+      {help && <div className="dc-help">세부 검색에서 좌표계, 버전, 검수 상태 등 등록 메타데이터로 좁힐 수 있습니다. 검색창은 Dataset ID와 수집 영수증 ID도 찾습니다.<button onClick={() => onNavigate(25)}>기존 위성 검색·다운로드 도구 →</button></div>}
 
       <div className="dc-top-grid">
         <ReferencePanel title="대상 지역 (Indonesia First Group 6개 주)" icon="location">
@@ -261,7 +263,7 @@ export default function DataCatalogReference({registry, privateCatalog, loading,
             if (yearError) return;
             setFilters({...draft}); setSelected([]); setMetric(undefined); setPage(1);
           }}>
-            <div className="dc-search"><DashboardIcon name="search" size={18}/><input aria-label="데이터명·제공기관 검색" value={draft.text} onChange={event => update('text', event.target.value)} placeholder="데이터명, 제품, 지역, 제공기관 또는 Dataset ID"/><button disabled={Boolean(yearError)}>검색</button></div>
+            <div className="dc-search"><DashboardIcon name="search" size={18}/><input aria-label="데이터명·제공기관 검색" value={draft.text} onChange={event => update('text', event.target.value)} placeholder="데이터명, 제품, 기관, Dataset ID 또는 영수증 ID"/><button disabled={Boolean(yearError)}>검색</button></div>
             <p className="dc-province-label">지역 선택 <small>(Province)</small></p>
             <div className="dc-province-chips">{firstGroupProvinces.map(province => <button type="button" key={province.id} className={draft.provinces.includes(province.name) ? 'active' : ''} aria-pressed={draft.provinces.includes(province.name)} onClick={() => toggleProvince(province.name)}>{province.name}</button>)}</div>
             <div className="dc-filter-three">{option('type', '데이터 유형', 'Data Type')}{option('theme', '주제 분야', 'Theme')}{option('provider', '제공기관', 'Provider')}</div>
@@ -275,6 +277,34 @@ export default function DataCatalogReference({registry, privateCatalog, loading,
               {option('access', '공개 수준', 'Access Level')}{option('format', '파일 형식', 'File Format')}
             </div>
             {yearError && <p className="dc-error" role="alert">{yearError}</p>}
+            <details className="dc-advanced-filters">
+              <summary>세부 검색 항목{advancedCount > 0 && <span> · 적용 {advancedCount}개</span>}</summary>
+              <fieldset>
+                <legend>출처와 자료 규격</legend>
+                <div className="dc-filter-two">
+                  {option('sourceId', '수집원', 'Source')}{option('platform', '수집 플랫폼', 'Platform')}
+                  {option('producer', '원천 제작기관', 'Producer')}{option('version', '데이터 버전', 'Version')}
+                  {option('crs', '좌표계', 'CRS')}{option('license', '라이선스', 'License')}
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>검수와 활용 상태</legend>
+                <div className="dc-filter-two">
+                  {option('publicationState', '공개 승인 상태', 'Publication')}
+                  {option('modelStatus', '모델 입력 상태', 'Model Input')}
+                  {option('qualityCheckStatus', '원본 QC 상태', 'Source QC')}
+                  {option('qaPolicy', 'QA 규칙', 'QA Policy')}
+                  <label>최소 QA 유효 피복률<select value={draft.minCoverage} onChange={event => applyFacet('minCoverage', event.target.value)}>
+                    <option value="">전체</option>
+                    {catalogCoverageThresholds.map(value => <option key={value} value={value}>{value}% 이상</option>)}
+                  </select></label>
+                  <label>수집 영수증<select value={draft.receipt} onChange={event => applyFacet('receipt', event.target.value)}>
+                    <option value="">전체</option><option value="present">영수증 ID 있음</option>
+                    <option value="missing">영수증 ID 미등록</option>
+                  </select></label>
+                </div>
+              </fieldset>
+            </details>
           </form>
         </ReferencePanel>
       </div>
@@ -346,7 +376,7 @@ export default function DataCatalogReference({registry, privateCatalog, loading,
       </CatalogDrawer>}
       {drawer === 'collection' && <CatalogDrawer title="수집 관리" onClose={closeDrawer}><DataHubCollectionPanel initialPlanId={receiptPlan} onRegistered={refresh} readAuthorization={registry.authorization}/></CatalogDrawer>}
       {!drawer && detail && <CatalogDrawer title="등록 데이터 상세" onClose={() => selectDataset('')} presentation="detail">
-        <div className="dc-detail-dialog"><h3>{detail.name}</h3><dl>{Object.entries(detail).filter(([key, value]) => value !== '' || !['gapEligible','gapGridM','platform','producer'].includes(key)).map(([key, value]) => <div key={key}><dt>{detailLabels[key] || key}</dt><dd>{Array.isArray(value) ? value.join(' · ') || '미확인' : key === 'registeredAt' && value && Number.isFinite(Date.parse(String(value))) ? new Date(String(value)).toLocaleString('ko-KR', {timeZone: 'Asia/Seoul', hour12: false}) + ' KST' : known(value)}</dd></div>)}</dl>
+        <div className="dc-detail-dialog"><h3>{detail.name}</h3><dl>{Object.entries(detail).filter(([key, value]) => key !== 'qaValidFraction' && (value !== '' || !['gapEligible','gapGridM','platform','producer'].includes(key))).map(([key, value]) => <div key={key}><dt>{detailLabels[key] || key}</dt><dd>{Array.isArray(value) ? value.join(' · ') || '미확인' : key === 'registeredAt' && value && Number.isFinite(Date.parse(String(value))) ? new Date(String(value)).toLocaleString('ko-KR', {timeZone: 'Asia/Seoul', hour12: false}) + ' KST' : known(value)}</dd></div>)}</dl>
           {organization ? <AuthenticatedDatasetLineage key={detail.id} readLineage={registry.readLineage} datasetId={detail.id}/>
             : <DatasetLineageDiagnostics key={`${detail.id}:${detail.version}:${detail.sha256}`}/>}
           <p>Registry의 읽기 전용 메타데이터입니다.</p>

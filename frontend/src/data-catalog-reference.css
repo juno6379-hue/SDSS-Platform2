@@ -113,6 +113,18 @@ html:has(.data-catalog-reference .dc-drawer[open]) { overflow: hidden; }
 .data-catalog-reference .dc-institution-connect > div { display: flex; flex-wrap: wrap; gap: 7px; }
 .data-catalog-reference .dc-source-check { color: #486d98; margin-top: 3px; }
 
+.data-catalog-reference .dc-advanced-filters {
+  margin-top: 9px;
+  padding: 7px 9px;
+  border: 1px solid #d4e4f4;
+  border-radius: 6px;
+  background: #f7fbff;
+}
+.data-catalog-reference .dc-advanced-filters summary { cursor: pointer; color: #194c82; font-weight: 650; }
+.data-catalog-reference .dc-advanced-filters summary span { color: #376285; }
+.data-catalog-reference .dc-advanced-filters fieldset { min-width: 0; border: 0; margin: 10px 0 0; padding: 0; }
+.data-catalog-reference .dc-advanced-filters legend { margin-bottom: 3px; padding: 0; font-size: 11px; font-weight: 650; color: #47678c; }
+
 @container sdss-catalog (max-width: 1150px) {
   .data-catalog-reference .db-kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .data-catalog-reference .dc-middle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

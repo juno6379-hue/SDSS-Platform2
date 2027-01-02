@@ -1,5 +1,9 @@
 # SDSS-Platform2 지속 개발 원장
 
+## 데이터 카탈로그 세부 검색
+
+- VERIFIED_REAL. 기존 카탈로그에 출처·규격·검수·활용 상태 12개 세부 조건을 추가했다. 5280에서 기관 자료 63건을 기준으로 필터와 건수를 대조하고 반텐·QA 조합, 영수증 ID 검색, CSV와 상세, 1440px·390px 화면을 확인했다. [검색 계약](docs/data/CATALOG_DATASET_REGISTRY.md) · [5280 검증](evidence/datahub/catalog-advanced-search-5280.json)
+
 ## 대시보드 기관 모델·Job·주제도 연동
 
 - VERIFIED_REAL. 모델 이력 API를 복구하고 PostgreSQL의 후보 5건과 기관 비공개 반텐 RF 실험 9건을 구분했다. 후보별 학습 Dataset·검증 참조·분할 근거와 기관 카탈로그 상세를 연결했다.

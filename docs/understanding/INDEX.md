@@ -1,5 +1,7 @@
 # SDSS-Platform2 v4.2 이해자료 색인
 
+[카탈로그 세부 검색](V42_CATALOG_ADVANCED_SEARCH.md) · 5280의 등록 자료 63건과 메타데이터 선택지·검색 건수·CSV 실증.
+
 [대시보드 모델·작업·결과 연결](V42_DASHBOARD_PORTFOLIO.md) · Lifecycle 후보, 단계별 Job, 반텐 주제도 14건의 5280 실증.
 
 [반텐 6대 주제도와 특화모델](V42_BANTEN_THEMATIC_TOOLBOX.md) · 실제 보유자료 결과 14건, 특화 항목 10개의 참조 범위와 운영 검증 조건.
